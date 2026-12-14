@@ -1,0 +1,6 @@
+study,N,n,policy,baseline,ratio,kernel_ratio,wins,gate,wins_vs_fixed,cheap128_wins_vs_fixed
+commitment,28,3,flow_fit,flow512,1.4523508873682867,2.1766467065868262,0,False,0,0
+commitment,56,3,flow_fit,flow512,2.342767652945185,2.668639053254438,1,False,0,0
+commitment,128,3,flow_fit,flow512,0.9409838547678089,2.4335664335664338,2,False,2,3
+screen,56,3,screen128,cheap128,0.053084003891393665,,2,True,1,0
+screen,128,3,screen128,cheap128,1.724349687906778,,1,False,2,2

@@ -24,3 +24,7 @@ The previous bundle is named `ARC_REWARD_CONTROL_20261214.zip`. Neither bundle i
 ## Event-triggered reward selection
 
 [Commitment and selection-frequency pilot](reward_trigger/README.md): 48 completed runs, 47.20% fewer kernel products than periodic flow across completed widths, but sparse flow wins at width56 and known-time fixed remains strong. Width128 incomplete. Architecture unchanged.
+
+## Reward commitment and first-step feasibility
+
+[Commitment and feasibility pilots](reward_commitment/README.md): 96 runs, including completed width128 comparisons; adaptive duration fails its operational gates, inexpensive reassignment beats fixed-time on 3/3 initial width128 seeds and 2/3 fresh seeds. A necessary-condition screen helps width56 but not128. Architecture unchanged; no universal or scalable superiority established.

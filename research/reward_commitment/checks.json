@@ -1,0 +1,27 @@
+{
+  "models": 96,
+  "planned": 96,
+  "paired_initial_conditions": 15,
+  "calibration_test_pairs": 393216,
+  "nmse_max_abs_diff": 2.220446049250313e-16,
+  "allhit_max_abs_diff": 0,
+  "calibration_objective_gap": 0,
+  "cost_max_abs_diff": 0,
+  "success_mismatch": 0,
+  "budget_errors": 0,
+  "exact_input_overlap": 0,
+  "duration_fit_checks": 79,
+  "screen_mask_checks": 294,
+  "assignment_bruteforce_max_gap": 0,
+  "synthetic_exponential_cases": 100,
+  "decay_max_abs_diff": 5.776493649731207e-16,
+  "screen_fit_max_relative_residual": 9.992933627670778e-16,
+  "screen_inferred_teachers": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ]
+}
