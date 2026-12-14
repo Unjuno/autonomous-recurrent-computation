@@ -1,0 +1,22 @@
+{
+  "micro": {
+    "models": 480,
+    "input_model_pairs": 1228800,
+    "nmse_max_abs_diff": 0,
+    "calibration_objective_gap": 0,
+    "allhit_max_abs_diff": 0,
+    "success_mismatch": 0,
+    "budget_errors": 0
+  },
+  "dense": {
+    "models": 76,
+    "input_model_pairs": 194560,
+    "nmse_max_abs_diff": 8.455764244352793e-8,
+    "calibration_objective_gap": 0,
+    "allhit_max_abs_diff": 0,
+    "success_mismatch": 0,
+    "budget_errors": 0
+  },
+  "paired_initial_conditions": 96,
+  "max_split_overlap": 0
+}

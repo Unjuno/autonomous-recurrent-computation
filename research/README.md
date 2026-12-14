@@ -1,0 +1,14 @@
+# Reward provision research — 2026-12-14
+
+The autonomous recurrence, bounded activation and fixed IO remain unchanged. The research objective is to optimize the training rewards, not to specify hidden computation.
+
+- [Finite-horizon exact and directional reward control](reward_control/README.md)
+- [Conflict-aware reward weights and shared-tangent time selection](reward_conflict/README.md)
+- [Micro summaries](reward_conflict/micro_summary.csv)
+- [Dense scaling pilot](reward_conflict/dense_summary.csv)
+
+These are exploratory studies. Negative results and incomplete comparisons are retained. Aggregate results and selected standalone algorithms are published here; the complete run scripts, logs, datasets and checkpoints are in the separate research bundles. The artifact checksum for the new bundle is:
+
+`0ee6343e7516dda464e3a4e42498e3753c9dbe256d9a511d6358a66be5cc0e77  ARC_REWARD_CONFLICT_20261214.zip`
+
+The previous bundle is named `ARC_REWARD_CONTROL_20261214.zip`. Neither bundle is claimed to be downloadable from this repository.

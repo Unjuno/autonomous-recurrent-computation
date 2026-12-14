@@ -1,0 +1,35 @@
+# ARC reward control: exact finite-horizon reference and directional controller
+
+2026-12-14. The original recurrence, sparse topologies, fixed difference IO and bounded C1 activation are unchanged. This study optimizes reward provision only. The 14-state reference is implemented with isolated zero nodes omitted, and independently verified against the historical 14-state implementation. The ten cases have distinct tasks and sparse topologies, so variation across parameter counts does not isolate the causal effect of size.
+
+## Conclusions
+
+- A: 80 paired initial conditions (P=1..10, 8 seeds each), 6 policies, 480 final models. H=4, 2 blocks of 16 accepted Adam updates. Exact enumeration of 829,568 terminal action sequences gives an FP64, discrete, finite-horizon reference. The exact plan strictly beats both the best constant plan and greedy search on the probe in 56/80 cases (absolute tolerance 1e-10). Exact beats greedy on the independently calibrated test in 55 cases, loses in 5, ties in 20. Only 1/80 exact models reaches all-teacher NMSE <= .001; this is a short-horizon experiment, not a long-term learning success claim. Exact search uses 13,364,736 attempted updates in total. Equal accepted updates do not imply equal total compute.
+- B: independent split and initial seeds, H=6, 80 paired conditions, 4 policies, 320 final models. Each policy has a budget of at most 4096 approximate BPTT-equivalent updates. Fixed teacher times known from the reference attain 29/80 successes. Reassignment (exact mean+max probe objective) attains 8/80. Directional one-block and two-block controllers each attain 16/80. Median test J is .005715, .743732, .322897, .366505 respectively. The one-block controller accepts 1216 updates; two-block accepts 800. There are no directional-controller successes at P>=6. The directional controller is not a satisfactory final optimizer, and the two-block version does not justify its additional cost.
+
+## Mathematical specification
+
+All losses, states, and parameters are dimensionless. K is number of teachers, H is the internal unroll length, B is batch size, P is the number of weights. An action a is a nonempty partial injection from teachers to internal times; inactive teachers are encoded -1 in code. The number of actions is sum over s=1..K of binom(K,s)*H!/(H-s)!. Evaluation uses the minimum over full injective assignments of mean teacher NMSE + maximum teacher NMSE. Teacher-time error C[k,t] is the average squared error over probe inputs normalized by the variance of teacher k on the training split. Calibration fixes the assignment before final test.
+
+For exact evaluation of mean+max assignment, consider each threshold z that equals an entry of C. Forbid entries >z, and minimize sum cost on the remaining bipartite graph using linear sum assignment. If a global minimizer a* has maximum cost z*, the constrained sum-minimizer at z* has mean no higher than a* and maximum no greater than z*. Therefore its objective is no greater than the global minimum and it must attain the minimum. Taking the best feasible candidate over thresholds is exact. This replaces factorial enumeration by at most K*H assignment solves. It does not make the full reward-sequence search polynomial.
+
+For the directional controller, let u be the probe gradient with its current diagonal Adam preconditioner frozen and normalized (at initialization use the normalized probe gradient). The derivative of output in direction u is obtained by one tangent recurrence. With W the recurrent weight matrix, U the sparse matrix containing u, h[t] the state, dh[0]=0, z[t+1]=W h[t], dh[t+1]=phi'(z[t+1]) * (W dh[t]+U h[t]), where * is elementwise. If e[k,t] is an example's output minus teacher, the derivative of NMSE in direction u is the batch mean of 2*e[k,t]*doutput[t]/training_variance[k]. Thus a single direction can score all teacher-time pairs. Max-sum assignment gives the full action with maximal average alignment under the linearized, frozen-preconditioner model. The incumbent, aligned full assignment, and a single teacher-time (or exploration fallback) are tested by actual Adam rollouts. The projection score is not an exact Adam update, is not a global lower bound, and is only a local selected-branch derivative when the probe assignment or worst teacher ties. Directional screening reduces the number of separate backward passes; assignment and selection overhead remain.
+
+## Reproduction
+
+Python 3.13.5; requirements.txt. CPU AMD EPYC 9V74, FP64, 4 processes, BLAS configured for one thread in scripts, batch=32, probe=64, Adam lr=.003, clip norm=1. Clock unmeasured. Timing is not a benchmark; compilation and system overhead vary. Run from this directory:
+
+```sh
+python exact_study.py --ps 1 2 3 4 5 6 7 8 --output exact_runs_p1_8.jsonl
+python exact_study.py --ps 9 --output exact_runs_p9.jsonl
+python exact_study.py --ps 10 --output exact_runs_p10.jsonl
+python practical_study.py --ps 1 2 3 4 5 --output practical_runs_p1_5.jsonl
+python practical_study.py --ps 6 7 8 9 10 --output practical_runs_p6_10.jsonl
+python verify_and_summarize.py
+```
+
+The deterministic dataset generator and historical reference are included in `historical_micro.py` and `reward_control.py`. `PLAN.md` and `PLAN_B.md` specify the two separate protocols. Raw JSONL records include initial/final weights, actions, test results, and compute counts. In logged actions, 0 means inactive and 1..H means the one-based time index. CSV summaries are derived from these logs. `checks.json` and `practical_checks.json` contain kernel/solver checks; `independent_checks.json` contains independent 14-state evaluation of all 800 final models on 2,048,000 model-input pairs and replay of 100 selected training histories. Test NMSE, calibrated assignment objective, and replay weight maximum absolute discrepancies are zero. The threshold solver was checked on 400 small random cost matrices, including ties. JVP compared with full Jacobian; all comparisons are recorded. The cost proxy counts edge traversals, not elapsed time or all overheads; calibration and test scoring are excluded equally. The separate split is independent of training and probe, but the ten tasks are historical, not held-out task families.
+
+## Next experiment (not performed)
+
+Use exact small-horizon oracles to calibrate a cheaper one-block controller, account for the gradient conflict among teachers and use the worst-teacher term to retain joint performance. Compare adaptive lookahead only at detected stagnation against a single-rollout policy. Do not scale the network or claim a solved learning principle before an unknown-time controller matches the known-time baseline under equal compute and independent calibration/test. A defensible next gate is paired success-rate non-inferiority to the known-time baseline, with a margin and confidence procedure fixed before running the next experiment. This is a diagnostic baseline with extra timing information, not a necessary upper bound on all achievable policies.

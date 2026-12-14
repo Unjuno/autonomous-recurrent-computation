@@ -61,3 +61,7 @@ We retain negative results and do not assume superiority over conventional recur
 ## License
 
 No license has been selected yet. Public visibility does not by itself grant an open-source license.
+
+## Latest reward-control research
+
+See [research/](research/README.md) for finite-horizon optimization, conflict-aware reward weighting, shared-tangent assignment and the latest scaling pilot. No new architecture is introduced, and the current reward optimizer is not yet scaling-ready.
