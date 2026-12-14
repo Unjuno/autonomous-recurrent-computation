@@ -1,0 +1,3 @@
+N,n,median_J_ratio,kernel_call_ratio,gate_pass,wins_vs_periodic,wins_vs_sparse,wins_vs_event_cheap,wins_vs_fixed,wins_vs_reassign
+28,4,0.990389540913903,0.6308186195826645,True,3,3,3,1,4
+56,4,0.6129179717565224,0.43137254901960786,True,3,0,2,1,3

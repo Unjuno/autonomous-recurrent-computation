@@ -20,3 +20,7 @@ The previous bundle is named `ARC_REWARD_CONTROL_20261214.zip`. Neither bundle i
 ## Adaptive residual-flow candidate selection
 
 [Error bounds, priority refinement and independent learning pilot](reward_adaptive/README.md): 48 diagnostic states, 36 new dense runs; reduced kernel-product count but no established wall-time or scaling advantage. Architecture unchanged.
+
+## Event-triggered reward selection
+
+[Commitment and selection-frequency pilot](reward_trigger/README.md): 48 completed runs, 47.20% fewer kernel products than periodic flow across completed widths, but sparse flow wins at width56 and known-time fixed remains strong. Width128 incomplete. Architecture unchanged.
