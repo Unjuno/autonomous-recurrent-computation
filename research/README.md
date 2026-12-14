@@ -12,3 +12,7 @@ These are exploratory studies. Negative results and incomplete comparisons are r
 `0ee6343e7516dda464e3a4e42498e3753c9dbe256d9a511d6358a66be5cc0e77  ARC_REWARD_CONFLICT_20261214.zip`
 
 The previous bundle is named `ARC_REWARD_CONTROL_20261214.zip`. Neither bundle is claimed to be downloadable from this repository.
+
+## Reward calibration and finite-time flow
+
+[Latest independent micro comparisons and matrix-free diagnostic](reward_calibration/README.md): 880 training runs, 320-state candidate audit, finite-time surrogate and Krylov checks. The optimizer has not yet established a dense scaling advantage.
