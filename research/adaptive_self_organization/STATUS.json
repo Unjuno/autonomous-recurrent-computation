@@ -1,0 +1,21 @@
+{
+  "study": "ARC-AOS",
+  "user_date": "2026-12-15",
+  "timezone": "Asia/Tokyo",
+  "baseline_commit": "76e24fa83ebbb3945c69feec5f898c4780cba329",
+  "current_phase": 0,
+  "status": "implementation_and_independent_preflight",
+  "learning_runs_started": 0,
+  "learning_runs_completed": 0,
+  "learning_run_cap": 2000,
+  "phase_0": "IN_PROGRESS",
+  "phase_1": "NOT_RUN",
+  "phase_2": "NOT_RUN",
+  "phase_3": "NOT_RUN",
+  "phase_4": "NOT_RUN",
+  "phase_5": "NOT_RUN",
+  "phase_6": "NOT_RUN",
+  "phase_7": "NOT_RUN",
+  "background_goal": "set_goal returned UpstreamUnavailable; not active or confirmed",
+  "next_action": "Review numerical engine, pass independent verification, freeze Phase1 plan, then execute180 exploratory runs"
+}

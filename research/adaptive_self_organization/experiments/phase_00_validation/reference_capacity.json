@@ -1,0 +1,19 @@
+{
+  "status": "FAIL",
+  "method": "fixed total-degree24 bivariate Chebyshev features with a least-squares linear output",
+  "feature_count": 325,
+  "joint_outputs": 12,
+  "rank": 325,
+  "training_examples": 2048,
+  "precision": "float64",
+  "condition_number": 2075.588766360154,
+  "max_test_nmse": 0.00043368893873089244,
+  "cpu_seconds": 0.129275888,
+  "wall_seconds": 0.12929213200550294,
+  "reference_fits": 1,
+  "student_learning_runs": 0,
+  "claim_scope": "Observed input-output approximation; not an exact finite-width ARC realization or causal sharing proof",
+  "data_seed": 2026121800,
+  "source_sha256": "249218970b5a6f35a2070233e552376e1519a2e28bdac3708a4e9960b383b9ca",
+  "config_sha256": "5da79c584fea677639da9b2fbd5d51f82231f75f19824d47556af27a09dc7015"
+}

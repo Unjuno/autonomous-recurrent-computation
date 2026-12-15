@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": 49,
+  "failed": [],
+  "seconds": 0.8071074890031014,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "precision": "FP64",
+  "blas_threads": 1,
+  "source_sha256": "0374b372583d622819908a32c522586b2571ff2176828bf3862feea5571f4f63",
+  "verifier_sha256": "98e0d8a8cb0024da0c20ece6315efbe03277dae233b2f692461ae9f3880175c3",
+  "core_sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+  "independent_reference": "SciPy de Boor individual basis_element with compact support mask; scalar phi; complete finite differences",
+  "task_training_performed": false
+}
