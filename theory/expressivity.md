@@ -104,3 +104,7 @@ The threshold is a modeling tolerance, not a floating-point error guarantee. Bou
 ## Status
 
 The exact sparse constructions and the above conditional bounds are mathematical results. The reference tests numerically verify the 6/8/10-edge examples. They do not prove that random initialization and reward optimization recover these weights. A complete classification of every topology and arbitrary computation, and comparative superiority over untied or other recurrent models, are open. The historical 38-edge construction and general quadratic-map compiler are documented in the earlier archive inventory.
+
+## Subsequent exact results (2026-12-15)
+
+The [analytic-difficulty study](../research/analytic_difficulty/README.md) proves a stronger minimal-horizon result for a pure power with the fixed differential readout: a target of degree $d=2^j$ with no lower-order terms requires and can attain $T=j+1$ (no bias, linear initial input, exact equality near the origin). This is not the maximum-degree bound for arbitrary targets. The [scaling supplement](scaling.md) gives the exact local first-order coefficient dimension for $T\le N$, path-candidate counts and conditional no-interference and sharing formulas. These results do not establish global trainability or learned sharing efficiency.

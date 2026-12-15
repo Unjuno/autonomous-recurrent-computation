@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "study_date": "2026-12-15",
+  "study_timezone": "Asia/Tokyo",
+  "archive_crc": "PASS",
+  "all_archived_sha256": "PASS",
+  "archived_files_including_manifest": 494,
+  "new_adam_models": 88,
+  "constructed_capacity_witnesses": 18,
+  "prior_models_audited": 12,
+  "independent_forward_checks": 30654,
+  "independent_aggregate_checks": 5557,
+  "core_sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+  "artifacts": {
+    "ARC_FIT_DIAGNOSIS_20261215.zip": {
+      "sha256": "2c3acfe86f833b8bdbc529287b0a0c66687011f90fdf954db91e2c5d12a18f0f",
+      "bytes": 54571965
+    },
+    "ARC_FIT_DIAGNOSIS_REPORT_JA.md": {
+      "sha256": "ff885e8c9a8255a15dffdc5e9675ee0346dcf37b54bb6305471786ee0bd52c2d",
+      "bytes": 42013
+    },
+    "ARC_FIT_DIAGNOSIS_SUMMARY.csv": {
+      "sha256": "5d050c7465ce0a52009a72ae6b6cf79c9c37aab80c4c0e1819a7dbee4b403e85",
+      "bytes": 24358
+    },
+    "ARC_FIT_DIAGNOSIS_OVERVIEW.png": {
+      "sha256": "af5b8f7ed77129867cb812f29d1748f2a821bb339c547250e7cd9e196d3bbc21",
+      "bytes": 280200
+    }
+  },
+  "scope": "Archive integrity and preserved-result verification, not independent optimizer retraining or a cryptographic blind-study guarantee.",
+  "relocated_archive_forward_replay": {
+    "status": "PASS",
+    "models": 88,
+    "checks": 30566,
+    "output_sets": 1164,
+    "max_abs_output_error": 0.0,
+    "max_abs_metric_error": 0.0,
+    "local_chronology_checked": false,
+    "archive_sha256": "2c3acfe86f833b8bdbc529287b0a0c66687011f90fdf954db91e2c5d12a18f0f",
+    "method": "Extracted ZIP into a fresh temporary directory with regenerated local timestamps; independently replayed all saved forward checkpoints using default content/hash verification."
+  }
+}

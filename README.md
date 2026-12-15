@@ -4,7 +4,7 @@
 
 [日本語](docs/README_JA.md) · [Architecture](docs/architecture.md) · [Theory](theory/expressivity.md) · [Reward optimization](docs/reward-optimization.md) · [Results](experiments/README.md) · [Roadmap](docs/roadmap.md)
 
-> Research snapshot: 2026-12-14. The architecture is fixed as a research baseline. The reward optimizer and empirical scaling laws are not yet established.
+> Research snapshot: 2026-12-15. The architecture is fixed as a research baseline. The reward optimizer and empirical scaling laws are not yet established.
 
 ## Core idea
 
@@ -23,12 +23,14 @@ The indexed scalar readout is the experimental baseline (zero-based coordinates;
 | Result | Status |
 |---|---|
 | Exact arithmetic, recurrence, and temporal multiplexing with sparse shared weights | Constructive existence proofs |
-| Multiple different outputs from one initial state | Demonstrated on restricted arithmetic tasks |
+| Multiple different outputs from one initial state | Demonstrated on restricted arithmetic and ordered synthetic tasks |
 | Automatic selection of teachers and reward times | Implemented in exploratory experiments |
 | Robust acquisition of all functions as the number of parameters and teachers increases | Not established |
 | Causal functional circuit reuse in learned dense models | Not established |
 | Input-dependent output identification without target access | Open |
-| Natural-language processing and scaling input information | Not yet tested |
+| Small natural-language imitation experiments | Tested; current results are insufficient for a language-model replacement |
+| Width and acquisition speed | Fewer updates in controlled tasks; no general compute-efficiency law |
+| Depth and independent first-order expressivity | Exact pure-power depth bounds and a local coefficient construction; not a trainability guarantee |
 
 The analytic constructions show what certain weights **can** express, not what a learning algorithm is guaranteed to discover. Maximum polynomial degree, monomial count, independent adjustable degrees of freedom, and usable computation are distinct quantities.
 
@@ -54,7 +56,7 @@ python -m arc.demo
 ## Research priorities
 
 1. Automatically optimize the provision of rewards (teacher, internal time, ordering, frequency, and training budget).
-2. Determine empirical scaling under controlled parameter, input-size, recurrence, task-count, and compute budgets.
+2. Determine empirical scaling under controlled parameter, input-size, recurrence, task-count, and compute budgets, using analytic witnesses to separate expressivity from acquisition.
 
 We retain negative results and do not assume superiority over conventional recurrent networks, feedforward networks, or Transformers. This project is exploratory; results are not peer-reviewed.
 
@@ -62,6 +64,6 @@ We retain negative results and do not assume superiority over conventional recur
 
 No license has been selected yet. Public visibility does not by itself grant an open-source license.
 
-## Latest reward-control research
+## Latest research (2026-12-15)
 
-See [research/](research/README.md) for finite-horizon optimization, conflict-aware reward weighting, shared-tangent assignment and the latest scaling pilot. No new architecture is introduced, and the current reward optimizer is not yet scaling-ready.
+See the [consolidated research index](research/README.md) for ordered sequence and TinyStories pilots, reward sensitivity and goal-hint experiments, fitting and generalization, output amortization, learning cost, width and depth experiments, and analytic difficulty. The [scaling theory](theory/scaling.md) distinguishes path counts, independent coefficient dimensions, and conditional functional reuse. [Japanese research assessment](docs/research-synthesis-ja.md) and [archive inventory](reproducibility/archive-inventory.md) provide the current conclusions and provenance. The core architecture is unchanged; no robust language or same-quality Transformer efficiency advantage is established.

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "models": {
+    "block": 141,
+    "sentence_screen": 60,
+    "sentence_confirmation": 15
+  },
+  "total_models": 216,
+  "included_files": 850,
+  "complete_sentence_manifest_files": 220,
+  "zip_bytes": 58069022,
+  "zip_sha256": "626edb51abb4c1532a73c6a6080bd2be35e4a554981d582b552d3a507781f98a",
+  "core_sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+}

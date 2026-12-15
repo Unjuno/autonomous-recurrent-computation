@@ -1,27 +1,35 @@
-# Roadmap
+# Roadmap — 2026-12-15
 
-## Fixed baseline
+## Frozen architecture and research objective
 
-Maintain one-shot input, one shared matrix, synchronous updates, bounded piecewise-quadratic activation and fixed IO. Revisit the architecture only when a concrete structural limitation is demonstrated and cannot be addressed under the research constraints.
+Preserve one-shot input, one dense asymmetric shared matrix with self-connections, synchronous updates, the bounded piecewise-quadratic activation, and the fixed two-coordinate scalar differential readout. No internal attention, gates, routers, prescribed modules, hidden targets, or token reinjection. Optimize external reward provision and training; diagnostic interventions do not change the inference architecture. The number and placement of input coordinates, width, horizon, and output-reward schedule are explicitly reported.
 
-## R1 — Automated reward provision
+The objective is to acquire useful calculations with minimal **quality-matched inference cost**, while measuring the full training cost needed to discover them. Smaller stored weights alone do not imply faster inference.
 
-- First study 1–10 independent weights and fixed sparse topologies with known exact targets. Diagnose sign traps, incompatible time assignments and optimization interference separately.
-- Compare simple fixed-time, free assignment, annealing, reassignment, and bounded look-ahead policies. Match **total attempted updates and probe cost**, not just accepted updates.
-- Optimize teacher/time selection and multi-block reward schedules; keep known acquired functions in the evaluation objective without prescribing internal circuits.
-- Evaluate on unseen seeds and independently generated data splits. Report per-teacher NMSE, success fraction and uncertainty, including failures.
-- Pre-register comparisons before examining confirmation seeds. Initial illustrative success threshold: every teacher NMSE <= 0.001. This is a task-specific threshold, not a universal criterion.
+## R1 — Analytic witnesses and acquisition difficulty (highest priority)
 
-## R2 — Scaling
+Use exactly realizable target families, not only random teacher networks. Compare target shape, number of outputs, peak amplitude, input distribution, and known minimal internal depth independently. The pure-power family has an exact minimal horizon; its witnessed six-edge construction is not a minimum-edge theorem. Do not identify degree with difficulty. Record censored time-to-quality and retained quality after crossing the threshold.
 
-Independently vary width, number of active input coordinates, teacher count, horizon, and total training compute. Use fixed task families where possible and document any change in difficulty or target distribution. Include the embedding-of-smaller-solutions control to separate representability from training. Compare fixed time and simple reassignment under identical precision, initialization, optimizer and compute. For dense matrices, count total attempted multiply-accumulates as well as actual runtime and memory.
+Cross width, input dimension, and horizon on the same analytic families. Include exact zero-padding of smaller teachers as a representability control. Report same-update and same-training-MAC comparisons separately. A reduction in updates is not necessarily a reduction in total compute.
 
-Evaluate initial input information scaling explicitly: existing large-width arithmetic studies still use two raw input variables. NLP, long-input processing, arbitrary-time inference and language generation remain untested.
+## R2 — Reward provision
 
-## R3 — Causal evidence
+Retain fixed known times and inexpensive reassignment as baselines. Compare terminal rewards, ordered contiguous outputs, backward curriculum, target-conditioned reconstruction where appropriate, and whole-sequence value rewards. No hidden-state prescription. Distinguish information given at training and inference. Track attempted updates, probe and selection cost, and evaluation on new data. Expensive candidate selection must justify its cost against simpler alternatives. Earlier reverse curricula, expensive optimizers, and sensitivity corrections have not established a universal advantage.
 
-Distinguish multi-output correctness from actual circuit reuse. Analyze trajectories, gradients, stability and carefully controlled interventions as diagnostics, without adding a reward that forces a preconceived internal organization.
+## R3 — Functional composition and reuse
 
-## Acceptance criteria
+Test acquisition of multiple related analytic functions, including held-out combinations and genuinely useful reused subcomputations. Compare with unrelated task controls and independent/direct predictors. Measure causal contribution of internal state and shared weights by diagnostic interventions, not by forced clustering, masking during training, or hand-built modules. Path counts are not independent parameters; first-order rank and nullspace size are not observed functional reuse. Compare sequential and joint learning under matched budgets and track preservation of old functions. Determine whether useful function count and sharing efficiency actually improve with scale.
 
-A successful reward policy should improve held-out task performance or reliably acquired function count at equal compute, not merely achieve a lower target-assisted minimum. A positive scaling conclusion requires a reproducible increase in usable capacity across independent trials, and explicit confidence/uncertainty. No scaling advantage over conventional networks has been established.
+## R4 — Input-information and long-output scaling
+
+Vary the number of independent raw input coordinates, width, output count, and preparation horizon independently. Measure finite-precision state retention, ability to preserve earlier outputs, per-output error, and full-series accuracy. Fixed-state compression and reliable target-free readout timing/termination remain open. Do not confuse an increased number of outputs with a longer horizon, or a longer trajectory with a requirement for deeper calculation.
+
+## R5 — Language and equal-quality efficiency
+
+First establish fit on small language tasks and generalization to held-out compositions. Measure natural valid alternatives, context consistency and sequence quality separately from exact token agreement; avoid using the same teacher-generated targets as the only measure of quality. The current scalar coding and fixed synthetic tasks do not demonstrate broad language ability. Include simple frequency/nearest-neighbor controls and direct multi-output MLPs. Compare conventional recurrent/state-space and Transformer baselines with comparable quality, input information, precision and hardware. Include all encoding, decoding, memory and latency costs. Compare amortized output throughput and initial latency separately, not only an intentionally restarted ARC baseline.
+
+## Decision protocol
+
+Before each confirmation, fix the target functions, seed/data split protocol, quality threshold, primary metric, compute budget and stop rule. Use exploratory seeds only for design selection; confirm on independent seeds and data. Report failed/unfinished jobs, range and uncertainty, and distinguish exact arithmetic proofs from finite precision and empirical convergence. Record whether the reported number counts independent jobs, extensions, or checkpoints. No claim of universal scaling or superiority is made until controlled evidence supports it.
+
+Current evidence and limitations: [research index](../research/README.md), [analytic difficulty](../research/analytic_difficulty/README.md), [width learning](../research/width_learning/README.md), [scaling theory](../theory/scaling.md).

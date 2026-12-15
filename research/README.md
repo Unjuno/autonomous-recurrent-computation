@@ -1,4 +1,4 @@
-# Reward provision research — 2026-12-14
+# ARC research record — through 2026-12-15
 
 The autonomous recurrence, bounded activation and fixed IO remain unchanged. The research objective is to optimize the training rewards, not to specify hidden computation.
 
@@ -28,3 +28,31 @@ The previous bundle is named `ARC_REWARD_CONTROL_20261214.zip`. Neither bundle i
 ## Reward commitment and first-step feasibility
 
 [Commitment and feasibility pilots](reward_commitment/README.md): 96 runs, including completed width128 comparisons; adaptive duration fails its operational gates, inexpensive reassignment beats fixed-time on 3/3 initial width128 seeds and 2/3 fresh seeds. A necessary-condition screen helps width56 but not128. Architecture unchanged; no universal or scalable superiority established.
+
+## Ordered sequences, learning dynamics, and expressivity (2026-12-14–15)
+
+These 12 additional studies record 950 training runs under their original study-specific counting conventions, plus six continuation segments in the length-cost study. Counts are not 950 independent observations: some experiments are extensions or paired conditions, and the amortization study includes MLP comparisons. Read the original reports for exact populations, splits, metrics, hardware, precision, and budgets.
+
+| Study | Reported runs | Principal result and limitation |
+|---|---:|---|
+| [Ordered sequence pilot](sequence_pilot/README.md) | 36 | Six-symbol reversal 100% in all 18 reversal runs; miniature grammar remained weak. |
+| [TinyStories checkpoint imitation](tinystories/README.md) | 40 | Teacher's stored nonbuffer weights: 3,745,984. Best tested compact coding did not match the simple frequency baseline reliably; no complete continuation. |
+| [Language reward and sensitivity](language_reward/README.md) | 84 | Categorical interval rewards and sensitivity controls did not establish a robust language advantage. |
+| [Conditional reward and distillation](conditional_reward/README.md) | 84 | Pair discrimination increased differences rather than correct distinctions. Fitting and unseen-template difficulties persisted. |
+| [Long-horizon hold/switch](long_horizon/README_JA.md) | 54 | Output can be held while unobserved state evolves and determines later outputs. Longer horizons did not uniformly improve learning. |
+| [Reverse rewards and goal hints](reverse_reward/README_JA.md) | 216 | Reversed generation and suffix curricula were distinct interventions; confirmation did not establish superiority. Hints can introduce dependence. |
+| [Fitting versus generalization](fit_diagnosis/README_JA.md) | 88 | With one preparation step, all five confirmation pairs learned both regular and shuffled 64-example mappings perfectly on training; regular targets generalized, shuffled targets did not. |
+| [Multi-output amortization](amortization/README.md) | 54 | 8/16 outputs acquired robustly in specified settings; one 32-output success. Same-trajectory restart baseline 18.73x slower in that example; direct MLP faster on the simple 8-output task. |
+| [Sequence length and training cost](length_cost/README.md) | 18 + 6 continuation segments | 8/16/32-output median first gate 2,000/3,500/38,000 updates; final 32-output gate 2/3, one censored. Matching path length and selected outputs separates constraint-count effects. |
+| [Depth, expressivity and conditioning](expressivity/README.md) | 42 | Depth separates exact representability, but more recurrence is not always best at matched training compute. |
+| [Width and acquisition speed](width_learning/README.md) | 24 | Wider students acquired already-realizable targets in fewer updates; improvement was not monotone at matched MAC budget. |
+| [Analytic witnesses and acquisition difficulty](analytic_difficulty/README.md) | 210 | Fixed-horizon power targets have exact depth 2/3/4/5; observed learning costs increase strongly in this family, unlike a two-edge high-degree witness. |
+
+## Integrated theory and research direction
+
+- [Scaling, path candidates, local expressivity, and conditional sharing](../theory/scaling.md)
+- [Current research assessment in Japanese](../docs/research-synthesis-ja.md)
+- [Current roadmap and acceptance criteria](../docs/roadmap.md)
+- [Archive checksums and inventory](../reproducibility/archive-inventory.md)
+
+The new study directories contain reports, available plans and selected CSV/JSON results. These are text exports from the saved sources (CSV extraction may normalize headers, indices, numeric formatting and final newlines); the source bundles remain authoritative for full precision, exact scripts, logs, data and checkpoints. No original teacher checkpoint or large model archive is uploaded to GitHub. The December 15 repository organization is not a new training sweep. Only the supplementary first-order construction check is newly executed. No claim of general language-model equivalence, causal shared subcircuit formation, or Transformer superiority follows.

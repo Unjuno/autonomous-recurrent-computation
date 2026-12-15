@@ -46,3 +46,7 @@ On new seeds with 8 teachers, all-hit medians for fixed/reassignment/v2/v3 are 9
 ## Reproduction
 
 The clean reference can be tested independently (see root README). The historical run artifacts include original scripts, per-run logs, datasets, checkpoints and verification outputs; see the artifact inventory. The compact CSV is a rounded selected-column export, not a substitute for the original full dataset. No historical training sweep was re-run for this repository organization.
+
+## Subsequent research (2026-12-14–15)
+
+This page preserves the initial historical record. The updated [research index](../research/README.md) covers all subsequent reward-control, ordered language, fitting, hold/switch, amortization, length-cost, width, expressivity, and analytic-difficulty studies. NLP is no longer untested, but the pilots did not demonstrate language-model equivalence. The later studies use different metrics and budgets; the historical definitions above must not be applied indiscriminately.

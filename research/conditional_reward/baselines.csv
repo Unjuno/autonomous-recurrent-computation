@@ -1,0 +1,13 @@
+index,stage,split,mode,token,seq,pair_both,pair_different
+0,A,valid,global_mode,0.2005208333333333,0.0,0.0,0.0
+1,A,valid,template_oracle_or_global,0.4440104166666667,0.0104166666666666,0.0,0.0
+2,A,valid,raw_token_nearest_neighbor,0.5104166666666666,0.15625,0.1184466019417475,0.5495145631067961
+3,A,test,global_mode,0.196875,0.0,0.0,0.0
+4,A,test,template_oracle_or_global,0.39296875,0.0125,0.0,0.0
+5,A,test,raw_token_nearest_neighbor,0.4625,0.1625,0.1317733990147783,0.4766009852216749
+6,B,valid,global_mode,0.0126953125,0.0,0.0,0.0
+7,B,valid,template_oracle_or_global,0.0126953125,0.0,0.0,0.0
+8,B,valid,raw_token_nearest_neighbor,0.0126953125,0.0,0.0,0.0
+9,B,test,global_mode,0.0205078125,0.0,0.0,0.0
+10,B,test,template_oracle_or_global,0.0205078125,0.0,0.0,0.0
+11,B,test,raw_token_nearest_neighbor,0.0234375,0.0,0.0,0.3755458515283842

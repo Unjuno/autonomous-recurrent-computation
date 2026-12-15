@@ -1,0 +1,5 @@
+study,teacher,reference_nmse,fast_nmse,variance
+pilot,2,0.0,0.0,0.04763433674390675
+pilot,16,0.0,0.0,0.09623166774224656
+confirmation,2,0.0,0.0,0.047786454130741104
+confirmation,16,0.0,0.0,0.15984949112843014
