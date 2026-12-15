@@ -1,0 +1,60 @@
+{
+  "hypothesis": "related square improves target acquisition by >=20% versus relevant linear, with >=4/5 paired wins and competence gates",
+  "verdict": "PASS",
+  "criteria": {
+    "square_source_5of5": true,
+    "linear_source_5of5": true,
+    "square_target_atleast4of5": true,
+    "linear_target_atleast4of5": true,
+    "median_atleast20pct_faster": true,
+    "paired_atleast4of5_strict_wins": true
+  },
+  "square_median": 1000,
+  "linear_median": 4000,
+  "square_over_linear_median_ratio": 0.25,
+  "certain_paired_wins": 4,
+  "unknown_pairs": 0,
+  "paired": [
+    {
+      "seed": 2026121711,
+      "square": 750,
+      "linear": 2000,
+      "scratch": 4000,
+      "unrelated": 3000,
+      "square_strict_win": true
+    },
+    {
+      "seed": 2026121712,
+      "square": 1000,
+      "linear": 5000,
+      "scratch": 4000,
+      "unrelated": 2000,
+      "square_strict_win": true
+    },
+    {
+      "seed": 2026121713,
+      "square": 2000,
+      "linear": 1500,
+      "scratch": 4000,
+      "unrelated": 2000,
+      "square_strict_win": false
+    },
+    {
+      "seed": 2026121714,
+      "square": 1000,
+      "linear": 4000,
+      "scratch": 4000,
+      "unrelated": 5000,
+      "square_strict_win": true
+    },
+    {
+      "seed": 2026121715,
+      "square": 750,
+      "linear": 4000,
+      "scratch": 4000,
+      "unrelated": 4000,
+      "square_strict_win": true
+    }
+  ],
+  "interpretation": "Descriptive control; neither PASS nor FAIL alone proves or rules out learned nonlinear subcircuit reuse."
+}

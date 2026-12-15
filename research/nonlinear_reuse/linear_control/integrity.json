@@ -1,0 +1,27 @@
+{
+  "parent_plan_sha256": {
+    "recorded": "f75c14ab7c91bfb78bd108ec019ae37566eaa48a1059c13689c2cff7eb4cc0b3",
+    "current": "f75c14ab7c91bfb78bd108ec019ae37566eaa48a1059c13689c2cff7eb4cc0b3",
+    "pass": true
+  },
+  "parent_experiment_sha256": {
+    "recorded": "d567bc0004c322d47572332299c3646459327becae8320900db86d6ecfb62b10",
+    "current": "d567bc0004c322d47572332299c3646459327becae8320900db86d6ecfb62b10",
+    "pass": true
+  },
+  "core_sha256": {
+    "recorded": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+    "current": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+    "pass": true
+  },
+  "control_plan_sha256": {
+    "recorded": "8532caf7d960ec6d806695337773223cf76e923512c3d5d43b71831d8c289c7b",
+    "current": "8532caf7d960ec6d806695337773223cf76e923512c3d5d43b71831d8c289c7b",
+    "pass": true
+  },
+  "control_script_sha256": {
+    "recorded": "a8c9539cc0ad82082a9430c55042c6b89daf5d5a65ee06cc55ad2042a701dab5",
+    "current": "a8c9539cc0ad82082a9430c55042c6b89daf5d5a65ee06cc55ad2042a701dab5",
+    "pass": true
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "baseline_commit": "d88c382a0592202f9cce76b9206348d219532017",
+  "retrieval": "GitHub connector, exact-ref file contents; git clone unavailable due certificate-chain error",
+  "files": [
+    {
+      "path": ".gitignore",
+      "git_blob_sha": "b67e253d48b186f10b77faa6ccb12032b0c2ac34"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "67a7e996591f5820f46de3c73fd0001d72a44f50"
+    },
+    {
+      "path": "arc/__init__.py",
+      "git_blob_sha": "f54bc7d7dc8b4b658fd7ce2a436e07de7a24f037"
+    },
+    {
+      "path": "arc/constructions.py",
+      "git_blob_sha": "8200ed4ef13cbf321c038a2f14097991e6038cd0"
+    },
+    {
+      "path": "arc/core.py",
+      "git_blob_sha": "59673f86e16f2851816a0dbfe52aca6e4d9f81dd"
+    },
+    {
+      "path": "arc/demo.py",
+      "git_blob_sha": "5a1467c9a3d6b48ee19e5e18e987cc03f7b25b66"
+    },
+    {
+      "path": "arc/reward.py",
+      "git_blob_sha": "a13c006c5dded410781ba571e3b64c237ea0957e"
+    },
+    {
+      "path": "docs/README_JA.md",
+      "git_blob_sha": "b82b6cb1150cb1807d9887859c5d4918eff2c82d"
+    },
+    {
+      "path": "docs/architecture.md",
+      "git_blob_sha": "86bd92409dd18d08e071e1073a13912695cb499a"
+    },
+    {
+      "path": "docs/related-work.md",
+      "git_blob_sha": "bf9e28bd8ee5754f73d845470be45127246a9926"
+    },
+    {
+      "path": "docs/research-synthesis-ja.md",
+      "git_blob_sha": "046da3f561260b8364cb159b91e0de28df16b616"
+    },
+    {
+      "path": "docs/reward-optimization.md",
+      "git_blob_sha": "51624eb48de738cb071619e453ccc6f125efcc53"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "git_blob_sha": "b23253289fe075e16e3cb20a23b8e94c9f827e77"
+    },
+    {
+      "path": "reproducibility/ARC_SHA256SUMS.txt",
+      "git_blob_sha": "784fcdbbff9eb24070fbafbfc2e6166f73e49c92"
+    },
+    {
+      "path": "reproducibility/SHA256SUMS.txt",
+      "git_blob_sha": "d9cc9d8cc86da82843100c58ffb4a59f51285fab"
+    },
+    {
+      "path": "reproducibility/archive-inventory.md",
+      "git_blob_sha": "4abd60783858098f22149920d2cf0516b3611671"
+    },
+    {
+      "path": "reproducibility/reference-tests.md",
+      "git_blob_sha": "94017da7d210129c38bdf3f8e78cd4fe12b89492"
+    },
+    {
+      "path": "research/README.md",
+      "git_blob_sha": "54dfa67fdb43d0b585b6b664c6c6fb431f986501"
+    },
+    {
+      "path": "research/analytic_difficulty/PLAN.md",
+      "git_blob_sha": "1af553c8ccb7957b455802155f2deed14097243e"
+    },
+    {
+      "path": "research/analytic_difficulty/PLAN_HORIZON.md",
+      "git_blob_sha": "a2c827beaa7a32eb73d480d0a74e74a18be232fe"
+    },
+    {
+      "path": "research/analytic_difficulty/PLAN_SCALE.md",
+      "git_blob_sha": "385a1eb0092772cfdbd3b40a88c9679036191ded"
+    },
+    {
+      "path": "research/analytic_difficulty/README.md",
+      "git_blob_sha": "d62003554115134a1d2dc7bb54758977092ea020"
+    },
+    {
+      "path": "research/analytic_difficulty/fd.csv",
+      "git_blob_sha": "8668e7f5c12f792033ee8da6b219f971e720e983"
+    },
+    {
+      "path": "research/analytic_difficulty/runs.csv",
+      "git_blob_sha": "79644a6328bc049688c09edc2c642a491359dbba"
+    },
+    {
+      "path": "research/analytic_difficulty/source_expressivity.md",
+      "git_blob_sha": "fc7eddecfc42195adaafa28992224c4edd73bc5d"
+    },
+    {
+      "path": "research/analytic_difficulty/summary.csv",
+      "git_blob_sha": "0724227ece87d0e4b9421f5e96d70356c06ef7f8"
+    },
+    {
+      "path": "research/analytic_difficulty/verification.csv",
+      "git_blob_sha": "1b13ea9dfaa63a0a73faddd573aad688951eded3"
+    },
+    {
+      "path": "research/width_learning/PLAN.md",
+      "git_blob_sha": "893e8e167c7b02d7cde7e185a76df3f5eeff54a5"
+    },
+    {
+      "path": "research/width_learning/README.md",
+      "git_blob_sha": "2d929aad0eb595f53a9ec07853ea74bd435049db"
+    },
+    {
+      "path": "research/width_learning/curves.csv",
+      "git_blob_sha": "bc654159c2d6e87b841affa4174a05af4f196505"
+    },
+    {
+      "path": "research/width_learning/embedding.csv",
+      "git_blob_sha": "feb1083b38bd4b4d2f50aa5451efb3ec834fc934"
+    },
+    {
+      "path": "research/width_learning/jacobian_checks.csv",
+      "git_blob_sha": "2409f2524c65e267c158f13f6a2ddfe52a7f6b3d"
+    },
+    {
+      "path": "research/width_learning/runs.csv",
+      "git_blob_sha": "226ad8a65ede0a9b3e8595c23d2c058735a280e7"
+    },
+    {
+      "path": "research/width_learning/spectra.csv",
+      "git_blob_sha": "495a58f0821d7c266cada1e0ec30ed02af268a95"
+    },
+    {
+      "path": "research/width_learning/spectrum_summary.csv",
+      "git_blob_sha": "75e574e2ff8fb53ef7ab8a08338b2ba60c976f4c"
+    },
+    {
+      "path": "research/width_learning/summary.csv",
+      "git_blob_sha": "c60b12a4aa7c822a8990bcc94063b7e9759f59cc"
+    },
+    {
+      "path": "theory/check_scaling.py",
+      "git_blob_sha": "e71671fd221bd9fa805fb84af1cdfe36883d11a6"
+    },
+    {
+      "path": "theory/expressivity.md",
+      "git_blob_sha": "443afe6fe481d27f9d27330b8e7bbab130739cce"
+    },
+    {
+      "path": "theory/scaling.md",
+      "git_blob_sha": "76c66d08c9c6e8a5174739bc08c80e55252a6478"
+    },
+    {
+      "path": "theory/scaling_check.csv",
+      "git_blob_sha": "45de026c133b22b8973fca3277b6b8f2de5cc672"
+    }
+  ],
+  "archives": [
+    {
+      "name": "ARC_ANALYTIC_DIFFICULTY_20261215.zip",
+      "bytes": 27075580,
+      "sha256": "0ed35ac84fcc920906d8d016b8b8a54d5a3d04cd3db701aa22a945966f7ceaf6",
+      "expected": "0ed35ac84fcc920906d8d016b8b8a54d5a3d04cd3db701aa22a945966f7ceaf6",
+      "verified": true
+    },
+    {
+      "name": "ARC_EXPRESSIVITY_20261215.zip",
+      "bytes": 2913089,
+      "sha256": "e6c4ebccc02fcbde893521b0cd9cc36eaa6d52ad6ad8dbe6f939390457ccb055",
+      "expected": "e6c4ebccc02fcbde893521b0cd9cc36eaa6d52ad6ad8dbe6f939390457ccb055",
+      "verified": true
+    },
+    {
+      "name": "ARC_WIDTH_LEARNING_20261215.zip",
+      "bytes": 15956419,
+      "sha256": "7c14de56e8576d692cbe328dbcd18e431382bca81f60422764e7ffcb61aed3cb",
+      "expected": "7c14de56e8576d692cbe328dbcd18e431382bca81f60422764e7ffcb61aed3cb",
+      "verified": true
+    }
+  ],
+  "scope": "Inspected requested docs, analytic/width reports and tables; verified archive hashes and core bytes. Not a full replay of historical training."
+}

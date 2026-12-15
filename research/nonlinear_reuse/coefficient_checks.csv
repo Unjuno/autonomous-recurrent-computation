@@ -1,0 +1,10 @@
+check,d,T,max_abs_error,pass_check
+explicit_differential_inverse,12,2,1.0547118733938987e-15,True
+explicit_differential_inverse,26,2,1.5543122344752192e-15,True
+explicit_differential_inverse,54,2,2.9837243786801082e-15,True
+explicit_differential_inverse,110,2,5.329070518200751e-15,True
+explicit_differential_inverse,222,2,1.3988810110276972e-14,True
+Hessian_vs_full_polynomial_convolution,2,1,1.734723475976807e-18,True
+Hessian_vs_full_polynomial_convolution,2,2,2.168404344971009e-19,True
+Hessian_vs_full_polynomial_convolution,2,3,3.7947076036992655e-19,True
+Hessian_vs_full_polynomial_convolution,2,4,4.0657581468206416e-20,True

@@ -56,3 +56,8 @@ These 12 additional studies record 950 training runs under their original study-
 - [Archive checksums and inventory](../reproducibility/archive-inventory.md)
 
 The new study directories contain reports, available plans and selected CSV/JSON results. These are text exports from the saved sources (CSV extraction may normalize headers, indices, numeric formatting and final newlines); the source bundles remain authoritative for full precision, exact scripts, logs, data and checkpoints. No original teacher checkpoint or large model archive is uploaded to GitHub. The December 15 repository organization is not a new training sweep. Only the supplementary first-order construction check is newly executed. No claim of general language-model equivalence, causal shared subcircuit formation, or Transformer superiority follows.
+
+
+## Nonlinear coefficient capacity and compositional transfer (2026-12-15 follow-up)
+
+[Full report and reproducible code](nonlinear_reuse/README.md): 198 predeclared main-study training segments plus a fresh 35-segment linear-source control (233 segments, not independent observations). New exact terminal quadratic-capacity theorem, finite-field certificates reaching all dense parameter dimensions through four Hessian observations at N=14/16/28, and shared quadratic-feature dimension proofs. Related-square pretraining accelerated the fixed fourth-power target in specified controls, but total cost depended on the cohort; target-only transfer lost the old function, and unrewarded eighth-power continuation failed in all154 main acquisition segments. Fixed architecture and dense student training unchanged. Complete weights/data/checkpoints are in the separate ARC_NONLINEAR_REUSE_20261215.zip, not claimed to be hosted in this repository.

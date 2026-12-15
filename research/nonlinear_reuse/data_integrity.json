@@ -1,0 +1,6 @@
+{
+  "total_inputs": 13824,
+  "unique_inputs": 13824,
+  "splits_disjoint": true,
+  "source_target_rule": "saved deterministic formulas; raw inputs and analytic witnesses included"
+}
