@@ -135,6 +135,7 @@ checks are zero-learning.
 - **H11/R14/R15 last-token recall prototype v1:** 3 fresh runs (data seed 2026123400, model seeds 2026123401?3403, width14, fixed-state token-I/O `h_{t+1}=phi(W h_t+E[x_t])` + fixed readout, 224 params, 5000 updates, train L=8 last-token recall); verifier PASS 6/6; archive 7 files / 101,947 bytes hashed. All 3/3 val acc 1.000; test acc 1.000 (MSE ~4e-7) at lengths 8/16/32/64/128 ? `H11_LAST_TOKEN_LENGTH_GENERALIZATION_SUPPORTED`. Trivial last-token task only (prior parity prototype failed); no language/vocab/KV-cache capability claim. New attempts 3, ledger **1,367/2,000** (remaining 633).
 - **H10/R11 JEPA-style common-structure proxy v1:** 6 fresh runs (data seed 2026123500, model seeds 2026123501?3503; tiny MLP 482 params; SUPERVISED vs JEPA_AUX with stop-grad paired-view latent prediction; 5000 updates, CPU single thread); verifier PASS 6/6; archive 13 files / 165,044 bytes hashed. Both arms 0/3 test pass; median test NMSE 0.5023 vs 0.5047; CKA 0.948 vs 0.979; JEPA prediction MSE 0.153 vs 6.73e-5 ? `H10_JEPA_AUX_NOT_SUPPORTED` (latent alignment improved, task learning failed). New attempts 6, ledger **1,373/2,000** (remaining 627).
 - **H10/R11 ARC-style JEPA latent-prediction v1:** 6 fresh runs (data seed 2026123600, model seeds 2026123601?3603, width14 fixed-phi ARC-style recurrence, tasks [0.5u?,0.5v?,0.5uv] on views (u,v)/(v,u), 5000 updates, CPU single thread; SUPERVISED vs JEPA_AUX auxiliary predictor); verifier PASS 6/6; archive 13 files / 112,687 bytes hashed. SUPERVISED 3/3 test pass, median mean test NMSE 0.0001103, CKA 0.539, JEPA pred MSE 0.0528; JEPA_AUX 3/3, 0.0002413, CKA 0.962, pred MSE 0.0020 ? `H10_ARC_JEPA_NOT_SUPPORTED` (latent alignment improved, task NMSE worsened). Attempt1 missing-forward failure preserved (`attempt1_error.txt`); v1 scripts unchanged, v2 runner fixed only evaluation call. New attempts 6, ledger **1,379/2,000** (remaining 621).
+- **H11/R14/R15 vocabulary-output last-token prototype v1:** 3 fresh runs (data seed 2026123700, model seeds 2026123701?3703, width14, vocab4 token-I/O + 4 fixed readouts, 252 params, 3000 updates, train L=8 last-token class); verifier PASS 6/6; archive 7 files / 167,945 bytes. All 3/3 val acc 1.000; test acc 1.000 at lengths 8/16/32/64/128 ? `H11_VOCAB_LENGTH_GENERALIZATION_SUPPORTED`. Toy vocab-4 last-token recall only; no language/semantics/KV-cache capability. New attempts 3, ledger **1,382/2,000** (remaining 618).
 - **R11 source check:** arXiv:2610.39302 metadata and ideal-theorem
   assumptions checked; no independent re-proof and no ARC JEPA experiment.
 - **Prior studies retained unchanged:** Phase 0 PASS 49 checks; Phase 1 v1
@@ -145,8 +146,8 @@ checks are zero-learning.
   arithmetic, JSON parsing and document links; see
   `reports/ALL_WORK_VERIFICATION.md` for the latest PASS count.
 - **Learning ledger:** 180 (Phase 1 v1) + 320 (kernel v1) + 744 (Phase 2 v1) +
-  36 (H03 plasticity v1) + 48 (H04/H06 v1) + 9 (H08/H09 v1) + 6 (H15 pilot v1) + 9 (H15 scaling v1) + 3 (H11 token-I/O v1) + 9 (H15 tuned TF v1) + 3 (H11 last-token v1) + 6 (H10 JEPA proxy v1) + 6 (H10 ARC-JEPA v1) = **1,379 / 2,000**; diagnostic 0;
-  H01 0; H13 0; H12 0; H05 0; H14 0. Remaining budget **621**.
+  36 (H03 plasticity v1) + 48 (H04/H06 v1) + 9 (H08/H09 v1) + 6 (H15 pilot v1) + 9 (H15 scaling v1) + 3 (H11 token-I/O v1) + 9 (H15 tuned TF v1) + 3 (H11 last-token v1) + 6 (H10 JEPA proxy v1) + 6 (H10 ARC-JEPA v1) + 3 (H11 vocab v1) = **1,382 / 2,000**; diagnostic 0;
+  H01 0; H13 0; H12 0; H05 0; H14 0. Remaining budget **618**.
 
 ## 5. Research priority mapping and next honest steps
 

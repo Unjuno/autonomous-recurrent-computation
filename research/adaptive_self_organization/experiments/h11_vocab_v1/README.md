@@ -1,0 +1,5 @@
+# H11/R14/R15 vocabulary-output last-token prototype v1
+
+Status: **COMPLETE — `H11_VOCAB_LENGTH_GENERALIZATION_SUPPORTED`; verifier PASS 6/6.** New learning attempts **3**; ledger **1,382/2000** (remaining 618).
+
+Fresh data seed 2026123700, model seeds 2026123701–3703, width14, 3000 updates, batch64, lr0.003, CPU single thread; fixed-state token-I/O model (W 196 + E 56 = 252 params, vocab4, 4 fixed readouts on state pairs). Train L=8, test 8/16/32/64/128: all 3 seeds val acc 1.000, test acc 1.000 all lengths, MSE ~1e-7-ish. Verifier PASS 6/6 (8 text hashes + dataset SHA `4d66667c…`; 7-file archive / 167,945 bytes full hash; 3 runs; all-length checkpoint replay max diff 0.0; verdict/ledger). Limits: vocab-4 last-token recall only, toy; no language/semantics/KV-cache baseline/capacity bound. Artifacts: [analysis.json](analysis.json), [runs.csv](runs.csv), [h11v_manifest.json](h11v_manifest.json), [archive_manifest.csv](archive_manifest.csv), [verification.json](verification.json). Prereg: `../../preregistration/H11_VOCAB_LONG_V1.md`; report: `../../reports/H11_VOCAB_V1.md`.
