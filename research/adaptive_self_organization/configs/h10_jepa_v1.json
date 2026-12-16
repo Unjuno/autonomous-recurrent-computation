@@ -1,0 +1,19 @@
+{
+  "version": "h10_jepa_structure_v1",
+  "data_seed": 2026123500,
+  "model_seeds": [2026123501, 2026123502, 2026123503],
+  "arms": ["SUPERVISED", "JEPA_AUX"],
+  "updates": 5000,
+  "batch": 64,
+  "learning_rate": 0.003,
+  "clip": 1.0,
+  "eval_interval": 500,
+  "gate": 0.01,
+  "lambda_jepa": 1.0,
+  "latent_dim": 8,
+  "new_learning_attempts": 6,
+  "prior_learning_attempts": 1367,
+  "expected_cumulative_after": 1373,
+  "global_learning_run_cap": 2000,
+  "archive": "~/ARC_Library/ARC_AOS_h10_jepa_v1"
+}

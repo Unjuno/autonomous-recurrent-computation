@@ -1,0 +1,42 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_jepa_structure_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=13 bytes=165044 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=6 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_alignment_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=H10_JEPA_AUX_NOT_SUPPORTED arms={'SUPERVISED': {'final_test_pass_count': 0, 'median_final_test_mean': 0.5023191895983209, 'median_latent_cka': 0.9484754535305494, 'median_jepa_prediction_mse': 0.152981350455201}, 'JEPA_AUX': {'final_test_pass_count': 0, 'median_final_test_mean': 0.5046719200901327, 'median_latent_cka': 0.9791055476719172, 'median_jepa_prediction_mse': 6.734879679036387e-05}} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdict": "H10_JEPA_AUX_NOT_SUPPORTED",
+  "new_learning_attempts": 6
+}

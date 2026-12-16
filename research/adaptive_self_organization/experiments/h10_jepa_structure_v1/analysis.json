@@ -1,0 +1,64 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_jepa_structure_v1",
+  "kind": "new_preregistered_jepa_proxy",
+  "generated_utc": "2026-12-16T10:52:36.284045+00:00",
+  "config": {
+    "version": "h10_jepa_structure_v1",
+    "data_seed": 2026123500,
+    "model_seeds": [
+      2026123501,
+      2026123502,
+      2026123503
+    ],
+    "arms": [
+      "SUPERVISED",
+      "JEPA_AUX"
+    ],
+    "updates": 5000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.01,
+    "lambda_jepa": 1.0,
+    "latent_dim": 8,
+    "new_learning_attempts": 6,
+    "prior_learning_attempts": 1367,
+    "expected_cumulative_after": 1373,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h10_jepa_v1"
+  },
+  "new_learning_attempts": 6,
+  "prior_learning_attempts": 1367,
+  "cumulative_learning_attempts": 1373,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 6,
+    "status_ok": 6
+  },
+  "arms": {
+    "SUPERVISED": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.5023191895983209,
+      "median_latent_cka": 0.9484754535305494,
+      "median_jepa_prediction_mse": 0.152981350455201,
+      "params": 482,
+      "median_cpu_seconds": 6.90625
+    },
+    "JEPA_AUX": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.5046719200901327,
+      "median_latent_cka": 0.9791055476719172,
+      "median_jepa_prediction_mse": 6.734879679036387e-05,
+      "params": 482,
+      "median_cpu_seconds": 8.453125
+    }
+  },
+  "verdict": "H10_JEPA_AUX_NOT_SUPPORTED",
+  "limits": "Tiny synthetic two-task quadratic MLP proxy; 3 fresh seeds; no ARC baseline, no language, no shared-circuit/computation-rule proof; latent alignment/CKA is not computation-rule agreement; no broad H10/R11 or final-target claim."
+}

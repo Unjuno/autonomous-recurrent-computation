@@ -4,9 +4,9 @@
   "timezone": "Asia/Tokyo",
   "baseline_commit": "76e24fa83ebbb3945c69feec5f898c4780cba329",
   "current_phase": 2,
-  "status": "h11_last_token_v1_complete_toy_memory_prototype_plus_prior_milestones",
-  "learning_runs_started": 1367,
-  "learning_runs_completed": 1367,
+  "status": "h10_jepa_structure_v1_complete_negative_proxy_plus_prior_milestones",
+  "learning_runs_started": 1373,
+  "learning_runs_completed": 1373,
   "learning_run_cap": 2000,
   "phase_0": "PASS_NUMERICAL_VERIFICATION_49_CHECKS; reference_capacity negative abs(v) observation preserved",
   "phase_1": "V1_EXPLORATION_FAIL; KERNEL_V1_SEPARATE_IMPLEMENTATION_ALL_STAGES_PASS",
@@ -161,8 +161,8 @@
     "version": "all_work_verification_2026_12_16",
     "kind": "zero_new_learning_repository_and_archive_verification",
     "pass": true,
-    "checks_passed": 87,
-    "checks_total": 87,
+    "checks_passed": 92,
+    "checks_total": 92,
     "new_learning_attempts": 0,
     "archives_verified": {
       "phase1": {
@@ -208,9 +208,13 @@
       "h11_last_token_v1": {
         "files": 7,
         "bytes": 101947
+      },
+      "h10_jepa_v1": {
+        "files": 13,
+        "bytes": 165044
       }
     },
-    "ledger": "180 + 320 + 744 + 36 + 48 + 9 + 6 + 9 + 3 + 9 + 3 = 1367/2000; zero-learning 0",
+    "ledger": "180 + 320 + 744 + 36 + 48 + 9 + 6 + 9 + 3 + 9 + 3 + 6 = 1373/2000; zero-learning 0",
     "script": "research/adaptive_self_organization/src/verify_all_work.py",
     "report_json": "research/adaptive_self_organization/reports/ALL_WORK_VERIFICATION.json",
     "report_md": "research/adaptive_self_organization/reports/ALL_WORK_VERIFICATION.md",
@@ -462,8 +466,8 @@
     "path": "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
     "source_documents_reshared": true,
     "source_documents_note": "All three user documents were re-shared as text on 2026-12-16; ledger updated against exact claims. Source texts are in the conversation, not stored verbatim in the repository.",
-    "verified": "H01 narrow exact core (PASS 7/7); H13 memory accounting (PASS 7/7); H12 frozen-K1 inference cost (PASS 9/9 v2, negative); H05/H07 output-specialization probe (PASS 8/8, negative); H03/R09 scheduled plasticity (PASS 7/7, negative, 36 runs); H04 causal aggregation narrow proxy (SUPPORTED; SHAPE control nearly equal) and H06 wiring proxy (REDUCED) via 48-run study; H14/R10 path-optimization effective-neuron proxy (PASS 6/6, SUPPORTED narrowly); R11 paper metadata/assumptions check; H09 narrow hand-specified basis reuse (PASS 6/6, transfer at equal Stage-B budget but severe forgetting/no total-budget gain); H08 autonomous basis still NOT_VERIFIED; H15/R16 minimal Looped-TF pilot (verifier PASS 6/6, prereg param-efficiency verdict NOT_SUPPORTED; ARC quality 3/3 vs TF 0/3 but params 308 vs 241); H15/R16/R17 scaling pilot (verifier PASS 6/6; all 3/3 pass; ARC_N28 NMSE 0.000289 vs TF 0.002473 but params 1008>849 ? param transition NOT_SUPPORTED; width scaling descriptive only); H11/R14/R15 minimal token-I/O parity prototype (verifier v2 PASS 6/6, negative H11_PARITY_NOT_LEARNED; chance accuracy at all lengths); H15/R16 tuned TF pilot (verifier v2 PASS 6/6; validation-selected TF lr0.003 0/3 pass vs ARC_N14 3/3; ARC param 308>241 ? param criterion NOT_SUPPORTED); H11 last-token recall prototype (verifier PASS 6/6; val/test acc 1.000 all lengths 8?128; trivial task only, parity remained NOT_LEARNED)",
-    "partial": "H02 implementation-specific quality/cost evidence; H04/R04 narrow non-reward Phase 2 tying analogue; H13/R15 memory accounting only; R13 parameter-storage evidence but inference negative; R01/R02 partial theory/experiments; H06 only mean|W| wiring proxy; H14 only fixed-width effective-neuron concentration; R10 partial narrow reward evidence; H09/R08/R12 only hand-specified quadratic transfer with forgetting; H15/R16 only one-task minimal untuned baseline pilot; H15/R17 only minimal N14/N28 pilot descriptive scaling; H11/R14/R15 only tiny failed parity prototype + H13 memory accounting; H15/R16 only small one-task tuned TF LR pilot; H11/R14/R15 only trivial last-token recall + failed parity + H13 accounting",
+    "verified": "H01 narrow exact core (PASS 7/7); H13 memory accounting (PASS 7/7); H12 frozen-K1 inference cost (PASS 9/9 v2, negative); H05/H07 output-specialization probe (PASS 8/8, negative); H03/R09 scheduled plasticity (PASS 7/7, negative, 36 runs); H04 causal aggregation narrow proxy (SUPPORTED; SHAPE control nearly equal) and H06 wiring proxy (REDUCED) via 48-run study; H14/R10 path-optimization effective-neuron proxy (PASS 6/6, SUPPORTED narrowly); R11 paper metadata/assumptions check; H09 narrow hand-specified basis reuse (PASS 6/6, transfer at equal Stage-B budget but severe forgetting/no total-budget gain); H08 autonomous basis still NOT_VERIFIED; H15/R16 minimal Looped-TF pilot (verifier PASS 6/6, prereg param-efficiency verdict NOT_SUPPORTED; ARC quality 3/3 vs TF 0/3 but params 308 vs 241); H15/R16/R17 scaling pilot (verifier PASS 6/6; all 3/3 pass; ARC_N28 NMSE 0.000289 vs TF 0.002473 but params 1008>849 ? param transition NOT_SUPPORTED; width scaling descriptive only); H11/R14/R15 minimal token-I/O parity prototype (verifier v2 PASS 6/6, negative H11_PARITY_NOT_LEARNED; chance accuracy at all lengths); H15/R16 tuned TF pilot (verifier v2 PASS 6/6; validation-selected TF lr0.003 0/3 pass vs ARC_N14 3/3; ARC param 308>241 ? param criterion NOT_SUPPORTED); H11 last-token recall prototype (verifier PASS 6/6; val/test acc 1.000 all lengths 8?128; trivial task only, parity remained NOT_LEARNED); H10/R11 minimal MLP JEPA proxy (verifier PASS 6/6, negative H10_JEPA_AUX_NOT_SUPPORTED; latent alignment improved but task learning failed)",
+    "partial": "H02 implementation-specific quality/cost evidence; H04/R04 narrow non-reward Phase 2 tying analogue; H13/R15 memory accounting only; R13 parameter-storage evidence but inference negative; R01/R02 partial theory/experiments; H06 only mean|W| wiring proxy; H14 only fixed-width effective-neuron concentration; R10 partial narrow reward evidence; H09/R08/R12 only hand-specified quadratic transfer with forgetting; H15/R16 only one-task minimal untuned baseline pilot; H15/R17 only minimal N14/N28 pilot descriptive scaling; H11/R14/R15 only tiny failed parity prototype + H13 memory accounting; H15/R16 only small one-task tuned TF LR pilot; H11/R14/R15 only trivial last-token recall + failed parity + H13 accounting; H10/R11 only tiny negative MLP proxy + source metadata check",
     "not_verified": "H08 autonomous basis; H10/H11 language; H15/R16 broad superiority; R17 scaling laws; H11/R14/R15 language/KV-cache-free capability; broad H09/R08/R12 circuit-level cumulative reuse; H04 circuit-level aggregation; H06 full movement-cost sharing; H03 anomaly-triggered plasticity; H05/H07 autonomous formation; H14 broad required-width/horizon reduction; H12 long-term targets; R05-R10 full, R12, R14, R16, R17; all final performance targets not achieved/measured",
     "next_priority": "H12/R13 inference-cost measurement is DONE and negative for frozen K1 (A2 slower than A0/A4, no CPU advantage vs equal-quality A1). Next unresolved source-priority area: H04-H07/R03-R06 functional aggregation/circuit sharing; requires operational functional-equivalence/movement-cost definitions and new separately preregistered studies within remaining 756/2000 run budget"
   },
@@ -472,8 +476,8 @@
   "phase_5": "NOT_RUN",
   "phase_6": "NOT_RUN",
   "phase_7": "NOT_RUN",
-  "external_archive": "~/ARC_Library/ARC_AOS_phase1_v1 (170 MB; experiments/phase_01_exploration/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase1_kernel_v1 (473,953,185 bytes; 8966 files; experiments/phase_01_kernel_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase2_fusion_v1 (153,380,197 bytes; 3106 files; experiments/phase_02_fusion_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h03_plasticity_v1 (894,149 bytes; 73 files; experiments/h03_intermittent_plasticity_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h04_h06_v1 (834,333 bytes; 97 files; experiments/h04_h06_aggregation_cost_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h08_h09_v1 (345,769 bytes; 19 files; experiments/h08_h09_basis_composite_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_looped_tf_v1 (227,301 bytes; 13 files; experiments/h15_looped_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_scaling_v1 (268,570 bytes; 19 files; experiments/h15_scaling_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_token_io_v1 (102,206 bytes; 7 files; experiments/h11_token_io_parity_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_tuned_tf_v1 (260,353 bytes; 19 files; experiments/h15_tuned_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_last_token_v1 (101,947 bytes; 7 files; experiments/h11_last_token_v1/archive_manifest.csv)",
-  "next_action": "All completed studies through h11_last_token_v1 are frozen; ledger 1,367/2,000 (remaining 633). H11 last-token recall prototype SUPPORTED narrowly (3/3 val/test acc 1.000 at lengths 8?128; trivial memory task only; prior parity prototype NOT_LEARNED). Remaining: H08 autonomous basis, H10/R11 JEPA adaptation, H11/R14/R15 language/vocab/KV-cache-free capability, broad H15/R16/R17 tuned multi-architecture/scaling comparison, full H06/R05 movement-cost/circuit sharing, circuit-level H04/H14/R10/R12, H03 anomaly-triggered plasticity, final targets; need new preregistered architectures/tuned baselines/scaling within 633 attempts.",
+  "external_archive": "~/ARC_Library/ARC_AOS_phase1_v1 (170 MB; experiments/phase_01_exploration/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase1_kernel_v1 (473,953,185 bytes; 8966 files; experiments/phase_01_kernel_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase2_fusion_v1 (153,380,197 bytes; 3106 files; experiments/phase_02_fusion_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h03_plasticity_v1 (894,149 bytes; 73 files; experiments/h03_intermittent_plasticity_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h04_h06_v1 (834,333 bytes; 97 files; experiments/h04_h06_aggregation_cost_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h08_h09_v1 (345,769 bytes; 19 files; experiments/h08_h09_basis_composite_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_looped_tf_v1 (227,301 bytes; 13 files; experiments/h15_looped_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_scaling_v1 (268,570 bytes; 19 files; experiments/h15_scaling_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_token_io_v1 (102,206 bytes; 7 files; experiments/h11_token_io_parity_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_tuned_tf_v1 (260,353 bytes; 19 files; experiments/h15_tuned_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_last_token_v1 (101,947 bytes; 7 files; experiments/h11_last_token_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_jepa_v1 (165,044 bytes; 13 files; experiments/h10_jepa_structure_v1/archive_manifest.csv)",
+  "next_action": "All completed studies through h10_jepa_structure_v1 are frozen; ledger 1,373/2,000 (remaining 627). H10/R11 minimal JEPA proxy NEGATIVE (both arms 0/3 task pass; JEPA prediction MSE 0.153?6.73e-5, CKA 0.948?0.979, no task gain); latent alignment is not computation-rule learning. Remaining: H08 autonomous basis, H10/R11 ARC adaptation, H11/R14/R15 language/KV-cache-free capability (only trivial last-token recall positive; parity negative), broad H15/R16/R17 multi-architecture/scaling comparisons, full H06/R05 movement-cost/circuit sharing, circuit-level H04/H14/R10/R12, H03 anomaly-triggered plasticity, final targets; need new preregistered architectures/tuned baselines/scaling within 627 attempts.",
   "h08_h09_basis_composite_v1": {
     "version": "h08_h09_basis_composite_v1",
     "kind": "new_preregistered_training_study",
@@ -743,5 +747,41 @@
     "result_report": "research/adaptive_self_organization/reports/H11_LAST_TOKEN_V1.md",
     "experiment_readme": "research/adaptive_self_organization/experiments/h11_last_token_v1/README.md",
     "limits": "Trivial binary last-token recall only; width14 fixed-state single model, fixed readout, 1 data seed/3 model seeds; no language/vocab/KV-cache baseline/capacity bound; analysis limit string inherited 'Binary parity' wording from template; no broad H11/R14/R15 claim."
+  },
+  "h10_jepa_structure_v1": {
+    "version": "h10_jepa_structure_v1",
+    "kind": "new_preregistered_jepa_proxy",
+    "verdict": "H10_JEPA_AUX_NOT_SUPPORTED",
+    "new_learning_attempts": 6,
+    "prior_learning_attempts": 1367,
+    "cumulative_learning_attempts": 1373,
+    "global_learning_run_cap": 2000,
+    "arms": {
+      "SUPERVISED": {
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.5023191895983209,
+        "median_latent_cka": 0.9484754535305494,
+        "median_jepa_prediction_mse": 0.152981350455201,
+        "params": 482
+      },
+      "JEPA_AUX": {
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.5046719200901327,
+        "median_latent_cka": 0.9791055476719172,
+        "median_jepa_prediction_mse": 6.734879679036387e-05,
+        "params": 482
+      }
+    },
+    "verifier": "PASS 6/6",
+    "archive_manifest_files": 13,
+    "archive_manifest_bytes": 165044,
+    "dataset_sha256_raw": "72ddccd9d967a4470c3405cc98acc9108e7415f5f14e8b42e6f7b94a327ce2ff",
+    "preregistration": "research/adaptive_self_organization/preregistration/H10_JEPA_STRUCTURE_V1.md",
+    "config": "research/adaptive_self_organization/configs/h10_jepa_v1.json",
+    "manifest": "research/adaptive_self_organization/experiments/h10_jepa_structure_v1/h10_manifest.json",
+    "archive_manifest": "research/adaptive_self_organization/experiments/h10_jepa_structure_v1/archive_manifest.csv",
+    "result_report": "research/adaptive_self_organization/reports/H10_JEPA_STRUCTURE_V1.md",
+    "experiment_readme": "research/adaptive_self_organization/experiments/h10_jepa_structure_v1/README.md",
+    "limits": "Tiny synthetic two-task quadratic MLP proxy; 3 fresh seeds; no ARC baseline/language/shared-circuit/computation-rule proof; latent alignment/CKA improved but task learning failed; no broad H10/R11 or final-target claim."
   }
 }
