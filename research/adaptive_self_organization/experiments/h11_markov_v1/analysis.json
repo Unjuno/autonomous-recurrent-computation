@@ -1,0 +1,96 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_markov_v1",
+  "kind": "new_preregistered_markov_token_prototype",
+  "generated_utc": "2026-12-16T12:20:54.051940+00:00",
+  "config": {
+    "version": "h11_markov_v1",
+    "data_seed": 2026124900,
+    "model_seeds": [
+      2026124901,
+      2026124902,
+      2026124903
+    ],
+    "widths": [
+      14,
+      28
+    ],
+    "vocab": 4,
+    "updates": 5000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.9,
+    "train_length": 8,
+    "test_lengths": [
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "thresholds": {
+      "16": 0.9,
+      "32": 0.85,
+      "64": 0.8,
+      "128": 0.75
+    },
+    "new_learning_attempts": 6,
+    "prior_learning_attempts": 1499,
+    "expected_cumulative_after": 1505,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h11_markov_v1"
+  },
+  "new_learning_attempts": 6,
+  "prior_learning_attempts": 1499,
+  "cumulative_learning_attempts": 1505,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 6,
+    "status_ok": 6
+  },
+  "summary": {
+    "14": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 0.9710286458333334,
+      "median_test_accuracy": {
+        "8": 0.96630859375,
+        "16": 0.98681640625,
+        "32": 0.9940755208333333,
+        "64": 0.9968813004032258,
+        "128": 0.9983956473214286
+      },
+      "params": 252,
+      "median_cpu_seconds": 26.78125,
+      "learned": true,
+      "length_generalization_supported": true
+    },
+    "28": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 0.9879557291666666,
+      "median_test_accuracy": {
+        "8": 0.9890950520833334,
+        "16": 0.9958844866071429,
+        "32": 0.99775390625,
+        "64": 0.9990391885080645,
+        "128": 0.9995272197420635
+      },
+      "params": 896,
+      "median_cpu_seconds": 27.5,
+      "learned": true,
+      "length_generalization_supported": true
+    }
+  },
+  "width_verdicts": {
+    "14": "SUPPORTED",
+    "28": "SUPPORTED"
+  },
+  "overall_verdict": "H11_MARKOV_LENGTH_GENERALIZATION_SUPPORTED",
+  "limits": "Tiny deterministic 4-token order-2 Markov transition table, next-token prediction train length8 test lengths8..128, widths14/28, 3 fresh seeds, fixed readout pairs, CPU only; no natural language/semantics/Transformer KV-cache empirical baseline/capacity bound/GPU/FLOP matching or broad H11/R14/R15/final-target claim."
+}

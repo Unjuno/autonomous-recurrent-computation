@@ -2,10 +2,10 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-16T12:15:52.465093+00:00",
+  "generated_utc": "2026-12-16T12:21:56.174072+00:00",
   "pass": true,
-  "checks_passed": 161,
-  "checks_total": 161,
+  "checks_passed": 166,
+  "checks_total": 166,
   "archives": {
     "phase1": {
       "files": 5042,
@@ -106,6 +106,10 @@
     "h10_arc_jepa_v2": {
       "files": 19,
       "bytes": 151481
+    },
+    "h11_markov_v1": {
+      "files": 13,
+      "bytes": 66280
     }
   },
   "ledger": {
@@ -134,9 +138,10 @@
     "h08_autonomous_basis_records": 15,
     "h15_extra_arch_records": 12,
     "h10_arc_jepa_v2_records": 9,
+    "h11_markov_records": 6,
     "diagnostic_new_attempts": 0,
     "h01_new_attempts": 0,
-    "total": 1499,
+    "total": 1505,
     "cap": 2000
   },
   "new_learning_attempts": 0,
@@ -407,6 +412,16 @@
       "detail": "files=19 bytes=151481 bad_count=0 bad_sample=[]"
     },
     {
+      "name": "h11_markov_prerun_manifest_and_dataset",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "h11_markov_v1_archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=13 bytes=66280 bad_count=0 bad_sample=[]"
+    },
+    {
       "name": "h15_tuned_prerun_manifest_and_dataset",
       "pass": true,
       "detail": "text_files=9 bad=[] dataset_ok=True"
@@ -622,14 +637,19 @@
       "detail": "pass=True checks=6/6"
     },
     {
+      "name": "verification_h11_markov",
+      "pass": true,
+      "detail": "pass=True checks=6/6"
+    },
+    {
       "name": "ledger_record_counts",
       "pass": true,
-      "detail": "phase1=180 kernel=320 phase2=744 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9 total=1499 diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0"
+      "detail": "phase1=180 kernel=320 phase2=744 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9 total=1505 diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0"
     },
     {
       "name": "status_ledger_matches",
       "pass": true,
-      "detail": "STATUS=1499/2000 kernel=320/500 phase2=744/1244 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9"
+      "detail": "STATUS=1505/2000 kernel=320/500 phase2=744/1244 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9"
     },
     {
       "name": "status_verdict_fields",
@@ -639,7 +659,7 @@
     {
       "name": "all_repository_json_parse",
       "pass": true,
-      "detail": "files=152 bad=[]"
+      "detail": "files=156 bad=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
@@ -723,6 +743,16 @@
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/reports/H10_ARC_JEPA_V2.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/experiments/h11_markov_v1/README.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/reports/H11_MARKOV_V1.md",
       "pass": true,
       "detail": "links=0 broken=[]"
     },
