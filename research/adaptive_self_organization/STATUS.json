@@ -783,5 +783,12 @@
     "result_report": "research/adaptive_self_organization/reports/H10_JEPA_STRUCTURE_V1.md",
     "experiment_readme": "research/adaptive_self_organization/experiments/h10_jepa_structure_v1/README.md",
     "limits": "Tiny synthetic two-task quadratic MLP proxy; 3 fresh seeds; no ARC baseline/language/shared-circuit/computation-rule proof; latent alignment/CKA improved but task learning failed; no broad H10/R11 or final-target claim."
+  },
+  "remaining_scope_v1": {
+    "path": "research/adaptive_self_organization/reports/REMAINING_SCOPE_V1.md",
+    "verification": "research/adaptive_self_organization/reports/REMAINING_SCOPE_V1.json",
+    "verifier": "PASS 6/6",
+    "new_learning_attempts": 0,
+    "ledger_remaining": 627
   }
 }

@@ -1,0 +1,47 @@
+{
+  "study": "ARC-AOS",
+  "version": "remaining_scope_v1",
+  "kind": "zero_new_learning_scope_and_ledger_verification",
+  "pass": true,
+  "checks_passed": 7,
+  "checks_total": 7,
+  "checks": [
+    {
+      "name": "ledger_counts",
+      "pass": true,
+      "detail": "completed=1373 cap=2000 remaining=627"
+    },
+    {
+      "name": "scope_covers_remaining_items",
+      "pass": true,
+      "detail": "required=15 missing=[]"
+    },
+    {
+      "name": "ledger_has_all_item_rows",
+      "pass": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "no_positive_overclaim_in_scope",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "zero_new_learning",
+      "pass": true,
+      "detail": "no new runs added by scope document"
+    },
+    {
+      "name": "scope_doc_hash_recorded",
+      "pass": true,
+      "detail": "sha256=374c9b43c987edd0\u2026"
+    },
+    {
+      "name": "all_checks_final",
+      "pass": true,
+      "detail": "passed=6/6"
+    }
+  ],
+  "new_learning_attempts": 0,
+  "ledger_remaining": 627
+}
