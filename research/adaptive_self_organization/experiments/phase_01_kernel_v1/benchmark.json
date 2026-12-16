@@ -1,0 +1,27 @@
+{
+  "version": "phase1_kernel_v1",
+  "new_learning_attempts": 0,
+  "seed": 2026121801,
+  "checkpoint_update": 6000,
+  "note": "Engineering microbenchmark on frozen Phase 1 v1 checkpoints; not a new study outcome, cannot change any gate, and projected costs are not measured new-run performance.",
+  "median_kernel_step_ratio_vs_baseline": {
+    "14": 2.5330810654026554,
+    "28": 2.4738709677419353,
+    "56": 2.5797370437781395
+  },
+  "median_dense_step_ratio_vs_baseline": {
+    "14": 5.078350127130615,
+    "28": 6.775154781524208,
+    "56": 9.439102564102564
+  },
+  "median_kernel_eval_ratio_vs_baseline": {
+    "14": 2.7780020263495357,
+    "28": 2.445632506897372,
+    "56": 2.782975752894382
+  },
+  "median_dense_eval_ratio_vs_baseline": {
+    "14": 54.32212143807888,
+    "28": 53.979619490170805,
+    "56": 59.980858692940885
+  }
+}

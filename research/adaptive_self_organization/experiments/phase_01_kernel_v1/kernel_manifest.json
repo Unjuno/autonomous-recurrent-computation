@@ -1,0 +1,88 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase1_kernel_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T03:34:17Z",
+  "purpose": "Freeze kernel-v1 plan, config, scripts and fresh datasets before any new task-learning launch; does not alter v1/diagnostic",
+  "prior_version": "phase1_v1",
+  "prior_version_gate": "FAIL",
+  "prior_learning_runs": 180,
+  "maximum_new_learning_runs": 320,
+  "global_learning_run_cap": 2000,
+  "new_learning_attempts_at_freeze": 0,
+  "hash_convention": "text files: SHA256 of bytes with CRLF normalized to LF; datasets and auxiliary pre-run files: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/PHASE1_KERNEL_V1.md": "4df80ad61cf02f278b0aa92887fdb4500265a31b8d26f1214e6752f59f343f53",
+    "research/adaptive_self_organization/configs/phase1_kernel_v1.json": "ce8397e3efb840e0683371e885c1611f7fcb865c0e229794acfcfa032d941c97",
+    "research/adaptive_self_organization/configs/phase1_v1.json": "5da79c584fea677639da9b2fbd5d51f82231f75f19824d47556af27a09dc7015",
+    "research/adaptive_self_organization/src/model.py": "0374b372583d622819908a32c522586b2571ff2176828bf3862feea5571f4f63",
+    "research/adaptive_self_organization/src/model_kernel_v1.py": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+    "research/adaptive_self_organization/src/phase1_kernel_runner.py": "39ae125df7142abe125dd760dfe7421d389d068b4d10062dc2c1f0eff6dced46",
+    "research/adaptive_self_organization/src/phase1_kernel_analyze.py": "d8d8c87a9c46c4d1a7d232666b3ebdece75d9c28c1ecb94e0da77ad2e6e35c3d",
+    "research/adaptive_self_organization/src/phase1_kernel_verify.py": "fca2f1498a6680a7c8a48973cffab1628993871aafd0ce74f3072b2000e3e516",
+    "research/adaptive_self_organization/src/phase1_kernel_equivalence.py": "e58e45c293d4bad5172ad518e49370b98f2ff22a83bdda69cb7ea1a1ef74177b",
+    "research/adaptive_self_organization/src/phase1_kernel_benchmark.py": "e53290704cedb70b2837e82257ba8d5db4758f681f2d92d3d1e5980aef5800c5",
+    "research/adaptive_self_organization/src/phase1_kernel_freeze.py": "636dbbf1609bdbacd3866723000bea8f38eed3e31aaf01bd059731f4f99fc21b",
+    "research/adaptive_self_organization/src/phase1_runner.py": "fd3e253289fd10532d6bd6d0f63f00940b1415f0cbaee8f06d44f9489cee9c70",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/phase1_manifest.json": "813e92ecf515c32f7d8adfb764a412bc9c15d1842e92162041799d8b743c35e2",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/selection.json": "af122a8b2f1d70fa3fab3aa940943d2e8bd58369ea61264e1a7f72acc1e25280",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/analysis.json": "6903df95e6f65c6bf632334643ec6dfb8dd5000b69a21a6bc667baec268521ee",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/verification.json": "f22a9ffb6c784ecb8c256a77f5afa4b14ef1d6fb3c74ab61e6492dd4f4d73702",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/archive_manifest.csv": "c31ae4a7774fb5050b9a78c393cd28655b8d3101ca81a3c2212e2bb786915a52",
+    "research/adaptive_self_organization/experiments/phase_01_diagnostic_v1/diagnostic_manifest.json": "9cb15b516db4a9bf0aac12db822642b0c48743440d7d4d32d6c59789a057be55",
+    "research/adaptive_self_organization/experiments/phase_01_diagnostic_v1/diagnostic.json": "2729800d21f28445500055b10ae389806418f4f0e877c37004cb6aa310cf2afc",
+    "research/adaptive_self_organization/experiments/phase_01_diagnostic_v1/verification.json": "f830e03cd426cbcb75b50a9cccc2189de8c0c0b9ffd01e14d2e3d4ad27c95f19",
+    "research/adaptive_self_organization/reports/PHASE1_RESULTS.md": "e0524deeeb0524e77622eb2c22dd4f642c586917cc5dc36a0c82cd074c3587a1",
+    "research/adaptive_self_organization/reports/PHASE1_DIAGNOSTIC_V1_RESULTS.md": "924b10a4b6b3bdbf0f60767b1db7a3477ed6de6de25452667cdfe4956bd1c1cc",
+    "arc/core.py": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+  },
+  "datasets": {
+    "explore": {
+      "data_seed": 2026122100,
+      "path": "data/explore.npz",
+      "sha256_raw": "a40f1e3a2c95e6b0a421f1d333f69ffc07ab9e403da8668dfac318fa368ca729",
+      "bytes": 497203,
+      "rows": {
+        "train": 2048,
+        "validation": 512,
+        "test": 2048
+      }
+    },
+    "confirm": {
+      "data_seed": 2026122200,
+      "path": "data/confirm.npz",
+      "sha256_raw": "350ab72e9625262b86a196893d19f2d9defb93005a1b5cfc839e58bdec795a48",
+      "bytes": 497113,
+      "rows": {
+        "train": 2048,
+        "validation": 512,
+        "test": 2048
+      }
+    },
+    "major": {
+      "data_seed": 2026122300,
+      "path": "data/major.npz",
+      "sha256_raw": "d0f9f652ce1255960998745debfa8f3ecdfd75ca8c8ad76842b0bce7f9426cca",
+      "bytes": 497272,
+      "rows": {
+        "train": 2048,
+        "validation": 512,
+        "test": 2048
+      }
+    }
+  },
+  "pre_run_files_raw": {
+    "research/adaptive_self_organization/experiments/phase_01_kernel_v1/equivalence.json": {
+      "sha256_raw": "dc5533cb3b968832549776d6e53a60d8f11a93fee7f06cccc1009beab8e5a241",
+      "bytes": 7186
+    },
+    "research/adaptive_self_organization/experiments/phase_01_kernel_v1/benchmark.csv": {
+      "sha256_raw": "852cb2801164e9bc9d14db08770e537a168c189c6e9668ab8a922f5eacedbd48",
+      "bytes": 10871
+    },
+    "research/adaptive_self_organization/experiments/phase_01_kernel_v1/benchmark.json": {
+      "sha256_raw": "84dea9a08df00a769d1fa3c296b9ab6341aed11c202708c9c47eaeab1b2a19d0",
+      "bytes": 869
+    }
+  }
+}
