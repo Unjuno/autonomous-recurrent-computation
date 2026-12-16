@@ -1,0 +1,18 @@
+name,pass,detail
+manifest_version,True,phase1_kernel_v1
+manifest_text_hashes,True,23 files; bad=[]
+frozen_datasets_regenerated,True,max target tol 1e-15; []
+fresh_seeds_disjoint_from_v1,True,new data/model seeds; 3+8+20 unique model seeds
+prior_v1_diagnostic_unchanged,True,"v1 gate FAIL, diag verdict preserved, prior hash mismatches=[]"
+explore_complete_grid_and_records,True,"expected 180, verified 180, records 180"
+explore_no_unexpected_records,True,"disk 180, expected 180"
+explore_checkpoint_count,True,verified replay of 4860 scheduled checkpoints
+explore_selection_independent_recompute,True,"gate=PASS selected={'cell_width': 56, 'family': 'nonpolynomial'} ok"
+kernel_equivalence_on_new_checkpoints,True,"count=108, max={'forward': 2.6229018956769323e-15, 'loss': 4.683753385137379e-17, 'grad_w': 5.3013149425851225e-15, 'grad_c': 1.2836953722228372e-14}, tol=1e-12"
+confirm_complete_grid_and_records,True,"expected 40, verified 40, records 40"
+confirm_no_unexpected_records,True,"disk 40, expected 40"
+confirm_complete_grid_and_count,True,verified 40/40
+confirm_decision_independent_recompute,False,decision=PASS
+major_absent_allowed_before_launch,True,confirm PASS; major not present
+new_archive_manifest_integrity,True,6165 files; 
+learning_ledger_within_cap,True,prior 180 + new 220 = 400/2000
