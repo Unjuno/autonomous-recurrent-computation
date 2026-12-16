@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_sharing_intervention_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T12:41:46.325686+00:00",
+  "purpose": "Freeze H06/R05 circuit-sharing and strong movement-cost learning intervention before training",
+  "prior_learning_attempts": 1550,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 18,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H06_SHARING_INTERVENTION_V1.md": {
+      "sha256": "62423458ffd5d25ef3d76ac067dc1bbb1c3a255740c81e325a2c6a7553fd6c60",
+      "bytes": 4398
+    },
+    "research/adaptive_self_organization/configs/h06_sharing_intervention_v1.json": {
+      "sha256": "3b64872fc6bcedd83e8920747856b03b3a4fa862e987e2b6179c053e3bc0789e",
+      "bytes": 599
+    },
+    "research/adaptive_self_organization/src/h06s_freeze.py": {
+      "sha256": "cd65cc77965181cb93c09442f4b357180f221ef043cd1955cfab4ba70b7e60ff",
+      "bytes": 3415
+    },
+    "research/adaptive_self_organization/src/h06s_runner.py": {
+      "sha256": "7c4529b203a78e82f8200803be99c705d0a82500f194f1c4d49e3b089e82492a",
+      "bytes": 14581
+    },
+    "research/adaptive_self_organization/src/h06s_archive_manifest.py": {
+      "sha256": "30237f4a51346b4d3c62f7f34c198f10aad1e62ea9de3845eea5852522f78117",
+      "bytes": 1009
+    },
+    "research/adaptive_self_organization/src/h06s_verify.py": {
+      "sha256": "54f1d4c2a2492dd88f1478bac43bc61448d75a8cb78e0804b55b956b37f56d34",
+      "bytes": 11401
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h06s_dataset.npz",
+    "sha256_raw": "e6f2d776490843b4360b1785d51385b13afc72bade559098ed1a648a8df2b96c",
+    "bytes": 284214,
+    "data_seed": 2026125200
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

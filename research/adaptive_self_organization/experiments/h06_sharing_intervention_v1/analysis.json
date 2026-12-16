@@ -1,0 +1,171 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_sharing_intervention_v1",
+  "kind": "new_preregistered_sharing_intervention",
+  "generated_utc": "2026-12-16T12:42:49.387104+00:00",
+  "config": {
+    "version": "h06_sharing_intervention_v1",
+    "data_seed": 2026125200,
+    "model_seeds": [
+      2026125201,
+      2026125202,
+      2026125203
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "lowrank_r": 7,
+    "mu_wire": 0.5,
+    "families": [
+      "polynomial",
+      "nonpolynomial"
+    ],
+    "arms": [
+      "DENSE_BASELINE",
+      "SHARED_LOWRANK_R7",
+      "MOVE_COST_MU05"
+    ],
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "shared_neuron_threshold": 0.01,
+    "new_learning_attempts": 18,
+    "prior_learning_attempts": 1550,
+    "expected_cumulative_after": 1568,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h06_sharing_intervention_v1"
+  },
+  "new_learning_attempts": 18,
+  "prior_learning_attempts": 1550,
+  "cumulative_learning_attempts": 1568,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 18,
+    "status_ok": 18
+  },
+  "per_arm": {
+    "DENSE_BASELINE": {
+      "n": 6,
+      "final_val_pass_count": 6,
+      "final_test_pass_count": 6,
+      "median_final_test_mean": 0.000871627695379098,
+      "median_final_val_mean": 0.0008594772835987871,
+      "median_w_l1_mass": 0.22745561265637143,
+      "median_effective_rank_w": 11.456423315804667,
+      "median_effective_neurons": 9.079410912949555,
+      "median_effective_temporal_paths": 3.8979690963053497,
+      "median_output_profile_overlap_mean": 0.470082402935576,
+      "median_shared_neurons_count": 11.0,
+      "median_cpu_seconds": 3.40625
+    },
+    "SHARED_LOWRANK_R7": {
+      "n": 6,
+      "final_val_pass_count": 5,
+      "final_test_pass_count": 5,
+      "median_final_test_mean": 0.0021106854914258568,
+      "median_final_val_mean": 0.0019102926302691239,
+      "median_w_l1_mass": 0.21148425095546744,
+      "median_effective_rank_w": 5.609693310921999,
+      "median_effective_neurons": 8.535614401937316,
+      "median_effective_temporal_paths": 3.977021831888433,
+      "median_output_profile_overlap_mean": 0.5071411308158373,
+      "median_shared_neurons_count": 11.0,
+      "median_cpu_seconds": 3.4375
+    },
+    "MOVE_COST_MU05": {
+      "n": 6,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.002509104025292173,
+      "median_final_val_mean": 0.002426929565234271,
+      "median_w_l1_mass": 0.054510745652840295,
+      "median_effective_rank_w": 5.70946723432432,
+      "median_effective_neurons": 6.09652016509397,
+      "median_effective_temporal_paths": 4.064098748662239,
+      "median_output_profile_overlap_mean": 0.4926165596231944,
+      "median_shared_neurons_count": 7.5,
+      "median_cpu_seconds": 3.3125
+    }
+  },
+  "per_arm_by_family": {
+    "DENSE_BASELINE": {
+      "polynomial": {
+        "n": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00018773231090138672,
+        "median_w_l1_mass": 0.22541580959775406,
+        "median_effective_neurons": 9.20846765515311,
+        "median_effective_temporal_paths": 4.275453300273723
+      },
+      "nonpolynomial": {
+        "n": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.001678425600696121,
+        "median_w_l1_mass": 0.24084452674042553,
+        "median_effective_neurons": 8.925797750815073,
+        "median_effective_temporal_paths": 3.8002645357027673
+      }
+    },
+    "SHARED_LOWRANK_R7": {
+      "polynomial": {
+        "n": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0002764315599051815,
+        "median_w_l1_mass": 0.20422942664822274,
+        "median_effective_neurons": 8.278632154470008,
+        "median_effective_temporal_paths": 3.6939452579874374
+      },
+      "nonpolynomial": {
+        "n": 3,
+        "final_test_pass_count": 2,
+        "median_final_test_mean": 0.003989139795776874,
+        "median_w_l1_mass": 0.22432178238054995,
+        "median_effective_neurons": 8.792596649404622,
+        "median_effective_temporal_paths": 4.032450558602678
+      }
+    },
+    "MOVE_COST_MU05": {
+      "polynomial": {
+        "n": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0006487665038172809,
+        "median_w_l1_mass": 0.04776923471760954,
+        "median_effective_neurons": 5.939933347390384,
+        "median_effective_temporal_paths": 4.161470298312198
+      },
+      "nonpolynomial": {
+        "n": 3,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.004467801783804604,
+        "median_w_l1_mass": 0.0628483864294468,
+        "median_effective_neurons": 6.253106982797556,
+        "median_effective_temporal_paths": 3.8883424471866515
+      }
+    }
+  },
+  "criteria": {
+    "lowrank": {
+      "quality_preserved": false,
+      "effective_rank_lower": true,
+      "effective_neurons_le_baseline": true
+    },
+    "strong_move_cost": {
+      "pass_ge_baseline": false,
+      "wire_mass_lower": true,
+      "effective_neurons_lower": true,
+      "effective_temporal_paths_lower": false
+    }
+  },
+  "verdicts": {
+    "lowrank_sharing": "H06_LOWRANK_SHARING_NOT_SUPPORTED",
+    "strong_move_cost": "H06_STRONG_MOVE_COST_NOT_SUPPORTED"
+  },
+  "limits": "Width14 K1 A2, two synthetic tasks, 3 fresh seeds, 6000 updates, one low-rank rank7 structural sharing setting and one stronger mu=0.5 dense L1 setting, CPU only; causal proxies not full circuit discovery/movement-cost economics; low-rank W_eff still dense at inference (no inference speed claim); no broad H06/R05/H04/H14/R12/final-target claim."
+}

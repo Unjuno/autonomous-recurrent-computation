@@ -4,9 +4,9 @@
   "timezone": "Asia/Tokyo",
   "baseline_commit": "76e24fa83ebbb3945c69feec5f898c4780cba329",
   "current_phase": 2,
-  "status": "h11_kv_comparison_v1_complete_not_supported_plus_prior_milestones",
-  "learning_runs_started": 1550,
-  "learning_runs_completed": 1550,
+  "status": "h06_sharing_intervention_v1_complete_not_supported_plus_prior_milestones",
+  "learning_runs_started": 1568,
+  "learning_runs_completed": 1568,
   "learning_run_cap": 2000,
   "phase_0": "PASS_NUMERICAL_VERIFICATION_49_CHECKS; reference_capacity negative abs(v) observation preserved",
   "phase_1": "V1_EXPLORATION_FAIL; KERNEL_V1_SEPARATE_IMPLEMENTATION_ALL_STAGES_PASS",
@@ -161,8 +161,8 @@
     "version": "all_work_verification_2026_12_16",
     "kind": "zero_new_learning_repository_and_archive_verification",
     "pass": true,
-    "checks_passed": 176,
-    "checks_total": 176,
+    "checks_passed": 181,
+    "checks_total": 181,
     "new_learning_attempts": 0,
     "archives_verified": {
       "phase1": {
@@ -276,9 +276,13 @@
       "h11_kv_comparison_v1": {
         "files": 19,
         "bytes": 165045
+      },
+      "h06_sharing_intervention_v1": {
+        "files": 37,
+        "bytes": 416257
       }
     },
-    "ledger": "180 + 320 + 744 + 36 + 48 + 9 + 6 + 9 + 3 + 9 + 3 + 6 + 6 + 3 + 3 + 12 + 9 + 6 + 12 + 9 + 12 + 18 + 15 + 12 + 9 + 6 + 36 + 9 = 1550/2000; zero-learning 0",
+    "ledger": "180 + 320 + 744 + 36 + 48 + 9 + 6 + 9 + 3 + 9 + 3 + 6 + 6 + 3 + 3 + 12 + 9 + 6 + 12 + 9 + 12 + 18 + 15 + 12 + 9 + 6 + 36 + 9 + 18 = 1568/2000; zero-learning 0",
     "script": "research/adaptive_self_organization/src/verify_all_work.py",
     "report_json": "research/adaptive_self_organization/reports/ALL_WORK_VERIFICATION.json",
     "report_md": "research/adaptive_self_organization/reports/ALL_WORK_VERIFICATION.md",
@@ -530,18 +534,18 @@
     "path": "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
     "source_documents_reshared": true,
     "source_documents_note": "All three user documents were re-shared as text on 2026-12-16; ledger updated against exact claims. Source texts are in the conversation, not stored verbatim in the repository.",
-    "verified": "H01 narrow exact core (PASS 7/7); H13 memory accounting (PASS 7/7); H12 frozen-K1 inference cost (PASS 9/9 v2, negative); H05/H07 output-specialization probe (PASS 8/8, negative); H03/R09 scheduled plasticity (PASS 7/7, negative, 36 runs); H04 causal aggregation narrow proxy (SUPPORTED; SHAPE control nearly equal) and H06 wiring proxy (REDUCED) via 48-run study; H14/R10 path-optimization effective-neuron proxy (PASS 6/6, SUPPORTED narrowly); R11 paper metadata/assumptions check; H09 narrow hand-specified basis reuse (PASS 6/6, transfer at equal Stage-B budget but severe forgetting/no total-budget gain); H08 autonomous basis still NOT_VERIFIED; H15/R16 minimal Looped-TF pilot (verifier PASS 6/6, prereg param-efficiency verdict NOT_SUPPORTED; ARC quality 3/3 vs TF 0/3 but params 308 vs 241); H15/R16/R17 scaling pilot (verifier PASS 6/6; all 3/3 pass; ARC_N28 NMSE 0.000289 vs TF 0.002473 but params 1008>849 ? param transition NOT_SUPPORTED; width scaling descriptive only); H11/R14/R15 minimal token-I/O parity prototype (verifier v2 PASS 6/6, negative H11_PARITY_NOT_LEARNED; chance accuracy at all lengths); H15/R16 tuned TF pilot (verifier v2 PASS 6/6; validation-selected TF lr0.003 0/3 pass vs ARC_N14 3/3; ARC param 308>241 ? param criterion NOT_SUPPORTED); H11 last-token recall prototype (verifier PASS 6/6; val/test acc 1.000 all lengths 8?128; trivial task only, parity remained NOT_LEARNED); H10/R11 minimal MLP JEPA proxy (verifier PASS 6/6, negative H10_JEPA_AUX_NOT_SUPPORTED; latent alignment improved but task learning failed); H11 vocab-4 last-token recall prototype (PASS 6/6; 100% acc all lengths 8?128; toy task only); H11 first-token retention prototype (verifier v2 PASS 6/6; val 100%, test L8 100% but L32/64/128 0.678/0.672/0.668 ? length generalization NOT_SUPPORTED); H15/R16/R17 multiarch scaling pilot (PASS 6/6; quality dominance both widths; param/MAC efficiency NOT_SUPPORTED; ARC params larger 308>241, 1008>849, MAC much lower); H15/R16 ARC vs GRU baseline pilot (PASS 6/6; quality supported ARC_N14 median 0.000434 vs GRU 0.000472; param efficiency NOT_SUPPORTED 308>297; MAC 1,176<1,467); H15/R16 ARC vs Transformer single-layer pilot (PASS 6/6 v2; quality and param/MAC efficiency supported vs small untuned TF 633 params; only one task/3 seeds); H15/R16 tuned Transformer LR pilot (PASS 6/6; all TF LRs 0/3 median NMSE 0.921-0.922; ARC_N14 3/3 0.000177; quality/param/MAC supported vs selected small TF); H15/R16 ARC vs LSTM baseline pilot (PASS 6/6; ARC_N14 3/3 0.000119 308 params/1176 MAC vs LSTM_H8 3/3 0.000286 393 params/1947 MAC; quality and param/MAC efficiency supported vs one small untuned LSTM); H11/R14/R15 tiny language prototype (PASS 6/6; ASSOC_RECALL not learned val med 0.521/0.488; DYCK1 learned L8 3/3 acc1.0 but length-generalization NOT_SUPPORTED; overall NOT_SUPPORTED; two tiny CPU tasks only); H03/R09 anomaly-triggered activation plasticity (PASS 7/7; all 6 anomaly runs triggered once and froze after 150-875 c-step updates; phase2 test pass ALWAYS 4/6 median 0.002846 vs FROZEN 0/6 0.09045 vs ANOMALY 0/6 0.017864; NOT_SUPPORTED; phase1 retention 0/6 all arms); H08/R07 autonomous multi-task basis transfer v2 (PASS 6/6; composite-only multi-task shared-basis pretraining: shared_finetune 2/3 test pass median 0.005489 vs scratch@1000 0/3 0.03044 (ratio median 0.180, 3/3<1) and disjoint pretrain 0/3 0.009018 (ratio .379, 2/3<1); narrow H08_MULTITASK_BASIS_TRANSFER_SUPPORTED; disjoint pretrain failed own tasks, total-budget scratch4000 3/3 0.001584 better; broad H08/R07 NOT_VERIFIED); H15/R16/R17 extra-architecture baseline pilot v1 (PASS 6/6; ARC_N14 3/3 0.0001266/308/1176 vs minimal SELECTIVE_SSM_D16 0/3 0.04325/113/720 and RWKV_STYLE_D16 0/3 0.06156/129/720; quality supported vs both, param/MAC efficiency NOT_SUPPORTED; minimal untuned baselines only, not full Mamba/RWKV); H14/R10/H04/R12 circuit-level intervention v2 (zero learning, PASS 6/6; H14_TEMPORAL_PATH_OPTIMIZATION_SUPPORTED narrow: MOVE_COST 12/12 pass, effective temporal paths 3.7885 vs BASELINE 3.9231 ratio .980; H04_CIRCUIT_SHARING_NOT_SUPPORTED: CAUSAL_AGG overlap .47055 > BASELINE .46651 but < SHAPE_AGG .48641; R12 cumulative reuse/H06 remain NOT_VERIFIED); H10/R11 ARC-JEPA v2 (PASS 6/6; SUPERVISED 3/3 median 9.669e-5 CKA .594; JEPA_EMA 3/3 1.465e-4 CKA .968 predMSE 2.05e-4; JEPA_EMA_VICREG 0/3 0.01704; both task criteria NOT_SUPPORTED; latent alignment improved without downstream task gain); H11/R14/R15 order-2 Markov next-token prototype (PASS 6/6; widths14/28 val acc .971/.988, test L16-128 .987-.998/.996-.9995, both learned and length-generalized \u2192 H11_MARKOV_LENGTH_GENERALIZATION_SUPPORTED; deterministic 4-token toy only, no natural language/KV-cache empirical baseline); H15/R16/R17 multi-task multi-width scaling v2 (PASS 6/6; ARC14/28/56 vs LSTM8/16/32 on polynomial+nonpolynomial 36 runs; largest ARC_N56 vs LSTM_H32 quality/mixed: polynomial true, nonpolynomial false (1.390e-3 vs 9.749e-4) \u2192 overall H15_MULTISCALE_ARC_QUALITY_NOT_SUPPORTED and PARAM_MAC_NOT_SUPPORTED; descriptive non-monotone 3-point scaling only); H11/R14/R15 KV-cache comparison v1 (PASS 6/6 v2; v1 verifier failure preserved; ARC_W14/W28 length-generalize to L128 .9994/1.000; minimal 2-layer relative-bias Transformer LM val1.0 but L64 .7925/L128 .7348 NOT_SUPPORTED; overall NOT_SUPPORTED; measured ARC state 56/112 bytes constant vs KV cache 2048->32768 bytes linear L8->L128)",
+    "verified": "H01 narrow exact core (PASS 7/7); H13 memory accounting (PASS 7/7); H12 frozen-K1 inference cost (PASS 9/9 v2, negative); H05/H07 output-specialization probe (PASS 8/8, negative); H03/R09 scheduled plasticity (PASS 7/7, negative, 36 runs); H04 causal aggregation narrow proxy (SUPPORTED; SHAPE control nearly equal) and H06 wiring proxy (REDUCED) via 48-run study; H14/R10 path-optimization effective-neuron proxy (PASS 6/6, SUPPORTED narrowly); R11 paper metadata/assumptions check; H09 narrow hand-specified basis reuse (PASS 6/6, transfer at equal Stage-B budget but severe forgetting/no total-budget gain); H08 autonomous basis still NOT_VERIFIED; H15/R16 minimal Looped-TF pilot (verifier PASS 6/6, prereg param-efficiency verdict NOT_SUPPORTED; ARC quality 3/3 vs TF 0/3 but params 308 vs 241); H15/R16/R17 scaling pilot (verifier PASS 6/6; all 3/3 pass; ARC_N28 NMSE 0.000289 vs TF 0.002473 but params 1008>849 ? param transition NOT_SUPPORTED; width scaling descriptive only); H11/R14/R15 minimal token-I/O parity prototype (verifier v2 PASS 6/6, negative H11_PARITY_NOT_LEARNED; chance accuracy at all lengths); H15/R16 tuned TF pilot (verifier v2 PASS 6/6; validation-selected TF lr0.003 0/3 pass vs ARC_N14 3/3; ARC param 308>241 ? param criterion NOT_SUPPORTED); H11 last-token recall prototype (verifier PASS 6/6; val/test acc 1.000 all lengths 8?128; trivial task only, parity remained NOT_LEARNED); H10/R11 minimal MLP JEPA proxy (verifier PASS 6/6, negative H10_JEPA_AUX_NOT_SUPPORTED; latent alignment improved but task learning failed); H11 vocab-4 last-token recall prototype (PASS 6/6; 100% acc all lengths 8?128; toy task only); H11 first-token retention prototype (verifier v2 PASS 6/6; val 100%, test L8 100% but L32/64/128 0.678/0.672/0.668 ? length generalization NOT_SUPPORTED); H15/R16/R17 multiarch scaling pilot (PASS 6/6; quality dominance both widths; param/MAC efficiency NOT_SUPPORTED; ARC params larger 308>241, 1008>849, MAC much lower); H15/R16 ARC vs GRU baseline pilot (PASS 6/6; quality supported ARC_N14 median 0.000434 vs GRU 0.000472; param efficiency NOT_SUPPORTED 308>297; MAC 1,176<1,467); H15/R16 ARC vs Transformer single-layer pilot (PASS 6/6 v2; quality and param/MAC efficiency supported vs small untuned TF 633 params; only one task/3 seeds); H15/R16 tuned Transformer LR pilot (PASS 6/6; all TF LRs 0/3 median NMSE 0.921-0.922; ARC_N14 3/3 0.000177; quality/param/MAC supported vs selected small TF); H15/R16 ARC vs LSTM baseline pilot (PASS 6/6; ARC_N14 3/3 0.000119 308 params/1176 MAC vs LSTM_H8 3/3 0.000286 393 params/1947 MAC; quality and param/MAC efficiency supported vs one small untuned LSTM); H11/R14/R15 tiny language prototype (PASS 6/6; ASSOC_RECALL not learned val med 0.521/0.488; DYCK1 learned L8 3/3 acc1.0 but length-generalization NOT_SUPPORTED; overall NOT_SUPPORTED; two tiny CPU tasks only); H03/R09 anomaly-triggered activation plasticity (PASS 7/7; all 6 anomaly runs triggered once and froze after 150-875 c-step updates; phase2 test pass ALWAYS 4/6 median 0.002846 vs FROZEN 0/6 0.09045 vs ANOMALY 0/6 0.017864; NOT_SUPPORTED; phase1 retention 0/6 all arms); H08/R07 autonomous multi-task basis transfer v2 (PASS 6/6; composite-only multi-task shared-basis pretraining: shared_finetune 2/3 test pass median 0.005489 vs scratch@1000 0/3 0.03044 (ratio median 0.180, 3/3<1) and disjoint pretrain 0/3 0.009018 (ratio .379, 2/3<1); narrow H08_MULTITASK_BASIS_TRANSFER_SUPPORTED; disjoint pretrain failed own tasks, total-budget scratch4000 3/3 0.001584 better; broad H08/R07 NOT_VERIFIED); H15/R16/R17 extra-architecture baseline pilot v1 (PASS 6/6; ARC_N14 3/3 0.0001266/308/1176 vs minimal SELECTIVE_SSM_D16 0/3 0.04325/113/720 and RWKV_STYLE_D16 0/3 0.06156/129/720; quality supported vs both, param/MAC efficiency NOT_SUPPORTED; minimal untuned baselines only, not full Mamba/RWKV); H14/R10/H04/R12 circuit-level intervention v2 (zero learning, PASS 6/6; H14_TEMPORAL_PATH_OPTIMIZATION_SUPPORTED narrow: MOVE_COST 12/12 pass, effective temporal paths 3.7885 vs BASELINE 3.9231 ratio .980; H04_CIRCUIT_SHARING_NOT_SUPPORTED: CAUSAL_AGG overlap .47055 > BASELINE .46651 but < SHAPE_AGG .48641; R12 cumulative reuse/H06 remain NOT_VERIFIED); H10/R11 ARC-JEPA v2 (PASS 6/6; SUPERVISED 3/3 median 9.669e-5 CKA .594; JEPA_EMA 3/3 1.465e-4 CKA .968 predMSE 2.05e-4; JEPA_EMA_VICREG 0/3 0.01704; both task criteria NOT_SUPPORTED; latent alignment improved without downstream task gain); H11/R14/R15 order-2 Markov next-token prototype (PASS 6/6; widths14/28 val acc .971/.988, test L16-128 .987-.998/.996-.9995, both learned and length-generalized \u2192 H11_MARKOV_LENGTH_GENERALIZATION_SUPPORTED; deterministic 4-token toy only, no natural language/KV-cache empirical baseline); H15/R16/R17 multi-task multi-width scaling v2 (PASS 6/6; ARC14/28/56 vs LSTM8/16/32 on polynomial+nonpolynomial 36 runs; largest ARC_N56 vs LSTM_H32 quality/mixed: polynomial true, nonpolynomial false (1.390e-3 vs 9.749e-4) \u2192 overall H15_MULTISCALE_ARC_QUALITY_NOT_SUPPORTED and PARAM_MAC_NOT_SUPPORTED; descriptive non-monotone 3-point scaling only); H11/R14/R15 KV-cache comparison v1 (PASS 6/6 v2; v1 verifier failure preserved; ARC_W14/W28 length-generalize to L128 .9994/1.000; minimal 2-layer relative-bias Transformer LM val1.0 but L64 .7925/L128 .7348 NOT_SUPPORTED; overall NOT_SUPPORTED; measured ARC state 56/112 bytes constant vs KV cache 2048->32768 bytes linear L8->L128); H06/R05 sharing intervention v1 (PASS 6/6; SHARED_LOWRANK_R7 effective rank 5.61<11.46, neurons 8.54<=9.08 but quality 5/6 vs6/6 and NMSE .00211>.00119 -> NOT_SUPPORTED; MOVE_COST_MU05 mean|W| .0545<.2275, neurons 6.10<9.08 but pass3/6 and temporal paths 4.064>3.898 -> NOT_SUPPORTED)",
     "partial": "H02 implementation-specific quality/cost evidence; H04/R04 narrow non-reward Phase 2 tying analogue; H13/R15 memory accounting only; R13 parameter-storage evidence but inference negative; R01/R02 partial theory/experiments; H06 only mean|W| wiring proxy; H14 only fixed-width effective-neuron concentration; R10 partial narrow reward evidence; H09/R08/R12 only hand-specified quadratic transfer with forgetting; H15/R16 only one-task minimal untuned baseline pilot; H15/R17 only minimal N14/N28 pilot descriptive scaling; H11/R14/R15 only tiny failed parity prototype + H13 memory accounting; H15/R16 only small one-task tuned TF LR pilot; H11/R14/R15 only trivial last-token recall + failed parity + H13 accounting; H10/R11 only tiny negative MLP proxy + source metadata check; H15/R17 two-width pilot only descriptive R17 ratios",
     "not_verified": "H08 autonomous basis; H10/H11 language; H15/R16 broad superiority; R17 scaling laws; H11/R14/R15 language/KV-cache-free capability; broad H09/R08/R12 circuit-level cumulative reuse; H04 circuit-level aggregation; H06 full movement-cost sharing; H03 anomaly-triggered plasticity; H05/H07 autonomous formation; H14 broad required-width/horizon reduction; H12 long-term targets; R05-R10 full, R12, R14, R16, R17; all final performance targets not achieved/measured",
-    "next_priority": "Completed through h11_kv_comparison_v1: ledger 1,550/2,000 (remaining 450). Remaining high-priority unverified areas: broad H08/R07 autonomous basis discovery, H10/R11 broader ARC JEPA/computation-rule agreement, H11/R14/R15 natural-language/semantics/scaled KV-cache comparisons, H15/R16/R17 tuned multi-arch/scaling laws, H06/R05 movement-cost/circuit sharing, circuit-level H04/H14/R12 cumulative reuse, final targets; require new separately preregistered bounded studies within 450 attempts."
+    "next_priority": "Completed through h06_sharing_intervention_v1: ledger 1,568/2,000 (remaining 432). Remaining high-priority unverified areas: broad H08/R07 autonomous basis discovery, H10/R11 broader ARC JEPA/computation-rule agreement, H11/R14/R15 natural-language/semantics/scaled KV-cache comparisons, H15/R16/R17 tuned multi-arch/scaling laws, H06/R05 movement-cost/circuit sharing, circuit-level H04/H14/R12 cumulative reuse, final targets; require new separately preregistered bounded studies within 432 attempts."
   },
   "phase_3": "NOT_RUN",
   "phase_4": "NOT_RUN",
   "phase_5": "NOT_RUN",
   "phase_6": "NOT_RUN",
   "phase_7": "NOT_RUN",
-  "external_archive": "~/ARC_Library/ARC_AOS_phase1_v1 (170 MB; experiments/phase_01_exploration/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase1_kernel_v1 (473,953,185 bytes; 8966 files; experiments/phase_01_kernel_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase2_fusion_v1 (153,380,197 bytes; 3106 files; experiments/phase_02_fusion_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h03_plasticity_v1 (894,149 bytes; 73 files; experiments/h03_intermittent_plasticity_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h04_h06_v1 (834,333 bytes; 97 files; experiments/h04_h06_aggregation_cost_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h08_h09_v1 (345,769 bytes; 19 files; experiments/h08_h09_basis_composite_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_looped_tf_v1 (227,301 bytes; 13 files; experiments/h15_looped_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_scaling_v1 (268,570 bytes; 19 files; experiments/h15_scaling_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_token_io_v1 (102,206 bytes; 7 files; experiments/h11_token_io_parity_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_tuned_tf_v1 (260,353 bytes; 19 files; experiments/h15_tuned_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_last_token_v1 (101,947 bytes; 7 files; experiments/h11_last_token_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_jepa_v1 (165,044 bytes; 13 files; experiments/h10_jepa_structure_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_arc_jepa_v1 (112,687 bytes; 13 files; experiments/h10_arc_jepa_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_vocab_v1 (167,945 bytes; 7 files; experiments/h11_vocab_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_first_token_v1 (167,920 bytes; 7 files; experiments/h11_first_token_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_multiarch_v1 (300,037 bytes; 25 files; experiments/h15_multiarch_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_gru_v1 (252,790 bytes; 19 files; experiments/h15_gru_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_transformer_v1 (232,752 bytes; 13 files; experiments/h15_transformer_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_transformer_tuned_v1 (312,081 bytes; 25 files; experiments/h15_transformer_tuned_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_lstm_v1 (254,376 bytes; 19 files; experiments/h15_lstm_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_language_v1 (479,235 bytes; 25 files; experiments/h11_language_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h03_anomaly_plasticity_v1 (584,826 bytes; 37 files; experiments/h03_anomaly_plasticity_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h08_autonomous_basis_v2 (714,755 bytes; 31 files; experiments/h08_autonomous_basis_v2/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_extra_arch_v1 (272,691 bytes; 25 files; experiments/h15_extra_arch_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_arc_jepa_v2 (151,481 bytes; 19 files; experiments/h10_arc_jepa_v2/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_markov_v1 (66,280 bytes; 13 files; experiments/h11_markov_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_multiscale_v1 (843,923 bytes; 73 files; experiments/h15_multiscale_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_kv_comparison_v1 (165,045 bytes; 19 files; experiments/h11_kv_comparison_v1/archive_manifest.csv)",
-  "next_action": "Completed studies through h11_kv_comparison_v1 are frozen; ledger 1,550/2,000 (remaining 450). Latest KV-cache comparison: ARC fixed state generalized to L128 while minimal relative-bias Transformer declined; measured cache bytes linear 2048->32768 vs fixed 56/112 bytes. One minimal setting only; broad claims NOT_VERIFIED. Next: new separately preregistered bounded study within 450 attempts.",
+  "external_archive": "~/ARC_Library/ARC_AOS_phase1_v1 (170 MB; experiments/phase_01_exploration/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase1_kernel_v1 (473,953,185 bytes; 8966 files; experiments/phase_01_kernel_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase2_fusion_v1 (153,380,197 bytes; 3106 files; experiments/phase_02_fusion_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h03_plasticity_v1 (894,149 bytes; 73 files; experiments/h03_intermittent_plasticity_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h04_h06_v1 (834,333 bytes; 97 files; experiments/h04_h06_aggregation_cost_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h08_h09_v1 (345,769 bytes; 19 files; experiments/h08_h09_basis_composite_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_looped_tf_v1 (227,301 bytes; 13 files; experiments/h15_looped_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_scaling_v1 (268,570 bytes; 19 files; experiments/h15_scaling_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_token_io_v1 (102,206 bytes; 7 files; experiments/h11_token_io_parity_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_tuned_tf_v1 (260,353 bytes; 19 files; experiments/h15_tuned_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_last_token_v1 (101,947 bytes; 7 files; experiments/h11_last_token_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_jepa_v1 (165,044 bytes; 13 files; experiments/h10_jepa_structure_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_arc_jepa_v1 (112,687 bytes; 13 files; experiments/h10_arc_jepa_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_vocab_v1 (167,945 bytes; 7 files; experiments/h11_vocab_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_first_token_v1 (167,920 bytes; 7 files; experiments/h11_first_token_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_multiarch_v1 (300,037 bytes; 25 files; experiments/h15_multiarch_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_gru_v1 (252,790 bytes; 19 files; experiments/h15_gru_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_transformer_v1 (232,752 bytes; 13 files; experiments/h15_transformer_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_transformer_tuned_v1 (312,081 bytes; 25 files; experiments/h15_transformer_tuned_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_lstm_v1 (254,376 bytes; 19 files; experiments/h15_lstm_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_language_v1 (479,235 bytes; 25 files; experiments/h11_language_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h03_anomaly_plasticity_v1 (584,826 bytes; 37 files; experiments/h03_anomaly_plasticity_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h08_autonomous_basis_v2 (714,755 bytes; 31 files; experiments/h08_autonomous_basis_v2/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_extra_arch_v1 (272,691 bytes; 25 files; experiments/h15_extra_arch_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_arc_jepa_v2 (151,481 bytes; 19 files; experiments/h10_arc_jepa_v2/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_markov_v1 (66,280 bytes; 13 files; experiments/h11_markov_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_multiscale_v1 (843,923 bytes; 73 files; experiments/h15_multiscale_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_kv_comparison_v1 (165,045 bytes; 19 files; experiments/h11_kv_comparison_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h06_sharing_intervention_v1 (416,257 bytes; 37 files; experiments/h06_sharing_intervention_v1/archive_manifest.csv)",
+  "next_action": "Completed studies through h06_sharing_intervention_v1 are frozen; ledger 1,568/2,000 (remaining 432). Latest H06/R05 sharing/movement-cost intervention negative: low-rank sharing compressed rank/neurons but cost quality; strong mu=0.5 reduced wiring/neurons but broke nonpolynomial pass and temporal paths. Next: new separately preregistered bounded study within 432 attempts.",
   "h08_h09_basis_composite_v1": {
     "version": "h08_h09_basis_composite_v1",
     "kind": "new_preregistered_training_study",
@@ -1859,5 +1863,82 @@
     "result_report": "research/adaptive_self_organization/reports/H11_KV_COMPARISON_V1.md",
     "experiment_readme": "research/adaptive_self_organization/experiments/h11_kv_comparison_v1/README.md",
     "limits": "Tiny deterministic 4-token order-2 Markov toy, one minimal 2-layer relative-bias causal Transformer setting, ARC widths14/28, 3 fresh seeds, CPU only; measured tensor bytes implementation-specific, no wall-clock efficiency/natural language/semantics/scaled Transformer/GPU/FLOP or broad H11/R14/R15/final-target claim."
+  },
+  "h06_sharing_intervention_v1": {
+    "version": "h06_sharing_intervention_v1",
+    "kind": "new_preregistered_sharing_intervention",
+    "verdicts": {
+      "lowrank_sharing": "H06_LOWRANK_SHARING_NOT_SUPPORTED",
+      "strong_move_cost": "H06_STRONG_MOVE_COST_NOT_SUPPORTED"
+    },
+    "criteria": {
+      "lowrank": {
+        "quality_preserved": false,
+        "effective_rank_lower": true,
+        "effective_neurons_le_baseline": true
+      },
+      "strong_move_cost": {
+        "pass_ge_baseline": false,
+        "wire_mass_lower": true,
+        "effective_neurons_lower": true,
+        "effective_temporal_paths_lower": false
+      }
+    },
+    "new_learning_attempts": 18,
+    "prior_learning_attempts": 1550,
+    "cumulative_learning_attempts": 1568,
+    "global_learning_run_cap": 2000,
+    "per_arm": {
+      "DENSE_BASELINE": {
+        "n": 6,
+        "final_val_pass_count": 6,
+        "final_test_pass_count": 6,
+        "median_final_test_mean": 0.000871627695379098,
+        "median_w_l1_mass": 0.22745561265637143,
+        "median_effective_rank_w": 11.456423315804667,
+        "median_effective_neurons": 9.079410912949555,
+        "median_effective_temporal_paths": 3.8979690963053497,
+        "median_output_profile_overlap_mean": 0.470082402935576,
+        "median_shared_neurons_count": 11.0,
+        "median_cpu_seconds": 3.40625
+      },
+      "SHARED_LOWRANK_R7": {
+        "n": 6,
+        "final_val_pass_count": 5,
+        "final_test_pass_count": 5,
+        "median_final_test_mean": 0.0021106854914258568,
+        "median_w_l1_mass": 0.21148425095546744,
+        "median_effective_rank_w": 5.609693310921999,
+        "median_effective_neurons": 8.535614401937316,
+        "median_effective_temporal_paths": 3.977021831888433,
+        "median_output_profile_overlap_mean": 0.5071411308158373,
+        "median_shared_neurons_count": 11.0,
+        "median_cpu_seconds": 3.4375
+      },
+      "MOVE_COST_MU05": {
+        "n": 6,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.002509104025292173,
+        "median_w_l1_mass": 0.054510745652840295,
+        "median_effective_rank_w": 5.70946723432432,
+        "median_effective_neurons": 6.09652016509397,
+        "median_effective_temporal_paths": 4.064098748662239,
+        "median_output_profile_overlap_mean": 0.4926165596231944,
+        "median_shared_neurons_count": 7.5,
+        "median_cpu_seconds": 3.3125
+      }
+    },
+    "verifier": "PASS 6/6",
+    "archive_manifest_files": 37,
+    "archive_manifest_bytes": 416257,
+    "dataset_sha256_raw": "e6f2d776490843b4360b1785d51385b13afc72bade559098ed1a648a8df2b96c",
+    "preregistration": "research/adaptive_self_organization/preregistration/H06_SHARING_INTERVENTION_V1.md",
+    "config": "research/adaptive_self_organization/configs/h06_sharing_intervention_v1.json",
+    "manifest": "research/adaptive_self_organization/experiments/h06_sharing_intervention_v1/h06s_manifest.json",
+    "archive_manifest": "research/adaptive_self_organization/experiments/h06_sharing_intervention_v1/archive_manifest.csv",
+    "result_report": "research/adaptive_self_organization/reports/H06_SHARING_INTERVENTION_V1.md",
+    "experiment_readme": "research/adaptive_self_organization/experiments/h06_sharing_intervention_v1/README.md",
+    "limits": "Width14 K1 A2, two synthetic tasks, 3 fresh seeds, 6000 updates, one rank7 structural sharing and one mu=0.5 setting, CPU only; causal proxies not full circuit-sharing/movement-cost economics; low-rank W_eff dense at inference; no broad H06/R05/H04/H14/R12/final-target claim."
   }
 }
