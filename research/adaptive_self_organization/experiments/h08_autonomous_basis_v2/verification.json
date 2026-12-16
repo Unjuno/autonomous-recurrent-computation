@@ -1,0 +1,42 @@
+{
+  "study": "ARC-AOS",
+  "version": "h08_autonomous_basis_v2",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=31 bytes=714755 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=15 bad=[]"
+    },
+    {
+      "name": "checkpoint_and_captured_metrics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=H08_MULTITASK_BASIS_TRANSFER_SUPPORTED bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdict": "H08_MULTITASK_BASIS_TRANSFER_SUPPORTED",
+  "new_learning_attempts": 15
+}

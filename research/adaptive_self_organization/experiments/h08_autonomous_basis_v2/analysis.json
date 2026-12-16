@@ -1,0 +1,125 @@
+{
+  "study": "ARC-AOS",
+  "version": "h08_autonomous_basis_v2",
+  "kind": "new_preregistered_training_study",
+  "generated_utc": "2026-12-16T11:56:15.717967+00:00",
+  "config": {
+    "version": "h08_autonomous_basis_v2",
+    "data_seed": 2026124600,
+    "model_seeds": [
+      2026124601,
+      2026124602,
+      2026124603
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "updates_pretrain": 3000,
+    "updates_finetune": 1000,
+    "updates_scratch_total": 4000,
+    "capture_update": 1000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "new_learning_attempts": 15,
+    "prior_learning_attempts": 1463,
+    "expected_cumulative_after": 1478,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h08_autonomous_basis_v2"
+  },
+  "new_learning_attempts": 15,
+  "prior_learning_attempts": 1463,
+  "cumulative_learning_attempts": 1478,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 15,
+    "status_ok": 15
+  },
+  "summary": {
+    "shared_pretrain": {
+      "n": 3,
+      "final_val_pass_count": 2,
+      "final_test_pass_count": 2,
+      "median_final_test_mean": 0.004249993786904948,
+      "median_final_val_mean": 0.003637459190341892,
+      "median_cpu_seconds": 3.421875
+    },
+    "disjoint_pretrain": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.01901251941534157,
+      "median_final_val_mean": 0.01701169124819142,
+      "median_cpu_seconds": 3.375
+    },
+    "shared_finetune": {
+      "n": 3,
+      "final_val_pass_count": 2,
+      "final_test_pass_count": 2,
+      "median_final_test_mean": 0.005488799025526424,
+      "median_final_val_mean": 0.004649506685830118,
+      "median_cpu_seconds": 0.640625
+    },
+    "disjoint_finetune": {
+      "n": 3,
+      "final_val_pass_count": 1,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.009018431852952319,
+      "median_final_val_mean": 0.00796408849193482,
+      "median_cpu_seconds": 0.65625
+    },
+    "scratch_total": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0015835195441686696,
+      "median_final_val_mean": 0.0013435034693519367,
+      "median_cpu_seconds": 2.296875,
+      "captured_at_1000": {
+        "test_pass_count": 0,
+        "val_pass_count": 0,
+        "median_test_mean": 0.03044453389495531,
+        "median_val_mean": 0.02603454918396403
+      }
+    }
+  },
+  "paired_ratios": {
+    "shared_over_scratch1000": {
+      "values": [
+        0.2718952473551722,
+        0.1802884893710238,
+        0.12751003329216304
+      ],
+      "median": 0.1802884893710238,
+      "min": 0.12751003329216304,
+      "max": 0.2718952473551722,
+      "count_lt_1": 3
+    },
+    "shared_over_disjoint": {
+      "values": [
+        1.2123668317278102,
+        0.30165885490245314,
+        0.3794881611172686
+      ],
+      "median": 0.3794881611172686,
+      "min": 0.30165885490245314,
+      "max": 1.2123668317278102,
+      "count_lt_1": 2
+    }
+  },
+  "primary_criteria": {
+    "shared_test_pass_ge_scratch1000": true,
+    "shared_ratio_scratch_median_lt_1_and_2of3": true,
+    "shared_ratio_disjoint_median_lt_1_and_2of3": true,
+    "shared_pass_ge_disjoint": true
+  },
+  "verdict": "H08_MULTITASK_BASIS_TRANSFER_SUPPORTED",
+  "h08_broad_claim": "NOT_VERIFIED: narrow multi-task transfer probe only; no unknown primitive count/type/scale discovery, unnamed primitive, independence/equivalence, or circuit specialization claim.",
+  "limits": "One width14 K1 A2, two fixed latent primitive sets (quadratic P vs disjoint cubic Q), two pretraining composites, one held-out composite, 3 fresh seeds, task-channel input extension, 3000+1000/4000 updates, CPU only."
+}

@@ -1,0 +1,61 @@
+{
+  "study": "ARC-AOS",
+  "version": "h08_autonomous_basis_v2",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T11:55:22.391192+00:00",
+  "purpose": "Freeze H08/R07 multi-task autonomous-basis transfer probe plan, config, scripts and fresh dataset before training",
+  "prior_learning_attempts": 1463,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 15,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H08_AUTONOMOUS_BASIS_V2.md": {
+      "sha256": "aeded8f6e01eed4dee9ebd7db0c7a791235db0944179ded448922ccfaf755fa6",
+      "bytes": 5740
+    },
+    "research/adaptive_self_organization/configs/h08_autonomous_basis_v2.json": {
+      "sha256": "cc36d1357f81b54c6cfddd137862cf0f06bebd830a04ad47e8ec7a26fe5f76fc",
+      "bytes": 511
+    },
+    "research/adaptive_self_organization/src/h08b_freeze.py": {
+      "sha256": "4f77b01c26409b36e452bb332937a33f307a0791f339872acd757314cc0535da",
+      "bytes": 3841
+    },
+    "research/adaptive_self_organization/src/h08b_runner.py": {
+      "sha256": "56a4c2a1fc7b099b59cdb0ac1a9e7e789753004b18a5e48a229d93469dc397cd",
+      "bytes": 15211
+    },
+    "research/adaptive_self_organization/src/h08b_archive_manifest.py": {
+      "sha256": "813d555c21836d19cbaece5e3159d5c59b02430d8aa1afd1b28aef1a736b352b",
+      "bytes": 997
+    },
+    "research/adaptive_self_organization/src/h08b_verify.py": {
+      "sha256": "8b7cb3a8e3d0601b872adc236808c1879111f40101ee37a4f0fad16679f149c1",
+      "bytes": 10925
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h08b_dataset.npz",
+    "sha256_raw": "5899a5e11c7c69b53a4dc374641cca997d0341bdd26b483a19231093e69066b0",
+    "bytes": 602338,
+    "data_seed": 2026124600,
+    "rows": {
+      "train": 2048,
+      "validation": 512,
+      "test": 2048
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
