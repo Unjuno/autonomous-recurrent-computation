@@ -6,11 +6,11 @@ result: [`ALL_WORK_VERIFICATION.json`](ALL_WORK_VERIFICATION.json).
 
 ## Result
 
-**PASS 39/39 checks**, 0 new learning attempts, learning ledger unchanged at
+**PASS 43/43 checks**, 0 new learning attempts, learning ledger unchanged at
 **1,244/2000**. No training or replay of models was needed beyond reading
 files and hashing them; prior independent verifier outputs were checked for
 their recorded PASS states and re-checked against the current frozen files.
-This run includes the zero-learning H01, H13 and H12 experiments added on
+This run includes the zero-learning H01, H13, H12 and H05 experiments added on
 2026-12-16.
 
 ## What was verified
@@ -32,6 +32,7 @@ This run includes the zero-learning H01, H13 and H12 experiments added on
 | H01 one-step square v1 | `experiments/h01_one_step_square_v1/h01_manifest.json` | 7 entries | all match |
 | H13 memory accounting v1 | `experiments/h13_memory_accounting_v1/h13_manifest.json` | 7 entries | all match |
 | H12 inference cost v1 | `experiments/h12_inference_cost_v1/h12_manifest.json` | 11 entries | all match |
+| H05 circuit specialization v1 | `experiments/h05_circuit_specialization_v1/h05_manifest.json` | 8 entries | all match |
 
 Datasets and pre-run binaries also match their raw hashes:
 
@@ -71,17 +72,19 @@ environment files listed in the three manifests.
 | H01 one-step square v1 | `experiments/h01_one_step_square_v1/verification.json` | PASS 7/7, 0 new learning attempts |
 | H13 memory accounting v1 | `experiments/h13_memory_accounting_v1/verification.json` | PASS 7/7, 0 new learning attempts |
 | H12 inference cost v1 | `experiments/h12_inference_cost_v1/verification.json` | PASS 9/9 (v2), decision `H12_INFERENCE_COST_NOT_REDUCED`, 0 new learning attempts |
+| H05 circuit specialization v1 | `experiments/h05_circuit_specialization_v1/verification.json` | PASS 8/8, verdict `NO_CLEAR_OUTPUT_SPECIALIZATION_9_OF_12_CRITERION_NOT_MET`, 0 new learning attempts |
 
 ### 5. Ledger and STATUS consistency
 
 - Record counts in archive manifests: Phase 1 **180** + kernel v1 **320** +
   Phase 2 **744** = **1,244**; diagnostic v1 **0**; H01 **0**; H13 **0**;
-  H12 **0**. Total **1,244/2000**, remaining **756**.
+  H12 **0**; H05 **0**. Total **1,244/2000**, remaining **756**.
 - `STATUS.json`: `learning_runs_started = learning_runs_completed = 1244`,
   `learning_run_cap = 2000`; kernel cumulative 500; Phase 2 cumulative 1,244;
   diagnostic verdict, Phase 2 stage PASS fields, H01 verifier PASS 7/7, H13
-  verifier PASS 7/7, H12 verifier PASS 9/9 (v2), R11 source-check fields and
-  `source_documents_reshared = true` all present and consistent.
+  verifier PASS 7/7, H12 verifier PASS 9/9 (v2), H05 verifier PASS 8/8,
+  R11 source-check fields and `source_documents_reshared = true` all present
+  and consistent.
 
 ### 6. Repository JSON and documentation links
 
@@ -94,6 +97,8 @@ environment files listed in the three manifests.
   `reports/H13_MEMORY_ACCOUNTING_V1.md`,
   `experiments/h12_inference_cost_v1/README.md`,
   `reports/H12_INFERENCE_COST_V1.md`,
+  `experiments/h05_circuit_specialization_v1/README.md`,
+  `reports/H05_CIRCUIT_SPECIALIZATION_V1.md`,
   `reports/R11_SOURCE_CHECK_2026_12_16.md`, `HYPOTHESIS_LEDGER.md`,
   `experiments/phase_02_fusion_v1/README.md`,
   `reports/PHASE2_FUSION_V1_RESULTS.md`, `research/README.md`) all resolve.
@@ -113,6 +118,11 @@ environment files listed in the three manifests.
   A2/A1 1.0; test pass A2/A1 20/20 vs A0/A4/A3 0/20). Negative result for
   frozen K1 inference; preserved `attempt1_error.txt` and verifier v1 fail
   (`verification_v1_fail.json`).
+- H05/H07 circuit specialization: 12 frozen A2 width-56 models, 672 neuron
+  ablations, verifier PASS 8/8, verdict `NO_CLEAR_OUTPUT_SPECIALIZATION`
+  (0/12 models; median top-10 overlap 3.833 vs 1.852 random, ratio 2.07;
+  every hidden neuron positive mean impact). Negative narrow probe for
+  output-selective specialist neurons.
 - R11: arXiv:2610.39302 title/authors/assumptions checked in
   `reports/R11_SOURCE_CHECK_2026_12_16.md`; no independent theorem re-proof
   and no ARC JEPA experiment.
@@ -135,5 +145,6 @@ From `C:\Users\junny\ARC`:
 python research\adaptive_self_organization\src\h01_one_step_square_verify.py
 python research\adaptive_self_organization\src\h13_memory_accounting_verify.py
 python research\adaptive_self_organization\src\h12_inference_cost_verify_v2.py
+python research\adaptive_self_organization\src\h05_circuit_specialization_verify.py
 python research\adaptive_self_organization\src\verify_all_work.py
 ```

@@ -164,6 +164,18 @@ def main() -> int:
             h12_bad.append([item["path"], "hash_mismatch"])
     add("h12_manifest_hashes", len(h12_bad) == 0, f"files={len(h12_manifest['files'])} bad={h12_bad}")
 
+    h05_manifest = json.loads((exp / "h05_circuit_specialization_v1" / "h05_manifest.json").read_text(encoding="utf-8"))
+    h05_bad = []
+    for item in h05_manifest["files"]:
+        p = REPO / item["path"]
+        if not p.is_file():
+            h05_bad.append([item["path"], "missing"])
+            continue
+        digest = text_hash(p) if item["kind"] == "text" else raw_hash(p)
+        if digest != item["sha256"]:
+            h05_bad.append([item["path"], "hash_mismatch"])
+    add("h05_manifest_hashes", len(h05_bad) == 0, f"files={len(h05_manifest['files'])} bad={h05_bad}")
+
     # 3. Datasets and pre-run raw files.
     check_dataset("phase1", p1_root, {"explore": p1_manifest["dataset"]})
     check_dataset("kernel_v1", k_root, kernel_manifest["datasets"])
@@ -202,6 +214,7 @@ def main() -> int:
     vh = json.loads((exp / "h01_one_step_square_v1" / "verification.json").read_text(encoding="utf-8"))
     v13 = json.loads((exp / "h13_memory_accounting_v1" / "verification.json").read_text(encoding="utf-8"))
     v12 = json.loads((exp / "h12_inference_cost_v1" / "verification.json").read_text(encoding="utf-8"))
+    v05 = json.loads((exp / "h05_circuit_specialization_v1" / "verification.json").read_text(encoding="utf-8"))
 
     add("verification_phase0", v0.get("status") == "PASS" and v0.get("failed") == [] and v0.get("checks") == 49,
         f"status={v0.get('status')} checks={v0.get('checks')} failed={v0.get('failed')}")
@@ -237,6 +250,10 @@ def main() -> int:
         v12.get("pass") is True and v12.get("checks_passed") == 9 and v12.get("checks_total") == 9
         and v12.get("new_learning_attempts") == 0,
         f"pass={v12.get('pass')} checks={v12.get('checks_passed')}/{v12.get('checks_total')}")
+    add("verification_h05",
+        v05.get("pass") is True and v05.get("checks_passed") == 8 and v05.get("checks_total") == 8
+        and v05.get("new_learning_attempts") == 0,
+        f"pass={v05.get('pass')} checks={v05.get('checks_passed')}/{v05.get('checks_total')}")
 
     # 6. Learning ledger and STATUS consistency.
     def is_record(path: str) -> bool:
@@ -276,9 +293,12 @@ def main() -> int:
         and status.get("h12_inference_cost_v1", {}).get("verifier") == "PASS 9/9 (v2)"
         and status.get("h12_inference_cost_v1", {}).get("new_learning_attempts") == 0
         and status.get("h12_inference_cost_v1", {}).get("decision") == "H12_INFERENCE_COST_NOT_REDUCED"
+        and status.get("h05_circuit_specialization_v1", {}).get("verifier") == "PASS 8/8"
+        and status.get("h05_circuit_specialization_v1", {}).get("new_learning_attempts") == 0
+        and status.get("h05_circuit_specialization_v1", {}).get("verdict") == "NO_CLEAR_OUTPUT_SPECIALIZATION_9_OF_12_CRITERION_NOT_MET"
         and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
         and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
-        "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / R11 source / ledger provenance fields present")
+        "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / R11 source / ledger provenance fields present")
 
     # 7. All repository JSON files parse.
     json_files = sorted((ROOT).rglob("*.json"))
@@ -298,6 +318,8 @@ def main() -> int:
         "research/adaptive_self_organization/reports/H13_MEMORY_ACCOUNTING_V1.md",
         "research/adaptive_self_organization/experiments/h12_inference_cost_v1/README.md",
         "research/adaptive_self_organization/reports/H12_INFERENCE_COST_V1.md",
+        "research/adaptive_self_organization/experiments/h05_circuit_specialization_v1/README.md",
+        "research/adaptive_self_organization/reports/H05_CIRCUIT_SPECIALIZATION_V1.md",
         "research/adaptive_self_organization/reports/R11_SOURCE_CHECK_2026_12_16.md",
         "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
         "research/adaptive_self_organization/experiments/phase_02_fusion_v1/README.md",

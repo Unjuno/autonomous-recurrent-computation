@@ -1,0 +1,52 @@
+{
+  "study": "ARC-AOS",
+  "version": "h05_circuit_specialization_v1",
+  "kind": "zero_new_learning_independent_verification",
+  "pass": true,
+  "checks_passed": 8,
+  "checks_total": 8,
+  "checks": [
+    {
+      "name": "version_zero_learning_and_counts",
+      "pass": true,
+      "detail": "models=12 impact_rows=672"
+    },
+    {
+      "name": "dataset_and_checkpoint_hashes",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "baseline_forward_and_quality_replay",
+      "pass": true,
+      "detail": "max_forward_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "full_neuron_ablation_replay",
+      "pass": true,
+      "detail": "max_impact_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "model_metrics_recomputed",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "verdict_and_summary_recomputed",
+      "pass": true,
+      "detail": "verdict=NO_CLEAR_OUTPUT_SPECIALIZATION_9_OF_12_CRITERION_NOT_MET models_met=0/12"
+    },
+    {
+      "name": "manifest_hashes",
+      "pass": true,
+      "detail": "files=8 bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "prior_checks=7 passed=7"
+    }
+  ],
+  "verdict": "NO_CLEAR_OUTPUT_SPECIALIZATION_9_OF_12_CRITERION_NOT_MET",
+  "new_learning_attempts": 0
+}

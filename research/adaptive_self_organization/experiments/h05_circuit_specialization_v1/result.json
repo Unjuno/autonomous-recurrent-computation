@@ -1,0 +1,90 @@
+{
+  "study": "ARC-AOS",
+  "version": "h05_circuit_specialization_v1",
+  "kind": "zero_new_learning_causal_ablation_analysis",
+  "generated_utc": "2026-12-16T09:50:20.932315+00:00",
+  "python": "3.11.9",
+  "numpy": "2.3.5",
+  "new_learning_attempts": 0,
+  "inputs": {
+    "archive": "C:\\Users\\junny\\ARC_Library\\ARC_AOS_phase1_kernel_v1",
+    "dataset_sha256_raw": "a40f1e3a2c95e6b0a421f1d333f69ffc07ab9e403da8668dfac318fa368ca729",
+    "families": [
+      "polynomial",
+      "nonpolynomial",
+      "recurrent",
+      "mixed"
+    ],
+    "seeds": [
+      2026122101,
+      2026122102,
+      2026122103
+    ],
+    "width": 56,
+    "horizon": 6,
+    "active_columns": [
+      1,
+      3,
+      5
+    ],
+    "excluded_neurons": [
+      12,
+      13
+    ],
+    "hidden_neurons": 54
+  },
+  "protocol": {
+    "ablation": "set neuron state column to zero after every activation update",
+    "top_k": 10,
+    "random_expected_intersection": 1.8518518518518519,
+    "criterion_threshold": 0.9259259259259259,
+    "criterion": "mean pairwise top-10 intersection < 0.5 * random expectation",
+    "overall_rule": "OUTPUT_SPECIALIZATION_OBSERVED iff >=9/12 models meet criterion"
+  },
+  "summary": {
+    "models": 12,
+    "models_meeting_specialization_criterion": 0,
+    "verdict": "NO_CLEAR_OUTPUT_SPECIALIZATION_9_OF_12_CRITERION_NOT_MET",
+    "median_effective_neurons": 26.291691485411327,
+    "median_positive_impact_fraction": 1.0,
+    "median_top10_intersection": 3.833333333333333,
+    "median_top10_jaccard": 0.24599284158107687,
+    "median_intersection_ratio_vs_random": 2.0700000000000003,
+    "by_family": {
+      "polynomial": {
+        "n": 3,
+        "specialization_met": 0,
+        "median_effective_neurons": 27.200006218993554,
+        "median_top10_intersection": 5.0,
+        "median_positive_impact_fraction": 1.0,
+        "baseline_pass_count": 3
+      },
+      "nonpolynomial": {
+        "n": 3,
+        "specialization_met": 0,
+        "median_effective_neurons": 30.341217504360365,
+        "median_top10_intersection": 3.3333333333333335,
+        "median_positive_impact_fraction": 1.0,
+        "baseline_pass_count": 3
+      },
+      "recurrent": {
+        "n": 3,
+        "specialization_met": 0,
+        "median_effective_neurons": 24.59182224542989,
+        "median_top10_intersection": 3.6666666666666665,
+        "median_positive_impact_fraction": 1.0,
+        "baseline_pass_count": 3
+      },
+      "mixed": {
+        "n": 3,
+        "specialization_met": 0,
+        "median_effective_neurons": 25.383376751829097,
+        "median_top10_intersection": 3.6666666666666665,
+        "median_positive_impact_fraction": 1.0,
+        "baseline_pass_count": 3
+      }
+    }
+  },
+  "verdict": "NO_CLEAR_OUTPUT_SPECIALIZATION_9_OF_12_CRITERION_NOT_MET",
+  "limits": "Single-neuron state ablation in 12 frozen width-56 A2 models, 3 outputs, 3 seeds/family, one family per model; no cross-family transfer, no multi-neuron/circuit ablation, no reward or information-movement cost. Positive/negative output specificity is not autonomous circuit formation or sharing."
+}

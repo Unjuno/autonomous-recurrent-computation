@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h05_circuit_specialization_v1",
+  "kind": "zero_new_learning_frozen_manifest",
+  "new_learning_attempts": 0,
+  "files": [
+    {
+      "path": "research/adaptive_self_organization/preregistration/H05_CIRCUIT_SPECIALIZATION_V1.md",
+      "kind": "text",
+      "bytes": 4562,
+      "sha256": "9fbcbfacd07b025fea827ba4cddbd1e9e2df7a92bf91f53241c6039802801109"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h05_circuit_specialization.py",
+      "kind": "text",
+      "bytes": 11858,
+      "sha256": "4b36d80d72b0b71adc857971823e2c8f99547059e2d950393cab65815f54b9a5"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h05_circuit_specialization_verify.py",
+      "kind": "text",
+      "bytes": 10354,
+      "sha256": "342974bcf34c4de55ee00d72007322b21a3001b1c460a1bce9e3b4f03e764fe4"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h05_manifest.py",
+      "kind": "text",
+      "bytes": 1962,
+      "sha256": "ccccf8bf83df64e63ba1a2311a81219fe8611b7e1697f43bdfa67c1cef0c7fb4"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h05_circuit_specialization_v1/result.json",
+      "kind": "text",
+      "bytes": 3173,
+      "sha256": "2e2d80005bea82432e56d44e18096d4f7250ba6274682ea0632764b4587f35c2"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h05_circuit_specialization_v1/models.csv",
+      "kind": "text",
+      "bytes": 4589,
+      "sha256": "29166f30a0b2f056628b953aacd9b1aa9cce617f1374b365cf2ed2c799467f30"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h05_circuit_specialization_v1/impacts.csv",
+      "kind": "text",
+      "bytes": 128890,
+      "sha256": "695572f99ec388078e858c5c3d5b9e5d78bcd29dffb17dc2f8bbdddcbd9b68c1"
+    },
+    {
+      "path": "arc/core.py",
+      "kind": "text",
+      "bytes": 3615,
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+    }
+  ]
+}
