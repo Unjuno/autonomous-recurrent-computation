@@ -1,0 +1,47 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_arc_jepa_v2",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=19 bytes=151481 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=9 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'jepa_ema': 'H10_ARC_JEPA_EMA_NOT_SUPPORTED', 'jepa_ema_vicreg': 'H10_ARC_JEPA_EMA_VICREG_NOT_SUPPORTED', 'primary': 'H10_ARC_JEPA_EMA_VICREG_NOT_SUPPORTED', 'any_variant_supported': False} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "jepa_ema": "H10_ARC_JEPA_EMA_NOT_SUPPORTED",
+    "jepa_ema_vicreg": "H10_ARC_JEPA_EMA_VICREG_NOT_SUPPORTED",
+    "primary": "H10_ARC_JEPA_EMA_VICREG_NOT_SUPPORTED",
+    "any_variant_supported": false
+  },
+  "new_learning_attempts": 9
+}

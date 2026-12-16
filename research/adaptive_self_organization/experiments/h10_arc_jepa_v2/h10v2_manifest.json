@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_arc_jepa_v2",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T12:09:11.495265+00:00",
+  "purpose": "Freeze H10/R11 ARC JEPA EMA/VICReg proxy v2 before training",
+  "prior_learning_attempts": 1490,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 9,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H10_ARC_JEPA_V2.md": {
+      "sha256": "a66907541bacf1a2240eb38b0873ab3963b87d2203d8a5c93b535d1189b4174e",
+      "bytes": 3830
+    },
+    "research/adaptive_self_organization/configs/h10_arc_jepa_v2.json": {
+      "sha256": "c3f320bf346ddbfbb51be9bb0ca38282097c0f55a7356570c690343ebbeccae2",
+      "bytes": 566
+    },
+    "research/adaptive_self_organization/src/h10v2_freeze.py": {
+      "sha256": "64ccd786012b65be7ef3ba558eaec63ce71c95dc8a746c297de4afd599530aab",
+      "bytes": 2948
+    },
+    "research/adaptive_self_organization/src/h10_arc_jepa_v2_model.py": {
+      "sha256": "64a290229ff9d31c0cf8442a1244be31d71d4f1cc1d6df4431c724cb5cde0cfc",
+      "bytes": 1767
+    },
+    "research/adaptive_self_organization/src/h10v2_runner.py": {
+      "sha256": "79319b98b04dc0a66577eb06c649114b4dedb26ab094d09ebd160f9431c0a354",
+      "bytes": 9616
+    },
+    "research/adaptive_self_organization/src/h10v2_archive_manifest.py": {
+      "sha256": "82604b91f9ff68f488c85ed1525fffe23c5da1b904343413815f5cb7ddf69e16",
+      "bytes": 973
+    },
+    "research/adaptive_self_organization/src/h10v2_verify.py": {
+      "sha256": "ce6f3c7dac1dc97d7663edecef9846b32151e51e17eef18040b1ef1dc7680bda",
+      "bytes": 8052
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h10v2_dataset.npz",
+    "sha256_raw": "a2bb24441897aedce61de61e8ba5f3e2f05009d6446bda3b1d4de670081914bc",
+    "bytes": 55506,
+    "data_seed": 2026124800
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

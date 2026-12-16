@@ -1,0 +1,91 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_arc_jepa_v2",
+  "kind": "new_preregistered_arc_jepa_proxy",
+  "generated_utc": "2026-12-16T12:14:43.005996+00:00",
+  "config": {
+    "version": "h10_arc_jepa_v2",
+    "data_seed": 2026124800,
+    "model_seeds": [
+      2026124801,
+      2026124802,
+      2026124803
+    ],
+    "arms": [
+      "SUPERVISED",
+      "JEPA_EMA",
+      "JEPA_EMA_VICREG"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "pred_hidden": 16,
+    "updates": 5000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.01,
+    "lambda_jepa": 0.1,
+    "ema_tau": 0.99,
+    "mu_var": 0.05,
+    "mu_cov": 0.01,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "new_learning_attempts": 9,
+    "prior_learning_attempts": 1490,
+    "expected_cumulative_after": 1499,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h10_arc_jepa_v2"
+  },
+  "new_learning_attempts": 9,
+  "prior_learning_attempts": 1490,
+  "cumulative_learning_attempts": 1499,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 9,
+    "status_ok": 9
+  },
+  "arms": {
+    "SUPERVISED": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 9.668656430648769e-05,
+      "median_latent_cka": 0.5936786156591607,
+      "median_jepa_prediction_mse": 0.052164348773658276,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 23.03125
+    },
+    "JEPA_EMA": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0001465223017472057,
+      "median_latent_cka": 0.9677188581807705,
+      "median_jepa_prediction_mse": 0.00020491423977849385,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 41.09375
+    },
+    "JEPA_EMA_VICREG": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.017040355780671358,
+      "median_latent_cka": 0.9000395183026156,
+      "median_jepa_prediction_mse": 0.02588776060535262,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 43.453125
+    }
+  },
+  "verdicts": {
+    "jepa_ema": "H10_ARC_JEPA_EMA_NOT_SUPPORTED",
+    "jepa_ema_vicreg": "H10_ARC_JEPA_EMA_VICREG_NOT_SUPPORTED",
+    "primary": "H10_ARC_JEPA_EMA_VICREG_NOT_SUPPORTED",
+    "any_variant_supported": false
+  },
+  "limits": "Tiny fixed-phi ARC-style recurrent proxy on two quadratic views with EMA target and optional VICReg regularization, 3 fresh seeds; no kernel spline, language, KV cache, circuit sharing or broad H10/R11/final-target claim; latent alignment/CKA is not computation-rule proof."
+}
