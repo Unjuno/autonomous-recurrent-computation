@@ -1,0 +1,42 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_first_token_v1",
+  "kind": "independent_verification",
+  "pass": false,
+  "checks_passed": 4,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=7 bytes=167920 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=3 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_replay_all_lengths",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": false,
+      "detail": "verdict=H11_FIRST_TOKEN_LENGTH_GENERALIZATION_NOT_SUPPORTED learned=True median={'8': 1.0, '16': 0.947265625, '32': 0.677734375, '64': 0.671875, '128': 0.66796875} bad=['ledger']"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": false,
+      "detail": "passed=4/5"
+    }
+  ],
+  "verdict": "H11_FIRST_TOKEN_LENGTH_GENERALIZATION_NOT_SUPPORTED",
+  "new_learning_attempts": 3
+}

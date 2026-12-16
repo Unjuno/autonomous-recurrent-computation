@@ -1,0 +1,1 @@
+h11f_verify.py v1 failed only on ledger check: copy-replacement made prior_learning_attempts expected 1385 instead of 1382; v2 fixes that expectation only. fail artifact verification_v1_fail.json preserved.
