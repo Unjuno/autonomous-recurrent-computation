@@ -1,0 +1,37 @@
+{
+  "study": "ARC-AOS",
+  "version": "r12_circuit_reuse_v1",
+  "kind": "zero_new_learning_independent_verification",
+  "pass": true,
+  "checks_passed": 5,
+  "checks_total": 5,
+  "checks": [
+    {
+      "name": "manifest_hashes",
+      "pass": true,
+      "detail": "files=6 bad=[]"
+    },
+    {
+      "name": "source_dataset_and_checkpoint_hashes",
+      "pass": true,
+      "detail": "dataset_ok=True bad=[]"
+    },
+    {
+      "name": "per_seed_metrics_replayed",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=R12_CIRCUIT_REUSE_SUPPORTED criteria={'pretrain_pass_ge_scratch3000': True, 'median_delta_specificity_gt_0': True, 'at_least_2of3_delta_specificity_gt_0': True, 'median_delta_profile_overlap_gt_0': True, 'at_least_2of3_delta_profile_overlap_gt_0': True, 'median_delta_top4_jaccard_gt_0': True, 'at_least_2of3_delta_top4_jaccard_gt_0': True} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=4/4"
+    }
+  ],
+  "verdict": "R12_CIRCUIT_REUSE_SUPPORTED",
+  "new_learning_attempts": 0
+}

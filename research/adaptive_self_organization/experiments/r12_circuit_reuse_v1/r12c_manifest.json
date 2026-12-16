@@ -1,0 +1,45 @@
+{
+  "study": "ARC-AOS",
+  "version": "r12_circuit_reuse_v1",
+  "kind": "zero_new_learning_prerun_manifest",
+  "frozen_utc": "2026-12-16T12:46:16.169386+00:00",
+  "new_learning_attempts": 0,
+  "prior_learning_attempts": 1568,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "raw bytes SHA256 for listed repo files",
+  "files": [
+    {
+      "path": "research/adaptive_self_organization/preregistration/R12_CIRCUIT_REUSE_V1.md",
+      "sha256": "243281182ccda340796de0ab692e7f3f247beb4b1e46dfe63520a5a7bb08b52b",
+      "bytes": 4050
+    },
+    {
+      "path": "research/adaptive_self_organization/configs/r12_circuit_reuse_v1.json",
+      "sha256": "f3ef442a1147aa8736ebe72a3e0948cae34b0827df09fd3bfb2d2349c4613f4a",
+      "bytes": 540
+    },
+    {
+      "path": "research/adaptive_self_organization/src/r12c_circuit_reuse.py",
+      "sha256": "1b48bc7fb17e85ead332010d807712d34aa862a8a39a75153476d07a3187b3f5",
+      "bytes": 9089
+    },
+    {
+      "path": "research/adaptive_self_organization/src/r12c_freeze.py",
+      "sha256": "21a0dcc6c3fdc32d071ea9fc769741cf150ddb8ef86ae97ad6b86630bcc2b2be",
+      "bytes": 1873
+    },
+    {
+      "path": "research/adaptive_self_organization/src/r12c_verify.py",
+      "sha256": "aa9fe8f0a34ecb652799bc4d620af3ea2de26594552391c43ab7bd781c325507",
+      "bytes": 9131
+    },
+    {
+      "path": "arc/core.py",
+      "sha256": "c1a5c534519905646404cb0009867f63b92456a680542ef971215ca56cb0bd41",
+      "bytes": 3615
+    }
+  ],
+  "source_study": "h08_h09_basis_composite_v1",
+  "source_dataset_sha256": "255a8065a13d686010fd0c3bb3007169c065175b5a7fc27c7e201c45459a1da8",
+  "source_archive": "~/ARC_Library/ARC_AOS_h08_h09_v1"
+}

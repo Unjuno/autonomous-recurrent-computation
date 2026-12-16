@@ -1,0 +1,296 @@
+{
+  "study": "ARC-AOS",
+  "version": "r12_circuit_reuse_v1",
+  "kind": "zero_new_learning_circuit_reuse_intervention",
+  "generated_utc": "2026-12-16T12:46:16.734078+00:00",
+  "new_learning_attempts": 0,
+  "prior_learning_attempts": 1568,
+  "global_learning_run_cap": 2000,
+  "source_study": "h08_h09_basis_composite_v1",
+  "source_dataset_sha256": "255a8065a13d686010fd0c3bb3007169c065175b5a7fc27c7e201c45459a1da8",
+  "counts": {
+    "seeds": 3,
+    "rows": 9
+  },
+  "per_seed": {
+    "2026122901": {
+      "stageA_basis_top4": [
+        7,
+        5,
+        3,
+        1
+      ],
+      "stageA_basis_bottom4": [
+        4,
+        2,
+        11,
+        10
+      ],
+      "stageA_basis_profile": [
+        0.055649516111367765,
+        0.1117984814157548,
+        0.026466371539840727,
+        0.1264161621141125,
+        0.01803746105428633,
+        0.150499595633742,
+        0.07963646689373294,
+        0.16674019929067666,
+        0.08204123944695961,
+        0.09763993034961106,
+        0.05173646664186008,
+        0.03333810950805547
+      ],
+      "pretrain": {
+        "base_composite_nmse": 0.0007440263536517775,
+        "impact_top4": 1.765848561351295,
+        "impact_bottom4": 1.9736057676723557,
+        "specificity": -0.20775720632106065,
+        "profile_overlap": 0.7300936421034213,
+        "top4_jaccard": 0.3333333333333333,
+        "composite_top4": [
+          8,
+          5,
+          6,
+          7
+        ]
+      },
+      "scratch3000": {
+        "base_composite_nmse": 0.0013025936096481155,
+        "impact_top4": 1.1508418611595719,
+        "impact_bottom4": 1.3603737982669513,
+        "specificity": -0.20953193710737938,
+        "profile_overlap": 0.6799911538863479,
+        "top4_jaccard": 0.3333333333333333,
+        "composite_top4": [
+          1,
+          6,
+          5,
+          11
+        ]
+      },
+      "scratch6000": {
+        "base_composite_nmse": 0.00036657822431483553,
+        "impact_top4": 1.160924060134961,
+        "impact_bottom4": 1.414526484564287,
+        "specificity": -0.253602424429326,
+        "profile_overlap": 0.6936915805310917,
+        "top4_jaccard": 0.3333333333333333,
+        "composite_top4": [
+          6,
+          5,
+          1,
+          11
+        ]
+      },
+      "pretrain_test_pass": true,
+      "scratch3000_test_pass": true,
+      "scratch6000_test_pass": true
+    },
+    "2026122902": {
+      "stageA_basis_top4": [
+        1,
+        8,
+        10,
+        5
+      ],
+      "stageA_basis_bottom4": [
+        0,
+        3,
+        11,
+        6
+      ],
+      "stageA_basis_profile": [
+        0.0056910427787342024,
+        0.21435530226176522,
+        0.04318589588122785,
+        0.025590142266436713,
+        0.08507454666606307,
+        0.12045438089522179,
+        0.03573711667333992,
+        0.08280969146894383,
+        0.15419714719876587,
+        0.0660094712066665,
+        0.13463287098261573,
+        0.03226239172021916
+      ],
+      "pretrain": {
+        "base_composite_nmse": 0.00057248143321723,
+        "impact_top4": 5.3518440705522226,
+        "impact_bottom4": 1.4726753699097441,
+        "specificity": 3.879168700642478,
+        "profile_overlap": 0.7741082592683266,
+        "top4_jaccard": 0.6,
+        "composite_top4": [
+          9,
+          5,
+          8,
+          10
+        ]
+      },
+      "scratch3000": {
+        "base_composite_nmse": 0.0029128020651706366,
+        "impact_top4": 2.2416215266457242,
+        "impact_bottom4": 1.1256477045071693,
+        "specificity": 1.115973822138555,
+        "profile_overlap": 0.6562601074239109,
+        "top4_jaccard": 0.3333333333333333,
+        "composite_top4": [
+          11,
+          9,
+          1,
+          8
+        ]
+      },
+      "scratch6000": {
+        "base_composite_nmse": 0.000708126975578457,
+        "impact_top4": 2.7463553611874794,
+        "impact_bottom4": 1.1984056661654385,
+        "specificity": 1.5479496950220408,
+        "profile_overlap": 0.6900699479352751,
+        "top4_jaccard": 0.3333333333333333,
+        "composite_top4": [
+          11,
+          9,
+          1,
+          8
+        ]
+      },
+      "pretrain_test_pass": true,
+      "scratch3000_test_pass": true,
+      "scratch6000_test_pass": true
+    },
+    "2026122903": {
+      "stageA_basis_top4": [
+        3,
+        6,
+        10,
+        2
+      ],
+      "stageA_basis_bottom4": [
+        9,
+        11,
+        5,
+        4
+      ],
+      "stageA_basis_profile": [
+        0.07426439758092981,
+        0.09831522944492173,
+        0.09860084240078568,
+        0.15761487105349117,
+        0.05852131379124512,
+        0.044526962447430686,
+        0.13119388236455704,
+        0.07011712932551897,
+        0.08555119169273646,
+        0.017687588872211616,
+        0.11997108684672463,
+        0.0436355041794471
+      ],
+      "pretrain": {
+        "base_composite_nmse": 0.0007018952561943637,
+        "impact_top4": 1.3258952849981605,
+        "impact_bottom4": 1.343327548228188,
+        "specificity": -0.017432263230027445,
+        "profile_overlap": 0.7491016778941179,
+        "top4_jaccard": 0.3333333333333333,
+        "composite_top4": [
+          11,
+          4,
+          3,
+          2
+        ]
+      },
+      "scratch3000": {
+        "base_composite_nmse": 0.004286426126625632,
+        "impact_top4": 2.227328698230199,
+        "impact_bottom4": 4.816819813562035,
+        "specificity": -2.5894911153318363,
+        "profile_overlap": 0.6313681604312138,
+        "top4_jaccard": 0.14285714285714285,
+        "composite_top4": [
+          7,
+          4,
+          8,
+          3
+        ]
+      },
+      "scratch6000": {
+        "base_composite_nmse": 0.0007832313373475702,
+        "impact_top4": 2.35816626813082,
+        "impact_bottom4": 4.61993846855577,
+        "specificity": -2.2617722004249496,
+        "profile_overlap": 0.6797388385459403,
+        "top4_jaccard": 0.14285714285714285,
+        "composite_top4": [
+          7,
+          4,
+          8,
+          3
+        ]
+      },
+      "pretrain_test_pass": true,
+      "scratch3000_test_pass": true,
+      "scratch6000_test_pass": true
+    }
+  },
+  "paired_deltas_pretrain_minus_scratch3000": {
+    "specificity": [
+      0.0017747307863187345,
+      2.7631948785039233,
+      2.572058852101809
+    ],
+    "profile_overlap": [
+      0.050102488217073415,
+      0.11784815184441566,
+      0.11773351746290406
+    ],
+    "top4_jaccard": [
+      0.0,
+      0.26666666666666666,
+      0.19047619047619047
+    ]
+  },
+  "medians_by_checkpoint": {
+    "pretrain": {
+      "base_composite_nmse": 0.0007018952561943637,
+      "impact_top4": 1.765848561351295,
+      "impact_bottom4": 1.4726753699097441,
+      "specificity": -0.017432263230027445,
+      "profile_overlap": 0.7491016778941179,
+      "top4_jaccard": 0.3333333333333333
+    },
+    "scratch3000": {
+      "base_composite_nmse": 0.0029128020651706366,
+      "impact_top4": 2.227328698230199,
+      "impact_bottom4": 1.3603737982669513,
+      "specificity": -0.20953193710737938,
+      "profile_overlap": 0.6562601074239109,
+      "top4_jaccard": 0.3333333333333333
+    },
+    "scratch6000": {
+      "base_composite_nmse": 0.000708126975578457,
+      "impact_top4": 2.35816626813082,
+      "impact_bottom4": 1.414526484564287,
+      "specificity": -0.253602424429326,
+      "profile_overlap": 0.6900699479352751,
+      "top4_jaccard": 0.3333333333333333
+    }
+  },
+  "pass_counts": {
+    "pretrain_final": 3,
+    "scratch3000_captured": 3,
+    "scratch6000_final": 3
+  },
+  "criteria": {
+    "pretrain_pass_ge_scratch3000": true,
+    "median_delta_specificity_gt_0": true,
+    "at_least_2of3_delta_specificity_gt_0": true,
+    "median_delta_profile_overlap_gt_0": true,
+    "at_least_2of3_delta_profile_overlap_gt_0": true,
+    "median_delta_top4_jaccard_gt_0": true,
+    "at_least_2of3_delta_top4_jaccard_gt_0": true
+  },
+  "verdict": "R12_CIRCUIT_REUSE_SUPPORTED",
+  "r12_scope_note": "Narrow Stage-A-important-neuron persistence/causal-impact test under Stage-B pretraining vs scratch only; no full function/circuit equivalence, cross-task cost saving or cumulative capability claim; broad R12/H08/H09/final targets remain NOT_VERIFIED.",
+  "limits": "Zero-learning reanalysis of 9 frozen H08/H09 checkpoints, 3 seeds, width14/horizon6, validation512 neuron set-ablation/profile proxies only; no new learning, language, Transformer, specialist-circuit or final-target claim."
+}

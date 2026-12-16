@@ -2,7 +2,7 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-16T12:44:01.412997+00:00",
+  "generated_utc": "2026-12-16T12:47:17.596672+00:00",
   "pass": true,
   "checks_passed": 181,
   "checks_total": 181,
@@ -719,7 +719,7 @@
     {
       "name": "all_repository_json_parse",
       "pass": true,
-      "detail": "files=168 bad=[]"
+      "detail": "files=172 bad=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
