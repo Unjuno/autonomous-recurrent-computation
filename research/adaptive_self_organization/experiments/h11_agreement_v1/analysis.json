@@ -1,0 +1,242 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_agreement_v1",
+  "kind": "new_preregistered_agreement_kv_comparison",
+  "generated_utc": "2026-12-16T13:29:13.269028+00:00",
+  "config": {
+    "version": "h11_agreement_v1",
+    "data_seed": 2026125600,
+    "model_seeds": [
+      2026125601,
+      2026125602,
+      2026125603
+    ],
+    "vocab": 10,
+    "n_subjects": 4,
+    "filler_start": 4,
+    "filler_end": 7,
+    "subj_marker": 8,
+    "verb_marker": 9,
+    "train_length": 8,
+    "test_lengths": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "updates": 5000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.9,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "thresholds": {
+      "16": 0.9,
+      "32": 0.85,
+      "64": 0.8
+    },
+    "models": [
+      {
+        "name": "ARC_W14",
+        "arch": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_W28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "TFKV_D16_LR0003",
+        "arch": "TF",
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "max_rel": 8,
+        "lr": 0.0003,
+        "width": 2
+      },
+      {
+        "name": "TFKV_D16_LR0010",
+        "arch": "TF",
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "max_rel": 8,
+        "lr": 0.001,
+        "width": 2
+      },
+      {
+        "name": "TFKV_D16_LR0030",
+        "arch": "TF",
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "max_rel": 8,
+        "lr": 0.003,
+        "width": 2
+      }
+    ],
+    "new_learning_attempts": 15,
+    "prior_learning_attempts": 1661,
+    "expected_cumulative_after": 1676,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h11_agreement_v1"
+  },
+  "new_learning_attempts": 15,
+  "prior_learning_attempts": 1661,
+  "cumulative_learning_attempts": 1676,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 15,
+    "status_ok": 15
+  },
+  "summary": {
+    "ARC_W14": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_final_val_mse": 2.475774446368222e-06,
+      "median_test_accuracy": {
+        "8": 1.0,
+        "16": 0.5283203125,
+        "32": 0.48828125,
+        "64": 0.486328125
+      },
+      "params": 336,
+      "median_cpu_seconds": 26.03125,
+      "memory_example": {
+        "kv_cache_bytes_by_length": null,
+        "kv_cache_max_over_min": null,
+        "cached_vs_full_max_abs_diff": null,
+        "state_bytes": 56
+      }
+    },
+    "ARC_W28": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_final_val_mse": 1.8769641118727086e-06,
+      "median_test_accuracy": {
+        "8": 1.0,
+        "16": 0.5087890625,
+        "32": 0.513671875,
+        "64": 0.5
+      },
+      "params": 1064,
+      "median_cpu_seconds": 27.203125,
+      "memory_example": {
+        "kv_cache_bytes_by_length": null,
+        "kv_cache_max_over_min": null,
+        "cached_vs_full_max_abs_diff": null,
+        "state_bytes": 112
+      }
+    },
+    "TFKV_D16_LR0003": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_final_val_mse": 3.058838131567993e-06,
+      "median_test_accuracy": {
+        "8": 1.0,
+        "16": 1.0,
+        "32": 1.0,
+        "64": 0.7666015625
+      },
+      "params": 4724,
+      "median_cpu_seconds": 23.75,
+      "memory_example": {
+        "kv_cache_bytes_by_length": {
+          "8": 2048,
+          "16": 4096,
+          "32": 8192,
+          "64": 16384
+        },
+        "kv_cache_max_over_min": 8.0,
+        "cached_vs_full_max_abs_diff": 2.980232238769531e-07,
+        "state_bytes": null
+      }
+    },
+    "TFKV_D16_LR0010": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_final_val_mse": 1.3608971120363147e-06,
+      "median_test_accuracy": {
+        "8": 1.0,
+        "16": 1.0,
+        "32": 1.0,
+        "64": 1.0
+      },
+      "params": 4724,
+      "median_cpu_seconds": 23.890625,
+      "memory_example": {
+        "kv_cache_bytes_by_length": {
+          "8": 2048,
+          "16": 4096,
+          "32": 8192,
+          "64": 16384
+        },
+        "kv_cache_max_over_min": 8.0,
+        "cached_vs_full_max_abs_diff": 3.5762786865234375e-07,
+        "state_bytes": null
+      }
+    },
+    "TFKV_D16_LR0030": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_final_val_mse": 5.133926090109438e-06,
+      "median_test_accuracy": {
+        "8": 1.0,
+        "16": 1.0,
+        "32": 1.0,
+        "64": 1.0
+      },
+      "params": 4724,
+      "median_cpu_seconds": 23.734375,
+      "memory_example": {
+        "kv_cache_bytes_by_length": {
+          "8": 2048,
+          "16": 4096,
+          "32": 8192,
+          "64": 16384
+        },
+        "kv_cache_max_over_min": 8.0,
+        "cached_vs_full_max_abs_diff": 2.384185791015625e-07,
+        "state_bytes": null
+      }
+    }
+  },
+  "model_verdicts": {
+    "ARC_W14": "NOT_SUPPORTED",
+    "ARC_W28": "NOT_SUPPORTED",
+    "TFKV_D16_LR0003": "NOT_SUPPORTED",
+    "TFKV_D16_LR0010": "SUPPORTED",
+    "TFKV_D16_LR0030": "SUPPORTED"
+  },
+  "overall_verdict": "H11_AGREEMENT_KV_COMPARISON_NOT_SUPPORTED",
+  "memory_comparison": {
+    "selected_tf_by_validation": "TFKV_D16_LR0003",
+    "arc_any_width_supported": false,
+    "transformer_selected_supported": false,
+    "arc_state_bytes_by_width": {
+      "ARC_W14": 56,
+      "ARC_W28": 112
+    },
+    "transformer_kv_cache_bytes_by_length": {
+      "8": 2048,
+      "16": 4096,
+      "32": 8192,
+      "64": 16384
+    },
+    "transformer_kv_cache_max_over_min": 8.0
+  },
+  "limits": "Synthetic10-token subject-agreement retention toy, train L8/test L8-64, ARC widths14/28 vs one minimal 2-layer relative-bias Transformer with 3 LR candidates selected on validation and real KV cache, 3 fresh seeds, CPU only; implementation-specific bytes, no wall-clock efficiency/natural-language/semantics/reasoning/scaled Transformer or broad H11/R14/R15/final-target claim."
+}
