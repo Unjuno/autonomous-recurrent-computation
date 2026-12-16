@@ -1,0 +1,230 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase2_fusion_v1",
+  "stage": "major",
+  "run_count": 480,
+  "base_run_count": 80,
+  "fusion_run_count": 400,
+  "seeds": [
+    2026122601,
+    2026122602,
+    2026122603,
+    2026122604,
+    2026122605,
+    2026122606,
+    2026122607,
+    2026122608,
+    2026122609,
+    2026122610,
+    2026122611,
+    2026122612,
+    2026122613,
+    2026122614,
+    2026122615,
+    2026122616,
+    2026122617,
+    2026122618,
+    2026122619,
+    2026122620
+  ],
+  "selected_arm": "CAUSAL",
+  "required_per_family": 18,
+  "required_total": 72,
+  "selected_arm_test_successes_total": 80,
+  "selected_arm_test_successes_by_family": {
+    "polynomial": 20,
+    "nonpolynomial": 20,
+    "recurrent": 20,
+    "mixed": 20
+  },
+  "grid_complete": true,
+  "arm_summary": {
+    "NONE": {
+      "arm": "NONE",
+      "runs": 80,
+      "expected_runs": 80,
+      "status_ok": 80,
+      "base_ok": 80,
+      "base_expected": 80,
+      "validation_successes": 0,
+      "test_successes": 0,
+      "validation_successes_by_family": {
+        "polynomial": 0,
+        "nonpolynomial": 0,
+        "recurrent": 0,
+        "mixed": 0
+      },
+      "test_successes_by_family": {
+        "polynomial": 0,
+        "nonpolynomial": 0,
+        "recurrent": 0,
+        "mixed": 0
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.005233124810357793,
+      "worst_validation_retention_nmse": 0.011229003465742831,
+      "worst_test_task_nmse": 0.005587740135076223,
+      "worst_test_retention_nmse": 0.012264333171015055,
+      "eligible_exploration": false,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": false
+      }
+    },
+    "SHAPE": {
+      "arm": "SHAPE",
+      "runs": 80,
+      "expected_runs": 80,
+      "status_ok": 80,
+      "base_ok": 80,
+      "base_expected": 80,
+      "validation_successes": 80,
+      "test_successes": 80,
+      "validation_successes_by_family": {
+        "polynomial": 20,
+        "nonpolynomial": 20,
+        "recurrent": 20,
+        "mixed": 20
+      },
+      "test_successes_by_family": {
+        "polynomial": 20,
+        "nonpolynomial": 20,
+        "recurrent": 20,
+        "mixed": 20
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.005453982245600656,
+      "worst_validation_retention_nmse": 0.009542827302046681,
+      "worst_test_task_nmse": 0.005810761822600397,
+      "worst_test_retention_nmse": 0.01039761826194781,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    },
+    "CAUSAL": {
+      "arm": "CAUSAL",
+      "runs": 80,
+      "expected_runs": 80,
+      "status_ok": 80,
+      "base_ok": 80,
+      "base_expected": 80,
+      "validation_successes": 80,
+      "test_successes": 80,
+      "validation_successes_by_family": {
+        "polynomial": 20,
+        "nonpolynomial": 20,
+        "recurrent": 20,
+        "mixed": 20
+      },
+      "test_successes_by_family": {
+        "polynomial": 20,
+        "nonpolynomial": 20,
+        "recurrent": 20,
+        "mixed": 20
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.004417991211568648,
+      "worst_validation_retention_nmse": 0.012971028320487684,
+      "worst_test_task_nmse": 0.004745359554954617,
+      "worst_test_retention_nmse": 0.013085181510907103,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    },
+    "RESOURCE": {
+      "arm": "RESOURCE",
+      "runs": 80,
+      "expected_runs": 80,
+      "status_ok": 80,
+      "base_ok": 80,
+      "base_expected": 80,
+      "validation_successes": 79,
+      "test_successes": 79,
+      "validation_successes_by_family": {
+        "polynomial": 20,
+        "nonpolynomial": 20,
+        "recurrent": 20,
+        "mixed": 19
+      },
+      "test_successes_by_family": {
+        "polynomial": 20,
+        "nonpolynomial": 20,
+        "recurrent": 20,
+        "mixed": 19
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.01118335463937194,
+      "worst_validation_retention_nmse": 0.01058497563695805,
+      "worst_test_task_nmse": 0.01173407469364963,
+      "worst_test_retention_nmse": 0.011374241517746086,
+      "eligible_exploration": false,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": false
+      }
+    },
+    "COMBINED": {
+      "arm": "COMBINED",
+      "runs": 80,
+      "expected_runs": 80,
+      "status_ok": 80,
+      "base_ok": 80,
+      "base_expected": 80,
+      "validation_successes": 80,
+      "test_successes": 80,
+      "validation_successes_by_family": {
+        "polynomial": 20,
+        "nonpolynomial": 20,
+        "recurrent": 20,
+        "mixed": 20
+      },
+      "test_successes_by_family": {
+        "polynomial": 20,
+        "nonpolynomial": 20,
+        "recurrent": 20,
+        "mixed": 20
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.0054618951483198525,
+      "worst_validation_retention_nmse": 0.018641315785626656,
+      "worst_test_task_nmse": 0.005560134351463388,
+      "worst_test_retention_nmse": 0.01869024166982507,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    }
+  },
+  "base_summary": {
+    "total": 80,
+    "status_ok": 80,
+    "complete": 80,
+    "final_val_pass_count": 79,
+    "final_test_pass_count": 78
+  },
+  "conditions": {
+    "polynomial_test_successes_ge_18": true,
+    "nonpolynomial_test_successes_ge_18": true,
+    "recurrent_test_successes_ge_18": true,
+    "mixed_test_successes_ge_18": true,
+    "total_test_successes_ge_72": true,
+    "complete_expected_grid": true
+  },
+  "decision": "PASS",
+  "next_action": "Write implementation-specific phase2_fusion_v1 result report; no circuit-sharing claim and no automatic Phase 3 authorization."
+}
