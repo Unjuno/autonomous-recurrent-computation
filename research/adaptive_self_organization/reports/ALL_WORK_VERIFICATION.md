@@ -6,7 +6,7 @@ Zero-new-learning integrity verification of published ARC-AOS artifacts. Script:
 
 ## Result
 
-**PASS 268/268 checks**, learning ledger **1,973/2,000** (remaining 27), `failed_checks=[]`.
+**PASS 273/273 checks**, learning ledger **1,988/2,000** (remaining 12), `failed_checks=[]`.
 This includes all completed studies through:
 
 - `h08_autonomous_basis_v3` (15 runs, narrow transfer positive, broad H08/R07 NOT_VERIFIED)
@@ -20,6 +20,7 @@ This includes all completed studies through:
 - `h06_partial_sharing_v2` (18 fresh runs, verifier PASS 6/6; shared-core plus task-specific low-rank corrections; primary PARTIAL_R2 narrowly supported: task pass6/6, median NMSE ratio0.8077≤1.25, params420 vs616, physical wiring62.18 vs92.13; R1/full failed quality and R4 failed resource threshold; attempt1 runner parse failure preserved and v2 reused9 valid runs)
 - `r12_circuit_reuse_v2` (0 new learning; verifier v3 PASS 5/5; zero-learning neuron-ablation overlap re-analysis of 18 frozen H06 partial-sharing checkpoints; R2 profile overlap0.7916 vs dedicated0.6709 all3 seeds, shared-neuron criterion saturated12=12, source quality preserved → narrow R12_CIRCUIT_REUSE_V2_SUPPORTED; top4 Jaccard unchanged and coordinate-init control caveat; verifier failure logs preserved)
 - `h15_tuned_transformer_scaling_v2` (54 fresh runs, verifier PASS 6/6; tuned 2-layer Transformer widths d8/d16/d24 with validation LR grid vs ARC widths14/28/56 on two tasks; ARC_N56 beats selected TF_D24 on polynomial quality/params/MAC but loses nonpolynomial quality; overall quality and param/MAC NOT_SUPPORTED; ARC_N28 best both tasks, non-monotone scaling; 3-point slopes recorded)
+- `h08_autonomous_basis_v4` (15 fresh runs, verifier PASS 6/6; longer 10,000-update pretraining + strict control-validity requirement; shared_pretrain 6/6 task pass, disjoint Q control 5/6 still not fully learned; transfer ratios favored shared (.4855 vs scratch@1000, .1713 vs disjoint finetune, all3<1) but control_valid=false → H08_V4_TRANSFER_NOT_SUPPORTED_CONFOUNDED; not supported)
 
 Prior independent verifier outputs were checked for recorded PASS states and re-checked against current frozen files and external archive manifests. No training or model replay is added by this verification script itself; recorded independent verification includes checkpoint replay for each study.
 
@@ -42,22 +43,24 @@ Every preregistered study's manifest text hashes are rechecked, and every extern
 - `h06_partial_sharing_v2`: 37 files / 441,620 bytes, dataset raw SHA256 `cb0c0a813898908bb62d0614982be99a43025463d26c7689b2f1fcf7409c50f9`, 8 pre-run text hashes, 18/18 `ok` records, replay reconstructed partial matrices with max abs diff 0.
 - `r12_circuit_reuse_v2`: zero new learning; local manifest 7 files hashed, source H06 archive manifest+37 files rehashed, all 18 source checkpoints replayed for neuron ablation profiles with max abs diff 0.
 - `h15_tuned_transformer_scaling_v2`: 109 files / 1,881,767 bytes, dataset raw SHA256 `75a3f216319e53df7d1b66fa5eee527c0c9729283bc433567d7cb2cc8f0bf2df`, 9 pre-run text hashes, 54/54 `ok` records, replay max diff 9.374e-9, params/MAC/quality/selection/scaling rechecked.
+- `h08_autonomous_basis_v4`: 31 files / 771,723 bytes, dataset raw SHA256 `316163b94f437b6680b1dbe6f6ded84aefef63344f7ed1f31f91afcb9c90d684`, 8 pre-run text hashes, 15/15 `ok` records, replay max diff 0, pretrain task-pass counts/control validity/ratios recomputed.
 
 ### 3. Independent verifier results, ledger arithmetic and links
 
-- All recorded verifications PASS; latest verifier results (`h15_tuned_transformer_scaling_v2`, `r12_circuit_reuse_v2`, `h06_partial_sharing_v2`, `h10_rotation_rule_v4`, `h11_story_qa_v2`, `h11_story_qa_v1`, `h15_tuned_lstm_scaling_v1`, `h11_grammar_v1`) independently recomputed summaries, selections, verdicts and ledger increments.
-- Ledger counts re-derived from archive `records/` manifests plus zero-learning studies = **1,973 / 2,000**; STATUS counts, verdict fields, JSON parseability and Markdown relative links checked.
+- All recorded verifications PASS; latest verifier results (`h08_autonomous_basis_v4`, `h15_tuned_transformer_scaling_v2`, `r12_circuit_reuse_v2`, `h06_partial_sharing_v2`, `h10_rotation_rule_v4`, `h11_story_qa_v2`, `h11_story_qa_v1`, `h15_tuned_lstm_scaling_v1`, `h11_grammar_v1`) independently recomputed summaries, selections, verdicts and ledger increments.
+- Ledger counts re-derived from archive `records/` manifests plus zero-learning studies = **1,988 / 2,000**; STATUS counts, verdict fields, JSON parseability and Markdown relative links checked.
 - `failed_checks` is empty; all study READMEs and result reports are linked.
 
 ## Honest boundary
 
-This verification checks **artifact integrity, recorded/independent verifier results, hashes, ledger arithmetic and documentation links**. It does not add new scientific evidence beyond the frozen experiments. Broad claims remain **NOT_VERIFIED**: H08/R07 autonomous basis formation, broader H10/R11 ARC-JEPA/computation-rule agreement, H11/R14/R15 natural language/semantics/reasoning/stronger KV-cache capability, full tuned H15/R16/R17 multi-architecture and scaling laws, H06/R05 movement-cost/circuit sharing, complete circuit-level R12 cumulative reuse, and all final performance targets. Remaining learning budget: **27 attempts**.
+This verification checks **artifact integrity, recorded/independent verifier results, hashes, ledger arithmetic and documentation links**. It does not add new scientific evidence beyond the frozen experiments. Broad claims remain **NOT_VERIFIED**: H08/R07 autonomous basis formation, broader H10/R11 ARC-JEPA/computation-rule agreement, H11/R14/R15 natural language/semantics/reasoning/stronger KV-cache capability, full tuned H15/R16/R17 multi-architecture and scaling laws, H06/R05 movement-cost/circuit sharing, complete circuit-level R12 cumulative reuse, and all final performance targets. Remaining learning budget: **12 attempts**.
 
 ## Reproduction
 
 From `C:\Users\junny\ARC`:
 
 ```powershell
+python research\adaptive_self_organization\src\h08d_verify.py
 python research\adaptive_self_organization\src\h15tfs_verify.py
 python research\adaptive_self_organization\src\r12c2_verify_v3.py
 python research\adaptive_self_organization\src\h06ps_verify.py

@@ -1,0 +1,134 @@
+{
+  "study": "ARC-AOS",
+  "version": "h08_autonomous_basis_v4",
+  "kind": "new_preregistered_training_study",
+  "generated_utc": "2026-12-16T15:44:39.233774+00:00",
+  "config": {
+    "version": "h08_autonomous_basis_v4",
+    "data_seed": 2026126800,
+    "model_seeds": [
+      2026126801,
+      2026126802,
+      2026126803
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "updates_pretrain": 10000,
+    "updates_finetune": 1000,
+    "updates_scratch_total": 11000,
+    "capture_update": 1000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "new_learning_attempts": 15,
+    "prior_learning_attempts": 1973,
+    "expected_cumulative_after": 1988,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h08_autonomous_basis_v4"
+  },
+  "new_learning_attempts": 15,
+  "prior_learning_attempts": 1973,
+  "cumulative_learning_attempts": 1988,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 15,
+    "status_ok": 15
+  },
+  "summary": {
+    "shared_pretrain": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0007865651382741401,
+      "median_final_val_mean": 0.0007971403327454149,
+      "median_cpu_seconds": 11.359375,
+      "task_pass_count": 6
+    },
+    "disjoint_pretrain": {
+      "n": 3,
+      "final_val_pass_count": 2,
+      "final_test_pass_count": 2,
+      "median_final_test_mean": 0.003688095818577324,
+      "median_final_val_mean": 0.003742068902420447,
+      "median_cpu_seconds": 12.0,
+      "task_pass_count": 5
+    },
+    "shared_finetune": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0036920742389471377,
+      "median_final_val_mean": 0.003767674189200746,
+      "median_cpu_seconds": 0.625
+    },
+    "disjoint_finetune": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.02155922583218788,
+      "median_final_val_mean": 0.020306763748811626,
+      "median_cpu_seconds": 0.65625
+    },
+    "scratch_total": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0001393485393556728,
+      "median_final_val_mean": 0.00014795007583897046,
+      "median_cpu_seconds": 6.375,
+      "captured_at_1000": {
+        "test_pass_count": 1,
+        "val_pass_count": 1,
+        "median_test_mean": 0.006000095693173173,
+        "median_val_mean": 0.006111219020712109
+      }
+    }
+  },
+  "pretrain_task_pass_counts": {
+    "shared": 6,
+    "disjoint": 5,
+    "out_of_each": 6
+  },
+  "control_valid": false,
+  "paired_ratios": {
+    "shared_over_scratch1000": {
+      "values": [
+        0.21891340851095137,
+        0.4855073360458404,
+        0.7084799697333078
+      ],
+      "median": 0.4855073360458404,
+      "min": 0.21891340851095137,
+      "max": 0.7084799697333078,
+      "count_lt_1": 3
+    },
+    "shared_over_disjoint": {
+      "values": [
+        0.1712526353072882,
+        0.03310261116773233,
+        0.573004490160655
+      ],
+      "median": 0.1712526353072882,
+      "min": 0.03310261116773233,
+      "max": 0.573004490160655,
+      "count_lt_1": 3
+    }
+  },
+  "primary_criteria": {
+    "shared_test_pass_ge_scratch1000": true,
+    "shared_ratio_scratch_median_lt_1_and_2of3": true,
+    "shared_ratio_disjoint_median_lt_1_and_2of3": true,
+    "shared_pass_ge_disjoint": true,
+    "control_valid": false
+  },
+  "verdict": "H08_V4_TRANSFER_NOT_SUPPORTED_CONFOUNDED",
+  "h08_broad_claim": "NOT_VERIFIED: narrow multi-task transfer probe only; no unknown primitive count/type/scale discovery, unnamed primitive, independence/equivalence, or circuit specialization claim.",
+  "limits": "One width14 K1 A2, quadratic P vs disjoint nonpolynomial Q latent basis, two pretraining composites each, one held-out composite, 3 fresh seeds, task-channel input extension, 10000+1000/11000 updates, CPU only."
+}
