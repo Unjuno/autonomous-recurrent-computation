@@ -1,0 +1,12 @@
+check,status,details
+manifest_text_hashes,PASS,
+manifest_binary_hashes,PASS,
+exploration_archive_files_unchanged,PASS,files_checked=5042 changed=0
+no_new_learning_artifacts,PASS,records=180 checkpoints=4860
+manifest_zero_new_learning_declared,PASS,
+all_180_records_ok_full_cap,PASS,
+phase1_original_gate_still_fail,PASS,gate=FAIL selected=None
+history_ols_fits_recomputed,PASS,errors=0 valid=167
+microbench_fixed_design_and_arithmetic,PASS,
+proxy_pairs_and_cells_recomputed,PASS,errors=0 rows=72 proxy_pass_cells=7
+diagnostic_decision_rule_recomputed,PASS,expected=FUNCTION_EVALUATION_DOMINATED saved=FUNCTION_EVALUATION_DOMINATED median_update_ratio=5.145622 proxy_pass=7

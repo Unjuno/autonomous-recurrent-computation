@@ -1,0 +1,47 @@
+{
+  "version": "phase1_diag_v1",
+  "date": "2026-12-16",
+  "exploration_archive": "~/ARC_Library/ARC_AOS_phase1_v1",
+  "max_new_learning_attempts": 0,
+  "update_cap": 6000,
+  "methods": ["A0", "A1", "A2", "A3", "A4"],
+  "widths": [14, 28, 56],
+  "families": ["polynomial", "nonpolynomial", "recurrent", "mixed"],
+  "seeds": [2026121801, 2026121802, 2026121803],
+  "history_fit": {
+    "model": "delta_cpu = a_r + b_r * n_updates",
+    "intervals": "all 26 consecutive scheduled-check intervals after update 0 through update 6000",
+    "method": "ordinary least squares with intercept"
+  },
+  "microbench": {
+    "methods": ["A0", "A1", "A2", "A3", "A4"],
+    "widths": [14, 56],
+    "families": ["polynomial", "nonpolynomial"],
+    "seed": 2026121801,
+    "checkpoint": "final",
+    "threads": 1,
+    "precision": "float64",
+    "step_warmup": 10,
+    "step_reps": {"A0": 1000, "A4": 1000, "A1": 100, "A2": 100, "A3": 100},
+    "basis_warmup": 50,
+    "basis_reps": 2000,
+    "forward_warmup": 2,
+    "forward_reps": 20,
+    "diag_warmup": 5,
+    "diag_reps": 200,
+    "serialize_warmup": 2,
+    "serialize_reps": 10
+  },
+  "proxy": {
+    "formula": "C_proxy_A2 = cpu0_baseline + a_baseline * k(A2_hit) + b_baseline * u_A2",
+    "baseline_denominator": "same fitted trajectory at baseline observed hit, else at update 6000",
+    "cost_gate": "same frozen certified-cheaper and 0.70 median paired-ratio conditions as Phase 1",
+    "original_gate_changed": false
+  },
+  "decision_rule": {
+    "valid_min_ols_fits": 35,
+    "valid_microbench_rows": 20,
+    "overhead_median_update_ratio_threshold": 2.0,
+    "outcomes": ["FUNCTION_EVALUATION_DOMINATED", "MIXED_OVERHEAD", "UPDATE_LIMITED", "INCONCLUSIVE"]
+  }
+}

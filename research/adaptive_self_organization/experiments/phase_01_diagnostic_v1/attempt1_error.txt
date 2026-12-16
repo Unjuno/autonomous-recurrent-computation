@@ -1,0 +1,14 @@
+First diagnostic execution attempt (before any valid diagnostic output) failed during microbenchmark post-processing:
+
+Traceback (most recent call last):
+  File "...\src\phase1_diagnostic.py", line 605, in <module>
+    raise SystemExit(main())
+  File "...\src\phase1_diagnostic.py", line 601, in main
+    return run_diagnostic(config, archive)
+  File "...\src\phase1_diagnostic.py", line 354, in run_diagnostic
+    micro = run_microbench(config, archive, records)
+  File "...\src\phase1_diagnostic.py", line 333, in run_microbench
+    r["eval_ratio_vs_A0"] = r["eval_2416_cpu_s"] / base["eval_2416_cpu_s"]
+ZeroDivisionError: float division by zero
+
+Cause: on Windows, time.process_time() has 15.625 ms tick granularity; short forward timings with only 3 repetitions quantized to 0.0. No microbenchmark CSV or diagnostic.json was written; only the partial history fit CSV and attempt-1 manifest were preserved. The fix before rerun increases fixed repetition counts (forward 20, diagnostic forward 200, basis 2000, serialization 10, baseline step 1000), adds a positive-timing guard, and re-freezes the diagnostic manifest. No scientific outcome or threshold was changed.

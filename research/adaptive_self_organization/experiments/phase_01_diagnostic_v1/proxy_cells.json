@@ -1,0 +1,842 @@
+[
+  {
+    "cell_width": 14,
+    "family": "polynomial",
+    "eligible_under_proxy": true,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": true,
+      "A4_median_update_lower_bound_ge_2000": true,
+      "A0_proxy_certified_cheaper_ge_2_of_3": true,
+      "A0_proxy_median_ratio_le_0.70": true,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 2250.0,
+      "A4": 2250.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.45195768349874565,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.7576720870522068,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.5640114613180515,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.5640114613180515,
+        "certified_cheaper_pairs": 3
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.5080625752105894,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.6744305884777902,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.5615661467989966,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.5615661467989966,
+        "certified_cheaper_pairs": 3
+      }
+    },
+    "worst_median_proxy_ratio": 0.5640114613180515
+  },
+  {
+    "cell_width": 14,
+    "family": "nonpolynomial",
+    "eligible_under_proxy": true,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": true,
+      "A4_median_update_lower_bound_ge_2000": true,
+      "A0_proxy_certified_cheaper_ge_2_of_3": true,
+      "A0_proxy_median_ratio_le_0.70": true,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 6000.0,
+      "A4": 6000.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.2910880304975298,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.5446950710108605,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.3379521531100477,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.3379521531100477,
+        "certified_cheaper_pairs": 3
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.29485645933014354,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.5451402228198233,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.33492822966507174,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.33492822966507174,
+        "certified_cheaper_pairs": 3
+      }
+    },
+    "worst_median_proxy_ratio": 0.3379521531100477
+  },
+  {
+    "cell_width": 14,
+    "family": "recurrent",
+    "eligible_under_proxy": false,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": false,
+      "A4_median_update_lower_bound_ge_2000": false,
+      "A0_proxy_certified_cheaper_ge_2_of_3": false,
+      "A0_proxy_median_ratio_le_0.70": false,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 250.0,
+      "A4": 500.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 1.0,
+        "certified_cheaper_pairs": 0
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.5676049838486382,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.5195530726256977,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.5676049838486382,
+        "certified_cheaper_pairs": 2
+      }
+    },
+    "worst_median_proxy_ratio": 1.0
+  },
+  {
+    "cell_width": 14,
+    "family": "mixed",
+    "eligible_under_proxy": true,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": true,
+      "A4_median_update_lower_bound_ge_2000": true,
+      "A0_proxy_certified_cheaper_ge_2_of_3": true,
+      "A0_proxy_median_ratio_le_0.70": true,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 2750.0,
+      "A4": 2000.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.3643903071141634,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.7562822719449225,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.45946866485013615,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.45946866485013615,
+        "certified_cheaper_pairs": 3
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.634400674109964,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.7546601183167764,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.6323364065662244,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.634400674109964,
+        "certified_cheaper_pairs": 3
+      }
+    },
+    "worst_median_proxy_ratio": 0.634400674109964
+  },
+  {
+    "cell_width": 28,
+    "family": "polynomial",
+    "eligible_under_proxy": true,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": true,
+      "A4_median_update_lower_bound_ge_2000": true,
+      "A0_proxy_certified_cheaper_ge_2_of_3": true,
+      "A0_proxy_median_ratio_le_0.70": true,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 2000.0,
+      "A4": 2000.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.5128131298589116,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.5881101776028925,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.46546076057541647,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.5128131298589116,
+        "certified_cheaper_pairs": 3
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.5035035035035034,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.5143283087626304,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.6411934716082964,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.5143283087626304,
+        "certified_cheaper_pairs": 3
+      }
+    },
+    "worst_median_proxy_ratio": 0.5143283087626304
+  },
+  {
+    "cell_width": 28,
+    "family": "nonpolynomial",
+    "eligible_under_proxy": true,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": true,
+      "A4_median_update_lower_bound_ge_2000": true,
+      "A0_proxy_certified_cheaper_ge_2_of_3": true,
+      "A0_proxy_median_ratio_le_0.70": true,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 6000.0,
+      "A4": 6000.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.2981252445006168,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.2973845657087504,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.2981252445006168,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.2981252445006168,
+        "certified_cheaper_pairs": 3
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.30175797000161275,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.2976896787423103,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.2966507177033493,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.2976896787423103,
+        "certified_cheaper_pairs": 3
+      }
+    },
+    "worst_median_proxy_ratio": 0.2981252445006168
+  },
+  {
+    "cell_width": 28,
+    "family": "recurrent",
+    "eligible_under_proxy": false,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": false,
+      "A4_median_update_lower_bound_ge_2000": false,
+      "A0_proxy_certified_cheaper_ge_2_of_3": false,
+      "A0_proxy_median_ratio_le_0.70": false,
+      "A4_proxy_certified_cheaper_ge_2_of_3": false,
+      "A4_proxy_median_ratio_le_0.70": false
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 250.0,
+      "A4": 100.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 1.0,
+        "certified_cheaper_pairs": 0
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 1.773459715639811,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 1.8390804597701158,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 1.773459715639811,
+        "certified_cheaper_pairs": 0
+      }
+    },
+    "worst_median_proxy_ratio": 1.773459715639811
+  },
+  {
+    "cell_width": 28,
+    "family": "mixed",
+    "eligible_under_proxy": true,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": true,
+      "A4_median_update_lower_bound_ge_2000": true,
+      "A0_proxy_certified_cheaper_ge_2_of_3": true,
+      "A0_proxy_median_ratio_le_0.70": true,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 2000.0,
+      "A4": 2000.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.5094213773553443,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.49944751381215446,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.39840754939545847,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.49944751381215446,
+        "certified_cheaper_pairs": 3
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.5000931966449207,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.513602097672894,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.5055581650227023,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.5055581650227023,
+        "certified_cheaper_pairs": 3
+      }
+    },
+    "worst_median_proxy_ratio": 0.5055581650227023
+  },
+  {
+    "cell_width": 56,
+    "family": "polynomial",
+    "eligible_under_proxy": false,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": false,
+      "A4_median_update_lower_bound_ge_2000": false,
+      "A0_proxy_certified_cheaper_ge_2_of_3": true,
+      "A0_proxy_median_ratio_le_0.70": true,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 1750.0,
+      "A4": 1750.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.4596173506645244,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.7307196635691513,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.6539472915327529,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.6539472915327529,
+        "certified_cheaper_pairs": 3
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.4732471785275714,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.656568731922667,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.7385080879785871,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.656568731922667,
+        "certified_cheaper_pairs": 3
+      }
+    },
+    "worst_median_proxy_ratio": 0.656568731922667
+  },
+  {
+    "cell_width": 56,
+    "family": "nonpolynomial",
+    "eligible_under_proxy": true,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": true,
+      "A4_median_update_lower_bound_ge_2000": true,
+      "A0_proxy_certified_cheaper_ge_2_of_3": true,
+      "A0_proxy_median_ratio_le_0.70": true,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 6000.0,
+      "A4": 6000.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.3038464413875598,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.22082644628099166,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.26794258373205737,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.26794258373205737,
+        "certified_cheaper_pairs": 3
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.30767287255041287,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.22175324675324676,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.26437881537700053,
+            "certified_cheaper": true,
+            "kind": "censored_baseline_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.26437881537700053,
+        "certified_cheaper_pairs": 3
+      }
+    },
+    "worst_median_proxy_ratio": 0.26794258373205737
+  },
+  {
+    "cell_width": 56,
+    "family": "recurrent",
+    "eligible_under_proxy": false,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": false,
+      "A4_median_update_lower_bound_ge_2000": false,
+      "A0_proxy_certified_cheaper_ge_2_of_3": false,
+      "A0_proxy_median_ratio_le_0.70": false,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": true
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 100.0,
+      "A4": 250.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 1.0,
+        "certified_cheaper_pairs": 0
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 0.5823343848580439,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.6122857142857141,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 1.630769230769231,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.6122857142857141,
+        "certified_cheaper_pairs": 2
+      }
+    },
+    "worst_median_proxy_ratio": 1.0
+  },
+  {
+    "cell_width": 56,
+    "family": "mixed",
+    "eligible_under_proxy": false,
+    "conditions": {
+      "a2_all_seeds_hit_and_final_val_pass": true,
+      "A0_median_update_lower_bound_ge_2000": false,
+      "A4_median_update_lower_bound_ge_2000": false,
+      "A0_proxy_certified_cheaper_ge_2_of_3": true,
+      "A0_proxy_median_ratio_le_0.70": false,
+      "A4_proxy_certified_cheaper_ge_2_of_3": true,
+      "A4_proxy_median_ratio_le_0.70": false
+    },
+    "a2_all_seeds_hit_and_final_val_pass": true,
+    "baseline_median_update_lower_bound": {
+      "A0": 1750.0,
+      "A4": 1750.0
+    },
+    "paired": {
+      "A0": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.8640711631024188,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.8647019827638159,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.8647019827638159,
+        "certified_cheaper_pairs": 2
+      },
+      "A4": {
+        "pairs": [
+          {
+            "seed": 2026121801,
+            "ratio": 1.0,
+            "certified_cheaper": false,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121802,
+            "ratio": 0.865000583907509,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          },
+          {
+            "seed": 2026121803,
+            "ratio": 0.8671686569798224,
+            "certified_cheaper": true,
+            "kind": "observed_hit_proxy"
+          }
+        ],
+        "median_proxy_ratio": 0.8671686569798224,
+        "certified_cheaper_pairs": 2
+      }
+    },
+    "worst_median_proxy_ratio": 0.8671686569798224
+  }
+]

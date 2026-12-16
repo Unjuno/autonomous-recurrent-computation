@@ -1,0 +1,27 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase1_diag_v1",
+  "frozen_utc": "2026-12-16T03:05:48Z",
+  "purpose": "Freeze negative-result diagnostic plan, config, scripts and inputs before execution",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF canonical bytes; binary dataset/archive manifest: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/PHASE1_DIAGNOSTIC_V1.md": "3fdc889ac50287a1e4f8b5679124c9017b770e3f7664812368e0da733f9931ca",
+    "research/adaptive_self_organization/configs/phase1_diag_v1.json": "806c3ebaab75bd51c293f7c6feb675baeb0294e08e90a86294f883543ad43def",
+    "research/adaptive_self_organization/src/phase1_diagnostic.py": "82bcfa57c05426521f0967f067abb61452d384fbdcbaffcfaf1f0138ed26910e",
+    "research/adaptive_self_organization/src/phase1_diagnostic_verify.py": "a41ce8a0363e7e64650c670785a2921909d5b57784e07e76bbb581ee61d671e6",
+    "research/adaptive_self_organization/src/model.py": "0374b372583d622819908a32c522586b2571ff2176828bf3862feea5571f4f63",
+    "arc/core.py": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/selection.json": "af122a8b2f1d70fa3fab3aa940943d2e8bd58369ea61264e1a7f72acc1e25280",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/analysis.json": "6903df95e6f65c6bf632334643ec6dfb8dd5000b69a21a6bc667baec268521ee",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/verification.json": "f22a9ffb6c784ecb8c256a77f5afa4b14ef1d6fb3c74ab61e6492dd4f4d73702",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/runs.csv": "080a0f137211aec72a6981aa20e4fc03f9093e62362e5fa93e6df3bdb3d3ce3e",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/histories.csv": "3c6b7a3e165519465a00ddd34192a41ca24614c2429f7cbdbf288f4ec44d43ac",
+    "research/adaptive_self_organization/experiments/phase_01_exploration/archive_manifest.csv": "c31ae4a7774fb5050b9a78c393cd28655b8d3101ca81a3c2212e2bb786915a52"
+  },
+  "binary_files": {
+    "archive_manifest.csv": "2d9f7c1f01f2317d03ad8241abce5488d31c263c5f39c3a219ad5b1123e34940",
+    "data/explore.npz": "919dd48c2586fa0b9ca288d3ffe25a550ece0c4a1a622150d823a4ae5b2c84a2"
+  },
+  "new_learning_attempts": 0,
+  "exploration_records_count": 180
+}

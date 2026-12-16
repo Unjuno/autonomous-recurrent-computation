@@ -1,0 +1,16 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase1_diag_v1",
+  "status": "PASS",
+  "checks": 11,
+  "failed": [],
+  "seconds": 3.0591592000000674,
+  "numpy": "2.3.5",
+  "precision": "float64",
+  "new_learning_attempts": 0,
+  "task_training_performed_by_verifier": false,
+  "diagnostic_verdict_recomputed": "FUNCTION_EVALUATION_DOMINATED",
+  "median_update_cpu_ratio_A2_A0_recomputed": 5.145621576384663,
+  "proxy_eligible_cells_recomputed": 7,
+  "runs_retrained": 0
+}
