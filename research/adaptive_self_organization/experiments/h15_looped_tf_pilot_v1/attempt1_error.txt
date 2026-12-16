@@ -1,0 +1,10 @@
+Attempt 1 of h15_runner.py (2026-12-16 Asia/Tokyo) stopped during LOOPED_TF update-0
+validation because nmse() applied ARC column indices [1,3,5] to the Transformer's
+already-3-column output, raising IndexError: index 3 is out of bounds for axis 1 with size 3.
+
+Before the stop, the three H15_ARC_A2_K1 runs for seeds 2026123001-2026123003 had
+completed and their records/checkpoints exist in the external archive. The three
+LOOPED_TF runs had not started training and no analysis.json was produced.
+Per frozen-manifest rules the v1 scripts are left unchanged and preserved; v2 runner
+skips existing ARC records (so total new learning attempts remain 6 = 3 ARC + 3 TF)
+and fixes only the prediction-column handling. v2 verifier has the same one-line fix.

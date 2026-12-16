@@ -1,0 +1,65 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_looped_tf_pilot_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T10:19:32.945181+00:00",
+  "purpose": "Freeze H15/R16 minimal ARC vs Looped-Transformer pilot before training",
+  "prior_learning_attempts": 1337,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 6,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H15_LOOPED_TRANSFORMER_PILOT_V1.md": {
+      "sha256": "aecb2ebb51eaa89066813d354ec982eb838897f93cd8af539a1ca2c74d0c8d76",
+      "bytes": 3629
+    },
+    "research/adaptive_self_organization/configs/h15_looped_tf_pilot_v1.json": {
+      "sha256": "47ee65e262dd87e1a03eea855262433118e5f1f4d36779c6b5f46343a59ccdbf",
+      "bytes": 555
+    },
+    "research/adaptive_self_organization/src/h15_freeze.py": {
+      "sha256": "524d53c88fecf590fb7d367979f972532fe7a36be8d1e058b1352aa82c174d5e",
+      "bytes": 3877
+    },
+    "research/adaptive_self_organization/src/h15_looped_transformer_model.py": {
+      "sha256": "88bae5a2684439698d9a5e71df90645bb2efd1f055a42215480f62b1d3db601e",
+      "bytes": 1569
+    },
+    "research/adaptive_self_organization/src/h15_runner.py": {
+      "sha256": "bc70e1f896b5d9c47c59e5bf9f0e0df9f06b03dd7ebc79ca74bf70a270a296f5",
+      "bytes": 13135
+    },
+    "research/adaptive_self_organization/src/h15_archive_manifest.py": {
+      "sha256": "acad7f1ddaa9014298004b735e5465cf842c0e00153360a21c8111d3639d960c",
+      "bytes": 1081
+    },
+    "research/adaptive_self_organization/src/h15_verify.py": {
+      "sha256": "66fa5e37ca9cb01bdb973b28fe339ed1bd590a960bb5ca658b505d57b22b9041",
+      "bytes": 8301
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h15_dataset.npz",
+    "sha256_raw": "d9722cfb543ac4c4d95c381376530afbb93ff497eeddae58ec624608bceb44b5",
+    "bytes": 177866,
+    "data_seed": 2026123000,
+    "rows": {
+      "train": 2048,
+      "validation": 512,
+      "test": 2048
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

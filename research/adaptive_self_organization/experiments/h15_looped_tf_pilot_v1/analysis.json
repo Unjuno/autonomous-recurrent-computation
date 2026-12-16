@@ -1,0 +1,73 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_looped_tf_pilot_v1",
+  "kind": "new_preregistered_baseline_pilot",
+  "generated_utc": "2026-12-16T10:22:27.221305+00:00",
+  "config": {
+    "version": "h15_looped_tf_pilot_v1",
+    "data_seed": 2026123000,
+    "model_seeds": [
+      2026123001,
+      2026123002,
+      2026123003
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "families": [
+      "polynomial"
+    ],
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "tf_d_model": 4,
+    "tf_mlp": 8,
+    "new_learning_attempts": 6,
+    "prior_learning_attempts": 1337,
+    "expected_cumulative_after": 1343,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_looped_tf_v1"
+  },
+  "new_learning_attempts": 6,
+  "prior_learning_attempts": 1337,
+  "cumulative_learning_attempts": 1343,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 6,
+    "status_ok": 6
+  },
+  "models": {
+    "ARC_A2_K1": {
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 9.449550220744388e-05,
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 3.28125,
+      "median_wall_seconds": 3.4020550999994157
+    },
+    "LOOPED_TF": {
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.09429310441107347,
+      "params": 241,
+      "analytic_mac_per_example": 17820,
+      "median_cpu_seconds": 40.046875,
+      "median_wall_seconds": 40.79466660000253
+    }
+  },
+  "criteria": {
+    "arc_pass_ge_tf": true,
+    "arc_nmse_le_tf": true,
+    "arc_params_le_tf": false
+  },
+  "verdict": "H15_PILOT_ARC_PARAM_EFFICIENT_NOT_SUPPORTED",
+  "limits": "One synthetic polynomial task, three fresh seeds, 6000 updates, one CPU thread, one minimal untuned Looped-Transformer design; CPU timing is NumPy-vs-PyTorch implementation-confounded and is not an efficiency gate; no Transformer/Mamba/RWKV/RNN sweep, no language, no GPU/FLOP matching, no broad H15/R16 superiority or final-target claim."
+}
