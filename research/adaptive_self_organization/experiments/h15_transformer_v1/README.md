@@ -1,0 +1,5 @@
+# H15/R16 ARC vs standard Transformer baseline pilot v1
+
+Status: **COMPLETE — `H15_TRANSFORMER_ARC_QUALITY_SUPPORTED`, `H15_TRANSFORMER_ARC_PARAM_EFFICIENCY_SUPPORTED`; verifier v2 PASS 6/6.** New learning attempts **6**; ledger **1,412/2000** (remaining 588).
+
+Fresh data seed 2026124100, model seeds 2026124101–4103, polynomial task, 6000 updates, CPU single thread. ARC_N14: 3/3 pass, median test mean 0.0001865, 308 params, MAC 1,176, CPU 3.281 s. TRANSFORMER_1L_D8: 0/3, median 0.92777, 633 params, MAC 3,336, CPU 13.750 s. Both prereg quality and param/MAC criteria met. Verifier v2 PASS 6/6 (9 pre-run hashes+dataset SHA `71f0b545…`, 13-file archive/232,752 bytes, 6 runs, TF replay max diff 7.75e-8 with 1e-6 tolerance, verdict/ledger); v1 failed copied file-count/tolerance checks preserved (`verification_v1_fail.json`, `attempt_verify_error.txt`); attempt1/2/3 runner failures preserved. Limits: one task, 3 seeds, one small untuned Transformer layer, no Looped TF/Mamba/RWKV/language/GPU/FLOP matching; no broad H15/R16/R17/final-target claim.

@@ -1,0 +1,1 @@
+Attempt 1 of h15t_runner.py stopped after 3 ARC runs because the copied GRU branch still used spec['hidden'] (KeyError) instead of Transformer d_model/nhead/ff specs. No TF records/analysis written. Original v1 scripts unchanged; v2 runner/verifier fix model construction only; planned runs remain 6 (3 ARC reused from existing records + 3 Transformer).

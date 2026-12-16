@@ -1,0 +1,43 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_transformer_v1",
+  "kind": "independent_verification",
+  "pass": false,
+  "checks_passed": 3,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=9 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": false,
+      "detail": "files=13 bytes=232752 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=6 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_replay",
+      "pass": false,
+      "detail": "max_abs_diff=7.754e-08 bad=[['H15T_TRANSFORMER_1L_D8_s2026124101', [7.754052777642073e-08, 1.3206820637101657e-08]], ['H15T_TRANSFORMER_1L_D8_s2026124102', [2.0506860876068345e-08, 2.1934205118867567e-08]], ['H15T_TRANSFORMER_1L_D8_s2026124103', [1.7190080359164028e-08, 2.1397957294944092e-08]]]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "quality=H15_TRANSFORMER_ARC_QUALITY_SUPPORTED param=H15_TRANSFORMER_ARC_PARAM_EFFICIENCY_SUPPORTED bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": false,
+      "detail": "passed=3/5"
+    }
+  ],
+  "h15_quality_verdict": "H15_TRANSFORMER_ARC_QUALITY_SUPPORTED",
+  "h15_param_efficiency_verdict": "H15_TRANSFORMER_ARC_PARAM_EFFICIENCY_SUPPORTED",
+  "new_learning_attempts": 6
+}

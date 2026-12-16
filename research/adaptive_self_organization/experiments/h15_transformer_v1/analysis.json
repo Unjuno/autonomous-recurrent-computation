@@ -1,0 +1,38 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_transformer_v1",
+  "kind": "new_preregistered_transformer_baseline_pilot",
+  "new_learning_attempts": 6,
+  "prior_learning_attempts": 1406,
+  "cumulative_learning_attempts": 1412,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 6,
+    "status_ok": 6
+  },
+  "models": {
+    "ARC_N14": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00018648165504273282,
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 3.28125,
+      "median_wall_seconds": 3.351138900001388
+    },
+    "TRANSFORMER_1L_D8": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.9277666752650586,
+      "params": 633,
+      "analytic_mac_per_example": 3336,
+      "median_cpu_seconds": 13.75,
+      "median_wall_seconds": 13.99709409999923
+    }
+  },
+  "h15_quality_verdict": "H15_TRANSFORMER_ARC_QUALITY_SUPPORTED",
+  "h15_param_efficiency_verdict": "H15_TRANSFORMER_ARC_PARAM_EFFICIENCY_SUPPORTED",
+  "limits": "One task, 3 fresh seeds, ARC_N14 vs one small untuned Transformer encoder layer; minimal baseline; CPU timing NumPy-vs-PyTorch confounded; no Looped TF/Mamba/RWKV/language/GPU/FLOP match or broad H15/R16/R17/final-target claim."
+}

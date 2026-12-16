@@ -1,0 +1,1 @@
+Attempt 2 of h15t_runner_v2.py skipped 3 existing ARC records but crashed saving the first Transformer record because record used spec['width'] absent from TF spec. No Transformer record written; v2 runner patched to spec.get('width',2); failed attempt preserved; planned completed runs remain 6.

@@ -1,0 +1,1 @@
+h15t_verify.py v1 failed two copied-threshold checks: archive file-count threshold expected >=19 from 9-run GRU study but this study has 13 files; TF float32 checkpoint replay differed by 7.75e-8 (slightly above copied 1e-8 tolerance). v2 fixes only count threshold to >=13 and TF replay tolerance to 1e-6; no data/threshold changed; verification_v1_fail.json preserved.

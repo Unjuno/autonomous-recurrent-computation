@@ -1,0 +1,1 @@
+Attempt 3 of h15t_runner_v2.py completed all 6 records/checkpoints but crashed before analysis because the copied analysis still referenced ARC_N28 (not in this study). No retraining; runs.csv/analysis reconstructed from completed 6 records with summary logic.
