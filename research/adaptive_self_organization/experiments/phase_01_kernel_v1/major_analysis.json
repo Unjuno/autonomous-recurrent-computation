@@ -1,0 +1,383 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase1_kernel_v1",
+  "stage": "major",
+  "run_count": 100,
+  "seeds": [
+    2026122301,
+    2026122302,
+    2026122303,
+    2026122304,
+    2026122305,
+    2026122306,
+    2026122307,
+    2026122308,
+    2026122309,
+    2026122310,
+    2026122311,
+    2026122312,
+    2026122313,
+    2026122314,
+    2026122315,
+    2026122316,
+    2026122317,
+    2026122318,
+    2026122319,
+    2026122320
+  ],
+  "selected_cell": {
+    "cell_width": 56,
+    "family": "nonpolynomial"
+  },
+  "method_summary": {
+    "A0": {
+      "runs": 20,
+      "status_ok": 20,
+      "first_hit_count": 0,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "admin_censored_count": 20
+    },
+    "A1": {
+      "runs": 20,
+      "status_ok": 20,
+      "first_hit_count": 20,
+      "final_val_pass_count": 20,
+      "final_test_pass_count": 20,
+      "admin_censored_count": 0
+    },
+    "A2": {
+      "runs": 20,
+      "status_ok": 20,
+      "first_hit_count": 20,
+      "final_val_pass_count": 20,
+      "final_test_pass_count": 20,
+      "admin_censored_count": 0
+    },
+    "A3": {
+      "runs": 20,
+      "status_ok": 20,
+      "first_hit_count": 0,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "admin_censored_count": 20
+    },
+    "A4": {
+      "runs": 20,
+      "status_ok": 20,
+      "first_hit_count": 0,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "admin_censored_count": 20
+    }
+  },
+  "a2_final_test_successes": 20,
+  "required_successes": 18,
+  "required_wins": 16,
+  "relative_cost_threshold": 0.7,
+  "paired": {
+    "A0": {
+      "pairs": [
+        {
+          "upper_bound": 0.4279835390946502,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122301
+        },
+        {
+          "upper_bound": 0.6919642857142857,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122302
+        },
+        {
+          "upper_bound": 0.5757575757575758,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122303
+        },
+        {
+          "upper_bound": 0.6483050847457628,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122304
+        },
+        {
+          "upper_bound": 0.7302904564315352,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122305
+        },
+        {
+          "upper_bound": 0.6724137931034483,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122306
+        },
+        {
+          "upper_bound": 0.6666666666666666,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122307
+        },
+        {
+          "upper_bound": 0.8927038626609443,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122308
+        },
+        {
+          "upper_bound": 0.5176991150442478,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122309
+        },
+        {
+          "upper_bound": 0.5569620253164557,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122310
+        },
+        {
+          "upper_bound": 0.5677966101694916,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122311
+        },
+        {
+          "upper_bound": 0.5796460176991151,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122312
+        },
+        {
+          "upper_bound": 0.6160337552742616,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122313
+        },
+        {
+          "upper_bound": 0.4956896551724138,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122314
+        },
+        {
+          "upper_bound": 0.48497854077253216,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122315
+        },
+        {
+          "upper_bound": 0.5752212389380531,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122316
+        },
+        {
+          "upper_bound": 0.5609756097560976,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122317
+        },
+        {
+          "upper_bound": 0.43891402714932126,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122318
+        },
+        {
+          "upper_bound": 0.5541666666666667,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122319
+        },
+        {
+          "upper_bound": 0.5921052631578947,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122320
+        }
+      ],
+      "median_upper_bound": 0.5754894073478145,
+      "certified_cheaper_pairs": 20
+    },
+    "A4": {
+      "pairs": [
+        {
+          "upper_bound": 0.40310077519379844,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122301
+        },
+        {
+          "upper_bound": 0.603112840466926,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122302
+        },
+        {
+          "upper_bound": 0.525691699604743,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122303
+        },
+        {
+          "upper_bound": 0.6023622047244095,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122304
+        },
+        {
+          "upper_bound": 0.6821705426356589,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122305
+        },
+        {
+          "upper_bound": 0.616600790513834,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122306
+        },
+        {
+          "upper_bound": 0.5945945945945946,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122307
+        },
+        {
+          "upper_bound": 0.8,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122308
+        },
+        {
+          "upper_bound": 0.4957627118644068,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122309
+        },
+        {
+          "upper_bound": 0.532258064516129,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122310
+        },
+        {
+          "upper_bound": 0.5630252100840336,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122311
+        },
+        {
+          "upper_bound": 0.5261044176706827,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122312
+        },
+        {
+          "upper_bound": 0.5725490196078431,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122313
+        },
+        {
+          "upper_bound": 0.4872881355932203,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122314
+        },
+        {
+          "upper_bound": 0.4669421487603306,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122315
+        },
+        {
+          "upper_bound": 0.5306122448979592,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122316
+        },
+        {
+          "upper_bound": 0.575,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122317
+        },
+        {
+          "upper_bound": 0.4110169491525424,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122318
+        },
+        {
+          "upper_bound": 0.5473251028806584,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122319
+        },
+        {
+          "upper_bound": 0.574468085106383,
+          "certified_cheaper": true,
+          "kind": "baseline_administratively_censored",
+          "raw_ratio": null,
+          "seed": 2026122320
+        }
+      ],
+      "median_upper_bound": 0.5551751564823459,
+      "certified_cheaper_pairs": 20
+    }
+  },
+  "conditions": {
+    "a2_final_test_successes_ge_18": true,
+    "a2_success_not_below_A0": true,
+    "a2_success_not_below_A4": true,
+    "A0_median_upper_bound_le_0.7": true,
+    "A0_certified_cheaper_pairs_ge_16": true,
+    "A4_median_upper_bound_le_0.7": true,
+    "A4_certified_cheaper_pairs_ge_16": true
+  },
+  "decision": "PASS",
+  "next_action": "Write implementation-specific kernel-v1 result report; no automatic Phase 2 authorization and no circuit-sharing claim."
+}
