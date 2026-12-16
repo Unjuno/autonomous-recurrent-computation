@@ -1,0 +1,1 @@
+Attempt 2 of h15_tuned_runner_v2.py finished all 9 training records/checkpoints but crashed before writing analysis.json because tf_names.sort key called tf_names.index on the list being sorted (ValueError). No retraining; analysis/CSV recovered from the 9 completed records by h15_tuned_finish logic (same delegations), attempt1_error.txt preserved.

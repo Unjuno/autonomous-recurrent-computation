@@ -6,11 +6,10 @@ result: [`ALL_WORK_VERIFICATION.json`](ALL_WORK_VERIFICATION.json).
 
 ## Result
 
-**PASS 77/77 checks**, learning ledger now **1,355/2000** (180 + 320 + 744 +
-36 H03 + 48 H04/H06 + 9 H08/H09 + 6 H15 + 9 H15 scaling + 3 H11 runs;
-remaining 645), including the zero-learning H14 effective-neuron analysis,
-the H08/H09 basis-composite curriculum study, the H15 minimal pilot, H15
-scaling pilot and H11 token-I/O parity prototype (each verifier PASS 6/6). No new training or model replay was
+**PASS 82/82 checks**, learning ledger now **1,364/2000** (180 + 320 + 744 +
+36 H03 + 48 H04/H06 + 9 H08/H09 + 6 H15 + 9 H15 scaling + 3 H11 + 9 H15 tuned
+TF runs; remaining 636), including all prior zero-learning analyses and
+pilots (each verifier PASS 6/6 or better). No new training or model replay was
 needed for this verification itself beyond reading files and hashing them;
 prior independent verifier outputs were checked for their recorded PASS states
 and re-checked against the current frozen files. This run includes the

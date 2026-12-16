@@ -131,6 +131,7 @@ checks are zero-learning.
 - **H15/R16 Looped-Transformer pilot v1:** 6 fresh runs (3 ARC + 3 minimal Looped TF, fresh data seed 2026123000, model seeds 2026123001?3003, width 14, polynomial task, 6000 updates, CPU single thread); verifier v2 PASS 6/6; attempt1 indexing failure preserved as `attempt1_error.txt`, v1 scripts unchanged, v2 runner/verifier used. ARC 3/3 pass, median test mean 0.0000945, params 308, MAC/ex 1,176, CPU 3.281 s; TF 0/3, median 0.094293, params 241, MAC/ex 17,820, CPU 40.047 s. Verdict `H15_PILOT_ARC_PARAM_EFFICIENT_NOT_SUPPORTED` (ARC params 308 > TF 241). Archive 13 files / 227,301 bytes hashed; learning attempts 6, ledger **1,343/2,000** (remaining 657).
 - **H15/R16/R17 scaling pilot v1:** 9 fresh runs (data seed 2026123100, model seeds 2026123101?3103, polynomial task, horizon 6, 6000 updates, CPU single thread; ARC_N14, ARC_N28, LOOPED_TF_N28_D8); verifier PASS 6/6; archive 19 files / 268,570 bytes hashed. All 3/3 test pass; medians: ARC_N14 0.0002487 (308 params, MAC 1,176, CPU 3.297 s), ARC_N28 0.0002888 (1,008 params, MAC 4,704, CPU 4.016 s), LOOPED_TF_N28_D8 0.0024726 (849 params, MAC 141,144, CPU 52.922 s). Verdict `H15_SCALING_ARC_PARAM_EFFICIENT_NOT_SUPPORTED` (ARC params 1008>849). New learning attempts 9, cumulative ledger **1,352/2,000** (remaining 648).
 - **H11/R14/R15 token-I/O parity prototype v1:** 3 fresh runs (data seed 2026123200, model seeds 2026123201?3203, width14, fixed-state token embedding input + fixed readout, 5000 updates, train parity length 8); verifier v2 PASS 6/6; archive 7 files / 102,206 bytes hashed. Final val acc 0.521?0.551 (<0.90 criterion), test acc medians at lengths 8/16/32/64/128 = 0.5068/0.4883/0.5146/0.4961/0.4854; verdict `H11_PARITY_NOT_LEARNED`. Attempt1 torch.where NaN failure preserved; original v1 scripts unchanged; v2 model/runner/verifier used. New learning attempts 3, ledger **1,355/2,000** (remaining 645).
+- **H15/R16 tuned TF baseline pilot v1:** 9 fresh runs (data seed 2026123300, model seeds 2026123301?3303, polynomial task, 6000 updates, CPU single thread; ARC_N14 vs Looped TF N14-D4 lr0.001/0.003); verifier v2 PASS 6/6; archive 19 files / 260,353 bytes hashed. Validation selected TF lr0.003 (val/test pass 0/3, median test mean NMSE 0.011586); TF lr0.001 0/3, 0.029806; ARC_N14 3/3, median 0.0002554 (308 params, MAC/ex 1,176, CPU 3.391 s vs TF 241 params, MAC 17,820, CPU 40.453 s). Verdict `H15_TUNED_ARC_PARAM_EFFICIENT_NOT_SUPPORTED` (ARC params 308>241). Attempts1?3 failures preserved; frozen scripts unchanged. New attempts 9, ledger **1,364/2,000** (remaining 636).
 - **R11 source check:** arXiv:2610.39302 metadata and ideal-theorem
   assumptions checked; no independent re-proof and no ARC JEPA experiment.
 - **Prior studies retained unchanged:** Phase 0 PASS 49 checks; Phase 1 v1
@@ -141,8 +142,8 @@ checks are zero-learning.
   arithmetic, JSON parsing and document links; see
   `reports/ALL_WORK_VERIFICATION.md` for the latest PASS count.
 - **Learning ledger:** 180 (Phase 1 v1) + 320 (kernel v1) + 744 (Phase 2 v1) +
-  36 (H03 plasticity v1) + 48 (H04/H06 v1) + 9 (H08/H09 v1) + 6 (H15 pilot v1) + 9 (H15 scaling v1) + 3 (H11 token-I/O v1) = **1,355 / 2,000**; diagnostic 0;
-  H01 0; H13 0; H12 0; H05 0; H14 0. Remaining budget **645**.
+  36 (H03 plasticity v1) + 48 (H04/H06 v1) + 9 (H08/H09 v1) + 6 (H15 pilot v1) + 9 (H15 scaling v1) + 3 (H11 token-I/O v1) + 9 (H15 tuned TF v1) = **1,364 / 2,000**; diagnostic 0;
+  H01 0; H13 0; H12 0; H05 0; H14 0. Remaining budget **636**.
 
 ## 5. Research priority mapping and next honest steps
 

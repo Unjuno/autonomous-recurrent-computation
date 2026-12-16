@@ -1,0 +1,107 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_tuned_tf_pilot_v1",
+  "kind": "new_preregistered_tuned_baseline_pilot",
+  "config": {
+    "version": "h15_tuned_tf_pilot_v1",
+    "data_seed": 2026123300,
+    "model_seeds": [
+      2026123301,
+      2026123302,
+      2026123303
+    ],
+    "families": [
+      "polynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "width": 14,
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "kind": "ARC",
+        "width": 14
+      },
+      {
+        "name": "LOOPED_TF_N14_D4_LR001",
+        "kind": "TF",
+        "width": 14,
+        "d_model": 4,
+        "mlp": 8,
+        "lr": 0.001
+      },
+      {
+        "name": "LOOPED_TF_N14_D4_LR003",
+        "kind": "TF",
+        "width": 14,
+        "d_model": 4,
+        "mlp": 8,
+        "lr": 0.003
+      }
+    ],
+    "new_learning_attempts": 9,
+    "prior_learning_attempts": 1355,
+    "expected_cumulative_after": 1364,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_tuned_tf_v1"
+  },
+  "new_learning_attempts": 9,
+  "prior_learning_attempts": 1355,
+  "cumulative_learning_attempts": 1364,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 9,
+    "status_ok": 9
+  },
+  "models": {
+    "ARC_N14": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00025543673832623755,
+      "median_final_val_mean": 0.0002662873853722265,
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 3.390625
+    },
+    "LOOPED_TF_N14_D4_LR001": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.029805534517283003,
+      "median_final_val_mean": 0.03222765371687664,
+      "params": 241,
+      "analytic_mac_per_example": 17820,
+      "median_cpu_seconds": 41.03125
+    },
+    "LOOPED_TF_N14_D4_LR003": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.011586180600962344,
+      "median_final_val_mean": 0.011264890971244392,
+      "params": 241,
+      "analytic_mac_per_example": 17820,
+      "median_cpu_seconds": 40.453125
+    }
+  },
+  "selected_tf_by_validation": "LOOPED_TF_N14_D4_LR003",
+  "selection_rule": "highest final val pass count, then lower median final val mean NMSE, then config order",
+  "criteria": {
+    "arc_pass_ge_tf": true,
+    "arc_nmse_le_tf": true,
+    "arc_params_le_tf": false
+  },
+  "verdict": "H15_TUNED_ARC_PARAM_EFFICIENT_NOT_SUPPORTED",
+  "limits": "One synthetic task, 3 fresh seeds, 6000 updates, CPU single thread, two TF LR values on minimal D4 backbone; no architecture/depth tuning, Mamba/RWKV/RNN, language, GPU/FLOP matching; CPU timing NumPy-vs-PyTorch confounded; no broad H15/R16 superiority claim."
+}

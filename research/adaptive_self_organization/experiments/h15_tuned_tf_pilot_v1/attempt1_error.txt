@@ -1,0 +1,8 @@
+Attempt 1 of h15_tuned_runner.py (2026-12-16) failed immediately because CONFIG_PATH
+mistakenly pointed to configs/h15_tuned_tf_pilot_v1.json instead of configs/h15_tuned_tf_v1.json
+(typo from copying the scaling script). No training ran and no records/checkpoints written.
+A first freeze attempt also failed before manifest creation on the same wrong config path; its
+partial dataset file was removed and the deterministic dataset was regenerated with the same
+frozen data seed 2026123300 (SHA256 537f1a3e...). Manifest and original scripts are unchanged;
+v2 runner copies the same code with only the config path corrected. New learning attempts
+remain the planned 9.

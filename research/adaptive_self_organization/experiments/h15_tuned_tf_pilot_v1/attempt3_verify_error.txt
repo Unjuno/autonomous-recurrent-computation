@@ -1,0 +1,1 @@
+h15_tuned_verify.py failed on the same tf_names.sort(list.index) bug; v2 verifier fixes only the sort-key ordering. No data/threshold change.
