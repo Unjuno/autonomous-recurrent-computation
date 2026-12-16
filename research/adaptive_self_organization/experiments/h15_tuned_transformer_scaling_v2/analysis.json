@@ -1,0 +1,448 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_tuned_transformer_scaling_v2",
+  "kind": "new_preregistered_tuned_transformer_scaling_pilot_v2",
+  "generated_utc": "2026-12-16T15:38:43.118384+00:00",
+  "config": {
+    "version": "h15_tuned_transformer_scaling_v2",
+    "data_seed": 2026126700,
+    "model_seeds": [
+      2026126701,
+      2026126702,
+      2026126703
+    ],
+    "families": [
+      "polynomial",
+      "nonpolynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "arch": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_N28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "ARC_N56",
+        "arch": "ARC",
+        "width": 56
+      },
+      {
+        "name": "TF2L_D8_LR0010",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 8,
+        "nhead": 2,
+        "ff": 16,
+        "nlayers": 2,
+        "lr": 0.001
+      },
+      {
+        "name": "TF2L_D8_LR0030",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 8,
+        "nhead": 2,
+        "ff": 16,
+        "nlayers": 2,
+        "lr": 0.003
+      },
+      {
+        "name": "TF2L_D16_LR0010",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "lr": 0.001
+      },
+      {
+        "name": "TF2L_D16_LR0030",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "lr": 0.003
+      },
+      {
+        "name": "TF2L_D24_LR0010",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 24,
+        "nhead": 2,
+        "ff": 48,
+        "nlayers": 2,
+        "lr": 0.001
+      },
+      {
+        "name": "TF2L_D24_LR0030",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 24,
+        "nhead": 2,
+        "ff": 48,
+        "nlayers": 2,
+        "lr": 0.003
+      }
+    ],
+    "new_learning_attempts": 54,
+    "prior_learning_attempts": 1919,
+    "expected_cumulative_after": 1973,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_tuned_transformer_scaling_v2"
+  },
+  "new_learning_attempts": 54,
+  "prior_learning_attempts": 1919,
+  "cumulative_learning_attempts": 1973,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 54,
+    "status_ok": 54
+  },
+  "summary": {
+    "polynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00021058642030104984,
+        "median_final_val_mean": 0.00018915717534137206,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.328125
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 7.531340514246968e-05,
+        "median_final_val_mean": 8.142463651655986e-05,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.0625
+      },
+      "ARC_N56": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00010516098688364128,
+        "median_final_val_mean": 0.00010279135186834768,
+        "params": 3584,
+        "analytic_mac_per_example": 18816,
+        "median_cpu_seconds": 5.515625
+      },
+      "TF2L_D8_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0010526925807029476,
+        "median_final_val_mean": 0.0010780687566499766,
+        "params": 1281,
+        "analytic_mac_per_example": 6264,
+        "median_cpu_seconds": 22.171875
+      },
+      "TF2L_D8_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 2,
+        "final_test_pass_count": 2,
+        "median_final_test_mean": 0.0010234935991463414,
+        "median_final_val_mean": 0.0010318824017350754,
+        "params": 1281,
+        "analytic_mac_per_example": 6264,
+        "median_cpu_seconds": 21.9375
+      },
+      "TF2L_D16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0017831417832199282,
+        "median_final_val_mean": 0.001793091086820899,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.6875
+      },
+      "TF2L_D16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 2,
+        "final_test_pass_count": 2,
+        "median_final_test_mean": 0.00402786088675438,
+        "median_final_val_mean": 0.0038880815698647832,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.1875
+      },
+      "TF2L_D24_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0006662585357424469,
+        "median_final_val_mean": 0.0006987242746760285,
+        "params": 9985,
+        "analytic_mac_per_example": 55656,
+        "median_cpu_seconds": 23.703125
+      },
+      "TF2L_D24_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0009401717130380147,
+        "median_final_val_mean": 0.0009171134511501733,
+        "params": 9985,
+        "analytic_mac_per_example": 55656,
+        "median_cpu_seconds": 23.6875
+      }
+    },
+    "nonpolynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0017160923299123561,
+        "median_final_val_mean": 0.0016510209871585483,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.5
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0009157020516845951,
+        "median_final_val_mean": 0.0008167606598679999,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.390625
+      },
+      "ARC_N56": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.001294907977659436,
+        "median_final_val_mean": 0.0013176778657598665,
+        "params": 3584,
+        "analytic_mac_per_example": 18816,
+        "median_cpu_seconds": 6.03125
+      },
+      "TF2L_D8_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0008203598669154229,
+        "median_final_val_mean": 0.0008061050020531645,
+        "params": 1281,
+        "analytic_mac_per_example": 6264,
+        "median_cpu_seconds": 22.046875
+      },
+      "TF2L_D8_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0011680289547654973,
+        "median_final_val_mean": 0.0011032530148411478,
+        "params": 1281,
+        "analytic_mac_per_example": 6264,
+        "median_cpu_seconds": 21.9375
+      },
+      "TF2L_D16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0008948922929380611,
+        "median_final_val_mean": 0.000915025571310275,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.28125
+      },
+      "TF2L_D16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0010112389645648417,
+        "median_final_val_mean": 0.0010103760468602463,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.328125
+      },
+      "TF2L_D24_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0017393756365810173,
+        "median_final_val_mean": 0.0017352225962818108,
+        "params": 9985,
+        "analytic_mac_per_example": 55656,
+        "median_cpu_seconds": 23.578125
+      },
+      "TF2L_D24_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00041861828422005715,
+        "median_final_val_mean": 0.00044051814368884277,
+        "params": 9985,
+        "analytic_mac_per_example": 55656,
+        "median_cpu_seconds": 23.546875
+      }
+    }
+  },
+  "selected_by_validation": {
+    "polynomial": {
+      "D8": "TF2L_D8_LR0010",
+      "D16": "TF2L_D16_LR0010",
+      "D24": "TF2L_D24_LR0010"
+    },
+    "nonpolynomial": {
+      "D8": "TF2L_D8_LR0010",
+      "D16": "TF2L_D16_LR0010",
+      "D24": "TF2L_D24_LR0030"
+    }
+  },
+  "criteria": {
+    "polynomial": {
+      "arc_pass_ge_selected": true,
+      "arc_nmse_le_selected": true,
+      "arc_params_le_selected": true,
+      "arc_mac_le_selected": true,
+      "quality": true,
+      "param_mac_efficiency": true
+    },
+    "nonpolynomial": {
+      "arc_pass_ge_selected": true,
+      "arc_nmse_le_selected": false,
+      "arc_params_le_selected": true,
+      "arc_mac_le_selected": true,
+      "quality": false,
+      "param_mac_efficiency": false
+    }
+  },
+  "scaling_descriptive": {
+    "polynomial": {
+      "ARC": {
+        "models": [
+          "ARC_N14",
+          "ARC_N28",
+          "ARC_N56"
+        ],
+        "param_range": [
+          308,
+          3584
+        ],
+        "mac_range": [
+          1176,
+          18816
+        ],
+        "nmse_range": [
+          7.531340514246968e-05,
+          0.00021058642030104984
+        ],
+        "params_max_over_min": 11.636363636363637,
+        "mac_max_over_min": 16.0,
+        "nmse_max_over_min": 2.7961346310485555,
+        "cpu_max_over_min": 1.6572769953051643,
+        "slope_log_nmse_vs_log_params": -0.2765989225925575,
+        "slope_log_nmse_vs_log_mac": -0.25045320520856934
+      },
+      "TF": {
+        "models": [
+          "TF2L_D8_LR0010",
+          "TF2L_D16_LR0010",
+          "TF2L_D24_LR0010"
+        ],
+        "param_range": [
+          1281,
+          9985
+        ],
+        "mac_range": [
+          6264,
+          55656
+        ],
+        "nmse_range": [
+          0.0006662585357424469,
+          0.0017831417832199282
+        ],
+        "params_max_over_min": 7.794691647150664,
+        "mac_max_over_min": 8.885057471264368,
+        "nmse_max_over_min": 2.676351127318586,
+        "cpu_max_over_min": 1.069062720225511,
+        "slope_log_nmse_vs_log_params": -0.15891417582706174,
+        "slope_log_nmse_vs_log_mac": -0.14602919259081068
+      }
+    },
+    "nonpolynomial": {
+      "ARC": {
+        "models": [
+          "ARC_N14",
+          "ARC_N28",
+          "ARC_N56"
+        ],
+        "param_range": [
+          308,
+          3584
+        ],
+        "mac_range": [
+          1176,
+          18816
+        ],
+        "nmse_range": [
+          0.0009157020516845951,
+          0.0017160923299123561
+        ],
+        "params_max_over_min": 11.636363636363637,
+        "mac_max_over_min": 16.0,
+        "nmse_max_over_min": 1.8740728239663789,
+        "cpu_max_over_min": 1.7232142857142858,
+        "slope_log_nmse_vs_log_params": -0.11023632758778307,
+        "slope_log_nmse_vs_log_mac": -0.10156939966085478
+      },
+      "TF": {
+        "models": [
+          "TF2L_D8_LR0010",
+          "TF2L_D16_LR0010",
+          "TF2L_D24_LR0030"
+        ],
+        "param_range": [
+          1281,
+          9985
+        ],
+        "mac_range": [
+          6264,
+          55656
+        ],
+        "nmse_range": [
+          0.00041861828422005715,
+          0.0008948922929380611
+        ],
+        "params_max_over_min": 7.794691647150664,
+        "mac_max_over_min": 8.885057471264368,
+        "nmse_max_over_min": 2.1377286341072446,
+        "cpu_max_over_min": 1.068036853295535,
+        "slope_log_nmse_vs_log_params": -0.28782603814561597,
+        "slope_log_nmse_vs_log_mac": -0.26827693138667347
+      }
+    }
+  },
+  "verdicts": {
+    "quality": "H15_TUNED_TFSCALE_ARC_QUALITY_NOT_SUPPORTED",
+    "param_mac_efficiency": "H15_TUNED_TFSCALE_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "limits": "Two synthetic tasks, 3 fresh seeds, 6000 updates, Transformer widths8/16/24 with2-point validation LR grid, ARC widths14/28/56 fixed lr, CPU/PyTorch-vs-NumPy timing confounded; no d32+/Mamba/RWKV/modern LLM/language/KV-cache/GPU/FLOP-matched/theorem or broad H15/R16/R17/final-target claim."
+}

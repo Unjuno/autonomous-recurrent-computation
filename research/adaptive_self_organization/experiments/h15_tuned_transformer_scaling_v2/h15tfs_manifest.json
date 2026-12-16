@@ -1,0 +1,60 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_tuned_transformer_scaling_v2",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T15:23:24.804458+00:00",
+  "purpose": "Freeze H15/R16/R17 tuned 2-layer Transformer width-scaling multi-task pilot v2 before training",
+  "prior_learning_attempts": 1919,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 54,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H15_TUNED_TRANSFORMER_SCALING_V2.md": {
+      "sha256": "be8b0475e007ff7bddeb2bf988517088b29c2efe812c68e32a21e834d3d5e509",
+      "bytes": 3770
+    },
+    "research/adaptive_self_organization/configs/h15_tuned_transformer_scaling_v2.json": {
+      "sha256": "94264424284312136e857b3b09313858d0a348049a934d2e1f2ecb822df723c9",
+      "bytes": 1230
+    },
+    "research/adaptive_self_organization/src/h15tfs_freeze.py": {
+      "sha256": "f407e6a5426244153bc90548250efee1e8d5ed9d7b62075230948440004e5683",
+      "bytes": 4125
+    },
+    "research/adaptive_self_organization/src/h15tfs_runner.py": {
+      "sha256": "c97b507ef58c20791ebd6de2366589b6a61a9ebebcee3993a1de8eb56bf52ca5",
+      "bytes": 15276
+    },
+    "research/adaptive_self_organization/src/h15_tf2_model.py": {
+      "sha256": "d55b6bff2365cf5006f4fc62bb28e6bb9383b78211223688253ffd1aa8d01711",
+      "bytes": 1096
+    },
+    "research/adaptive_self_organization/src/h15tfs_archive_manifest.py": {
+      "sha256": "c2de3387a18a10619926a3b1371a1fbe7cf70eb617caa3d1d3e5863368aa7890",
+      "bytes": 1095
+    },
+    "research/adaptive_self_organization/src/h15tfs_verify.py": {
+      "sha256": "7c84812fb5ff67f92cdba9c55033045d574bee238a331709dab202afbdc69126",
+      "bytes": 11455
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h15tfs_dataset.npz",
+    "sha256_raw": "75a3f216319e53df7d1b66fa5eee527c0c9729283bc433567d7cb2cc8f0bf2df",
+    "bytes": 284146,
+    "data_seed": 2026126700
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
