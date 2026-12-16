@@ -1,0 +1,125 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_reflection_rule_v5",
+  "kind": "new_preregistered_reflection_rule_consistency_temporal_jepa_intervention",
+  "generated_utc": "2026-12-16T15:59:11.613473+00:00",
+  "config": {
+    "version": "h10_reflection_rule_v5",
+    "data_seed": 2026126900,
+    "model_seeds": [
+      2026126901,
+      2026126902,
+      2026126903
+    ],
+    "arms": [
+      "SUPERVISED",
+      "TEMPORAL_EMA",
+      "RULE_EQUIV",
+      "RULE_TEMPORAL"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "pred_hidden": 16,
+    "updates": 5000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.01,
+    "lambda_jepa": 0.1,
+    "ema_tau": 0.99,
+    "lambda_equiv": 0.5,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 1988,
+    "expected_cumulative_after": 2000,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h10_reflection_rule_v5"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 1988,
+  "cumulative_learning_attempts": 2000,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "arms": {
+    "SUPERVISED": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.057505305163270036,
+      "median_latent_cka": 0.9223088761014906,
+      "median_reflection_equivariance_error": 0.07375577695174867,
+      "median_algebraic_identity_error": 0.015209408309030222,
+      "median_temporal_jepa_prediction_mse": 0.17421653717756272,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 23.21875
+    },
+    "TEMPORAL_EMA": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.060066802771940674,
+      "median_latent_cka": 0.33788833060580437,
+      "median_reflection_equivariance_error": 0.05824723735732518,
+      "median_algebraic_identity_error": 0.012688520817575672,
+      "median_temporal_jepa_prediction_mse": 0.00024001502461032942,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 37.953125
+    },
+    "RULE_EQUIV": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.20813990472444757,
+      "median_latent_cka": 0.6279444292832269,
+      "median_reflection_equivariance_error": 0.022965399750893668,
+      "median_algebraic_identity_error": 0.04503548567703746,
+      "median_temporal_jepa_prediction_mse": 0.16914133355021477,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 23.359375
+    },
+    "RULE_TEMPORAL": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.2114766766241942,
+      "median_latent_cka": 0.5321261593519003,
+      "median_reflection_equivariance_error": 0.021791868012203116,
+      "median_algebraic_identity_error": 0.048284915346027066,
+      "median_temporal_jepa_prediction_mse": 0.00027209777472307904,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 38.015625
+    }
+  },
+  "criteria": {
+    "primary_RULE_EQUIV_vs_SUPERVISED": {
+      "quality_preserved": false,
+      "reflection_equivariance_improved": true,
+      "algebraic_identity_improved": false,
+      "all": false
+    },
+    "exploratory_RULE_TEMPORAL_vs_SUPERVISED": {
+      "quality_preserved": false,
+      "reflection_equivariance_improved": true,
+      "algebraic_identity_improved": false,
+      "all": false
+    }
+  },
+  "verdicts": {
+    "quality_preserved": "H10_REFLECTION_RULE_QUALITY_NOT_PRESERVED",
+    "reflection_equivariance_improved": "H10_REFLECTION_EQUIVARIANCE_IMPROVED",
+    "algebraic_identity_improved": "H10_REFLECTION_ALGEBRAIC_IDENTITY_NOT_IMPROVED",
+    "primary": "H10_REFLECTION_RULE_CONSISTENCY_NOT_SUPPORTED",
+    "exploratory_combined": "H10_REFLECTION_TEMPORAL_RULE_CONSISTENCY_NOT_SUPPORTED"
+  },
+  "limits": "Tiny fixed-phi cubic/radial reflection proxy, width14, one lambda_equiv0.5 and lambda_jepa0.1, 4 arms\u00d73 fresh seeds, CPU only; output reflection/cubic identity proxies, latent CKA and temporal state-prediction MSE only; no language/KV-cache/circuit-sharing/theorem or broad H10/R11/final-target claim."
+}

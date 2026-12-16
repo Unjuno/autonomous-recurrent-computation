@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_reflection_rule_v5",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T15:52:45.628344+00:00",
+  "purpose": "Freeze H10/R11 reflection-equivariant cubic-harmonic rule consistency and temporal EMA-JEPA intervention v5 before training",
+  "prior_learning_attempts": 1988,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 12,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H10_REFLECTION_RULE_V5.md": {
+      "sha256": "558d9b71587e8f608f71045163a1f3634c60066153dc301c95957f74e0e6e076",
+      "bytes": 4457
+    },
+    "research/adaptive_self_organization/configs/h10_reflection_rule_v5.json": {
+      "sha256": "8704e215ee8c483819e5533089fb5f4f72b2dacc65a5ad869750e9b49168970f",
+      "bytes": 587
+    },
+    "research/adaptive_self_organization/src/h10ref_freeze.py": {
+      "sha256": "40557ee7c6ac39a52c02c9b1ff51c09f32d7155b2172f914b16d9f24e0cb6bc4",
+      "bytes": 3428
+    },
+    "research/adaptive_self_organization/src/h10ref_runner.py": {
+      "sha256": "08f562f1b84efcd1608ab0bd49c8d57b10f8c001abc318295cb623c68076c632",
+      "bytes": 14031
+    },
+    "research/adaptive_self_organization/src/h10ref_archive_manifest.py": {
+      "sha256": "53d5398a589b65e4b2de337f35a7fcbe71a3baaacce0b554fb892e184c509977",
+      "bytes": 1065
+    },
+    "research/adaptive_self_organization/src/h10ref_verify.py": {
+      "sha256": "73e4027286ada43d724433d96e28685e330badf4edf7117459291abca830f960",
+      "bytes": 11384
+    },
+    "research/adaptive_self_organization/src/h10_arc_jepa_v2_model.py": {
+      "sha256": "64a290229ff9d31c0cf8442a1244be31d71d4f1cc1d6df4431c724cb5cde0cfc",
+      "bytes": 1767
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h10ref_dataset.npz",
+    "sha256_raw": "645ded59e5e0ac6ce5b0b732c9eaecee121dc46788360fe60a9faadc6a1b1467",
+    "bytes": 55538,
+    "data_seed": 2026126900
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
