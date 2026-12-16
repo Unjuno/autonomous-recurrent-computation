@@ -1,0 +1,107 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_scaling_pilot_v1",
+  "kind": "new_preregistered_baseline_scaling_pilot",
+  "generated_utc": "2026-12-16T10:29:57.877096+00:00",
+  "config": {
+    "version": "h15_scaling_pilot_v1",
+    "data_seed": 2026123100,
+    "model_seeds": [
+      2026123101,
+      2026123102,
+      2026123103
+    ],
+    "families": [
+      "polynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "kind": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_N28",
+        "kind": "ARC",
+        "width": 28
+      },
+      {
+        "name": "LOOPED_TF_N28_D8",
+        "kind": "TF",
+        "width": 28,
+        "d_model": 8,
+        "mlp": 16
+      }
+    ],
+    "new_learning_attempts": 9,
+    "prior_learning_attempts": 1343,
+    "expected_cumulative_after": 1352,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_scaling_v1"
+  },
+  "new_learning_attempts": 9,
+  "prior_learning_attempts": 1343,
+  "cumulative_learning_attempts": 1352,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 9,
+    "status_ok": 9
+  },
+  "models": {
+    "ARC_N14": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0002486580234296062,
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 3.296875,
+      "median_wall_seconds": 3.3712335000018356
+    },
+    "ARC_N28": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00028876984786837184,
+      "params": 1008,
+      "analytic_mac_per_example": 4704,
+      "median_cpu_seconds": 4.015625,
+      "median_wall_seconds": 4.063127699999313
+    },
+    "LOOPED_TF_N28_D8": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0024725513376373555,
+      "params": 849,
+      "analytic_mac_per_example": 141144,
+      "median_cpu_seconds": 52.921875,
+      "median_wall_seconds": 54.05890419999923
+    }
+  },
+  "criteria": {
+    "arc_pass_ge_tf": true,
+    "arc_nmse_le_tf": true,
+    "arc_params_le_tf": false
+  },
+  "arc_width_scaling_descriptive": {
+    "N14_to_N28_params_ratio": 3.272727272727273,
+    "N14_to_N28_mac_ratio": 4.0,
+    "N28_over_N14_median_test_nmse_ratio": 1.1613132119588374,
+    "N28_over_N14_median_cpu_ratio": 1.2180094786729858
+  },
+  "verdict": "H15_SCALING_ARC_PARAM_EFFICIENT_NOT_SUPPORTED",
+  "limits": "One synthetic task, three fresh seeds, 6000 updates, CPU single thread, one minimal untuned Looped TF N28-D8; no LR tuning, Mamba/RWKV/RNN, language, GPU/FLOP matching or scaling-law claim; CPU timing NumPy-vs-PyTorch confounded."
+}

@@ -1,0 +1,24 @@
+{
+  "version": "h15_scaling_pilot_v1",
+  "data_seed": 2026123100,
+  "model_seeds": [2026123101, 2026123102, 2026123103],
+  "families": ["polynomial"],
+  "active_times": [1, 3, 5],
+  "horizon": 6,
+  "updates": 6000,
+  "eval_interval": 500,
+  "batch": 32,
+  "learning_rate": 0.001,
+  "clip": 1.0,
+  "gate": 0.01,
+  "models": [
+    {"name": "ARC_N14", "kind": "ARC", "width": 14},
+    {"name": "ARC_N28", "kind": "ARC", "width": 28},
+    {"name": "LOOPED_TF_N28_D8", "kind": "TF", "width": 28, "d_model": 8, "mlp": 16}
+  ],
+  "new_learning_attempts": 9,
+  "prior_learning_attempts": 1343,
+  "expected_cumulative_after": 1352,
+  "global_learning_run_cap": 2000,
+  "archive": "~/ARC_Library/ARC_AOS_h15_scaling_v1"
+}

@@ -6,11 +6,11 @@ result: [`ALL_WORK_VERIFICATION.json`](ALL_WORK_VERIFICATION.json).
 
 ## Result
 
-**PASS 67/67 checks**, learning ledger now **1,343/2000** (180 + 320 + 744 +
-36 H03 + 48 H04/H06 + 9 H08/H09 + 6 H15 runs; remaining 657), including the
-zero-learning H14 effective-neuron analysis, the H08/H09 basis-composite
-curriculum study, and the H15/R16 minimal Looped-Transformer pilot (each
-verifier PASS 6/6). No new training or model replay was
+**PASS 72/72 checks**, learning ledger now **1,352/2000** (180 + 320 + 744 +
+36 H03 + 48 H04/H06 + 9 H08/H09 + 6 H15 + 9 H15 scaling runs; remaining 648),
+including the zero-learning H14 effective-neuron analysis, the H08/H09
+basis-composite curriculum study, the H15 minimal pilot and the H15/R16/R17
+scaling pilot (each verifier PASS 6/6). No new training or model replay was
 needed for this verification itself beyond reading files and hashing them;
 prior independent verifier outputs were checked for their recorded PASS states
 and re-checked against the current frozen files. This run includes the
@@ -42,6 +42,7 @@ training studies added on 2026-12-16.
 | H14 path optimization v1 | `experiments/h14_path_optimization_v1/h14_manifest.json` | 7 entries | all match |
 | H08/H09 basis-composite v1 | `experiments/h08_h09_basis_composite_v1/h08_manifest.json` | 8 text files + fresh dataset | all match |
 | H15 pilot v1 | `experiments/h15_looped_tf_pilot_v1/h15_manifest.json` | 9 text files + fresh dataset | all match |
+| H15 scaling v1 | `experiments/h15_scaling_pilot_v1/h15_scaling_manifest.json` | 9 text files + fresh dataset | all match |
 
 Datasets and pre-run binaries also match their raw hashes:
 
@@ -68,7 +69,8 @@ archive and checked for both byte size and raw SHA256:
 | H04/H06 aggregation cost v1 | `~/ARC_Library/ARC_AOS_h04_h06_v1` | 97 | 834,333 | 0 |
 | H08/H09 basis-composite v1 | `~/ARC_Library/ARC_AOS_h08_h09_v1` | 19 | 345,769 | 0 |
 | H15 pilot v1 | `~/ARC_Library/ARC_AOS_h15_looped_tf_v1` | 13 | 227,301 | 0 |
-| **Total** | | **17,316** | **807,889,697** | **0** |
+| H15 scaling v1 | `~/ARC_Library/ARC_AOS_h15_scaling_v1` | 19 | 268,570 | 0 |
+| **Total** | | **17,335** | **808,158,267** | **0** |
 
 This covers all external `.npz` checkpoints, run JSON records, datasets and
 environment files listed in the three manifests.
@@ -91,12 +93,14 @@ environment files listed in the three manifests.
 | H14 path optimization v1 | `experiments/h14_path_optimization_v1/verification.json` | PASS 6/6, verdict `H14_PATH_OPTIMIZATION_SUPPORTED`, 0 new learning attempts |
 | H08/H09 basis-composite v1 | `experiments/h08_h09_basis_composite_v1/verification.json` | PASS 6/6, H09 `H09_BASIS_REUSE_SUPPORTED`, H08 `H08_AUTONOMOUS_BASIS_NOT_VERIFIED`, 9 new learning attempts |
 | H15 pilot v1 | `experiments/h15_looped_tf_pilot_v1/verification.json` | PASS 6/6 (v2), verdict `H15_PILOT_ARC_PARAM_EFFICIENT_NOT_SUPPORTED`, 6 new learning attempts |
+| H15 scaling v1 | `experiments/h15_scaling_pilot_v1/verification.json` | PASS 6/6, verdict `H15_SCALING_ARC_PARAM_EFFICIENT_NOT_SUPPORTED`, 9 new learning attempts |
 
 ### 5. Ledger and STATUS consistency
 
 - Record counts in archive manifests: Phase 1 **180** + kernel v1 **320** +
-  Phase 2 **744** + H03 **36** + H04/H06 **48** + H08/H09 **9** + H15 **6** =
-  **1,343**; zero-learning runs 0. Total **1,343/2000**, remaining **657**.
+  Phase 2 **744** + H03 **36** + H04/H06 **48** + H08/H09 **9** + H15 **6** +
+  H15 scaling **9** = **1,352**; zero-learning runs 0. Total **1,352/2000**,
+  remaining **648**.
 - `STATUS.json`: `learning_runs_started = learning_runs_completed = 1343`,
   `learning_run_cap = 2000`; cumulative path 500/1,244/1,280/1,328/1,337/1,343;
   all prior verifier PASS fields including H04/H06 7/7, H14 6/6, H08/H09 6/6,
@@ -163,6 +167,10 @@ environment files listed in the three manifests.
   SCRATCH-3000 0.002757, paired ratio 0.210; retention collapsed 3.689 vs
   0.000471; equal-total-6000 no gain), H08 `H08_AUTONOMOUS_BASIS_NOT_VERIFIED`.
   Archive 19 files / 345,769 bytes passed; ledger 1,337/2000.
+- H15/R16/R17 scaling pilot: 9 fresh runs; verifier PASS 6/6; all 3/3 test
+  pass; medians ARC_N14 0.0002487, ARC_N28 0.0002888, LOOPED_TF_N28_D8
+  0.0024726; verdict `H15_SCALING_ARC_PARAM_EFFICIENT_NOT_SUPPORTED` (params
+  1008 vs 849); archive 19 files / 268,570 bytes; ledger 1,352/2000.
 - R11: arXiv:2610.39302 title/authors/assumptions checked in
   `reports/R11_SOURCE_CHECK_2026_12_16.md`; no independent theorem re-proof
   and no ARC JEPA experiment.
