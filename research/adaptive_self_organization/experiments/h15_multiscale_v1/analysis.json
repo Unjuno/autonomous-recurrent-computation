@@ -1,0 +1,349 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_multiscale_v1",
+  "kind": "new_preregistered_multiscale_pilot",
+  "generated_utc": "2026-12-16T12:27:50.036822+00:00",
+  "config": {
+    "version": "h15_multiscale_v1",
+    "data_seed": 2026125000,
+    "model_seeds": [
+      2026125001,
+      2026125002,
+      2026125003
+    ],
+    "families": [
+      "polynomial",
+      "nonpolynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "arch": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_N28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "ARC_N56",
+        "arch": "ARC",
+        "width": 56
+      },
+      {
+        "name": "LSTM_H8",
+        "arch": "LSTM",
+        "width": 2,
+        "hidden": 8,
+        "lr": 0.003
+      },
+      {
+        "name": "LSTM_H16",
+        "arch": "LSTM",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.003
+      },
+      {
+        "name": "LSTM_H32",
+        "arch": "LSTM",
+        "width": 2,
+        "hidden": 32,
+        "lr": 0.003
+      }
+    ],
+    "new_learning_attempts": 36,
+    "prior_learning_attempts": 1505,
+    "expected_cumulative_after": 1541,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_multiscale_v1"
+  },
+  "new_learning_attempts": 36,
+  "prior_learning_attempts": 1505,
+  "cumulative_learning_attempts": 1541,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 36,
+    "status_ok": 36
+  },
+  "summary": {
+    "polynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00014546739347144895,
+        "median_final_val_mean": 0.00014226908848881492,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.453125,
+        "median_wall_seconds": 3.5690450000038254
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00024372711534045624,
+        "median_final_val_mean": 0.00022802391904191283,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.140625,
+        "median_wall_seconds": 4.2189629999993485
+      },
+      "ARC_N56": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00013959410788111834,
+        "median_final_val_mean": 0.00014190168987300906,
+        "params": 3584,
+        "analytic_mac_per_example": 18816,
+        "median_cpu_seconds": 5.875,
+        "median_wall_seconds": 5.960710799998196
+      },
+      "LSTM_H8": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00028398674176641583,
+        "median_final_val_mean": 0.00027219739579066306,
+        "params": 393,
+        "analytic_mac_per_example": 1947,
+        "median_cpu_seconds": 7.890625,
+        "median_wall_seconds": 8.076706700005161
+      },
+      "LSTM_H16": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 8.00179099622271e-05,
+        "median_final_val_mean": 7.288562692741022e-05,
+        "params": 1297,
+        "analytic_mac_per_example": 6963,
+        "median_cpu_seconds": 7.953125,
+        "median_wall_seconds": 8.142780800000764
+      },
+      "LSTM_H32": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0001641040223487785,
+        "median_final_val_mean": 0.0001452208597473306,
+        "params": 4641,
+        "analytic_mac_per_example": 26211,
+        "median_cpu_seconds": 8.46875,
+        "median_wall_seconds": 8.632741800000076
+      }
+    },
+    "nonpolynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 2,
+        "final_test_pass_count": 2,
+        "median_final_test_mean": 0.0038845935808813213,
+        "median_final_val_mean": 0.004024375729016676,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.484375,
+        "median_wall_seconds": 3.565178899996681
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0010110562525391122,
+        "median_final_val_mean": 0.0009168830831068666,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.375,
+        "median_wall_seconds": 4.496246499998961
+      },
+      "ARC_N56": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0013900803399179307,
+        "median_final_val_mean": 0.0012756779461134367,
+        "params": 3584,
+        "analytic_mac_per_example": 18816,
+        "median_cpu_seconds": 6.109375,
+        "median_wall_seconds": 6.2628269999986514
+      },
+      "LSTM_H8": {
+        "n": 3,
+        "final_val_pass_count": 1,
+        "final_test_pass_count": 1,
+        "median_final_test_mean": 0.006482324283032436,
+        "median_final_val_mean": 0.006255256222298545,
+        "params": 393,
+        "analytic_mac_per_example": 1947,
+        "median_cpu_seconds": 7.859375,
+        "median_wall_seconds": 8.065390100004151
+      },
+      "LSTM_H16": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0006651475729147205,
+        "median_final_val_mean": 0.0006747653005688103,
+        "params": 1297,
+        "analytic_mac_per_example": 6963,
+        "median_cpu_seconds": 8.015625,
+        "median_wall_seconds": 8.117862899998727
+      },
+      "LSTM_H32": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0009749235581179673,
+        "median_final_val_mean": 0.0009284687333895891,
+        "params": 4641,
+        "analytic_mac_per_example": 26211,
+        "median_cpu_seconds": 8.546875,
+        "median_wall_seconds": 8.795839999998861
+      }
+    }
+  },
+  "criteria": {
+    "polynomial": {
+      "arc_pass_ge_lstm": true,
+      "arc_nmse_le_lstm": true,
+      "arc_params_le_lstm": true,
+      "arc_mac_le_lstm": true,
+      "quality": true,
+      "param_mac_efficiency": true
+    },
+    "nonpolynomial": {
+      "arc_pass_ge_lstm": true,
+      "arc_nmse_le_lstm": false,
+      "arc_params_le_lstm": true,
+      "arc_mac_le_lstm": true,
+      "quality": false,
+      "param_mac_efficiency": false
+    }
+  },
+  "scaling_descriptive": {
+    "polynomial": {
+      "ARC": {
+        "models": [
+          "ARC_N14",
+          "ARC_N28",
+          "ARC_N56"
+        ],
+        "param_range": [
+          308,
+          3584
+        ],
+        "mac_range": [
+          1176,
+          18816
+        ],
+        "nmse_range": [
+          0.00013959410788111834,
+          0.00024372711534045624
+        ],
+        "params_max_over_min": 11.636363636363637,
+        "mac_max_over_min": 16.0,
+        "nmse_max_over_min": 1.7459699341179933,
+        "cpu_max_over_min": 1.7013574660633484,
+        "slope_log_nmse_vs_log_params": -0.021709234126155354,
+        "slope_log_nmse_vs_log_mac": -0.014864440236680277
+      },
+      "LSTM": {
+        "models": [
+          "LSTM_H8",
+          "LSTM_H16",
+          "LSTM_H32"
+        ],
+        "param_range": [
+          393,
+          4641
+        ],
+        "mac_range": [
+          1947,
+          26211
+        ],
+        "nmse_range": [
+          8.00179099622271e-05,
+          0.00028398674176641583
+        ],
+        "params_max_over_min": 11.80916030534351,
+        "mac_max_over_min": 13.462249614791988,
+        "nmse_max_over_min": 3.5490397324858067,
+        "cpu_max_over_min": 1.0732673267326733,
+        "slope_log_nmse_vs_log_params": -0.21328104493909053,
+        "slope_log_nmse_vs_log_mac": -0.20589939396993232
+      }
+    },
+    "nonpolynomial": {
+      "ARC": {
+        "models": [
+          "ARC_N14",
+          "ARC_N28",
+          "ARC_N56"
+        ],
+        "param_range": [
+          308,
+          3584
+        ],
+        "mac_range": [
+          1176,
+          18816
+        ],
+        "nmse_range": [
+          0.0010110562525391122,
+          0.0038845935808813213
+        ],
+        "params_max_over_min": 11.636363636363637,
+        "mac_max_over_min": 16.0,
+        "nmse_max_over_min": 3.8421141960457317,
+        "cpu_max_over_min": 1.7533632286995515,
+        "slope_log_nmse_vs_log_params": -0.4109534572889544,
+        "slope_log_nmse_vs_log_mac": -0.3706488502041446
+      },
+      "LSTM": {
+        "models": [
+          "LSTM_H8",
+          "LSTM_H16",
+          "LSTM_H32"
+        ],
+        "param_range": [
+          393,
+          4641
+        ],
+        "mac_range": [
+          1947,
+          26211
+        ],
+        "nmse_range": [
+          0.0006651475729147205,
+          0.006482324283032436
+        ],
+        "params_max_over_min": 11.80916030534351,
+        "mac_max_over_min": 13.462249614791988,
+        "nmse_max_over_min": 9.745693357380024,
+        "cpu_max_over_min": 1.0874751491053678,
+        "slope_log_nmse_vs_log_params": -0.7553120920487743,
+        "slope_log_nmse_vs_log_mac": -0.7218614806967513
+      }
+    }
+  },
+  "verdicts": {
+    "quality": "H15_MULTISCALE_ARC_QUALITY_NOT_SUPPORTED",
+    "param_mac_efficiency": "H15_MULTISCALE_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "limits": "Two synthetic tasks, 3 fresh seeds, six fixed-width models (ARC14/28/56 vs LSTM hidden8/16/32), 6000 updates, CPU only; 3-point descriptive scaling ratios/slopes not scaling-law verification; no tuned Transformer/Mamba/RWKV/S6/GRU/language/KV-cache/circuit-sharing or broad H15/R16/R17/final-target claim."
+}
