@@ -1,0 +1,21 @@
+{
+  "version": "h11_token_io_parity_v1",
+  "data_seed": 2026123200,
+  "model_seeds": [2026123201, 2026123202, 2026123203],
+  "width": 14,
+  "updates": 5000,
+  "batch": 64,
+  "learning_rate": 0.003,
+  "clip": 1.0,
+  "eval_interval": 500,
+  "train_length": 8,
+  "test_lengths": [8, 16, 32, 64, 128],
+  "train_rows": 2048,
+  "val_rows": 512,
+  "test_rows": 1024,
+  "new_learning_attempts": 3,
+  "prior_learning_attempts": 1352,
+  "expected_cumulative_after": 1355,
+  "global_learning_run_cap": 2000,
+  "archive": "~/ARC_Library/ARC_AOS_h11_token_io_v1"
+}

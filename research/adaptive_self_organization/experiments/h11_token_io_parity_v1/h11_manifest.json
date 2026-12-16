@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_token_io_parity_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T10:33:48.458861+00:00",
+  "purpose": "Freeze H11/R14/R15 token-I/O parity prototype before training",
+  "prior_learning_attempts": 1352,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 3,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H11_TOKEN_IO_PARITY_V1.md": {
+      "sha256": "7c4c2f9493c9370b74ca04ea11bf2642f493b50e156f28534b297cb320bbdec0",
+      "bytes": 2832
+    },
+    "research/adaptive_self_organization/configs/h11_token_io_parity_v1.json": {
+      "sha256": "b191dac79055ebc22c015520cdf43b1d98688593d4336eb14c9d22d763ae4c3e",
+      "bytes": 552
+    },
+    "research/adaptive_self_organization/src/h11_freeze.py": {
+      "sha256": "9145cb8d6249f58961ae2aa0f17f0526613cc87df4f48dcb27b5039eb4f06ed3",
+      "bytes": 3945
+    },
+    "research/adaptive_self_organization/src/h11_token_parity_model.py": {
+      "sha256": "831a07a73b9d44c1d151d6c0a449a61edaeba10325356dbc1b7dc51f39d1e0fd",
+      "bytes": 1056
+    },
+    "research/adaptive_self_organization/src/h11_runner.py": {
+      "sha256": "37502c820aec0e96d9f2d6e1b4e3b602edc1e41d61846d10375e05cd25067485",
+      "bytes": 7521
+    },
+    "research/adaptive_self_organization/src/h11_archive_manifest.py": {
+      "sha256": "6fbca19cc35c9fbdf56982bba226755f8c6c48f1865b9842f32ec1d162240ab6",
+      "bytes": 1068
+    },
+    "research/adaptive_self_organization/src/h11_verify.py": {
+      "sha256": "f4424afd48102577e0338a761b49bdb6ba8d1787b683b46d91a517608ec5ccde",
+      "bytes": 6373
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h11_dataset.npz",
+    "sha256_raw": "f724ec79ae8ee323e1c2145cd719c9a1736ae556c7a8d35d275b793a0d68895d",
+    "bytes": 88651,
+    "data_seed": 2026123200
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

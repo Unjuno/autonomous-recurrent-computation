@@ -1,0 +1,8 @@
+Attempt 1 of h11_runner.py (2026-12-16 Asia/Tokyo) aborted with FloatingPointError:
+non-finite loss during the first run before any record/checkpoint/analysis was written.
+Cause: torch.where evaluates all branches; the negative-branch denominator
+1 + 0.8*(-0.5-z) crosses zero for z>0.75 even though that branch is discarded,
+so the gradient becomes non-finite. Frozen v1 scripts are unchanged; v2 model
+clamps each branch input safely (mathematically identical on the selected branch),
+and v2 runner/verifier import it. Dataset and manifest unchanged; planned completed
+runs remain 3.
