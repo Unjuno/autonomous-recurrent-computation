@@ -1,0 +1,46 @@
+{
+  "study": "ARC-AOS",
+  "version": "r11_rule_agreement_v1",
+  "kind": "zero_new_learning_prerun_manifest",
+  "frozen_utc": "2026-12-16T13:06:54.667216+00:00",
+  "new_learning_attempts": 0,
+  "prior_learning_attempts": 1625,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "raw bytes SHA256 for listed repo files",
+  "files": [
+    {
+      "path": "research/adaptive_self_organization/preregistration/R11_RULE_AGREEMENT_V1.md",
+      "sha256": "915c59fe109e9f8e7d7cdf1a7c8822bd7a06801142d3ed0234e2841370579cf1",
+      "bytes": 3809
+    },
+    {
+      "path": "research/adaptive_self_organization/configs/r11_rule_agreement_v1.json",
+      "sha256": "80afc6de6f19a9f3cf5a2cae2e12dad8a7c3da6e84b38c256c73eb83f51503fe",
+      "bytes": 489
+    },
+    {
+      "path": "research/adaptive_self_organization/src/r11r_rule_agreement.py",
+      "sha256": "c0adfdcd48bf2fa9ddb4ec74356fc39cd23dabda73eb802f921f143980a35ef3",
+      "bytes": 7741
+    },
+    {
+      "path": "research/adaptive_self_organization/src/r11r_freeze.py",
+      "sha256": "c87729b76b3416e2ce78a9baeb1a950e2f458ab593c80e9b0571c652037ac7a4",
+      "bytes": 1667
+    },
+    {
+      "path": "research/adaptive_self_organization/src/r11r_verify.py",
+      "sha256": "1e297920e7ea87e1a17346eb48f060c9c5943a29ce4cee0c21b8c5557eddf1c4",
+      "bytes": 8199
+    },
+    {
+      "path": "arc/core.py",
+      "sha256": "c1a5c534519905646404cb0009867f63b92456a680542ef971215ca56cb0bd41",
+      "bytes": 3615
+    }
+  ],
+  "source_studies": [
+    "h10_arc_jepa_v1",
+    "h10_arc_jepa_v2"
+  ]
+}

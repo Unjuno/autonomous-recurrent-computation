@@ -1,0 +1,32 @@
+{
+  "study": "ARC-AOS",
+  "version": "r11_rule_agreement_v1",
+  "kind": "zero_new_learning_independent_verification",
+  "pass": true,
+  "checks_passed": 4,
+  "checks_total": 4,
+  "checks": [
+    {
+      "name": "manifest_hashes",
+      "pass": true,
+      "detail": "files=6 bad=[]"
+    },
+    {
+      "name": "source_hashes_and_checkpoint_metrics_replayed",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=R11_STATE_RULE_DISSOCIATION_SUPPORTED criteria={'median_cka_jepa_gt_supervised': True, 'median_swap_error_jepa_lt_supervised': False, 'median_alg_error_jepa_lt_supervised': False} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=3/3"
+    }
+  ],
+  "verdict": "R11_STATE_RULE_DISSOCIATION_SUPPORTED",
+  "new_learning_attempts": 0
+}

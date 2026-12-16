@@ -1,0 +1,305 @@
+{
+  "study": "ARC-AOS",
+  "version": "r11_rule_agreement_v1",
+  "kind": "zero_new_learning_rule_agreement_analysis",
+  "generated_utc": "2026-12-16T13:06:56.674871+00:00",
+  "new_learning_attempts": 0,
+  "prior_learning_attempts": 1625,
+  "global_learning_run_cap": 2000,
+  "source_studies": [
+    "h10_arc_jepa_v1",
+    "h10_arc_jepa_v2"
+  ],
+  "counts": {
+    "models": 15,
+    "by_study": {
+      "h10_arc_jepa_v1": 6,
+      "h10_arc_jepa_v2": 9
+    }
+  },
+  "per_study": {
+    "h10_arc_jepa_v1": {
+      "arms": {
+        "JEPA_AUX": {
+          "n": 3,
+          "median_task_test_mean": 0.00024132289900563247,
+          "task_test_pass_count": 3,
+          "median_latent_cka": 0.9620696321590271,
+          "median_swap_equivariance_error": 0.00035350204139428996,
+          "median_algebraic_identity_error": 0.0010475352985963354,
+          "median_cpu_seconds": null
+        },
+        "SUPERVISED": {
+          "n": 3,
+          "median_task_test_mean": 0.00011025869225207393,
+          "task_test_pass_count": 3,
+          "median_latent_cka": 0.53924479779364,
+          "median_swap_equivariance_error": 0.0001893052370641273,
+          "median_algebraic_identity_error": 0.0004027510994153901,
+          "median_cpu_seconds": null
+        }
+      },
+      "per_seed": [
+        {
+          "run_id": "H10ARC_JEPA_AUX_s2026123601",
+          "study": "h10_arc_jepa_v1",
+          "arm": "JEPA_AUX",
+          "seed": 2026123601,
+          "task_test_mean": 0.00014778234303496022,
+          "task_test_pass": true,
+          "latent_cka": 0.9620696321590271,
+          "swap_equivariance_error": 0.0003306294869021012,
+          "algebraic_identity_error": 0.000996359066286432,
+          "record_final_test_mean": 0.00014778234303496022,
+          "record_latent_cka": 0.9620696321590271,
+          "checkpoint": "../h10_arc_jepa_v1/checkpoints/H10ARC_JEPA_AUX_s2026123601.pt"
+        },
+        {
+          "run_id": "H10ARC_JEPA_AUX_s2026123602",
+          "study": "h10_arc_jepa_v1",
+          "arm": "JEPA_AUX",
+          "seed": 2026123602,
+          "task_test_mean": 0.0011681478085716504,
+          "task_test_pass": true,
+          "latent_cka": 0.9814687123608582,
+          "swap_equivariance_error": 0.0024274078693549334,
+          "algebraic_identity_error": 0.007738228183461729,
+          "record_final_test_mean": 0.0011681478085716504,
+          "record_latent_cka": 0.9814687123608582,
+          "checkpoint": "../h10_arc_jepa_v1/checkpoints/H10ARC_JEPA_AUX_s2026123602.pt"
+        },
+        {
+          "run_id": "H10ARC_JEPA_AUX_s2026123603",
+          "study": "h10_arc_jepa_v1",
+          "arm": "JEPA_AUX",
+          "seed": 2026123603,
+          "task_test_mean": 0.00024132289900563247,
+          "task_test_pass": true,
+          "latent_cka": 0.8630901107639917,
+          "swap_equivariance_error": 0.00035350204139428996,
+          "algebraic_identity_error": 0.0010475352985963354,
+          "record_final_test_mean": 0.00024132289900563247,
+          "record_latent_cka": 0.8630901107639917,
+          "checkpoint": "../h10_arc_jepa_v1/checkpoints/H10ARC_JEPA_AUX_s2026123603.pt"
+        },
+        {
+          "run_id": "H10ARC_SUPERVISED_s2026123601",
+          "study": "h10_arc_jepa_v1",
+          "arm": "SUPERVISED",
+          "seed": 2026123601,
+          "task_test_mean": 0.00011025869225207393,
+          "task_test_pass": true,
+          "latent_cka": 0.5341428538006285,
+          "swap_equivariance_error": 0.0001893052370641273,
+          "algebraic_identity_error": 0.00031825111307293684,
+          "record_final_test_mean": 0.00011025869225207393,
+          "record_latent_cka": 0.5341428538006285,
+          "checkpoint": "../h10_arc_jepa_v1/checkpoints/H10ARC_SUPERVISED_s2026123601.pt"
+        },
+        {
+          "run_id": "H10ARC_SUPERVISED_s2026123602",
+          "study": "h10_arc_jepa_v1",
+          "arm": "SUPERVISED",
+          "seed": 2026123602,
+          "task_test_mean": 0.0005896171503953866,
+          "task_test_pass": true,
+          "latent_cka": 0.8288404641711574,
+          "swap_equivariance_error": 0.0012920635191933274,
+          "algebraic_identity_error": 0.004215880416171357,
+          "record_final_test_mean": 0.0005896171503953866,
+          "record_latent_cka": 0.8288404641711574,
+          "checkpoint": "../h10_arc_jepa_v1/checkpoints/H10ARC_SUPERVISED_s2026123602.pt"
+        },
+        {
+          "run_id": "H10ARC_SUPERVISED_s2026123603",
+          "study": "h10_arc_jepa_v1",
+          "arm": "SUPERVISED",
+          "seed": 2026123603,
+          "task_test_mean": 9.218615054455253e-05,
+          "task_test_pass": true,
+          "latent_cka": 0.53924479779364,
+          "swap_equivariance_error": 9.259888709281358e-05,
+          "algebraic_identity_error": 0.0004027510994153901,
+          "record_final_test_mean": 9.218615054455253e-05,
+          "record_latent_cka": 0.53924479779364,
+          "checkpoint": "../h10_arc_jepa_v1/checkpoints/H10ARC_SUPERVISED_s2026123603.pt"
+        }
+      ]
+    },
+    "h10_arc_jepa_v2": {
+      "arms": {
+        "JEPA_EMA": {
+          "n": 3,
+          "median_task_test_mean": 0.0001465223017472057,
+          "task_test_pass_count": 3,
+          "median_latent_cka": 0.9677188581807705,
+          "median_swap_equivariance_error": 0.00023697505688115048,
+          "median_algebraic_identity_error": 0.0009984615535798135,
+          "median_cpu_seconds": null
+        },
+        "JEPA_EMA_VICREG": {
+          "n": 3,
+          "median_task_test_mean": 0.017040355780671358,
+          "task_test_pass_count": 0,
+          "median_latent_cka": 0.9000395183026156,
+          "median_swap_equivariance_error": 0.03173532315030304,
+          "median_algebraic_identity_error": 0.049526099395043814,
+          "median_cpu_seconds": null
+        },
+        "SUPERVISED": {
+          "n": 3,
+          "median_task_test_mean": 9.668656430648769e-05,
+          "task_test_pass_count": 3,
+          "median_latent_cka": 0.5936786156591607,
+          "median_swap_equivariance_error": 0.00013005229008822224,
+          "median_algebraic_identity_error": 0.0004141935609020219,
+          "median_cpu_seconds": null
+        }
+      },
+      "per_seed": [
+        {
+          "run_id": "H10V2_JEPA_EMA_s2026124801",
+          "study": "h10_arc_jepa_v2",
+          "arm": "JEPA_EMA",
+          "seed": 2026124801,
+          "task_test_mean": 0.0001465223017472057,
+          "task_test_pass": true,
+          "latent_cka": 0.9892280353511135,
+          "swap_equivariance_error": 0.00023697505688115048,
+          "algebraic_identity_error": 0.000806577151769141,
+          "record_final_test_mean": 0.0001465223017472057,
+          "record_latent_cka": 0.9892280353511135,
+          "checkpoint": "../h10_arc_jepa_v2/checkpoints/H10V2_JEPA_EMA_s2026124801.pt"
+        },
+        {
+          "run_id": "H10V2_JEPA_EMA_s2026124802",
+          "study": "h10_arc_jepa_v2",
+          "arm": "JEPA_EMA",
+          "seed": 2026124802,
+          "task_test_mean": 0.00016525048456519022,
+          "task_test_pass": true,
+          "latent_cka": 0.9677188581807705,
+          "swap_equivariance_error": 0.0002614553615550306,
+          "algebraic_identity_error": 0.0009984615535798135,
+          "record_final_test_mean": 0.00016525048456519022,
+          "record_latent_cka": 0.9677188581807705,
+          "checkpoint": "../h10_arc_jepa_v2/checkpoints/H10V2_JEPA_EMA_s2026124802.pt"
+        },
+        {
+          "run_id": "H10V2_JEPA_EMA_s2026124803",
+          "study": "h10_arc_jepa_v2",
+          "arm": "JEPA_EMA",
+          "seed": 2026124803,
+          "task_test_mean": 0.00013577845690127116,
+          "task_test_pass": true,
+          "latent_cka": 0.667241963833858,
+          "swap_equivariance_error": 0.00017610549092014405,
+          "algebraic_identity_error": 0.0011342222763411397,
+          "record_final_test_mean": 0.00013577845690127116,
+          "record_latent_cka": 0.667241963833858,
+          "checkpoint": "../h10_arc_jepa_v2/checkpoints/H10V2_JEPA_EMA_s2026124803.pt"
+        },
+        {
+          "run_id": "H10V2_JEPA_EMA_VICREG_s2026124801",
+          "study": "h10_arc_jepa_v2",
+          "arm": "JEPA_EMA_VICREG",
+          "seed": 2026124801,
+          "task_test_mean": 0.020337185966270325,
+          "task_test_pass": false,
+          "latent_cka": 0.9000395183026156,
+          "swap_equivariance_error": 0.03409893595228115,
+          "algebraic_identity_error": 0.060233540278544266,
+          "record_final_test_mean": 0.020337185966270325,
+          "record_latent_cka": 0.9000395183026156,
+          "checkpoint": "../h10_arc_jepa_v2/checkpoints/H10V2_JEPA_EMA_VICREG_s2026124801.pt"
+        },
+        {
+          "run_id": "H10V2_JEPA_EMA_VICREG_s2026124802",
+          "study": "h10_arc_jepa_v2",
+          "arm": "JEPA_EMA_VICREG",
+          "seed": 2026124802,
+          "task_test_mean": 0.017040355780671358,
+          "task_test_pass": false,
+          "latent_cka": 0.9397445582373289,
+          "swap_equivariance_error": 0.03173532315030304,
+          "algebraic_identity_error": 0.04419800403804683,
+          "record_final_test_mean": 0.017040355780671358,
+          "record_latent_cka": 0.9397445582373289,
+          "checkpoint": "../h10_arc_jepa_v2/checkpoints/H10V2_JEPA_EMA_VICREG_s2026124802.pt"
+        },
+        {
+          "run_id": "H10V2_JEPA_EMA_VICREG_s2026124803",
+          "study": "h10_arc_jepa_v2",
+          "arm": "JEPA_EMA_VICREG",
+          "seed": 2026124803,
+          "task_test_mean": 0.013979947277699953,
+          "task_test_pass": false,
+          "latent_cka": 0.7843004937285366,
+          "swap_equivariance_error": 0.022718109357835966,
+          "algebraic_identity_error": 0.049526099395043814,
+          "record_final_test_mean": 0.013979947277699953,
+          "record_latent_cka": 0.7843004937285366,
+          "checkpoint": "../h10_arc_jepa_v2/checkpoints/H10V2_JEPA_EMA_VICREG_s2026124803.pt"
+        },
+        {
+          "run_id": "H10V2_SUPERVISED_s2026124801",
+          "study": "h10_arc_jepa_v2",
+          "arm": "SUPERVISED",
+          "seed": 2026124801,
+          "task_test_mean": 9.668656430648769e-05,
+          "task_test_pass": true,
+          "latent_cka": 0.9225263368054044,
+          "swap_equivariance_error": 0.00013005229008822224,
+          "algebraic_identity_error": 0.0004141935609020219,
+          "record_final_test_mean": 9.668656430648769e-05,
+          "record_latent_cka": 0.9225263368054044,
+          "checkpoint": "../h10_arc_jepa_v2/checkpoints/H10V2_SUPERVISED_s2026124801.pt"
+        },
+        {
+          "run_id": "H10V2_SUPERVISED_s2026124802",
+          "study": "h10_arc_jepa_v2",
+          "arm": "SUPERVISED",
+          "seed": 2026124802,
+          "task_test_mean": 0.0002371585554803839,
+          "task_test_pass": true,
+          "latent_cka": 0.47773131234516636,
+          "swap_equivariance_error": 0.000400501779274416,
+          "algebraic_identity_error": 0.0013414216746391785,
+          "record_final_test_mean": 0.0002371585554803839,
+          "record_latent_cka": 0.47773131234516636,
+          "checkpoint": "../h10_arc_jepa_v2/checkpoints/H10V2_SUPERVISED_s2026124802.pt"
+        },
+        {
+          "run_id": "H10V2_SUPERVISED_s2026124803",
+          "study": "h10_arc_jepa_v2",
+          "arm": "SUPERVISED",
+          "seed": 2026124803,
+          "task_test_mean": 5.7096350113381067e-05,
+          "task_test_pass": true,
+          "latent_cka": 0.5936786156591607,
+          "swap_equivariance_error": 9.978275868760483e-05,
+          "algebraic_identity_error": 0.00029514448669610606,
+          "record_final_test_mean": 5.7096350113381067e-05,
+          "record_latent_cka": 0.5936786156591607,
+          "checkpoint": "../h10_arc_jepa_v2/checkpoints/H10V2_SUPERVISED_s2026124803.pt"
+        }
+      ]
+    }
+  },
+  "primary_comparison": {
+    "study": "h10_arc_jepa_v2",
+    "arms": [
+      "SUPERVISED",
+      "JEPA_EMA"
+    ],
+    "state_alignment_improved": true,
+    "rule_agreement_improved": false,
+    "criteria": {
+      "median_cka_jepa_gt_supervised": true,
+      "median_swap_error_jepa_lt_supervised": false,
+      "median_alg_error_jepa_lt_supervised": false
+    }
+  },
+  "verdict": "R11_STATE_RULE_DISSOCIATION_SUPPORTED",
+  "limits": "Zero-learning reanalysis of 15 frozen tiny fixed-phi quadratic two-view H10 checkpoints (3 seeds each), output-level swap-equivariance and algebraic-identity proxies only; no new learning, natural language, KV cache, circuit sharing, theorem or broad H10/R11/final-target claim."
+}
