@@ -1,0 +1,42 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_multitask_sharing_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=19 bytes=345451 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=9 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_and_wiring_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=H06_MULTITASK_SHARING_NOT_SUPPORTED criteria={'shared_pass_ge_dedicated': True, 'median_ratio_le_1p25': False, 'at_least_2of3_ratio_le_1p25': False, 'shared_params_le_dedicated': True, 'shared_wiring_le_dedicated': True} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdict": "H06_MULTITASK_SHARING_NOT_SUPPORTED",
+  "new_learning_attempts": 9
+}

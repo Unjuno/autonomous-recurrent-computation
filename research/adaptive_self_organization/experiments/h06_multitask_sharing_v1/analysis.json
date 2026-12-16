@@ -1,0 +1,119 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_multitask_sharing_v1",
+  "kind": "new_preregistered_sharing_intervention",
+  "generated_utc": "2026-12-16T13:48:04.763825+00:00",
+  "config": {
+    "version": "h06_multitask_sharing_v1",
+    "data_seed": 2026125900,
+    "model_seeds": [
+      2026125901,
+      2026125902,
+      2026125903
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "updates": 5000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "groups": [
+      "DEDICATED_A",
+      "DEDICATED_B",
+      "SHARED_TASK_COND"
+    ],
+    "new_learning_attempts": 9,
+    "prior_learning_attempts": 1751,
+    "expected_cumulative_after": 1760,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h06_multitask_sharing_v1"
+  },
+  "new_learning_attempts": 9,
+  "prior_learning_attempts": 1751,
+  "cumulative_learning_attempts": 1760,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 9,
+    "status_ok": 9
+  },
+  "per_seed": {
+    "2026125901": {
+      "dedicated_A_test_mean": 0.00027327560641615965,
+      "dedicated_B_test_mean": 0.00037753652697506665,
+      "dedicated_avg": 0.00032540606669561315,
+      "shared_A_test_mean": 0.0008851137040671331,
+      "shared_B_test_mean": 0.0005835002166942388,
+      "shared_avg": 0.0007343069603806859,
+      "ratio_shared_over_dedicated_avg": 2.256586571471518,
+      "dedicated_total_params": 616,
+      "shared_params": 308,
+      "dedicated_total_wiring_abs": 92.52631766421878,
+      "shared_total_wiring_abs": 48.5695500017665,
+      "shared_both_test_pass": true,
+      "dedicated_task_pass_count": 2,
+      "shared_task_pass_count": 2
+    },
+    "2026125902": {
+      "dedicated_A_test_mean": 0.00018924582653250446,
+      "dedicated_B_test_mean": 0.00014828413753126073,
+      "dedicated_avg": 0.00016876498203188258,
+      "shared_A_test_mean": 0.0023392142549419283,
+      "shared_B_test_mean": 0.000875398771135048,
+      "shared_avg": 0.0016073065130384882,
+      "ratio_shared_over_dedicated_avg": 9.52393377871981,
+      "dedicated_total_params": 616,
+      "shared_params": 308,
+      "dedicated_total_wiring_abs": 91.49925033216539,
+      "shared_total_wiring_abs": 48.157391338409326,
+      "shared_both_test_pass": true,
+      "dedicated_task_pass_count": 2,
+      "shared_task_pass_count": 2
+    },
+    "2026125903": {
+      "dedicated_A_test_mean": 0.00024378172311007354,
+      "dedicated_B_test_mean": 0.00035751967214405557,
+      "dedicated_avg": 0.0003006506976270646,
+      "shared_A_test_mean": 0.0033795427842823775,
+      "shared_B_test_mean": 0.0014461711115448777,
+      "shared_avg": 0.0024128569479136275,
+      "ratio_shared_over_dedicated_avg": 8.02544935686995,
+      "dedicated_total_params": 616,
+      "shared_params": 308,
+      "dedicated_total_wiring_abs": 92.05983283117183,
+      "shared_total_wiring_abs": 47.40249885144098,
+      "shared_both_test_pass": true,
+      "dedicated_task_pass_count": 2,
+      "shared_task_pass_count": 2
+    }
+  },
+  "summary": {
+    "dedicated_task_pass_count": 6,
+    "shared_task_pass_count": 6,
+    "dedicated_total_params": 616,
+    "shared_params": 308,
+    "median_dedicated_total_wiring_abs": 92.05983283117183,
+    "median_shared_total_wiring_abs": 48.157391338409326,
+    "median_shared_over_dedicated_avg_ratio": 8.02544935686995,
+    "ratio_values": [
+      2.256586571471518,
+      9.52393377871981,
+      8.02544935686995
+    ]
+  },
+  "criteria": {
+    "shared_pass_ge_dedicated": true,
+    "median_ratio_le_1p25": false,
+    "at_least_2of3_ratio_le_1p25": false,
+    "shared_params_le_dedicated": true,
+    "shared_wiring_le_dedicated": true
+  },
+  "verdict": "H06_MULTITASK_SHARING_NOT_SUPPORTED",
+  "limits": "One width14 K1 A2, two composite tasks sharing quadratic basis, 3 fresh seeds, 5000 updates, task-channel input extension, CPU only; sharing = task-conditioned reuse of one small model/wiring table vs literal duplication of two models; no build/duplication/move/transport costs, contention, centralize-vs-decentralize economics or arbitrary task pairs; broad H06/R05/final targets remain NOT_VERIFIED."
+}

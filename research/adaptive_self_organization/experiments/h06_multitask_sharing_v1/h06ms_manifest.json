@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_multitask_sharing_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T13:47:29.337070+00:00",
+  "purpose": "Freeze H06/R05 shared-model vs duplicated-model multi-task intervention before training",
+  "prior_learning_attempts": 1751,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 9,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H06_MULTITASK_SHARING_V1.md": {
+      "sha256": "2defcb23717e28ab4008eb9e63c2b6e67cf91e6062cc33c47acf9b396fac0a83",
+      "bytes": 3948
+    },
+    "research/adaptive_self_organization/configs/h06_multitask_sharing_v1.json": {
+      "sha256": "cd589dbb359bfb75c7dfee788989474775ad216fc387a9662448ce8fbc9f0484",
+      "bytes": 486
+    },
+    "research/adaptive_self_organization/src/h06ms_freeze.py": {
+      "sha256": "a49e9dc3bee88783d5c25374e2211c8c1aa21f4d562763a5c357dfb774dea64d",
+      "bytes": 3368
+    },
+    "research/adaptive_self_organization/src/h06ms_runner.py": {
+      "sha256": "9b28f6d908eefe5ea37c84e432726085751d123ca8596c654cd9237ca809145d",
+      "bytes": 12479
+    },
+    "research/adaptive_self_organization/src/h06ms_archive_manifest.py": {
+      "sha256": "f9da6d413eaec2ac3931d14088ae467915e971d3a41c45f37f42895b7d31f2d8",
+      "bytes": 1000
+    },
+    "research/adaptive_self_organization/src/h06ms_verify.py": {
+      "sha256": "f64b62a6d412924aa0da57231d5ab1a458bc8ad4fe29e66c60f66720c1aae841",
+      "bytes": 8767
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h06ms_dataset.npz",
+    "sha256_raw": "801117f408276a7fd87f44b3a2b5a0b6670c37d969bbcaa284c2fd305a7f4803",
+    "bytes": 282914,
+    "data_seed": 2026125900
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
