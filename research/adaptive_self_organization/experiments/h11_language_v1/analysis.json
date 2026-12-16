@@ -1,0 +1,159 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_language_v1",
+  "kind": "new_preregistered_language_prototype",
+  "generated_utc": "2026-12-16T11:42:45.004194+00:00",
+  "config": {
+    "version": "h11_language_v1",
+    "data_seed": 2026124400,
+    "model_seeds": [
+      2026124401,
+      2026124402,
+      2026124403
+    ],
+    "widths": [
+      14,
+      28
+    ],
+    "updates": 4000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.9,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "tasks": [
+      {
+        "name": "ASSOC_RECALL",
+        "vocab": 68,
+        "n_classes": 4,
+        "n_keys": 64,
+        "n_values": 4,
+        "train_k": 3,
+        "train_length": 7,
+        "test_lengths": [
+          7,
+          15,
+          31,
+          63,
+          127
+        ],
+        "thresholds": {
+          "15": 0.8,
+          "31": 0.7,
+          "63": 0.6,
+          "127": 0.5
+        }
+      },
+      {
+        "name": "DYCK1",
+        "vocab": 2,
+        "n_classes": 2,
+        "train_length": 8,
+        "test_lengths": [
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "thresholds": {
+          "32": 0.8,
+          "64": 0.7,
+          "128": 0.65
+        }
+      }
+    ],
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 1433,
+    "expected_cumulative_after": 1445,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h11_language_v1"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 1433,
+  "cumulative_learning_attempts": 1445,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "summary": {
+    "ASSOC_RECALL": {
+      "14": {
+        "n": 3,
+        "val_pass_count": 0,
+        "median_final_val_acc": 0.521484375,
+        "median_test_accuracy": {
+          "7": 0.5263671875,
+          "15": 0.3603515625,
+          "31": 0.2744140625,
+          "63": 0.2841796875,
+          "127": 0.236328125
+        },
+        "params": 1148,
+        "median_cpu_seconds": 13.0,
+        "learned": false,
+        "length_generalization_supported": false
+      },
+      "28": {
+        "n": 3,
+        "val_pass_count": 0,
+        "median_final_val_acc": 0.48828125,
+        "median_test_accuracy": {
+          "7": 0.5078125,
+          "15": 0.3447265625,
+          "31": 0.294921875,
+          "63": 0.2734375,
+          "127": 0.2373046875
+        },
+        "params": 2688,
+        "median_cpu_seconds": 13.296875,
+        "learned": false,
+        "length_generalization_supported": false
+      }
+    },
+    "DYCK1": {
+      "14": {
+        "n": 3,
+        "val_pass_count": 3,
+        "median_final_val_acc": 1.0,
+        "median_test_accuracy": {
+          "8": 1.0,
+          "16": 0.5361328125,
+          "32": 0.5771484375,
+          "64": 0.4892578125,
+          "128": 0.5234375
+        },
+        "params": 224,
+        "median_cpu_seconds": 14.171875,
+        "learned": true,
+        "length_generalization_supported": false
+      },
+      "28": {
+        "n": 3,
+        "val_pass_count": 3,
+        "median_final_val_acc": 1.0,
+        "median_test_accuracy": {
+          "8": 1.0,
+          "16": 0.5,
+          "32": 0.5,
+          "64": 0.5,
+          "128": 0.5
+        },
+        "params": 840,
+        "median_cpu_seconds": 14.375,
+        "learned": true,
+        "length_generalization_supported": false
+      }
+    }
+  },
+  "verdicts": {
+    "ASSOC_RECALL_task_verdict": "H11_LANG_ASSOC_RECALL_NOT_LEARNED",
+    "DYCK1_task_verdict": "H11_LANG_DYCK1_NOT_SUPPORTED"
+  },
+  "overall_verdict": "H11_LANGUAGE_PROTOTYPE_NOT_SUPPORTED",
+  "limits": "Two tiny synthetic tasks (in-context associative recall, Dyck-1 classification), widths14/28, 3 fresh seeds each, one data seed, fixed readout pairs, CPU only; no natural language/semantics/KV-cache baseline/capacity bound/GPU/FLOP matching or broad H11/R14/R15/final-target claim."
+}
