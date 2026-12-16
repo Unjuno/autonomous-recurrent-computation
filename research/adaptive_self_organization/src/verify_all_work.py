@@ -210,6 +210,16 @@ def main() -> int:
         f"text_files={len(h04_manifest['text_files'])} bad={h04_bad} dataset_ok={h04_ds_ok}")
     h04_arch = check_archive("h04_h06_v1", exp / "h04_h06_aggregation_cost_v1" / "archive_manifest.csv", h04_root)
 
+    h08_manifest = json.loads((exp / "h08_h09_basis_composite_v1" / "h08_manifest.json").read_text(encoding="utf-8"))
+    h08_bad = [rel for rel, info in h08_manifest["text_files"].items()
+               if not (REPO / rel).is_file() or text_hash(REPO / rel) != info["sha256"]]
+    h08_root = LIB / "ARC_AOS_h08_h09_v1"
+    h08_ds = h08_root / h08_manifest["dataset"]["path"]
+    h08_ds_ok = h08_ds.is_file() and raw_hash(h08_ds) == h08_manifest["dataset"]["sha256_raw"]
+    add("h08_prerun_manifest_and_dataset", len(h08_bad) == 0 and h08_ds_ok,
+        f"text_files={len(h08_manifest['text_files'])} bad={h08_bad} dataset_ok={h08_ds_ok}")
+    h08_arch = check_archive("h08_h09_v1", exp / "h08_h09_basis_composite_v1" / "archive_manifest.csv", h08_root)
+
     # 3. Datasets and pre-run raw files.
     check_dataset("phase1", p1_root, {"explore": p1_manifest["dataset"]})
     check_dataset("kernel_v1", k_root, kernel_manifest["datasets"])
@@ -252,6 +262,7 @@ def main() -> int:
     v03 = json.loads((exp / "h03_intermittent_plasticity_v1" / "verification.json").read_text(encoding="utf-8"))
     v04 = json.loads((exp / "h04_h06_aggregation_cost_v1" / "verification.json").read_text(encoding="utf-8"))
     v14 = json.loads((exp / "h14_path_optimization_v1" / "verification.json").read_text(encoding="utf-8"))
+    v08 = json.loads((exp / "h08_h09_basis_composite_v1" / "verification.json").read_text(encoding="utf-8"))
 
     add("verification_phase0", v0.get("status") == "PASS" and v0.get("failed") == [] and v0.get("checks") == 49,
         f"status={v0.get('status')} checks={v0.get('checks')} failed={v0.get('failed')}")
@@ -306,6 +317,12 @@ def main() -> int:
         and v14.get("new_learning_attempts") == 0
         and v14.get("verdict") == "H14_PATH_OPTIMIZATION_SUPPORTED",
         f"pass={v14.get('pass')} checks={v14.get('checks_passed')}/{v14.get('checks_total')}")
+    add("verification_h08_h09",
+        v08.get("pass") is True and v08.get("checks_passed") == 6 and v08.get("checks_total") == 6
+        and v08.get("new_learning_attempts") == 9
+        and v08.get("h09_verdict") == "H09_BASIS_REUSE_SUPPORTED"
+        and v08.get("h08_verdict") == "H08_AUTONOMOUS_BASIS_NOT_VERIFIED",
+        f"pass={v08.get('pass')} checks={v08.get('checks_passed')}/{v08.get('checks_total')}")
 
     # 6. Learning ledger and STATUS consistency.
     def is_record(path: str) -> bool:
@@ -321,23 +338,26 @@ def main() -> int:
                       if r["relative_path"].startswith("records/"))
     h04_records = sum(1 for r in csv.DictReader((exp / "h04_h06_aggregation_cost_v1" / "archive_manifest.csv").open(encoding="utf-8", newline=""))
                       if r["relative_path"].startswith("records/"))
-    ledger_total = p1_records + k_records + p2_records + h03_records + h04_records
-    add("ledger_record_counts", (p1_records, k_records, p2_records, h03_records, h04_records, ledger_total) == (180, 320, 744, 36, 48, 1328),
-        f"phase1={p1_records} kernel={k_records} phase2={p2_records} h03={h03_records} h04={h04_records} total={ledger_total} "
-        f"diagnostic=0 h01=0 h13=0 h12=0 h05=0")
+    h08_records = sum(1 for r in csv.DictReader((exp / "h08_h09_basis_composite_v1" / "archive_manifest.csv").open(encoding="utf-8", newline=""))
+                      if r["relative_path"].startswith("records/"))
+    ledger_total = p1_records + k_records + p2_records + h03_records + h04_records + h08_records
+    add("ledger_record_counts", (p1_records, k_records, p2_records, h03_records, h04_records, h08_records, ledger_total) == (180, 320, 744, 36, 48, 9, 1337),
+        f"phase1={p1_records} kernel={k_records} phase2={p2_records} h03={h03_records} h04={h04_records} h08={h08_records} total={ledger_total} "
+        f"diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0")
 
     status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
     add("status_ledger_matches",
-        status.get("learning_runs_started") == 1328 and status.get("learning_runs_completed") == 1328
+        status.get("learning_runs_started") == 1337 and status.get("learning_runs_completed") == 1337
         and status.get("learning_run_cap") == 2000
         and vk.get("new_learning_attempts") == 320 and vk.get("cumulative_learning_attempts") == 500
         and v2.get("new_learning_attempts") == 744 and v2.get("cumulative_learning_attempts") == 1244
         and v2.get("learning_run_cap") == 2000 and phase2_manifest.get("maximum_new_learning_runs") == 744
-        and v03.get("new_learning_attempts") == 36 and v04.get("new_learning_attempts") == 48,
+        and v03.get("new_learning_attempts") == 36 and v04.get("new_learning_attempts") == 48
+        and v08.get("new_learning_attempts") == 9,
         f"STATUS={status.get('learning_runs_completed')}/{status.get('learning_run_cap')} "
         f"kernel={vk.get('new_learning_attempts')}/{vk.get('cumulative_learning_attempts')} "
         f"phase2={v2.get('new_learning_attempts')}/{v2.get('cumulative_learning_attempts')} "
-        f"h03={v03.get('new_learning_attempts')} h04={v04.get('new_learning_attempts')}")
+        f"h03={v03.get('new_learning_attempts')} h04={v04.get('new_learning_attempts')} h08={v08.get('new_learning_attempts')}")
     add("status_verdict_fields",
         status.get("phase_1_diagnostic_v1", {}).get("verdict") == "FUNCTION_EVALUATION_DOMINATED"
         and status.get("phase_2_fusion_v1", {}).get("exploratory_gate") == "PASS"
@@ -364,6 +384,10 @@ def main() -> int:
         and status.get("h14_path_optimization_v1", {}).get("verifier") == "PASS 6/6"
         and status.get("h14_path_optimization_v1", {}).get("new_learning_attempts") == 0
         and status.get("h14_path_optimization_v1", {}).get("verdict") == "H14_PATH_OPTIMIZATION_SUPPORTED"
+        and status.get("h08_h09_basis_composite_v1", {}).get("verifier") == "PASS 6/6"
+        and status.get("h08_h09_basis_composite_v1", {}).get("new_learning_attempts") == 9
+        and status.get("h08_h09_basis_composite_v1", {}).get("h09_verdict") == "H09_BASIS_REUSE_SUPPORTED"
+        and status.get("h08_h09_basis_composite_v1", {}).get("h08_verdict") == "H08_AUTONOMOUS_BASIS_NOT_VERIFIED"
         and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
         and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
         "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / H03 PASS / H04/H06 PASS / R11 source / ledger provenance fields present")
@@ -394,6 +418,8 @@ def main() -> int:
         "research/adaptive_self_organization/reports/H04_H06_AGGREGATION_COST_V1.md",
         "research/adaptive_self_organization/experiments/h14_path_optimization_v1/README.md",
         "research/adaptive_self_organization/reports/H14_PATH_OPTIMIZATION_V1.md",
+        "research/adaptive_self_organization/experiments/h08_h09_basis_composite_v1/README.md",
+        "research/adaptive_self_organization/reports/H08_H09_BASIS_COMPOSITE_V1.md",
         "research/adaptive_self_organization/reports/R11_SOURCE_CHECK_2026_12_16.md",
         "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
         "research/adaptive_self_organization/experiments/phase_02_fusion_v1/README.md",
@@ -413,10 +439,11 @@ def main() -> int:
         "checks_passed": passed,
         "checks_total": total,
         "archives": {"phase1": p1_arch, "kernel_v1": k_arch, "phase2_fusion_v1": p2_arch,
-                     "h03_plasticity_v1": h03_arch, "h04_h06_v1": h04_arch},
+                     "h03_plasticity_v1": h03_arch, "h04_h06_v1": h04_arch,
+                     "h08_h09_v1": h08_arch},
         "ledger": {"phase1_records": p1_records, "kernel_records": k_records,
                    "phase2_records": p2_records, "h03_records": h03_records,
-                   "h04_records": h04_records,
+                   "h04_records": h04_records, "h08_records": h08_records,
                    "diagnostic_new_attempts": 0, "h01_new_attempts": 0,
                    "total": ledger_total, "cap": 2000},
         "new_learning_attempts": 0,

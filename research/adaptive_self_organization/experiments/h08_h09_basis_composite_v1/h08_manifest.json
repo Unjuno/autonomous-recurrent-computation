@@ -1,0 +1,61 @@
+{
+  "study": "ARC-AOS",
+  "version": "h08_h09_basis_composite_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T10:15:02.478249+00:00",
+  "purpose": "Freeze H08/H09 hand-specified basis-composite curriculum study before training",
+  "prior_learning_attempts": 1328,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 9,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H08_H09_BASIS_COMPOSITE_V1.md": {
+      "sha256": "bc778357e4daa1662badaec5d2ac86fd795695c414d6a96c7cb8ec49950732eb",
+      "bytes": 3447
+    },
+    "research/adaptive_self_organization/configs/h08_basis_composite_v1.json": {
+      "sha256": "21602178fafe8b956f290bc27e55242b5a47315bd5b35a32df9696b81a2516ae",
+      "bytes": 557
+    },
+    "research/adaptive_self_organization/src/h08_freeze.py": {
+      "sha256": "4c308f65c281a41153be78b8e741faf4201c9cb4d12ded661a3d7c92d7a7f374",
+      "bytes": 4017
+    },
+    "research/adaptive_self_organization/src/h08_runner.py": {
+      "sha256": "d3f3fdefa894f7093260574bd61d81c2c5c3420c27ce8c56b922ee1f2cd351e8",
+      "bytes": 13576
+    },
+    "research/adaptive_self_organization/src/h08_archive_manifest.py": {
+      "sha256": "f52091a26cdad4db01d5f88e66c0e2a214130cefc1285f2764d21db4aebed348",
+      "bytes": 1083
+    },
+    "research/adaptive_self_organization/src/h08_verify.py": {
+      "sha256": "9781b9a922a69e8c11212a6902c5de0c21ca5807e3225619c8f616b8987f859f",
+      "bytes": 8535
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h08_dataset.npz",
+    "sha256_raw": "255a8065a13d686010fd0c3bb3007169c065175b5a7fc27c7e201c45459a1da8",
+    "bytes": 283805,
+    "data_seed": 2026122900,
+    "rows": {
+      "train": 2048,
+      "validation": 512,
+      "test": 2048
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

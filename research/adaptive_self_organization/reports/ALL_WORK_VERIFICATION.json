@@ -2,10 +2,10 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-16T10:12:57.573929+00:00",
+  "generated_utc": "2026-12-16T10:17:01.650925+00:00",
   "pass": true,
-  "checks_passed": 57,
-  "checks_total": 57,
+  "checks_passed": 62,
+  "checks_total": 62,
   "archives": {
     "phase1": {
       "files": 5042,
@@ -26,6 +26,10 @@
     "h04_h06_v1": {
       "files": 97,
       "bytes": 834333
+    },
+    "h08_h09_v1": {
+      "files": 19,
+      "bytes": 345769
     }
   },
   "ledger": {
@@ -34,9 +38,10 @@
     "phase2_records": 744,
     "h03_records": 36,
     "h04_records": 48,
+    "h08_records": 9,
     "diagnostic_new_attempts": 0,
     "h01_new_attempts": 0,
-    "total": 1328,
+    "total": 1337,
     "cap": 2000
   },
   "new_learning_attempts": 0,
@@ -110,6 +115,16 @@
       "name": "h04_h06_v1_archive_manifest_full_hash",
       "pass": true,
       "detail": "files=97 bytes=834333 bad_count=0 bad_sample=[]"
+    },
+    {
+      "name": "h08_prerun_manifest_and_dataset",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "h08_h09_v1_archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=19 bytes=345769 bad_count=0 bad_sample=[]"
     },
     {
       "name": "phase1_dataset_hashes",
@@ -212,14 +227,19 @@
       "detail": "pass=True checks=6/6"
     },
     {
+      "name": "verification_h08_h09",
+      "pass": true,
+      "detail": "pass=True checks=6/6"
+    },
+    {
       "name": "ledger_record_counts",
       "pass": true,
-      "detail": "phase1=180 kernel=320 phase2=744 h03=36 h04=48 total=1328 diagnostic=0 h01=0 h13=0 h12=0 h05=0"
+      "detail": "phase1=180 kernel=320 phase2=744 h03=36 h04=48 h08=9 total=1337 diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0"
     },
     {
       "name": "status_ledger_matches",
       "pass": true,
-      "detail": "STATUS=1328/2000 kernel=320/500 phase2=744/1244 h03=36 h04=48"
+      "detail": "STATUS=1337/2000 kernel=320/500 phase2=744/1244 h03=36 h04=48 h08=9"
     },
     {
       "name": "status_verdict_fields",
@@ -229,7 +249,7 @@
     {
       "name": "all_repository_json_parse",
       "pass": true,
-      "detail": "files=65 bad=[]"
+      "detail": "files=69 bad=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
@@ -302,6 +322,16 @@
       "detail": "links=3 broken=[]"
     },
     {
+      "name": "markdown_links::research/adaptive_self_organization/experiments/h08_h09_basis_composite_v1/README.md",
+      "pass": true,
+      "detail": "links=7 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/reports/H08_H09_BASIS_COMPOSITE_V1.md",
+      "pass": true,
+      "detail": "links=3 broken=[]"
+    },
+    {
       "name": "markdown_links::research/adaptive_self_organization/reports/R11_SOURCE_CHECK_2026_12_16.md",
       "pass": true,
       "detail": "links=0 broken=[]"
@@ -324,7 +354,7 @@
     {
       "name": "markdown_links::research/README.md",
       "pass": true,
-      "detail": "links=40 broken=[]"
+      "detail": "links=41 broken=[]"
     }
   ]
 }

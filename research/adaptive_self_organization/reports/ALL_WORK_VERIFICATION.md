@@ -6,9 +6,10 @@ result: [`ALL_WORK_VERIFICATION.json`](ALL_WORK_VERIFICATION.json).
 
 ## Result
 
-**PASS 57/57 checks**, learning ledger now **1,328/2000** (180 + 320 + 744 +
-36 H03 + 48 H04/H06 runs; remaining 672), including the zero-learning H14
-effective-neuron analysis (verifier PASS 6/6). No new training or model replay was
+**PASS 62/62 checks**, learning ledger now **1,337/2000** (180 + 320 + 744 +
+36 H03 + 48 H04/H06 + 9 H08/H09 runs; remaining 663), including the
+zero-learning H14 effective-neuron analysis (verifier PASS 6/6) and the
+H08/H09 basis-composite curriculum study (verifier PASS 6/6). No new training or model replay was
 needed for this verification itself beyond reading files and hashing them;
 prior independent verifier outputs were checked for their recorded PASS states
 and re-checked against the current frozen files. This run includes the
@@ -38,6 +39,7 @@ training studies added on 2026-12-16.
 | H03 intermittent plasticity v1 | `experiments/h03_intermittent_plasticity_v1/h03_manifest.json` | 8 text files + fresh dataset | all match |
 | H04/H06 aggregation cost v1 | `experiments/h04_h06_aggregation_cost_v1/h04_manifest.json` | 8 text files + fresh dataset | all match |
 | H14 path optimization v1 | `experiments/h14_path_optimization_v1/h14_manifest.json` | 7 entries | all match |
+| H08/H09 basis-composite v1 | `experiments/h08_h09_basis_composite_v1/h08_manifest.json` | 8 text files + fresh dataset | all match |
 
 Datasets and pre-run binaries also match their raw hashes:
 
@@ -62,7 +64,8 @@ archive and checked for both byte size and raw SHA256:
 | Phase 2 fusion v1 | `~/ARC_Library/ARC_AOS_phase2_fusion_v1` | 3,106 | 153,380,197 | 0 |
 | H03 plasticity v1 | `~/ARC_Library/ARC_AOS_h03_plasticity_v1` | 73 | 894,149 | 0 |
 | H04/H06 aggregation cost v1 | `~/ARC_Library/ARC_AOS_h04_h06_v1` | 97 | 834,333 | 0 |
-| **Total** | | **17,284** | **807,316,627** | **0** |
+| H08/H09 basis-composite v1 | `~/ARC_Library/ARC_AOS_h08_h09_v1` | 19 | 345,769 | 0 |
+| **Total** | | **17,303** | **807,662,396** | **0** |
 
 This covers all external `.npz` checkpoints, run JSON records, datasets and
 environment files listed in the three manifests.
@@ -83,20 +86,20 @@ environment files listed in the three manifests.
 | H03 intermittent plasticity v1 | `experiments/h03_intermittent_plasticity_v1/verification.json` | PASS 7/7, verdict `H03_INTERMITTENT_PLASTICITY_NOT_SUPPORTED`, 36 new learning attempts |
 | H04/H06 aggregation cost v1 | `experiments/h04_h06_aggregation_cost_v1/verification.json` | PASS 7/7, H04 `H04_CAUSAL_AGGREGATION_SUPPORTED`, H06 `H06_WIRING_PROXY_REDUCED`, 48 new learning attempts |
 | H14 path optimization v1 | `experiments/h14_path_optimization_v1/verification.json` | PASS 6/6, verdict `H14_PATH_OPTIMIZATION_SUPPORTED`, 0 new learning attempts |
+| H08/H09 basis-composite v1 | `experiments/h08_h09_basis_composite_v1/verification.json` | PASS 6/6, H09 `H09_BASIS_REUSE_SUPPORTED`, H08 `H08_AUTONOMOUS_BASIS_NOT_VERIFIED`, 9 new learning attempts |
 
 ### 5. Ledger and STATUS consistency
 
 - Record counts in archive manifests: Phase 1 **180** + kernel v1 **320** +
-  Phase 2 **744** + H03 **36** + H04/H06 **48** = **1,328**; diagnostic v1
-  **0**; H01 **0**; H13 **0**; H12 **0**; H05 **0**. Total **1,328/2000**,
-  remaining **672**.
-- `STATUS.json`: `learning_runs_started = learning_runs_completed = 1328`,
+  Phase 2 **744** + H03 **36** + H04/H06 **48** + H08/H09 **9** = **1,337**;
+  diagnostic v1 **0**; H01 **0**; H13 **0**; H12 **0**; H05 **0**; H14 **0**.
+  Total **1,337/2000**, remaining **663**.
+- `STATUS.json`: `learning_runs_started = learning_runs_completed = 1337`,
   `learning_run_cap = 2000`; kernel cumulative 500; Phase 2 cumulative 1,244;
-  H03 cumulative 1,280; H04 cumulative 1,328; diagnostic verdict, Phase 2
-  stage PASS fields, H01 verifier PASS 7/7, H13 verifier PASS 7/7, H12
-  verifier PASS 9/9 (v2), H05 verifier PASS 8/8, H03 verifier PASS 7/7,
-  H04/H06 verifier PASS 7/7, R11 source-check fields and
-  `source_documents_reshared = true` all present and consistent.
+  H03 cumulative 1,280; H04 cumulative 1,328; H08/H09 cumulative 1,337;
+  all prior verifier PASS fields including H04/H06 7/7, H14 6/6, H08/H09 6/6,
+  R11 source-check fields and `source_documents_reshared = true` present and
+  consistent.
 
 ### 6. Repository JSON and documentation links
 
@@ -153,6 +156,11 @@ environment files listed in the three manifests.
   checkpoints; verifier PASS 6/6; verdict `H14_PATH_OPTIMIZATION_SUPPORTED`
   narrowly (MOVE_COST effective neurons 6.707 vs BASELINE 8.521, paired ratio
   median 0.830, 12/12 vs 12/12 test pass; width/horizon fixed).
+- H08/H09 basis-composite: 9 fresh runs; verifier PASS 6/6; H09
+  `H09_BASIS_REUSE_SUPPORTED` narrowly (PRETRAIN 3/3, median 0.000683 vs
+  SCRATCH-3000 0.002757, paired ratio 0.210; retention collapsed 3.689 vs
+  0.000471; equal-total-6000 no gain), H08 `H08_AUTONOMOUS_BASIS_NOT_VERIFIED`.
+  Archive 19 files / 345,769 bytes passed; ledger 1,337/2000.
 - R11: arXiv:2610.39302 title/authors/assumptions checked in
   `reports/R11_SOURCE_CHECK_2026_12_16.md`; no independent theorem re-proof
   and no ARC JEPA experiment.
@@ -179,5 +187,6 @@ python research\adaptive_self_organization\src\h05_circuit_specialization_verify
 python research\adaptive_self_organization\src\h03_verify.py
 python research\adaptive_self_organization\src\h04_verify.py
 python research\adaptive_self_organization\src\h14_path_optimization_verify.py
+python research\adaptive_self_organization\src\h08_verify.py
 python research\adaptive_self_organization\src\verify_all_work.py
 ```

@@ -1,0 +1,82 @@
+{
+  "study": "ARC-AOS",
+  "version": "h08_h09_basis_composite_v1",
+  "kind": "new_preregistered_training_study",
+  "generated_utc": "2026-12-16T10:15:23.946480+00:00",
+  "config": {
+    "version": "h08_h09_basis_composite_v1",
+    "data_seed": 2026122900,
+    "model_seeds": [
+      2026122901,
+      2026122902,
+      2026122903
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "updates_stage_a": 3000,
+    "updates_stage_b": 3000,
+    "updates_scratch_total": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "new_learning_attempts": 9,
+    "prior_learning_attempts": 1328,
+    "expected_cumulative_after": 1337,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h08_h09_v1"
+  },
+  "new_learning_attempts": 9,
+  "prior_learning_attempts": 1328,
+  "cumulative_learning_attempts": 1337,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 9,
+    "status_ok": 9
+  },
+  "stage_a_basis": {
+    "final_val_pass_count": 3,
+    "final_test_pass_count": 3,
+    "median_test_mean": 0.00047084091498357663
+  },
+  "stage_b_pretrain": {
+    "final_val_pass_count": 3,
+    "final_test_pass_count": 3,
+    "median_test_mean": 0.0006825264436762481,
+    "median_basis_retention_test_mean": 3.688582684078197,
+    "median_basis_stageA_test_mean": 0.00047084091498357663
+  },
+  "stage_b_scratch_at_3000": {
+    "final_test_pass_count": 3,
+    "median_test_mean": 0.0027569534763301567
+  },
+  "stage_b_scratch_at_6000": {
+    "final_test_pass_count": 3,
+    "median_test_mean": 0.0007236139103357015
+  },
+  "paired_pretrain_over_scratch3000_mean_test_nmse": {
+    "median": 0.21027952136915595,
+    "min": 0.17635666578973225,
+    "max": 0.6154504181698611,
+    "count_less_1": 3,
+    "values": [
+      0.6154504181698611,
+      0.21027952136915595,
+      0.17635666578973225
+    ]
+  },
+  "primary_criteria": {
+    "pretrain_pass_ge_scratch3000": true,
+    "median_ratio_lt_1": true,
+    "at_least_2_of_3_ratio_lt_1": true
+  },
+  "h09_verdict": "H09_BASIS_REUSE_SUPPORTED",
+  "h08_verdict": "H08_AUTONOMOUS_BASIS_NOT_VERIFIED",
+  "limits": "Hand-specified quadratic basis/composite task, one width 14, K1 A2, three fresh seeds, one CPU/backend. No autonomous basis discovery (H08 remains NOT_VERIFIED), no composite circuit measurement, no language/Transformer/final-target claim."
+}
