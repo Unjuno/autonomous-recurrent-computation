@@ -2,10 +2,10 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-16T15:09:17.318386+00:00",
+  "generated_utc": "2026-12-16T15:16:31.079066+00:00",
   "pass": true,
-  "checks_passed": 254,
-  "checks_total": 254,
+  "checks_passed": 259,
+  "checks_total": 259,
   "archives": {
     "phase1": {
       "files": 5042,
@@ -174,6 +174,10 @@
     "h10_rotation_rule_v4": {
       "files": 25,
       "bytes": 184706
+    },
+    "h06_partial_sharing_v2": {
+      "files": 37,
+      "bytes": 441620
     }
   },
   "ledger": {
@@ -219,9 +223,10 @@
     "h11_story_qa_v1_records": 18,
     "h11_story_qa_v2_records": 18,
     "h10_rotation_rule_v4_records": 12,
+    "h06_partial_sharing_v2_records": 18,
     "diagnostic_new_attempts": 0,
     "h01_new_attempts": 0,
-    "total": 1901,
+    "total": 1919,
     "cap": 2000
   },
   "new_learning_attempts": 0,
@@ -662,6 +667,16 @@
       "detail": "files=25 bytes=184706 bad_count=0 bad_sample=[]"
     },
     {
+      "name": "h06_partial_sharing_prerun_manifest_and_dataset",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "h06_partial_sharing_v2_archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=37 bytes=441620 bad_count=0 bad_sample=[]"
+    },
+    {
       "name": "h08_autonomous_basis_v3_prerun_manifest_and_dataset",
       "pass": true,
       "detail": "text_files=8 bad=[] dataset_ok=True"
@@ -982,14 +997,19 @@
       "detail": "pass=True checks=6/6"
     },
     {
+      "name": "verification_h06_partial_sharing",
+      "pass": true,
+      "detail": "pass=True checks=6/6"
+    },
+    {
       "name": "ledger_record_counts",
       "pass": true,
-      "detail": "phase1=180 kernel=320 phase2=744 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9 total=1901 diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0"
+      "detail": "phase1=180 kernel=320 phase2=744 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9 total=1919 diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0"
     },
     {
       "name": "status_ledger_matches",
       "pass": true,
-      "detail": "STATUS=1901/2000 kernel=320/500 phase2=744/1244 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9"
+      "detail": "STATUS=1919/2000 kernel=320/500 phase2=744/1244 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9"
     },
     {
       "name": "status_verdict_fields",
@@ -999,7 +1019,7 @@
     {
       "name": "all_repository_json_parse",
       "pass": true,
-      "detail": "files=228 bad=[]"
+      "detail": "files=232 bad=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
@@ -1273,6 +1293,16 @@
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/reports/H10_ROTATION_RULE_V4.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/experiments/h06_partial_sharing_v2/README.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/reports/H06_PARTIAL_SHARING_V2.md",
       "pass": true,
       "detail": "links=0 broken=[]"
     },

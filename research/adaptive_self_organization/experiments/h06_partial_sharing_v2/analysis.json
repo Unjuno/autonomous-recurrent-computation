@@ -1,0 +1,290 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_partial_sharing_v2",
+  "kind": "new_preregistered_partial_sharing_intervention",
+  "generated_utc": "2026-12-16T15:14:33.197417+00:00",
+  "config": {
+    "version": "h06_partial_sharing_v2",
+    "data_seed": 2026126600,
+    "model_seeds": [
+      2026126601,
+      2026126602,
+      2026126603
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "updates": 5000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "groups": [
+      "DEDICATED_A",
+      "DEDICATED_B",
+      "FULL_SHARED",
+      "PARTIAL_R1",
+      "PARTIAL_R2",
+      "PARTIAL_R4"
+    ],
+    "ranks": [
+      1,
+      2,
+      4
+    ],
+    "init_correction_scale": 0.05,
+    "quality_ratio_threshold": 1.25,
+    "resource_reduction_fraction": 0.2,
+    "new_learning_attempts": 18,
+    "prior_learning_attempts": 1901,
+    "expected_cumulative_after": 1919,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h06_partial_sharing_v2"
+  },
+  "new_learning_attempts": 18,
+  "prior_learning_attempts": 1901,
+  "cumulative_learning_attempts": 1919,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 18,
+    "status_ok": 18
+  },
+  "per_seed": {
+    "2026126601": {
+      "dedicated_A_test_mean": 0.0005549350450067488,
+      "dedicated_B_test_mean": 0.00047243380863445727,
+      "dedicated_avg": 0.000513684426820603,
+      "dedicated_total_params": 616,
+      "dedicated_total_wiring_abs": 94.27268907036466,
+      "dedicated_task_pass_count": 2,
+      "FULL_SHARED": {
+        "A_test_mean": 0.0019949552485261177,
+        "B_test_mean": 0.0022279214971286667,
+        "avg_test_mean": 0.0021114383728273924,
+        "ratio_over_dedicated_avg": 4.110380347513985,
+        "params": 308,
+        "physical_wiring_l1_sum": 49.11221113268492,
+        "effective_task_wiring_l1_sum": 98.22442226536984,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      },
+      "PARTIAL_R1": {
+        "A_test_mean": 0.0012462068124484656,
+        "B_test_mean": 0.0015907533003367636,
+        "avg_test_mean": 0.0014184800563926147,
+        "ratio_over_dedicated_avg": 2.761384192960942,
+        "params": 364,
+        "physical_wiring_l1_sum": 55.718411569480196,
+        "effective_task_wiring_l1_sum": 94.36705628698346,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      },
+      "PARTIAL_R2": {
+        "A_test_mean": 0.0004895375974926041,
+        "B_test_mean": 0.00034029948376979605,
+        "avg_test_mean": 0.0004149185406312001,
+        "ratio_over_dedicated_avg": 0.807730425466265,
+        "params": 420,
+        "physical_wiring_l1_sum": 64.35889348487812,
+        "effective_task_wiring_l1_sum": 93.17865258638196,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      },
+      "PARTIAL_R4": {
+        "A_test_mean": 0.0004292628172567585,
+        "B_test_mean": 0.0005391086780597954,
+        "avg_test_mean": 0.00048418574765827696,
+        "ratio_over_dedicated_avg": 0.9425743167942523,
+        "params": 532,
+        "physical_wiring_l1_sum": 75.91505824638416,
+        "effective_task_wiring_l1_sum": 94.63442953916997,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      }
+    },
+    "2026126602": {
+      "dedicated_A_test_mean": 0.0002408331166138415,
+      "dedicated_B_test_mean": 0.00042594760692821616,
+      "dedicated_avg": 0.00033339036177102886,
+      "dedicated_total_params": 616,
+      "dedicated_total_wiring_abs": 90.90709173417297,
+      "dedicated_task_pass_count": 2,
+      "FULL_SHARED": {
+        "A_test_mean": 0.0014036329724351948,
+        "B_test_mean": 0.0011334966597143616,
+        "avg_test_mean": 0.0012685648160747783,
+        "ratio_over_dedicated_avg": 3.805043461172472,
+        "params": 308,
+        "physical_wiring_l1_sum": 47.08502652918308,
+        "effective_task_wiring_l1_sum": 94.17005305836616,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      },
+      "PARTIAL_R1": {
+        "A_test_mean": 0.0007215194066858745,
+        "B_test_mean": 0.0010448747336493016,
+        "avg_test_mean": 0.0008831970701675881,
+        "ratio_over_dedicated_avg": 2.649137981901721,
+        "params": 364,
+        "physical_wiring_l1_sum": 55.98698485275399,
+        "effective_task_wiring_l1_sum": 93.23807005238241,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      },
+      "PARTIAL_R2": {
+        "A_test_mean": 0.0003773777427364538,
+        "B_test_mean": 0.000703119293781469,
+        "avg_test_mean": 0.0005402485182589614,
+        "ratio_over_dedicated_avg": 1.6204683164476177,
+        "params": 420,
+        "physical_wiring_l1_sum": 61.16282929303181,
+        "effective_task_wiring_l1_sum": 91.71334271054852,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      },
+      "PARTIAL_R4": {
+        "A_test_mean": 0.0003121580146980377,
+        "B_test_mean": 0.0005407452001004167,
+        "avg_test_mean": 0.0004264516073992272,
+        "ratio_over_dedicated_avg": 1.279135980817923,
+        "params": 532,
+        "physical_wiring_l1_sum": 70.53950095274608,
+        "effective_task_wiring_l1_sum": 89.85769855868614,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      }
+    },
+    "2026126603": {
+      "dedicated_A_test_mean": 0.0008154048466790567,
+      "dedicated_B_test_mean": 0.0008198487197821283,
+      "dedicated_avg": 0.0008176267832305925,
+      "dedicated_total_params": 616,
+      "dedicated_total_wiring_abs": 92.12552323383059,
+      "dedicated_task_pass_count": 2,
+      "FULL_SHARED": {
+        "A_test_mean": 0.0019954290813459824,
+        "B_test_mean": 0.0017921769489763599,
+        "avg_test_mean": 0.0018938030151611713,
+        "ratio_over_dedicated_avg": 2.3162193974106504,
+        "params": 308,
+        "physical_wiring_l1_sum": 47.252400058045424,
+        "effective_task_wiring_l1_sum": 94.50480011609085,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      },
+      "PARTIAL_R1": {
+        "A_test_mean": 0.0007296605224619222,
+        "B_test_mean": 0.0011710141009474999,
+        "avg_test_mean": 0.000950337311704711,
+        "ratio_over_dedicated_avg": 1.162311865506356,
+        "params": 364,
+        "physical_wiring_l1_sum": 53.83705773382551,
+        "effective_task_wiring_l1_sum": 90.90480587038124,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      },
+      "PARTIAL_R2": {
+        "A_test_mean": 0.00031487204784559766,
+        "B_test_mean": 0.0007828984600941293,
+        "avg_test_mean": 0.0005488852539698635,
+        "ratio_over_dedicated_avg": 0.6713151589789144,
+        "params": 420,
+        "physical_wiring_l1_sum": 62.18251717181842,
+        "effective_task_wiring_l1_sum": 92.70600093977693,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      },
+      "PARTIAL_R4": {
+        "A_test_mean": 0.0003294907609728171,
+        "B_test_mean": 0.0007415260276147215,
+        "avg_test_mean": 0.0005355083942937694,
+        "ratio_over_dedicated_avg": 0.6549545651842251,
+        "params": 532,
+        "physical_wiring_l1_sum": 72.08270753533651,
+        "effective_task_wiring_l1_sum": 92.21166930522237,
+        "both_test_pass": true,
+        "task_pass_count": 2
+      }
+    }
+  },
+  "summary": {
+    "FULL_SHARED": {
+      "task_pass_count": 6,
+      "median_ratio_over_dedicated_avg": 3.805043461172472,
+      "ratio_values": [
+        4.110380347513985,
+        3.805043461172472,
+        2.3162193974106504
+      ],
+      "params": 308,
+      "median_physical_wiring_l1_sum": 47.252400058045424,
+      "median_effective_task_wiring_l1_sum": 94.50480011609085,
+      "quality_non_inferior": false,
+      "resource_reduction": true,
+      "group_supported": false
+    },
+    "PARTIAL_R1": {
+      "task_pass_count": 6,
+      "median_ratio_over_dedicated_avg": 2.649137981901721,
+      "ratio_values": [
+        2.761384192960942,
+        2.649137981901721,
+        1.162311865506356
+      ],
+      "params": 364,
+      "median_physical_wiring_l1_sum": 55.718411569480196,
+      "median_effective_task_wiring_l1_sum": 93.23807005238241,
+      "quality_non_inferior": false,
+      "resource_reduction": true,
+      "group_supported": false
+    },
+    "PARTIAL_R2": {
+      "task_pass_count": 6,
+      "median_ratio_over_dedicated_avg": 0.807730425466265,
+      "ratio_values": [
+        0.807730425466265,
+        1.6204683164476177,
+        0.6713151589789144
+      ],
+      "params": 420,
+      "median_physical_wiring_l1_sum": 62.18251717181842,
+      "median_effective_task_wiring_l1_sum": 92.70600093977693,
+      "quality_non_inferior": true,
+      "resource_reduction": true,
+      "group_supported": true
+    },
+    "PARTIAL_R4": {
+      "task_pass_count": 6,
+      "median_ratio_over_dedicated_avg": 0.9425743167942523,
+      "ratio_values": [
+        0.9425743167942523,
+        1.279135980817923,
+        0.6549545651842251
+      ],
+      "params": 532,
+      "median_physical_wiring_l1_sum": 72.08270753533651,
+      "median_effective_task_wiring_l1_sum": 92.21166930522237,
+      "quality_non_inferior": true,
+      "resource_reduction": false,
+      "group_supported": false
+    }
+  },
+  "baseline": {
+    "dedicated_task_pass_count": 6,
+    "dedicated_total_params": 616,
+    "dedicated_total_wiring_abs_median": 92.12552323383059
+  },
+  "verdicts": {
+    "primary": "H06_PARTIAL_SHARING_SUPPORTED",
+    "PARTIAL_R1": "H06_PARTIAL_R1_SHARING_NOT_SUPPORTED",
+    "PARTIAL_R2": "H06_PARTIAL_R2_SHARING_SUPPORTED",
+    "PARTIAL_R4": "H06_PARTIAL_R4_SHARING_NOT_SUPPORTED",
+    "FULL_SHARED": "H06_FULL_SHARED_SHARING_NOT_SUPPORTED"
+  },
+  "limits": "One width14 K1 A2, two synthetic composite tasks sharing a quadratic basis, 3 fresh seeds, 5000 updates, task-channel input, CPU only; physical param/wiring reduction via shared core plus low-rank corrections; not build/transport/movement economics, contention, arbitrary task families or biological validation; broad H06/R05/final targets NOT_VERIFIED."
+}
