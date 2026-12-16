@@ -362,6 +362,12 @@ def main() -> int:
     h15ms_ok = h15ms_ds.is_file() and raw_hash(h15ms_ds) == h15msm["dataset"]["sha256_raw"]
     add("h15_multiscale_prerun_manifest_and_dataset", len(h15ms_bad) == 0 and h15ms_ok, f"text_files={len(h15msm['text_files'])} bad={h15ms_bad} dataset_ok={h15ms_ok}")
     h15ms_arch = check_archive("h15_multiscale_v1", exp / "h15_multiscale_v1" / "archive_manifest.csv", h15ms_root)
+    h11kvm = json.loads((exp / "h11_kv_comparison_v1" / "h11kv_manifest.json").read_text(encoding="utf-8"))
+    h11kv_bad = [r for r, i in h11kvm["text_files"].items() if not (REPO / r).is_file() or text_hash(REPO / r) != i["sha256"]]
+    h11kv_root = LIB / "ARC_AOS_h11_kv_comparison_v1"; h11kv_ds = h11kv_root / h11kvm["dataset"]["path"]
+    h11kv_ok = h11kv_ds.is_file() and raw_hash(h11kv_ds) == h11kvm["dataset"]["sha256_raw"]
+    add("h11_kv_comparison_prerun_manifest_and_dataset", len(h11kv_bad) == 0 and h11kv_ok, f"text_files={len(h11kvm['text_files'])} bad={h11kv_bad} dataset_ok={h11kv_ok}")
+    h11kv_arch = check_archive("h11_kv_comparison_v1", exp / "h11_kv_comparison_v1" / "archive_manifest.csv", h11kv_root)
 
 
     h15t_manifest = json.loads((exp / "h15_tuned_tf_pilot_v1" / "h15_tuned_manifest.json").read_text(encoding="utf-8"))
@@ -440,6 +446,7 @@ def main() -> int:
     v10v2 = json.loads((exp / "h10_arc_jepa_v2" / "verification.json").read_text(encoding="utf-8"))
     v11m = json.loads((exp / "h11_markov_v1" / "verification.json").read_text(encoding="utf-8"))
     v15ms = json.loads((exp / "h15_multiscale_v1" / "verification.json").read_text(encoding="utf-8"))
+    v11kv = json.loads((exp / "h11_kv_comparison_v1" / "verification.json").read_text(encoding="utf-8"))
 
     add("verification_phase0", v0.get("status") == "PASS" and v0.get("failed") == [] and v0.get("checks") == 49,
         f"status={v0.get('status')} checks={v0.get('checks')} failed={v0.get('failed')}")
@@ -538,6 +545,7 @@ def main() -> int:
     add("verification_h10_arc_jepa_v2", v10v2.get("pass") is True and v10v2.get("checks_passed") == 6 and v10v2.get("checks_total") == 6 and v10v2.get("new_learning_attempts") == 9 and v10v2.get("verdicts", {}).get("primary") == "H10_ARC_JEPA_EMA_VICREG_NOT_SUPPORTED" and v10v2.get("verdicts", {}).get("jepa_ema") == "H10_ARC_JEPA_EMA_NOT_SUPPORTED", f"pass={v10v2.get('pass')} checks={v10v2.get('checks_passed')}/{v10v2.get('checks_total')}")
     add("verification_h11_markov", v11m.get("pass") is True and v11m.get("checks_passed") == 6 and v11m.get("checks_total") == 6 and v11m.get("new_learning_attempts") == 6 and v11m.get("overall_verdict") == "H11_MARKOV_LENGTH_GENERALIZATION_SUPPORTED" and v11m.get("width_verdicts") == {"14": "SUPPORTED", "28": "SUPPORTED"}, f"pass={v11m.get('pass')} checks={v11m.get('checks_passed')}/{v11m.get('checks_total')}")
     add("verification_h15_multiscale", v15ms.get("pass") is True and v15ms.get("checks_passed") == 6 and v15ms.get("checks_total") == 6 and v15ms.get("new_learning_attempts") == 36 and v15ms.get("verdicts", {}).get("quality") == "H15_MULTISCALE_ARC_QUALITY_NOT_SUPPORTED" and v15ms.get("verdicts", {}).get("param_mac_efficiency") == "H15_MULTISCALE_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED", f"pass={v15ms.get('pass')} checks={v15ms.get('checks_passed')}/{v15ms.get('checks_total')}")
+    add("verification_h11_kv_comparison", v11kv.get("pass") is True and v11kv.get("checks_passed") == 6 and v11kv.get("checks_total") == 6 and v11kv.get("new_learning_attempts") == 9 and v11kv.get("overall_verdict") == "H11_MARKOV_KV_COMPARISON_NOT_SUPPORTED" and v11kv.get("model_verdicts") == {"ARC_W14": "SUPPORTED", "ARC_W28": "SUPPORTED", "TRANSFORMER_LM_D16": "NOT_SUPPORTED"}, f"pass={v11kv.get('pass')} checks={v11kv.get('checks_passed')}/{v11kv.get('checks_total')}")
 
     # 6. Learning ledger and STATUS consistency.
     def is_record(path: str) -> bool:
@@ -580,21 +588,22 @@ def main() -> int:
     h10v2_records = sum(1 for r in csv.DictReader((exp / "h10_arc_jepa_v2" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
     h11m_records = sum(1 for r in csv.DictReader((exp / "h11_markov_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
     h15ms_records = sum(1 for r in csv.DictReader((exp / "h15_multiscale_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
-    ledger_total = p1_records + k_records + p2_records + h03_records + h04_records + h08_records + h15_records + h15s_records + h11_records + h15t_records + h11l_records + h10_records + h10a_records + h11v_records + h11f_records + h15ma_records + h15g_records + h15tf_records + h15tt_records + h15l_records + h11lang_records + h03a_records + h08b_records + h15x_records + h10v2_records + h11m_records + h15ms_records
-    add("ledger_record_counts", (p1_records, k_records, p2_records, h03_records, h04_records, h08_records, h15_records, h15s_records, h11_records, h15t_records, h11l_records, h10_records, h10a_records, h11v_records, h11f_records, h15ma_records, h15g_records, h15tf_records, h15tt_records, h15l_records, h11lang_records, h03a_records, h08b_records, h15x_records, h10v2_records, h11m_records, h15ms_records, ledger_total) == (180, 320, 744, 36, 48, 9, 6, 9, 3, 9, 3, 6, 6, 3, 3, 12, 9, 6, 12, 9, 12, 18, 15, 12, 9, 6, 36, 1541),
+    h11kv_records = sum(1 for r in csv.DictReader((exp / "h11_kv_comparison_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
+    ledger_total = p1_records + k_records + p2_records + h03_records + h04_records + h08_records + h15_records + h15s_records + h11_records + h15t_records + h11l_records + h10_records + h10a_records + h11v_records + h11f_records + h15ma_records + h15g_records + h15tf_records + h15tt_records + h15l_records + h11lang_records + h03a_records + h08b_records + h15x_records + h10v2_records + h11m_records + h15ms_records + h11kv_records
+    add("ledger_record_counts", (p1_records, k_records, p2_records, h03_records, h04_records, h08_records, h15_records, h15s_records, h11_records, h15t_records, h11l_records, h10_records, h10a_records, h11v_records, h11f_records, h15ma_records, h15g_records, h15tf_records, h15tt_records, h15l_records, h11lang_records, h03a_records, h08b_records, h15x_records, h10v2_records, h11m_records, h15ms_records, h11kv_records, ledger_total) == (180, 320, 744, 36, 48, 9, 6, 9, 3, 9, 3, 6, 6, 3, 3, 12, 9, 6, 12, 9, 12, 18, 15, 12, 9, 6, 36, 9, 1550),
         f"phase1={p1_records} kernel={k_records} phase2={p2_records} h03={h03_records} h04={h04_records} h08={h08_records} h15={h15_records} h15s={h15s_records} h11={h11_records} h15t={h15t_records} total={ledger_total} "
         f"diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0")
 
     status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
     add("status_ledger_matches",
-        status.get("learning_runs_started") == 1541 and status.get("learning_runs_completed") == 1541
+        status.get("learning_runs_started") == 1550 and status.get("learning_runs_completed") == 1550
         and status.get("learning_run_cap") == 2000
         and vk.get("new_learning_attempts") == 320 and vk.get("cumulative_learning_attempts") == 500
         and v2.get("new_learning_attempts") == 744 and v2.get("cumulative_learning_attempts") == 1244
         and v2.get("learning_run_cap") == 2000 and phase2_manifest.get("maximum_new_learning_runs") == 744
         and v03.get("new_learning_attempts") == 36 and v04.get("new_learning_attempts") == 48
         and v08.get("new_learning_attempts") == 9 and v15.get("new_learning_attempts") == 6
-        and v15s.get("new_learning_attempts") == 9 and v11.get("new_learning_attempts") == 3 and v15t.get("new_learning_attempts") == 9 and v11l.get("new_learning_attempts") == 3 and v10.get("new_learning_attempts") == 6 and v10a.get("new_learning_attempts") == 6 and v11v.get("new_learning_attempts") == 3 and v11f.get("new_learning_attempts") == 3 and v15ma.get("new_learning_attempts") == 12 and v15g.get("new_learning_attempts") == 9 and v15tf.get("new_learning_attempts") == 6 and v15tt.get("new_learning_attempts") == 12 and v15l.get("new_learning_attempts") == 9 and v11lang.get("new_learning_attempts") == 12 and v03a.get("new_learning_attempts") == 18 and v08b.get("new_learning_attempts") == 15 and v15x.get("new_learning_attempts") == 12 and v14c.get("new_learning_attempts") == 0 and v10v2.get("new_learning_attempts") == 9 and v11m.get("new_learning_attempts") == 6 and v15ms.get("new_learning_attempts") == 36,
+        and v15s.get("new_learning_attempts") == 9 and v11.get("new_learning_attempts") == 3 and v15t.get("new_learning_attempts") == 9 and v11l.get("new_learning_attempts") == 3 and v10.get("new_learning_attempts") == 6 and v10a.get("new_learning_attempts") == 6 and v11v.get("new_learning_attempts") == 3 and v11f.get("new_learning_attempts") == 3 and v15ma.get("new_learning_attempts") == 12 and v15g.get("new_learning_attempts") == 9 and v15tf.get("new_learning_attempts") == 6 and v15tt.get("new_learning_attempts") == 12 and v15l.get("new_learning_attempts") == 9 and v11lang.get("new_learning_attempts") == 12 and v03a.get("new_learning_attempts") == 18 and v08b.get("new_learning_attempts") == 15 and v15x.get("new_learning_attempts") == 12 and v14c.get("new_learning_attempts") == 0 and v10v2.get("new_learning_attempts") == 9 and v11m.get("new_learning_attempts") == 6 and v15ms.get("new_learning_attempts") == 36 and v11kv.get("new_learning_attempts") == 9,
         f"STATUS={status.get('learning_runs_completed')}/{status.get('learning_run_cap')} "
         f"kernel={vk.get('new_learning_attempts')}/{vk.get('cumulative_learning_attempts')} "
         f"phase2={v2.get('new_learning_attempts')}/{v2.get('cumulative_learning_attempts')} "
@@ -705,6 +714,9 @@ def main() -> int:
         and status.get("h15_multiscale_v1", {}).get("new_learning_attempts") == 36
         and status.get("h15_multiscale_v1", {}).get("verdicts", {}).get("quality") == "H15_MULTISCALE_ARC_QUALITY_NOT_SUPPORTED"
         and status.get("h15_multiscale_v1", {}).get("verdicts", {}).get("param_mac_efficiency") == "H15_MULTISCALE_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+        and status.get("h11_kv_comparison_v1", {}).get("verifier") == "PASS 6/6 (v2)"
+        and status.get("h11_kv_comparison_v1", {}).get("new_learning_attempts") == 9
+        and status.get("h11_kv_comparison_v1", {}).get("overall_verdict") == "H11_MARKOV_KV_COMPARISON_NOT_SUPPORTED"
         and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
         and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
         "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / H03 PASS / H04/H06 PASS / R11 source / ledger provenance fields present")
@@ -742,6 +754,8 @@ def main() -> int:
         "research/adaptive_self_organization/reports/H11_MARKOV_V1.md",
         "research/adaptive_self_organization/experiments/h15_multiscale_v1/README.md",
         "research/adaptive_self_organization/reports/H15_MULTISCALE_V1.md",
+        "research/adaptive_self_organization/experiments/h11_kv_comparison_v1/README.md",
+        "research/adaptive_self_organization/reports/H11_KV_COMPARISON_V1.md",
         "research/adaptive_self_organization/reports/H14_PATH_OPTIMIZATION_V1.md",
         "research/adaptive_self_organization/experiments/h08_h09_basis_composite_v1/README.md",
         "research/adaptive_self_organization/reports/H08_H09_BASIS_COMPOSITE_V1.md",
@@ -803,12 +817,12 @@ def main() -> int:
                      "h03_plasticity_v1": h03_arch, "h04_h06_v1": h04_arch,
                      "h08_h09_v1": h08_arch, "h15_looped_tf_v1": h15_arch,
                      "h15_scaling_v1": h15s_arch, "h11_token_io_v1": h11_arch,
-                     "h15_tuned_tf_v1": h15t_arch, "h11_last_token_v1": h11l_arch, "h10_jepa_v1": h10_arch, "h10_arc_jepa_v1": h10a_arch, "h11_vocab_v1": h11v_arch, "h11_first_token_v1": h11f_arch, "h15_multiarch_v1": h15ma_arch, "h15_gru_v1": h15g_arch, "h15_transformer_v1": h15xf_arch, "h15_transformer_tuned_v1": h15tt_arch, "h15_lstm_v1": h15l_arch, "h11_language_v1": h11lang_arch, "h03_anomaly_plasticity_v1": h03a_arch, "h08_autonomous_basis_v2": h08b_arch, "h15_extra_arch_v1": h15x_arch, "h10_arc_jepa_v2": h10v2_arch, "h11_markov_v1": h11m_arch, "h15_multiscale_v1": h15ms_arch},
+                     "h15_tuned_tf_v1": h15t_arch, "h11_last_token_v1": h11l_arch, "h10_jepa_v1": h10_arch, "h10_arc_jepa_v1": h10a_arch, "h11_vocab_v1": h11v_arch, "h11_first_token_v1": h11f_arch, "h15_multiarch_v1": h15ma_arch, "h15_gru_v1": h15g_arch, "h15_transformer_v1": h15xf_arch, "h15_transformer_tuned_v1": h15tt_arch, "h15_lstm_v1": h15l_arch, "h11_language_v1": h11lang_arch, "h03_anomaly_plasticity_v1": h03a_arch, "h08_autonomous_basis_v2": h08b_arch, "h15_extra_arch_v1": h15x_arch, "h10_arc_jepa_v2": h10v2_arch, "h11_markov_v1": h11m_arch, "h15_multiscale_v1": h15ms_arch, "h11_kv_comparison_v1": h11kv_arch},
         "ledger": {"phase1_records": p1_records, "kernel_records": k_records,
                    "phase2_records": p2_records, "h03_records": h03_records,
                    "h04_records": h04_records, "h08_records": h08_records,
                    "h15_records": h15_records, "h15_scaling_records": h15s_records,
-                   "h11_records": h11_records, "h15_tuned_records": h15t_records, "h11_last_records": h11l_records, "h10_records": h10_records, "h10_arc_records": h10a_records, "h11_vocab_records": h11v_records, "h11_first_records": h11f_records, "h15_multiarch_records": h15ma_records, "h15_gru_records": h15g_records, "h15_transformer_records": h15tf_records, "h15_transformer_tuned_records": h15tt_records, "h15_lstm_records": h15l_records, "h11_language_records": h11lang_records, "h03_anomaly_records": h03a_records, "h08_autonomous_basis_records": h08b_records, "h15_extra_arch_records": h15x_records, "h10_arc_jepa_v2_records": h10v2_records, "h11_markov_records": h11m_records, "h15_multiscale_records": h15ms_records,
+                   "h11_records": h11_records, "h15_tuned_records": h15t_records, "h11_last_records": h11l_records, "h10_records": h10_records, "h10_arc_records": h10a_records, "h11_vocab_records": h11v_records, "h11_first_records": h11f_records, "h15_multiarch_records": h15ma_records, "h15_gru_records": h15g_records, "h15_transformer_records": h15tf_records, "h15_transformer_tuned_records": h15tt_records, "h15_lstm_records": h15l_records, "h11_language_records": h11lang_records, "h03_anomaly_records": h03a_records, "h08_autonomous_basis_records": h08b_records, "h15_extra_arch_records": h15x_records, "h10_arc_jepa_v2_records": h10v2_records, "h11_markov_records": h11m_records, "h15_multiscale_records": h15ms_records, "h11_kv_comparison_records": h11kv_records,
                    "diagnostic_new_attempts": 0, "h01_new_attempts": 0,
                    "total": ledger_total, "cap": 2000},
         "new_learning_attempts": 0,
