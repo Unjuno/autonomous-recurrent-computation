@@ -1,0 +1,64 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_story_qa_v2",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T14:44:20.925891+00:00",
+  "purpose": "Freeze H11/R14/R15 story-QA cross-entropy objective intervention v2 with fresh seeds before training",
+  "prior_learning_attempts": 1871,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 18,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H11_STORY_QA_V2.md": {
+      "sha256": "f51802c27caa25ba4a549a43a39e737d4d0f9ab6c222c049172555503b71ac95",
+      "bytes": 4258
+    },
+    "research/adaptive_self_organization/configs/h11_story_qa_v2.json": {
+      "sha256": "e86c1bc70c0e53c35e849b8bdd90f9f0a1fe9a0611600bc2c919c173d79b78e8",
+      "bytes": 998
+    },
+    "research/adaptive_self_organization/src/h11sq2_freeze.py": {
+      "sha256": "c8ce0d9479ff30b1d3ae9a0e4a0134ab2741aafda43bdd4fc5f7e9f3a20cd109",
+      "bytes": 4476
+    },
+    "research/adaptive_self_organization/src/h11_story_model.py": {
+      "sha256": "22a47e524b4b919daf1b3286f87290b45121fc7c8590b683077af7e3fc6c3af9",
+      "bytes": 2151
+    },
+    "research/adaptive_self_organization/src/h11_kv_transformer_model.py": {
+      "sha256": "715d2828de3de0e753149b395e3403f504016e38adfb0a97cde5c070d8de36ca",
+      "bytes": 4200
+    },
+    "research/adaptive_self_organization/src/h11_assoc_model.py": {
+      "sha256": "d5a7d3291167a3b03805a4cfc9b0b38eb2954fbc0ef2883fe4829cccb1cb1c6d",
+      "bytes": 488
+    },
+    "research/adaptive_self_organization/src/h11sq2_runner.py": {
+      "sha256": "0049ec25791e1df29e45d68378cdeefd578ed48625074dda0769fe2d747306c4",
+      "bytes": 12610
+    },
+    "research/adaptive_self_organization/src/h11sq2_archive_manifest.py": {
+      "sha256": "55bda390e7323fb3fcd14a46b708ad38a9f20620588fd85d9771f627499cbacc",
+      "bytes": 1044
+    },
+    "research/adaptive_self_organization/src/h11sq2_verify.py": {
+      "sha256": "c1c2b032e854489e66038424db18febdb61e8ea9c82e314153cc520599367661",
+      "bytes": 10237
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h11sq2_dataset.npz",
+    "sha256_raw": "9fefa2ce771f91274ed0e24c55d947a68a0fd611fb0bc8d617abe7c720263569",
+    "bytes": 51987,
+    "data_seed": 2026126400
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
