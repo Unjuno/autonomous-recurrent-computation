@@ -1,10 +1,12 @@
 # ARC-AOS continuation
 
-1. Read ROADMAP.md, STATUS.json, latest preregistration, reports, and .superpowers/sdd/IMPLEMENTATION_PLAN/progress.md if in the same workspace.
-2. Do not restart completed runs. Verify source/data/config/checkpoint hashes before resuming.
-3. Baseline repository main at start was76e24fa83ebbb3945c69feec5f898c4780cba329. Original core SHA256 is888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597.
-4. Phase0 precedes all learning. Phase1 must contain exactly the approved180 initial exploration cells (5 methods,3 widths,4 families,3seeds), with all failures retained. Confirmation must use new data and seeds.
-5. Read the actual gate evidence. A phase is never complete merely because scripts were written or a job was started. Do not claim future phases are running without an execution receipt.
-6. On failed gate, record diagnostic hypothesis and freeze a bounded follow-up; do not relax thresholds, delete failure records, or skip to later phases.
-7. All current work is authorized by the user. Further routine read, implementation, validation, local training, recording and research publication do not require another permission question. Paid resources beyond a concrete authorized budget are not silently launched.
-8. Preserve full artifacts in Library; GitHub publication must state which artifacts remain external. Update hashes, STATUS and this continuation record at each milestone.
+1. Read ROADMAP.md, STATUS.json, latest preregistration, reports (especially `reports/PHASE1_RESULTS.md`), and experiment READMEs/verification files before acting.
+2. Do not restart completed runs. Phase 1 v1 exploration is complete: 180/180 runs `ok`, 4,860 scheduled checkpoints, external archive at `~/ARC_Library/ARC_AOS_phase1_v1` (170 MB) with SHA256 manifest in `experiments/phase_01_exploration/archive_manifest.csv`. Verify source/data/config/checkpoint hashes before any replay or reuse.
+3. Baseline repository main at study start was 76e24fa83ebbb3945c69feec5f898c4780cba329. Original core SHA256 was 888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597. The original `arc/core.py` must remain unchanged; adaptive activation is exclusive to ARC-AOS.
+4. Phase 0 numerical verification passed (49 checks); its reference-capacity `FAIL` for nonpolynomial `abs(v)` (validation NMSE 0.001337) is retained as negative evidence, not erased or threshold-adjusted.
+5. Phase 1 v1 exploratory gate was **FAIL** (0/12 eligible cells, no selected cell). Verification v2 passed 15/15; the original v1 verifier FAIL artifact is preserved separately (`verification_v1_fail.{json,csv}`); its sole failure was a 5.55e-17 evaluation-order difference in polynomial targets, not a data/model defect. Do not hide or overwrite that evidence.
+6. Fresh 8-seed confirmation (40 runs) and 20-seed major confirmation (100 runs) are **NOT_RUN** because the exploratory gate failed. Do not launch them or relax thresholds. Overall learning ledger: 180/2000 attempts used.
+7. On failed gate, record the diagnostic hypothesis and freeze a bounded follow-up before launch; it must specify question, methods/cells, seeds, update cap, maximum learning attempts and decision rule, cannot change the v1 verdict, and gets a separate plan and run counter. Do not delete failures or skip to later phases.
+8. The cost result is negative for the tested implementation: A2 passed quality 36/36 (A1 34/36; A0/A3/A4 27/36) and hit earlier on hard tasks, but 0/36 certified cheaper pairs vs each baseline and median full CPU 7.94x A0 / 7.33x A4. Function evaluation overhead dominated update savings. Do not claim compute efficiency, circuit sharing, or superiority.
+9. All current routine read, implementation, validation, local training, recording and research publication are authorized by the user. Paid resources beyond a concrete authorized budget are not silently launched.
+10. Preserve full artifacts externally; GitHub publishes code, proofs, summaries, verification and hashes with explicit statements about external content. Update hashes, STATUS and this continuation record at each milestone. Push each milestone commit to GitHub main.

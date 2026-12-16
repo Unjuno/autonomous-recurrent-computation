@@ -1,0 +1,38 @@
+{
+  "study": "ARC-AOS",
+  "phase": "phase_01_exploration",
+  "version": "v1",
+  "recorded_utc": "2026-12-16T02:43:02Z",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "executable": "C:\\Users\\junny\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cpu_count": 20,
+  "gpu": "not used",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "blas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "C:\\Users\\junny\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "precision": "float64",
+  "batch": 32,
+  "horizon": 6,
+  "workers": 3,
+  "threads_per_worker": 1,
+  "backend": "NumPy CPU BLAS, no JIT/autograd",
+  "config_sha256": "a1b404ea9b0b773a99c1742fc5a605666e285646dcec77447706840d87e07a59",
+  "model_py_sha256": "d88449d853de3690464bedc119ae5660c2d743233149a9ed0ee54c0599178576",
+  "runner_sha256": "fd3e253289fd10532d6bd6d0f63f00940b1415f0cbaee8f06d44f9489cee9c70",
+  "core_sha256": "c1a5c534519905646404cb0009867f63b92456a680542ef971215ca56cb0bd41",
+  "archive": "C:\\Users\\junny\\ARC_Library\\ARC_AOS_phase1_v1",
+  "timing_note": "Per-process CPU from before per-run data loading through completed scheduled checkpoint serialization; final test excluded; concurrent wall times are not isolated benchmarks."
+}

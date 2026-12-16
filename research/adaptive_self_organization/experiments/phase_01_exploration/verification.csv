@@ -1,0 +1,16 @@
+check,status,details
+manifest_text_hashes,PASS,
+manifest_dataset_hash,PASS,C:\Users\junny\ARC_Library\ARC_AOS_phase1_v1\data\explore.npz
+dataset_independent_regeneration_tolerance_1e-15,PASS,
+dataset_split_disjoint,PASS,unique raw pair overlap test
+grid_exactly_180_runs,PASS,records=180 expected_ids=180
+all_runs_completed_ok,PASS,
+all_runs_have_27_checks,PASS,eval_updates=27
+all_scheduled_checkpoints_exist,PASS,missing=0
+record_bookkeeping_and_timing,PASS,
+initialization_exact_and_shared_W,PASS,
+A3_coefficients_frozen_exact,PASS,
+parameter_counts_and_A4_widths,PASS,
+checkpoint_replay_final_and_first_hit,PASS,
+baseline_matches_original_core_forward,PASS,
+selection_recomputed_matches,PASS,gate=FAIL selected=None

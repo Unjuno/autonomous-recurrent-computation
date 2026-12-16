@@ -1,0 +1,1129 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase1_v1",
+  "stage": "exploration",
+  "run_count": 180,
+  "seeds": [
+    2026121801,
+    2026121802,
+    2026121803
+  ],
+  "method_summary": {
+    "A0": {
+      "runs": 36,
+      "status_ok": 36,
+      "first_hit_count": 27,
+      "final_val_pass_count": 27,
+      "final_test_pass_count": 27,
+      "admin_censored_count": 9
+    },
+    "A1": {
+      "runs": 36,
+      "status_ok": 36,
+      "first_hit_count": 34,
+      "final_val_pass_count": 34,
+      "final_test_pass_count": 34,
+      "admin_censored_count": 2
+    },
+    "A2": {
+      "runs": 36,
+      "status_ok": 36,
+      "first_hit_count": 36,
+      "final_val_pass_count": 36,
+      "final_test_pass_count": 36,
+      "admin_censored_count": 0
+    },
+    "A3": {
+      "runs": 36,
+      "status_ok": 36,
+      "first_hit_count": 27,
+      "final_val_pass_count": 27,
+      "final_test_pass_count": 27,
+      "admin_censored_count": 9
+    },
+    "A4": {
+      "runs": 36,
+      "status_ok": 36,
+      "first_hit_count": 27,
+      "final_val_pass_count": 27,
+      "final_test_pass_count": 27,
+      "admin_censored_count": 9
+    }
+  },
+  "candidates": [
+    {
+      "cell_width": 14,
+      "family": "polynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 2250.0,
+        "A4": 2250.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 2.977272727272727,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 2.977272727272727,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 4.435897435897436,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.435897435897436,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 3.477272727272727,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 3.477272727272727,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 3.477272727272727,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 3.275,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 3.275,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 3.6041666666666665,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 3.6041666666666665,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 3.477272727272727,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 3.477272727272727,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 3.477272727272727,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 3.477272727272727,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -2250.0,
+        "worst_median_ratio_upper_bound": 3.477272727272727,
+        "width": 14,
+        "family_order": 0
+      }
+    },
+    {
+      "cell_width": 14,
+      "family": "nonpolynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 6000.0,
+        "A4": 6000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 3,
+        "A4": 3
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 1.6747967479674797,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 2.8253968253968256,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 1.816,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 1.816,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 1.5036496350364963,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 2.579710144927536,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 1.5763888888888888,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 1.5763888888888888,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 1.816,
+      "ranking_key": {
+        "neg_min_censor_count": -3,
+        "neg_sum_censor_count": -6,
+        "neg_min_median_update_lower_bound": -6000.0,
+        "worst_median_ratio_upper_bound": 1.816,
+        "width": 14,
+        "family_order": 1
+      }
+    },
+    {
+      "cell_width": 14,
+      "family": "recurrent",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 250.0,
+        "A4": 500.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 9.6,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 9.6,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 9.8,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 9.8,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 10.0,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 10.0,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 9.8,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 4.8,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.8,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 4.9,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.9,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 8.333333333333334,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 8.333333333333334,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 4.9,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 9.8,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -250.0,
+        "worst_median_ratio_upper_bound": 9.8,
+        "width": 14,
+        "family_order": 2
+      }
+    },
+    {
+      "cell_width": 14,
+      "family": "mixed",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 2750.0,
+        "A4": 2000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 2.108108108108108,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 2.108108108108108,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 4.2682926829268295,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.2682926829268295,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 2.586206896551724,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 2.586206896551724,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 2.586206896551724,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 3.466666666666667,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 3.466666666666667,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 4.166666666666667,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.166666666666667,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 3.488372093023256,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 3.488372093023256,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 3.488372093023256,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 3.488372093023256,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -2000.0,
+        "worst_median_ratio_upper_bound": 3.488372093023256,
+        "width": 14,
+        "family_order": 3
+      }
+    },
+    {
+      "cell_width": 28,
+      "family": "polynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 2000.0,
+        "A4": 2000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 4.979591836734694,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.979591836734694,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 5.466666666666667,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 5.466666666666667,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 4.2835820895522385,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.2835820895522385,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 4.979591836734694,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 4.60377358490566,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.60377358490566,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 4.241379310344827,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.241379310344827,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 4.948275862068965,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.948275862068965,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 4.60377358490566,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 4.979591836734694,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -2000.0,
+        "worst_median_ratio_upper_bound": 4.979591836734694,
+        "width": 28,
+        "family_order": 0
+      }
+    },
+    {
+      "cell_width": 28,
+      "family": "nonpolynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 6000.0,
+        "A4": 6000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 3,
+        "A4": 3
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 2.48125,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 2.4907975460122698,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 2.5849056603773586,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 2.4907975460122698,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 2.217877094972067,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 2.32,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 2.4035087719298245,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 2.32,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 2.4907975460122698,
+      "ranking_key": {
+        "neg_min_censor_count": -3,
+        "neg_sum_censor_count": -6,
+        "neg_min_median_update_lower_bound": -6000.0,
+        "worst_median_ratio_upper_bound": 2.4907975460122698,
+        "width": 28,
+        "family_order": 1
+      }
+    },
+    {
+      "cell_width": 28,
+      "family": "recurrent",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 250.0,
+        "A4": 100.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 17.333333333333332,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 17.333333333333332,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 14.857142857142858,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 14.857142857142858,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 12.125,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 12.125,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 14.857142857142858,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 20.8,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 20.8,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 20.8,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 20.8,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 12.125,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 12.125,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 20.8,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 20.8,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -100.0,
+        "worst_median_ratio_upper_bound": 20.8,
+        "width": 28,
+        "family_order": 2
+      }
+    },
+    {
+      "cell_width": 28,
+      "family": "mixed",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 2000.0,
+        "A4": 2000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 4.216666666666667,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.216666666666667,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 4.730769230769231,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.730769230769231,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 3.606060606060606,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 3.606060606060606,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 4.216666666666667,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 5.270833333333333,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 5.270833333333333,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 4.472727272727273,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.472727272727273,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 4.327272727272727,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.327272727272727,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 4.472727272727273,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 4.472727272727273,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -2000.0,
+        "worst_median_ratio_upper_bound": 4.472727272727273,
+        "width": 28,
+        "family_order": 3
+      }
+    },
+    {
+      "cell_width": 56,
+      "family": "polynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 1750.0,
+        "A4": 1750.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 5.828571428571428,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 5.828571428571428,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 8.069444444444445,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 8.069444444444445,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 7.060975609756097,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 7.060975609756097,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 7.060975609756097,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 4.8,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 4.8,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 5.8686868686868685,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 5.8686868686868685,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 6.655172413793103,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 6.655172413793103,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 5.8686868686868685,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 7.060975609756097,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -1750.0,
+        "worst_median_ratio_upper_bound": 7.060975609756097,
+        "width": 56,
+        "family_order": 0
+      }
+    },
+    {
+      "cell_width": 56,
+      "family": "nonpolynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 6000.0,
+        "A4": 6000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 3,
+        "A4": 3
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 3.4396887159533076,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 2.3442028985507246,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 2.898876404494382,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 2.898876404494382,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 2.898360655737705,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 2.302491103202847,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 2.6506849315068495,
+              "certified_cheaper": false,
+              "kind": "baseline_administratively_censored",
+              "raw_ratio": null,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 2.6506849315068495,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 2.898876404494382,
+      "ranking_key": {
+        "neg_min_censor_count": -3,
+        "neg_sum_censor_count": -6,
+        "neg_min_median_update_lower_bound": -6000.0,
+        "worst_median_ratio_upper_bound": 2.898876404494382,
+        "width": 56,
+        "family_order": 1
+      }
+    },
+    {
+      "cell_width": 56,
+      "family": "recurrent",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 100.0,
+        "A4": 250.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 19.428571428571427,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 19.428571428571427,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 19.571428571428573,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 19.571428571428573,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 15.071428571428571,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 15.071428571428571,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 19.428571428571427,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 9.066666666666666,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 9.066666666666666,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 8.058823529411764,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 8.058823529411764,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 21.1,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 21.1,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 9.066666666666666,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 19.428571428571427,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -100.0,
+        "worst_median_ratio_upper_bound": 19.428571428571427,
+        "width": 56,
+        "family_order": 2
+      }
+    },
+    {
+      "cell_width": 56,
+      "family": "mixed",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_final_val_pass_count": 3,
+      "a2_first_hit_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 1750.0,
+        "A4": 1750.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "paired": {
+        "A0": {
+          "pairs": [
+            {
+              "upper_bound": 10.4625,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 10.4625,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 9.307692307692308,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 9.307692307692308,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 9.441558441558442,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 9.441558441558442,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 9.441558441558442,
+          "certified_cheaper_pairs": 0
+        },
+        "A4": {
+          "pairs": [
+            {
+              "upper_bound": 10.333333333333334,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 10.333333333333334,
+              "seed": 2026121801
+            },
+            {
+              "upper_bound": 9.552631578947368,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 9.552631578947368,
+              "seed": 2026121802
+            },
+            {
+              "upper_bound": 9.56578947368421,
+              "certified_cheaper": false,
+              "kind": "observed",
+              "raw_ratio": 9.56578947368421,
+              "seed": 2026121803
+            }
+          ],
+          "median_upper_bound": 9.56578947368421,
+          "certified_cheaper_pairs": 0
+        }
+      },
+      "worst_median_ratio_upper_bound": 9.56578947368421,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -1750.0,
+        "worst_median_ratio_upper_bound": 9.56578947368421,
+        "width": 56,
+        "family_order": 3
+      }
+    }
+  ],
+  "ranked_eligible": [],
+  "selection": null,
+  "exploratory_gate": "FAIL",
+  "selected_cell": null,
+  "next_action": "Exploratory gate FAIL: freeze result, diagnose within a separately preregistered bounded follow-up; do not relax thresholds or advance to Phase 2.",
+  "interpretation_note": "Selection uses only exploratory validation, timing and status records. First-hit CPU measures validation-threshold acquisition; final test is a final-checkpoint safeguard and cannot validate the earlier checkpoint."
+}

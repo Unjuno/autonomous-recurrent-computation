@@ -1,0 +1,24 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase1_v1",
+  "stage": "exploration",
+  "status": "FAIL",
+  "checks": 15,
+  "failed": [
+    {
+      "check": "dataset_independent_regeneration",
+      "status": "FAIL",
+      "details": "polynomial_train;polynomial_validation;polynomial_test"
+    }
+  ],
+  "seconds": 43.68891329999997,
+  "numpy": "2.3.5",
+  "precision": "float64",
+  "run_count": 180,
+  "selection_recomputed": {
+    "exploratory_gate": "FAIL",
+    "selected_cell": null
+  },
+  "dataset_sha256_raw": "919dd48c2586fa0b9ca288d3ffe25a550ece0c4a1a622150d823a4ae5b2c84a2",
+  "task_training_performed_by_verifier": false
+}
