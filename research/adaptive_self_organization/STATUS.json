@@ -161,8 +161,8 @@
     "version": "all_work_verification_2026_12_16",
     "kind": "zero_new_learning_repository_and_archive_verification",
     "pass": true,
-    "checks_passed": 92,
-    "checks_total": 92,
+    "checks_passed": 97,
+    "checks_total": 97,
     "new_learning_attempts": 0,
     "archives_verified": {
       "phase1": {
@@ -212,9 +212,13 @@
       "h10_jepa_v1": {
         "files": 13,
         "bytes": 165044
+      },
+      "h10_arc_jepa_v1": {
+        "files": 13,
+        "bytes": 112687
       }
     },
-    "ledger": "180 + 320 + 744 + 36 + 48 + 9 + 6 + 9 + 3 + 9 + 3 + 6 = 1373/2000; zero-learning 0",
+    "ledger": "180 + 320 + 744 + 36 + 48 + 9 + 6 + 9 + 3 + 9 + 3 + 6 + 6 = 1379/2000; zero-learning 0",
     "script": "research/adaptive_self_organization/src/verify_all_work.py",
     "report_json": "research/adaptive_self_organization/reports/ALL_WORK_VERIFICATION.json",
     "report_md": "research/adaptive_self_organization/reports/ALL_WORK_VERIFICATION.md",
