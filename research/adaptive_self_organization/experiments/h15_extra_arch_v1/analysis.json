@@ -1,0 +1,123 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_extra_arch_v1",
+  "kind": "new_preregistered_extra_architecture_pilot",
+  "generated_utc": "2026-12-16T12:02:03.405586+00:00",
+  "config": {
+    "version": "h15_extra_arch_v1",
+    "data_seed": 2026124700,
+    "model_seeds": [
+      2026124701,
+      2026124702,
+      2026124703
+    ],
+    "families": [
+      "polynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "kind": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_N28",
+        "kind": "ARC",
+        "width": 28
+      },
+      {
+        "name": "SELECTIVE_SSM_D16",
+        "kind": "SSM",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.003
+      },
+      {
+        "name": "RWKV_STYLE_D16",
+        "kind": "GDECAY",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.003
+      }
+    ],
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 1478,
+    "expected_cumulative_after": 1490,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_extra_arch_v1"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 1478,
+  "cumulative_learning_attempts": 1490,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "models": {
+    "ARC_N14": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00012658203356254592,
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 3.296875,
+      "median_wall_seconds": 3.3586450000002515
+    },
+    "ARC_N28": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00010958759605501723,
+      "params": 1008,
+      "analytic_mac_per_example": 4704,
+      "median_cpu_seconds": 4.078125,
+      "median_wall_seconds": 4.154549300001236
+    },
+    "SELECTIVE_SSM_D16": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.04324812579286575,
+      "params": 113,
+      "analytic_mac_per_example": 720,
+      "median_cpu_seconds": 10.109375,
+      "median_wall_seconds": 10.248930000001565
+    },
+    "RWKV_STYLE_D16": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.061557880293550575,
+      "params": 129,
+      "analytic_mac_per_example": 720,
+      "median_cpu_seconds": 9.0625,
+      "median_wall_seconds": 9.24662410000019
+    }
+  },
+  "verdicts": {
+    "ssm_quality": "H15_SSM_ARC_QUALITY_SUPPORTED",
+    "ssm_param_mac_efficiency": "H15_SSM_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+    "rwkv_quality": "H15_RWKV_ARC_QUALITY_SUPPORTED",
+    "rwkv_param_mac_efficiency": "H15_RWKV_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+    "overall_quality": "H15_EXTRA_ARCH_ARC_QUALITY_SUPPORTED",
+    "overall_param_mac_efficiency": "H15_EXTRA_ARCH_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "r17_cross_width_descriptive": {
+    "ARC_N28_over_N14_median_test_mean": 0.8657436839238998
+  },
+  "limits": "One task, 3 fresh seeds, ARC widths14/28 vs two minimal untuned 16-unit recurrence baselines (selective diagonal SSM and RWKV-style gated-decay; not full Mamba/RWKV blocks); CPU timing NumPy-vs-PyTorch confounded; no Transformer/LSTM/GRU fresh comparison, language, GPU/FLOP matching or broad H15/R16/R17/final-target claim."
+}

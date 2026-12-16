@@ -1,0 +1,49 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_extra_arch_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=25 bytes=272691 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=12 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'ssm_quality': 'H15_SSM_ARC_QUALITY_SUPPORTED', 'ssm_param_mac_efficiency': 'H15_SSM_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED', 'rwkv_quality': 'H15_RWKV_ARC_QUALITY_SUPPORTED', 'rwkv_param_mac_efficiency': 'H15_RWKV_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED', 'overall_quality': 'H15_EXTRA_ARCH_ARC_QUALITY_SUPPORTED', 'overall_param_mac_efficiency': 'H15_EXTRA_ARCH_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "ssm_quality": "H15_SSM_ARC_QUALITY_SUPPORTED",
+    "ssm_param_mac_efficiency": "H15_SSM_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+    "rwkv_quality": "H15_RWKV_ARC_QUALITY_SUPPORTED",
+    "rwkv_param_mac_efficiency": "H15_RWKV_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+    "overall_quality": "H15_EXTRA_ARCH_ARC_QUALITY_SUPPORTED",
+    "overall_param_mac_efficiency": "H15_EXTRA_ARCH_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "new_learning_attempts": 12
+}
