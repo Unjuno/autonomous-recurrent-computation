@@ -1,0 +1,57 @@
+{
+  "version": "phase2_fusion_v1_proto_verification",
+  "new_learning_updates": 0,
+  "pass": false,
+  "checks_passed": 4,
+  "checks_total": 5,
+  "tolerance_note": "identity exact 0; dense-equivalence 1e-12; FD abs error <1e-6",
+  "checks": [
+    {
+      "name": "identity_equals_frozen_kernel",
+      "pass": true,
+      "detail": {
+        "forward_diff": 0.0,
+        "loss_diff": 0.0,
+        "grad_w_diff": 0.0,
+        "grad_proto_diff": 0.0
+      }
+    },
+    {
+      "name": "tied_equals_dense_expanded",
+      "pass": true,
+      "detail": {
+        "vs_kernel_forward": 0.0,
+        "vs_dense_forward": 8.326672684688674e-17,
+        "loss": 0.0,
+        "grad_w": 3.8163916471489756e-17,
+        "grad_proto_vs_sum_grad_c": 6.245004513516506e-17
+      }
+    },
+    {
+      "name": "finite_difference_gradients",
+      "pass": true,
+      "detail": {
+        "max_abs_err_w": 3.390492313987137e-11,
+        "max_abs_err_proto": 1.7684824308097924e-11,
+        "eps": 1e-06
+      }
+    },
+    {
+      "name": "prototype_permutation_equivariance",
+      "pass": true,
+      "detail": {
+        "loss": 0.0,
+        "grad_w": 0.0,
+        "grad_proto_after_inverse_perm": 0.0
+      }
+    },
+    {
+      "name": "zero_origin_and_validation",
+      "pass": false,
+      "detail": {
+        "zero_output_max": 6.244844611951062e-19,
+        "rejected_bad_cases": 4
+      }
+    }
+  ]
+}
