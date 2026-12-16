@@ -1,0 +1,208 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_grammar_v1",
+  "kind": "new_preregistered_grammar_agreement_comparison",
+  "generated_utc": "2026-12-16T14:06:17.782768+00:00",
+  "config": {
+    "version": "h11_grammar_v1",
+    "data_seed": 2026126100,
+    "model_seeds": [
+      2026126101,
+      2026126102,
+      2026126103
+    ],
+    "vocab": 7,
+    "train_k": 2,
+    "test_ks": [
+      2,
+      4,
+      6
+    ],
+    "updates": 5000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.9,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "thresholds": {
+      "4": 0.8,
+      "6": 0.75
+    },
+    "models": [
+      {
+        "name": "ARC_W14",
+        "arch": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_W28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "TFKV_D16_LR0010",
+        "arch": "TF",
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "max_rel": 8,
+        "lr": 0.001,
+        "width": 2
+      },
+      {
+        "name": "TFKV_D16_LR0030",
+        "arch": "TF",
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "max_rel": 8,
+        "lr": 0.003,
+        "width": 2
+      }
+    ],
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 1769,
+    "expected_cumulative_after": 1781,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h11_grammar_v1"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 1769,
+  "cumulative_learning_attempts": 1781,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "summary": {
+    "ARC_W14": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_final_val_mse": 6.103436146280694e-07,
+      "median_test_accuracy": {
+        "2": 1.0,
+        "4": 0.615234375,
+        "6": 0.93359375
+      },
+      "params": 294,
+      "median_cpu_seconds": 23.8125,
+      "memory_example": {
+        "kv_cache_bytes_by_k": null,
+        "kv_cache_bytes_by_length": null,
+        "kv_cache_max_over_min": null,
+        "cached_vs_full_max_abs_diff": null,
+        "state_bytes": 56
+      }
+    },
+    "ARC_W28": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_final_val_mse": 1.190426229826937e-06,
+      "median_test_accuracy": {
+        "2": 1.0,
+        "4": 0.958984375,
+        "6": 0.896484375
+      },
+      "params": 980,
+      "median_cpu_seconds": 25.390625,
+      "memory_example": {
+        "kv_cache_bytes_by_k": null,
+        "kv_cache_bytes_by_length": null,
+        "kv_cache_max_over_min": null,
+        "cached_vs_full_max_abs_diff": null,
+        "state_bytes": 112
+      }
+    },
+    "TFKV_D16_LR0010": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_final_val_mse": 4.7451817575716766e-07,
+      "median_test_accuracy": {
+        "2": 1.0,
+        "4": 1.0,
+        "6": 0.748046875
+      },
+      "params": 4642,
+      "median_cpu_seconds": 29.21875,
+      "memory_example": {
+        "kv_cache_bytes_by_k": {
+          "2": 3072,
+          "4": 5120,
+          "6": 7168
+        },
+        "kv_cache_bytes_by_length": {
+          "12": 3072,
+          "20": 5120,
+          "28": 7168
+        },
+        "kv_cache_max_over_min": 2.3333333333333335,
+        "cached_vs_full_max_abs_diff": 2.384185791015625e-07,
+        "state_bytes": null
+      }
+    },
+    "TFKV_D16_LR0030": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_final_val_mse": 7.61923424793501e-08,
+      "median_test_accuracy": {
+        "2": 1.0,
+        "4": 0.8759765625,
+        "6": 0.75
+      },
+      "params": 4642,
+      "median_cpu_seconds": 28.9375,
+      "memory_example": {
+        "kv_cache_bytes_by_k": {
+          "2": 3072,
+          "4": 5120,
+          "6": 7168
+        },
+        "kv_cache_bytes_by_length": {
+          "12": 3072,
+          "20": 5120,
+          "28": 7168
+        },
+        "kv_cache_max_over_min": 2.3333333333333335,
+        "cached_vs_full_max_abs_diff": 1.1920928955078125e-07,
+        "state_bytes": null
+      }
+    }
+  },
+  "model_verdicts": {
+    "ARC_W14": "NOT_SUPPORTED",
+    "ARC_W28": "SUPPORTED",
+    "TFKV_D16_LR0010": "NOT_SUPPORTED",
+    "TFKV_D16_LR0030": "SUPPORTED"
+  },
+  "overall_verdict": "H11_GRAMMAR_KV_COMPARISON_NOT_SUPPORTED",
+  "memory_comparison": {
+    "selected_tf_by_validation": "TFKV_D16_LR0010",
+    "arc_any_width_supported": true,
+    "transformer_selected_supported": false,
+    "arc_state_bytes_by_width": {
+      "ARC_W14": 56,
+      "ARC_W28": 112
+    },
+    "transformer_kv_cache_bytes_by_k": {
+      "2": 3072,
+      "4": 5120,
+      "6": 7168
+    },
+    "transformer_kv_cache_bytes_by_length": {
+      "12": 3072,
+      "20": 5120,
+      "28": 7168
+    },
+    "transformer_kv_cache_max_over_min": 2.3333333333333335
+  },
+  "limits": "Synthetic7-token grammar agreement classification, train k2 L12/test k2/4/6 L12/20/28, ARC widths14/28 vs one minimal 2-layer relative-bias Transformer with 2 LR candidates selected on validation and real KV cache, 3 fresh seeds, CPU only; implementation-specific bytes, no wall-clock efficiency/natural-language/semantics/reasoning/scaled Transformer or broad H11/R14/R15/final-target claim."
+}

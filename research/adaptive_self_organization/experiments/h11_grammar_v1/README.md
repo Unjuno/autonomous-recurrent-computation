@@ -1,0 +1,14 @@
+# H11/R14/R15 synthetic syntax agreement classification with tuned KV-cache Transformer v1
+
+Status: **COMPLETE — `H11_GRAMMAR_KV_COMPARISON_NOT_SUPPORTED`; ARC_W14 NOT_SUPPORTED, ARC_W28 SUPPORTED, selected TFKV_D16_LR0010 NOT_SUPPORTED, TFKV_D16_LR0030 SUPPORTED; verifier v2 PASS 6/6.** New learning attempts **12**; ledger **1,781/2000** (remaining 219).
+
+Fresh data seed2026126100, model seeds2026126101–6103. Vocab7 (DET0, NOUN_SG1, NOUN_PL2, VERB_SG3, VERB_PL4, THAT5, END6). Sentence k relative clauses: `[DET,N_main,(THAT,DET,N_emb,V_emb)^k,V_main,END]` length4k+4; class1 iff main verb agrees with main subject, class0 iff main verb number flipped; embedded clauses internally agree. Train k=2 (L12), test k=2/4/6 (L12/20/28); 5000 updates, batch64, CPU single thread; 4 models×3 seeds=12 runs all `ok`. Models: ARC BinaryTokenRNN widths14/28 (params294/980, no KV cache); minimal 2-layer causal Transformer GrammarTransformerClassifier d16/nhead2/ff32 relative bias max_rel8 + 2-class head (params4642, real incremental KV cache), LR candidates {0.001,0.003}.
+
+| Model | Val pass | k2 L12 | k4 L20 | k6 L28 | Verdict | CPU s |
+|---|---:|---:|---:|---:|---|---:|
+| ARC_W14 | 3/3 | 1.000 | 0.615 | 0.934 | NOT_SUPPORTED | 23.81 |
+| ARC_W28 | 3/3 | 1.000 | 0.959 | 0.896 | **SUPPORTED** | 25.39 |
+| TFKV_D16_LR0010 (selected) | 3/3 | 1.000 | 1.000 | 0.748 | NOT_SUPPORTED | 29.22 |
+| TFKV_D16_LR0030 | 3/3 | 1.000 | 0.876 | 0.750 | SUPPORTED* | 28.94 |
+
+*Validation tie: both Transformer LRs val pass3/3, val acc median1.0; fixed config order chose LR0010, which has L28 .748<.75 → selected NOT_SUPPORTED. LR0030 meets thresholds descriptively but was not selected. ARC_W14 fails L20 .615<.80; ARC_W28 meets both thresholds. Overall requires selected TF SUPPORTED and ≥1 ARC width SUPPORTED → NOT_SUPPORTED under frozen selection rule; ARC_W28 alone achieved the prereg length-generalization criterion on this toy. Verifier v2 PASS 6/6 (10 pre-run hashes+dataset SHA `47988b39…`, 26-file archive/281,666 bytes including preserved failed_attempt1 checkpoint, 12 runs, replay max diff4.77e-7 within1e-5, summary/memory/selection/verdict/ledger recomputed). Measured tensors: ARC state56/112 bytes constant; selected TF KV cache3,072(L12)/5,120(L20)/7,168(L28) bytes, 2.333× linear. Failures preserved: attempt1 runner crashed on redundant slice of 2D cached logits after 6 ARC runs and one Transformer checkpoint (no record); `attempt1_runner_error.txt`, stray checkpoint moved to `failed_attempt1/`; v2 runner reused 6 ARC records and retrained 6 Transformer records. Limits: synthetic7-token agreement toy, one minimal2-layer Transformer architecture/2 LRs, ARC14/28, 3 seeds, CPU only; no natural language/semantics/reasoning/wall-clock efficiency/scaled Transformer or broad H11/R14/R15/final-target claim.

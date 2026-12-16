@@ -1,0 +1,64 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_grammar_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T13:59:23.764930+00:00",
+  "purpose": "Freeze H11/R14/R15 synthetic grammar agreement classification vs tuned KV-cache Transformer before training",
+  "prior_learning_attempts": 1769,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 12,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H11_GRAMMAR_V1.md": {
+      "sha256": "a7b3d0ce085adf3e650664546eef3c0ffeab62b0f13e12e253fffd522257f4a1",
+      "bytes": 3808
+    },
+    "research/adaptive_self_organization/configs/h11_grammar_v1.json": {
+      "sha256": "7a0f5e7c86c9cea10ea8fff8d9f52c69251112ec1c455131c3caac2b930f7eb1",
+      "bytes": 813
+    },
+    "research/adaptive_self_organization/src/h11gr_freeze.py": {
+      "sha256": "2f37b2e75995fa24cad242ce75ed16a44649b21b07401003038461aa6fb772d5",
+      "bytes": 3848
+    },
+    "research/adaptive_self_organization/src/h11_grammar_model.py": {
+      "sha256": "1f447ba481f9aeddf54790fa56e2a0e231032fb107b3cb47c02276281b55943b",
+      "bytes": 1757
+    },
+    "research/adaptive_self_organization/src/h11_kv_transformer_model.py": {
+      "sha256": "715d2828de3de0e753149b395e3403f504016e38adfb0a97cde5c070d8de36ca",
+      "bytes": 4200
+    },
+    "research/adaptive_self_organization/src/h11_assoc_model.py": {
+      "sha256": "d5a7d3291167a3b03805a4cfc9b0b38eb2954fbc0ef2883fe4829cccb1cb1c6d",
+      "bytes": 488
+    },
+    "research/adaptive_self_organization/src/h11gr_runner.py": {
+      "sha256": "c2e55d1ca9d09de14427b2827cef2b673ab0381dbe55771e287561f84cedbcad",
+      "bytes": 10178
+    },
+    "research/adaptive_self_organization/src/h11gr_archive_manifest.py": {
+      "sha256": "e50b687e8d0ac152bbdc0ec88d58a48dee65049ce72b27e9047e3b0101801cb4",
+      "bytes": 970
+    },
+    "research/adaptive_self_organization/src/h11gr_verify.py": {
+      "sha256": "723445881792050c8498a25c4d6488438491036a7e0187e86ee305e8b232626d",
+      "bytes": 8827
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h11gr_dataset.npz",
+    "sha256_raw": "47988b39d76137742f73264c70dafdfb3a65879a5df5dfd6051b181e54476196",
+    "bytes": 17812,
+    "data_seed": 2026126100
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

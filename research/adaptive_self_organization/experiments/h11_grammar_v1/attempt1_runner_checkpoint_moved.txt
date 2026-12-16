@@ -1,0 +1,1 @@
+The stray Transformer seed2026126101 checkpoint produced before attempt1 crash (no record) was moved to external archive failed_attempt1/H11GR_TFKV_D16_LR0010_s2026126101_attempt1.pt and preserved. v2 runner reuses the 6 valid ARC records and trains all 6 Transformer records; planned unique completed runs=12. Extra aborted attempt1 Transformer computation preserved as checkpoint.

@@ -422,6 +422,12 @@ def main() -> int:
     h10r3_ok = h10r3_ds.is_file() and raw_hash(h10r3_ds) == h10r3m["dataset"]["sha256_raw"]
     add("h10_rule_consistency_prerun_manifest_and_dataset", len(h10r3_bad) == 0 and h10r3_ok, f"text_files={len(h10r3m['text_files'])} bad={h10r3_bad} dataset_ok={h10r3_ok}")
     h10r3_arch = check_archive("h10_rule_consistency_v3", exp / "h10_rule_consistency_v3" / "archive_manifest.csv", h10r3_root)
+    h11grm = json.loads((exp / "h11_grammar_v1" / "h11gr_manifest.json").read_text(encoding="utf-8"))
+    h11gr_bad = [r for r, i in h11grm["text_files"].items() if not (REPO / r).is_file() or text_hash(REPO / r) != i["sha256"]]
+    h11gr_root = LIB / "ARC_AOS_h11_grammar_v1"; h11gr_ds = h11gr_root / h11grm["dataset"]["path"]
+    h11gr_ok = h11gr_ds.is_file() and raw_hash(h11gr_ds) == h11grm["dataset"]["sha256_raw"]
+    add("h11_grammar_prerun_manifest_and_dataset", len(h11gr_bad) == 0 and h11gr_ok, f"text_files={len(h11grm['text_files'])} bad={h11gr_bad} dataset_ok={h11gr_ok}")
+    h11gr_arch = check_archive("h11_grammar_v1", exp / "h11_grammar_v1" / "archive_manifest.csv", h11gr_root)
     h08cm = json.loads((exp / "h08_autonomous_basis_v3" / "h08c_manifest.json").read_text(encoding="utf-8"))
     h08c_bad = [r for r, i in h08cm["text_files"].items() if not (REPO / r).is_file() or text_hash(REPO / r) != i["sha256"]]
     h08c_root = LIB / "ARC_AOS_h08_autonomous_basis_v3"; h08c_ds = h08c_root / h08cm["dataset"]["path"]
@@ -517,6 +523,7 @@ def main() -> int:
     v15tsr = json.loads((exp / "h15_tuned_ssm_rwkv_v1" / "verification.json").read_text(encoding="utf-8"))
     v06ms = json.loads((exp / "h06_multitask_sharing_v1" / "verification.json").read_text(encoding="utf-8"))
     v10r3 = json.loads((exp / "h10_rule_consistency_v3" / "verification.json").read_text(encoding="utf-8"))
+    v11gr = json.loads((exp / "h11_grammar_v1" / "verification.json").read_text(encoding="utf-8"))
     v08c = json.loads((exp / "h08_autonomous_basis_v3" / "verification.json").read_text(encoding="utf-8"))
 
     add("verification_phase0", v0.get("status") == "PASS" and v0.get("failed") == [] and v0.get("checks") == 49,
@@ -625,9 +632,10 @@ def main() -> int:
     add("verification_h15_tuned_transformer", v15ttf.get("pass") is True and v15ttf.get("checks_passed") == 6 and v15ttf.get("checks_total") == 6 and v15ttf.get("new_learning_attempts") == 36 and v15ttf.get("verdicts", {}).get("quality") == "H15_TUNED_TF2L_ARC_QUALITY_NOT_SUPPORTED" and v15ttf.get("verdicts", {}).get("param_mac_efficiency") == "H15_TUNED_TF2L_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED", f"pass={v15ttf.get('pass')} checks={v15ttf.get('checks_passed')}/{v15ttf.get('checks_total')}")
     add("verification_h11_agreement", v11ag.get("pass") is True and v11ag.get("checks_passed") == 6 and v11ag.get("checks_total") == 6 and v11ag.get("new_learning_attempts") == 15 and v11ag.get("overall_verdict") == "H11_AGREEMENT_KV_COMPARISON_NOT_SUPPORTED" and v11ag.get("model_verdicts") == {"ARC_W14": "NOT_SUPPORTED", "ARC_W28": "NOT_SUPPORTED", "TFKV_D16_LR0003": "NOT_SUPPORTED", "TFKV_D16_LR0010": "SUPPORTED", "TFKV_D16_LR0030": "SUPPORTED"}, f"pass={v11ag.get('pass')} checks={v11ag.get('checks_passed')}/{v11ag.get('checks_total')}")
     add("verification_h15_tuned_ssm_rwkv", v15tsr.get("pass") is True and v15tsr.get("checks_passed") == 6 and v15tsr.get("checks_total") == 6 and v15tsr.get("new_learning_attempts") == 60 and v15tsr.get("verdicts", {}).get("overall_quality") == "H15_TUNED_SSMRWKV_ARC_QUALITY_SUPPORTED" and v15tsr.get("verdicts", {}).get("overall_param_mac_efficiency") == "H15_TUNED_SSMRWKV_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED", f"pass={v15tsr.get('pass')} checks={v15tsr.get('checks_passed')}/{v15tsr.get('checks_total')}")
-    add("verification_h15_tuned_ssm_rwkv", v15tsr.get("pass") is True and v15tsr.get("checks_passed") == 6 and v15tsr.get("checks_total") == 6 and v15tsr.get("new_learning_attempts") == 60 and v06ms.get("new_learning_attempts") == 9 and v10r3.get("new_learning_attempts") == 9 and v15tsr.get("verdicts", {}).get("overall_quality") == "H15_TUNED_SSMRWKV_ARC_QUALITY_SUPPORTED" and v15tsr.get("verdicts", {}).get("overall_param_mac_efficiency") == "H15_TUNED_SSMRWKV_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED", f"pass={v15tsr.get('pass')} checks={v15tsr.get('checks_passed')}/{v15tsr.get('checks_total')}")
+    add("verification_h15_tuned_ssm_rwkv", v15tsr.get("pass") is True and v15tsr.get("checks_passed") == 6 and v15tsr.get("checks_total") == 6 and v15tsr.get("new_learning_attempts") == 60 and v06ms.get("new_learning_attempts") == 9 and v10r3.get("new_learning_attempts") == 9 and v11gr.get("new_learning_attempts") == 12 and v15tsr.get("verdicts", {}).get("overall_quality") == "H15_TUNED_SSMRWKV_ARC_QUALITY_SUPPORTED" and v15tsr.get("verdicts", {}).get("overall_param_mac_efficiency") == "H15_TUNED_SSMRWKV_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED", f"pass={v15tsr.get('pass')} checks={v15tsr.get('checks_passed')}/{v15tsr.get('checks_total')}")
     add("verification_h08_autonomous_basis_v3", v08c.get("pass") is True and v08c.get("checks_passed") == 6 and v08c.get("checks_total") == 6 and v08c.get("new_learning_attempts") == 15 and v08c.get("verdict") == "H08_V3_TRANSFER_SUPPORTED", f"pass={v08c.get('pass')} checks={v08c.get('checks_passed')}/{v08c.get('checks_total')}")
     add("verification_h10_rule_consistency", v10r3.get("pass") is True and v10r3.get("checks_passed") == 6 and v10r3.get("checks_total") == 6 and v10r3.get("new_learning_attempts") == 9 and v10r3.get("verdicts", {}).get("primary") == "H10_RULE_CONSISTENCY_NOT_SUPPORTED" and v10r3.get("verdicts", {}).get("quality_preserved") == "H10_RULE_QUALITY_PRESERVED" and v10r3.get("verdicts", {}).get("rule_agreement_improved") == "H10_RULE_AGREEMENT_NOT_IMPROVED", f"pass={v10r3.get('pass')} checks={v10r3.get('checks_passed')}/{v10r3.get('checks_total')}")
+    add("verification_h11_grammar", v11gr.get("pass") is True and v11gr.get("checks_passed") == 6 and v11gr.get("checks_total") == 6 and v11gr.get("new_learning_attempts") == 12 and v11gr.get("overall_verdict") == "H11_GRAMMAR_KV_COMPARISON_NOT_SUPPORTED" and v11gr.get("model_verdicts") == {"ARC_W14": "NOT_SUPPORTED", "ARC_W28": "SUPPORTED", "TFKV_D16_LR0010": "NOT_SUPPORTED", "TFKV_D16_LR0030": "SUPPORTED"}, f"pass={v11gr.get('pass')} checks={v11gr.get('checks_passed')}/{v11gr.get('checks_total')}")
 
     # 6. Learning ledger and STATUS consistency.
     def is_record(path: str) -> bool:
@@ -679,15 +687,16 @@ def main() -> int:
     h15tsr_records = sum(1 for r in csv.DictReader((exp / "h15_tuned_ssm_rwkv_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
     h06ms_records = sum(1 for r in csv.DictReader((exp / "h06_multitask_sharing_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
     h10r3_records = sum(1 for r in csv.DictReader((exp / "h10_rule_consistency_v3" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
+    h11gr_records = sum(1 for r in csv.DictReader((exp / "h11_grammar_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
     h08c_records = sum(1 for r in csv.DictReader((exp / "h08_autonomous_basis_v3" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
-    ledger_total = p1_records + k_records + p2_records + h03_records + h04_records + h08_records + h15_records + h15s_records + h11_records + h15t_records + h11l_records + h10_records + h10a_records + h11v_records + h11f_records + h15ma_records + h15g_records + h15tf_records + h15tt_records + h15l_records + h11lang_records + h03a_records + h08b_records + h15x_records + h10v2_records + h11m_records + h15ms_records + h11kv_records + h06s_records + h11a_records + h15tm_records + h15ttf_records + h11ag_records + h15tsr_records + h08c_records + h06ms_records + h10r3_records
-    add("ledger_record_counts", (p1_records, k_records, p2_records, h03_records, h04_records, h08_records, h15_records, h15s_records, h11_records, h15t_records, h11l_records, h10_records, h10a_records, h11v_records, h11f_records, h15ma_records, h15g_records, h15tf_records, h15tt_records, h15l_records, h11lang_records, h03a_records, h08b_records, h15x_records, h10v2_records, h11m_records, h15ms_records, h11kv_records, h06s_records, h11a_records, h15tm_records, h15ttf_records, h11ag_records, h15tsr_records, h08c_records, h06ms_records, h10r3_records, ledger_total) == (180, 320, 744, 36, 48, 9, 6, 9, 3, 9, 3, 6, 6, 3, 3, 12, 9, 6, 12, 9, 12, 18, 15, 12, 9, 6, 36, 9, 18, 9, 48, 36, 15, 60, 15, 9, 9, 1769),
+    ledger_total = p1_records + k_records + p2_records + h03_records + h04_records + h08_records + h15_records + h15s_records + h11_records + h15t_records + h11l_records + h10_records + h10a_records + h11v_records + h11f_records + h15ma_records + h15g_records + h15tf_records + h15tt_records + h15l_records + h11lang_records + h03a_records + h08b_records + h15x_records + h10v2_records + h11m_records + h15ms_records + h11kv_records + h06s_records + h11a_records + h15tm_records + h15ttf_records + h11ag_records + h15tsr_records + h08c_records + h06ms_records + h10r3_records + h11gr_records
+    add("ledger_record_counts", (p1_records, k_records, p2_records, h03_records, h04_records, h08_records, h15_records, h15s_records, h11_records, h15t_records, h11l_records, h10_records, h10a_records, h11v_records, h11f_records, h15ma_records, h15g_records, h15tf_records, h15tt_records, h15l_records, h11lang_records, h03a_records, h08b_records, h15x_records, h10v2_records, h11m_records, h15ms_records, h11kv_records, h06s_records, h11a_records, h15tm_records, h15ttf_records, h11ag_records, h15tsr_records, h08c_records, h06ms_records, h10r3_records, h11gr_records, ledger_total) == (180, 320, 744, 36, 48, 9, 6, 9, 3, 9, 3, 6, 6, 3, 3, 12, 9, 6, 12, 9, 12, 18, 15, 12, 9, 6, 36, 9, 18, 9, 48, 36, 15, 60, 15, 9, 9, 12, 1781),
         f"phase1={p1_records} kernel={k_records} phase2={p2_records} h03={h03_records} h04={h04_records} h08={h08_records} h15={h15_records} h15s={h15s_records} h11={h11_records} h15t={h15t_records} total={ledger_total} "
         f"diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0")
 
     status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
     add("status_ledger_matches",
-        status.get("learning_runs_started") == 1769 and status.get("learning_runs_completed") == 1769
+        status.get("learning_runs_started") == 1781 and status.get("learning_runs_completed") == 1781
         and status.get("learning_run_cap") == 2000
         and vk.get("new_learning_attempts") == 320 and vk.get("cumulative_learning_attempts") == 500
         and v2.get("new_learning_attempts") == 744 and v2.get("cumulative_learning_attempts") == 1244
@@ -845,6 +854,9 @@ def main() -> int:
         and status.get("h10_rule_consistency_v3", {}).get("verifier") == "PASS 6/6"
         and status.get("h10_rule_consistency_v3", {}).get("new_learning_attempts") == 9
         and status.get("h10_rule_consistency_v3", {}).get("verdicts", {}).get("primary") == "H10_RULE_CONSISTENCY_NOT_SUPPORTED"
+        and status.get("h11_grammar_v1", {}).get("verifier") == "PASS 6/6 (v2)"
+        and status.get("h11_grammar_v1", {}).get("new_learning_attempts") == 12
+        and status.get("h11_grammar_v1", {}).get("overall_verdict") == "H11_GRAMMAR_KV_COMPARISON_NOT_SUPPORTED"
         and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
         and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
         "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / H03 PASS / H04/H06 PASS / R11 source / ledger provenance fields present")
@@ -906,6 +918,8 @@ def main() -> int:
         "research/adaptive_self_organization/reports/H06_MULTITASK_SHARING_V1.md",
         "research/adaptive_self_organization/experiments/h10_rule_consistency_v3/README.md",
         "research/adaptive_self_organization/reports/H10_RULE_CONSISTENCY_V3.md",
+        "research/adaptive_self_organization/experiments/h11_grammar_v1/README.md",
+        "research/adaptive_self_organization/reports/H11_GRAMMAR_V1.md",
         "research/adaptive_self_organization/reports/H14_PATH_OPTIMIZATION_V1.md",
         "research/adaptive_self_organization/experiments/h08_h09_basis_composite_v1/README.md",
         "research/adaptive_self_organization/reports/H08_H09_BASIS_COMPOSITE_V1.md",
