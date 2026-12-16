@@ -1,0 +1,28 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase1_v1",
+  "stage": "exploration",
+  "frozen_utc": "2026-12-16T02:42:57Z",
+  "purpose": "Freeze plan, config, engine, runner, verifier and data before task-learning launch",
+  "repo_head_at_freeze": "9b96a508986c5daf0055a4e4a44702bb278e7e01",
+  "hash_convention": "text files: SHA256 of bytes with CRLF normalized to LF; dataset: raw file bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/PHASE1_V1.md": "0fcfc51c2e31cab1c653c6518dcc92c14d606d21ab39593e8ca4ae09c3af4c09",
+    "research/adaptive_self_organization/configs/phase1_v1.json": "5da79c584fea677639da9b2fbd5d51f82231f75f19824d47556af27a09dc7015",
+    "research/adaptive_self_organization/reports/DESIGN_AUDIT.md": "7379bf5f99b70fe50917829dff7893e905adcba142a81d71606ddc5accf7dfc3",
+    "research/adaptive_self_organization/reports/THEORY_AUDIT.md": "088b95807150a092bd19ca3a1c031eb566bbcda7b71322dfff828189af2e4ac7",
+    "research/adaptive_self_organization/src/model.py": "0374b372583d622819908a32c522586b2571ff2176828bf3862feea5571f4f63",
+    "research/adaptive_self_organization/src/model_selfcheck.py": "0ba0c93cb2ac26c453d8fd37c0ba3365e07e4350fb1376e8155085ee3018ddcc",
+    "research/adaptive_self_organization/src/verify_phase0.py": "98e0d8a8cb0024da0c20ece6315efbe03277dae233b2f692461ae9f3880175c3",
+    "research/adaptive_self_organization/src/reference_capacity.py": "249218970b5a6f35a2070233e552376e1519a2e28bdac3708a4e9960b383b9ca",
+    "research/adaptive_self_organization/src/phase1_runner.py": "fd3e253289fd10532d6bd6d0f63f00940b1415f0cbaee8f06d44f9489cee9c70",
+    "research/adaptive_self_organization/src/phase1_analyze.py": "4a645cc10ec40f0d59473360f2670f2c0193a9252e1cfc0421a61ddf8f96b675",
+    "research/adaptive_self_organization/src/phase1_verify.py": "8de12b9074fe16122899729471d20ac5eee466c506a781301c4d14a349d6010c",
+    "arc/core.py": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+  },
+  "dataset": {
+    "archive_relative_path": "data/explore.npz",
+    "sha256_raw": "919dd48c2586fa0b9ca288d3ffe25a550ece0c4a1a622150d823a4ae5b2c84a2",
+    "data_seed": 2026121800
+  }
+}
