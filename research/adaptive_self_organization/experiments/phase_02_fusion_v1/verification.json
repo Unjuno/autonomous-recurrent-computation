@@ -2,8 +2,8 @@
   "study": "ARC-AOS",
   "version": "phase2_fusion_v1",
   "pass": true,
-  "checks_passed": 12,
-  "checks_total": 12,
+  "checks_passed": 15,
+  "checks_total": 15,
   "checks": [
     {
       "name": "manifest_version",
@@ -51,30 +51,46 @@
       "detail": "gate=PASS selected=CAUSAL ok"
     },
     {
-      "name": "confirm_absent_allowed_before_launch",
+      "name": "confirm_base_complete_grid_and_records",
       "pass": true,
-      "detail": "exploration PASS; confirm not present"
+      "detail": "records=32/32 ok=32 replayed_checkpoints=128 errors=[]"
+    },
+    {
+      "name": "confirm_fusion_complete_grid_and_records",
+      "pass": true,
+      "detail": "records=160/160 ok=160 replayed_checkpoints=480 errors=[]"
+    },
+    {
+      "name": "confirm_decision_independent_recompute",
+      "pass": true,
+      "detail": "decision=PASS ok"
+    },
+    {
+      "name": "major_absent_allowed_before_launch",
+      "pass": true,
+      "detail": "confirm PASS; major not present"
     },
     {
       "name": "new_archive_manifest_integrity",
       "pass": true,
-      "detail": "304 files; "
+      "detail": "1105 files; "
     },
     {
       "name": "learning_ledger_within_cap",
       "pass": true,
-      "detail": "prior 500 + new 72 (slots 72) = 572/2000; max_new=744"
+      "detail": "prior 500 + new 264 (slots 264) = 764/2000; max_new=744"
     }
   ],
   "explore_gate": "PASS",
   "selected_arm": "CAUSAL",
-  "confirm_decision": null,
+  "confirm_decision": "PASS",
   "major_decision": null,
   "checkpoint_replays_by_stage": {
-    "explore": 228
+    "explore": 228,
+    "confirm": 608
   },
-  "new_learning_attempts": 72,
-  "cumulative_learning_attempts": 572,
+  "new_learning_attempts": 264,
+  "cumulative_learning_attempts": 764,
   "learning_run_cap": 2000,
   "maximum_new_learning_runs": 744
 }

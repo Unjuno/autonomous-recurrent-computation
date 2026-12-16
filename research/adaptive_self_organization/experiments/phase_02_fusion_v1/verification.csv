@@ -8,6 +8,9 @@ fresh_seeds_disjoint_from_v1_and_kernel_v1,True,new data/model seeds; 3+8+20 uni
 explore_base_complete_grid_and_records,True,records=12/12 ok=12 replayed_checkpoints=48 errors=[]
 explore_fusion_complete_grid_and_records,True,records=60/60 ok=60 replayed_checkpoints=180 errors=[]
 explore_selection_independent_recompute,True,gate=PASS selected=CAUSAL ok
-confirm_absent_allowed_before_launch,True,exploration PASS; confirm not present
-new_archive_manifest_integrity,True,304 files; 
-learning_ledger_within_cap,True,prior 500 + new 72 (slots 72) = 572/2000; max_new=744
+confirm_base_complete_grid_and_records,True,records=32/32 ok=32 replayed_checkpoints=128 errors=[]
+confirm_fusion_complete_grid_and_records,True,records=160/160 ok=160 replayed_checkpoints=480 errors=[]
+confirm_decision_independent_recompute,True,decision=PASS ok
+major_absent_allowed_before_launch,True,confirm PASS; major not present
+new_archive_manifest_integrity,True,1105 files; 
+learning_ledger_within_cap,True,prior 500 + new 264 (slots 264) = 764/2000; max_new=744

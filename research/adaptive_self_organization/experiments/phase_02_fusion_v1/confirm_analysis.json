@@ -1,0 +1,218 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase2_fusion_v1",
+  "stage": "confirm",
+  "run_count": 192,
+  "base_run_count": 32,
+  "fusion_run_count": 160,
+  "seeds": [
+    2026122501,
+    2026122502,
+    2026122503,
+    2026122504,
+    2026122505,
+    2026122506,
+    2026122507,
+    2026122508
+  ],
+  "selected_arm": "CAUSAL",
+  "required_per_family": 7,
+  "required_total": 28,
+  "selected_arm_test_successes_total": 32,
+  "selected_arm_test_successes_by_family": {
+    "polynomial": 8,
+    "nonpolynomial": 8,
+    "recurrent": 8,
+    "mixed": 8
+  },
+  "grid_complete": true,
+  "arm_summary": {
+    "NONE": {
+      "arm": "NONE",
+      "runs": 32,
+      "expected_runs": 32,
+      "status_ok": 32,
+      "base_ok": 32,
+      "base_expected": 32,
+      "validation_successes": 0,
+      "test_successes": 0,
+      "validation_successes_by_family": {
+        "polynomial": 0,
+        "nonpolynomial": 0,
+        "recurrent": 0,
+        "mixed": 0
+      },
+      "test_successes_by_family": {
+        "polynomial": 0,
+        "nonpolynomial": 0,
+        "recurrent": 0,
+        "mixed": 0
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.0044994552751143075,
+      "worst_validation_retention_nmse": 0.018207620766391673,
+      "worst_test_task_nmse": 0.004337065793109242,
+      "worst_test_retention_nmse": 0.01726960894147017,
+      "eligible_exploration": false,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": false
+      }
+    },
+    "SHAPE": {
+      "arm": "SHAPE",
+      "runs": 32,
+      "expected_runs": 32,
+      "status_ok": 32,
+      "base_ok": 32,
+      "base_expected": 32,
+      "validation_successes": 32,
+      "test_successes": 32,
+      "validation_successes_by_family": {
+        "polynomial": 8,
+        "nonpolynomial": 8,
+        "recurrent": 8,
+        "mixed": 8
+      },
+      "test_successes_by_family": {
+        "polynomial": 8,
+        "nonpolynomial": 8,
+        "recurrent": 8,
+        "mixed": 8
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.0019110343892361397,
+      "worst_validation_retention_nmse": 0.021990917174088322,
+      "worst_test_task_nmse": 0.0018382600318901886,
+      "worst_test_retention_nmse": 0.020648082368005333,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    },
+    "CAUSAL": {
+      "arm": "CAUSAL",
+      "runs": 32,
+      "expected_runs": 32,
+      "status_ok": 32,
+      "base_ok": 32,
+      "base_expected": 32,
+      "validation_successes": 32,
+      "test_successes": 32,
+      "validation_successes_by_family": {
+        "polynomial": 8,
+        "nonpolynomial": 8,
+        "recurrent": 8,
+        "mixed": 8
+      },
+      "test_successes_by_family": {
+        "polynomial": 8,
+        "nonpolynomial": 8,
+        "recurrent": 8,
+        "mixed": 8
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.0015292535935215533,
+      "worst_validation_retention_nmse": 0.020539476843616428,
+      "worst_test_task_nmse": 0.0015343411650450497,
+      "worst_test_retention_nmse": 0.019528444399998457,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    },
+    "RESOURCE": {
+      "arm": "RESOURCE",
+      "runs": 32,
+      "expected_runs": 32,
+      "status_ok": 32,
+      "base_ok": 32,
+      "base_expected": 32,
+      "validation_successes": 32,
+      "test_successes": 32,
+      "validation_successes_by_family": {
+        "polynomial": 8,
+        "nonpolynomial": 8,
+        "recurrent": 8,
+        "mixed": 8
+      },
+      "test_successes_by_family": {
+        "polynomial": 8,
+        "nonpolynomial": 8,
+        "recurrent": 8,
+        "mixed": 8
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.002770783928015195,
+      "worst_validation_retention_nmse": 0.021566065817271312,
+      "worst_test_task_nmse": 0.0027303644579696304,
+      "worst_test_retention_nmse": 0.020396676725805633,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    },
+    "COMBINED": {
+      "arm": "COMBINED",
+      "runs": 32,
+      "expected_runs": 32,
+      "status_ok": 32,
+      "base_ok": 32,
+      "base_expected": 32,
+      "validation_successes": 32,
+      "test_successes": 32,
+      "validation_successes_by_family": {
+        "polynomial": 8,
+        "nonpolynomial": 8,
+        "recurrent": 8,
+        "mixed": 8
+      },
+      "test_successes_by_family": {
+        "polynomial": 8,
+        "nonpolynomial": 8,
+        "recurrent": 8,
+        "mixed": 8
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.002820371125638148,
+      "worst_validation_retention_nmse": 0.01977188637522264,
+      "worst_test_task_nmse": 0.0027139940690862987,
+      "worst_test_retention_nmse": 0.01876530778261977,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    }
+  },
+  "base_summary": {
+    "total": 32,
+    "status_ok": 32,
+    "complete": 32,
+    "final_val_pass_count": 31,
+    "final_test_pass_count": 31
+  },
+  "conditions": {
+    "polynomial_test_successes_ge_7": true,
+    "nonpolynomial_test_successes_ge_7": true,
+    "recurrent_test_successes_ge_7": true,
+    "mixed_test_successes_ge_7": true,
+    "total_test_successes_ge_28": true,
+    "complete_expected_grid": true
+  },
+  "decision": "PASS",
+  "next_action": "Run fresh 20-seed phase2_fusion_v1 major confirmation unchanged."
+}
