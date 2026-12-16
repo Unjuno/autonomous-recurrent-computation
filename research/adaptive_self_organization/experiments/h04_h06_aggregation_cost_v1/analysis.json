@@ -1,0 +1,136 @@
+{
+  "study": "ARC-AOS",
+  "version": "h04_h06_aggregation_cost_v1",
+  "kind": "new_preregistered_training_study",
+  "generated_utc": "2026-12-16T10:07:08.122952+00:00",
+  "config": {
+    "version": "h04_h06_aggregation_cost_v1",
+    "data_seed": 2026122800,
+    "model_seeds": [
+      2026122801,
+      2026122802,
+      2026122803
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "families": [
+      "polynomial",
+      "nonpolynomial",
+      "recurrent",
+      "mixed"
+    ],
+    "arms": [
+      "BASELINE",
+      "CAUSAL_AGG",
+      "SHAPE_AGG",
+      "MOVE_COST"
+    ],
+    "updates": 6000,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "lambda_agg": 1.0,
+    "mu_wire": 0.1,
+    "profile_interval": 500,
+    "profile_rows": 256,
+    "validation_updates": [
+      0,
+      1000,
+      3000,
+      4000,
+      6000
+    ],
+    "new_learning_attempts": 48,
+    "prior_learning_attempts": 1280,
+    "expected_cumulative_after": 1328,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h04_h06_v1"
+  },
+  "new_learning_attempts": 48,
+  "prior_learning_attempts": 1280,
+  "cumulative_learning_attempts": 1328,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 48,
+    "status_ok": 48
+  },
+  "per_arm": {
+    "BASELINE": {
+      "n": 12,
+      "final_val_pass_count": 12,
+      "final_test_pass_count": 12,
+      "median_final_mean_test_nmse": 0.00012977395091126064,
+      "median_weighted_coeff_rms": 0.34818131704391225,
+      "median_unweighted_coeff_rms": 0.36571722540242946,
+      "median_mean_pairwise_profile_l1": 0.6628852628440831,
+      "median_w_l1_mass": 0.22461466824160403,
+      "median_cpu_seconds": 3.4140625,
+      "by_family_test_pass": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      }
+    },
+    "CAUSAL_AGG": {
+      "n": 12,
+      "final_val_pass_count": 12,
+      "final_test_pass_count": 12,
+      "median_final_mean_test_nmse": 0.0003913804868877168,
+      "median_weighted_coeff_rms": 0.012933306276447117,
+      "median_unweighted_coeff_rms": 0.0149974025268063,
+      "median_mean_pairwise_profile_l1": 0.6886043653990022,
+      "median_w_l1_mass": 0.2311583473203367,
+      "median_cpu_seconds": 3.71875,
+      "by_family_test_pass": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      }
+    },
+    "SHAPE_AGG": {
+      "n": 12,
+      "final_val_pass_count": 11,
+      "final_test_pass_count": 11,
+      "median_final_mean_test_nmse": 0.00040897254683751344,
+      "median_weighted_coeff_rms": 0.00708917856690184,
+      "median_unweighted_coeff_rms": 0.007973744013740318,
+      "median_mean_pairwise_profile_l1": 0.6867335903292595,
+      "median_w_l1_mass": 0.23130573045076092,
+      "median_cpu_seconds": 3.5234375,
+      "by_family_test_pass": {
+        "polynomial": 3,
+        "nonpolynomial": 2,
+        "recurrent": 3,
+        "mixed": 3
+      }
+    },
+    "MOVE_COST": {
+      "n": 12,
+      "final_val_pass_count": 12,
+      "final_test_pass_count": 12,
+      "median_final_mean_test_nmse": 0.00019966640590469317,
+      "median_weighted_coeff_rms": 0.35335623972586927,
+      "median_unweighted_coeff_rms": 0.3526993821116817,
+      "median_mean_pairwise_profile_l1": 0.8294688249813374,
+      "median_w_l1_mass": 0.10431407553756666,
+      "median_cpu_seconds": 3.3125,
+      "by_family_test_pass": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      }
+    }
+  },
+  "h04_verdict": "H04_CAUSAL_AGGREGATION_SUPPORTED",
+  "h06_proxy_verdict": "H06_WIRING_PROXY_REDUCED",
+  "limits": "One width 14, K1 A2, four synthetic families, three fresh seeds, 6000 updates, one CPU/backend. CAUSAL_AGG/SHAPE_AGG operate on spline coefficient rows with stop-gradient causal/simple profiles; MOVE_COST penalizes dense L1 weight mass as an explicit wiring-cost proxy, not measured transport or duplicate-vs-transport economics. No specialist-circuit/basis/language/superiority claim."
+}

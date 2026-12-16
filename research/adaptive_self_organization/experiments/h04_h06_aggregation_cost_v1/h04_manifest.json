@@ -1,0 +1,61 @@
+{
+  "study": "ARC-AOS",
+  "version": "h04_h06_aggregation_cost_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T10:04:14.468279+00:00",
+  "purpose": "Freeze H04/H06 aggregation-reward and dense wiring-cost proxy plan, config, scripts and fresh dataset before any new learning launch",
+  "prior_learning_attempts": 1280,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 48,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H04_H06_AGGREGATION_COST_V1.md": {
+      "sha256": "dbb128361d1e652a3fda15a8d85b7f13261c40046a4450f6461ec9cb3f3890b4",
+      "bytes": 4605
+    },
+    "research/adaptive_self_organization/configs/h04_h06_v1.json": {
+      "sha256": "b88c4b0f606a0dcb8a7845cbb28f1f1b8b377457710f8a9fc6754493dcb788c6",
+      "bytes": 742
+    },
+    "research/adaptive_self_organization/src/h04_freeze.py": {
+      "sha256": "f1609b36b893658457cd435e23eff5aef08d666cfa300985f28f6c66a29d75b8",
+      "bytes": 4698
+    },
+    "research/adaptive_self_organization/src/h04_runner.py": {
+      "sha256": "958eea0a321a662aac7eea9c3243a5e10b5aecf77436a06a77faba08a64ef9a2",
+      "bytes": 16676
+    },
+    "research/adaptive_self_organization/src/h04_archive_manifest.py": {
+      "sha256": "aea107334192ea9dae431a255c7e89a183253672415514e0391f82da9fa8ab03",
+      "bytes": 1122
+    },
+    "research/adaptive_self_organization/src/h04_verify.py": {
+      "sha256": "4f711f0bc200f6d2b27437fdf24f3497390d061213b877d4a0c76a35a6bfa5c2",
+      "bytes": 12062
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h04_h06_dataset.npz",
+    "sha256_raw": "2127b491ba9a6333bb32b742dd4e3a8d3434d0f87d952e22afcff33ce0744cdc",
+    "bytes": 497098,
+    "data_seed": 2026122800,
+    "rows": {
+      "train": 2048,
+      "validation": 512,
+      "test": 2048
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

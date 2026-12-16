@@ -1,0 +1,48 @@
+{
+  "study": "ARC-AOS",
+  "version": "h04_h06_aggregation_cost_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 7,
+  "checks_total": 7,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=97 bytes=834333 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=48 bad=[]"
+    },
+    {
+      "name": "final_quality_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "final_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "h04=H04_CAUSAL_AGGREGATION_SUPPORTED h06_proxy=H06_WIRING_PROXY_REDUCED bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "prior_checks=6 passed=6"
+    }
+  ],
+  "h04_verdict": "H04_CAUSAL_AGGREGATION_SUPPORTED",
+  "h06_proxy_verdict": "H06_WIRING_PROXY_REDUCED",
+  "new_learning_attempts": 48
+}
