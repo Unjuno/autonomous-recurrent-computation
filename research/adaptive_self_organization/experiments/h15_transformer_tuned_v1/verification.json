@@ -1,0 +1,43 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_transformer_tuned_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=9 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=25 bytes=312081 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=12 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_replay",
+      "pass": true,
+      "detail": "max_abs_diff=8.550e-08 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "quality=H15_TF_TUNED_ARC_QUALITY_SUPPORTED param=H15_TF_TUNED_ARC_PARAM_EFFICIENCY_SUPPORTED bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "h15_quality_verdict": "H15_TF_TUNED_ARC_QUALITY_SUPPORTED",
+  "h15_param_efficiency_verdict": "H15_TF_TUNED_ARC_PARAM_EFFICIENCY_SUPPORTED",
+  "new_learning_attempts": 12
+}

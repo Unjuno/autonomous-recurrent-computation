@@ -1,0 +1,5 @@
+# H15/R16 tuned Transformer LR baseline pilot v1
+
+Status: **COMPLETE — `H15_TF_TUNED_ARC_QUALITY_SUPPORTED`, `H15_TF_TUNED_ARC_PARAM_EFFICIENCY_SUPPORTED`; verifier PASS 6/6.** New learning attempts **12**; ledger **1,424/2000** (remaining 576).
+
+Fresh data seed 2026124200, model seeds 2026124201–4203, polynomial task, 6000 updates, CPU single thread. ARC_N14: 3/3 pass, median test mean 0.0001772, 308 params, MAC 1,176, CPU 3.266 s. Minimal Transformer LR grid (one encoder layer d8 nhead2 ff16, 633 params, MAC 3,336): all three LRs 0/3 pass with median test NMSE 0.921–0.922; validation selected `TRANSFORMER_1L_D8_LR0010` (best val median). Quality and param/MAC efficiency criteria met vs selected TF. Verifier PASS 6/6 (9 pre-run hashes+dataset SHA `a5da52f8…`, 25-file archive/312,081 bytes, 12 runs, TF replay max diff 8.55e-8 within 1e-6, verdict/ledger). Limits: one task, 3 seeds, LR grid only on one minimal untuned Transformer layer; no Looped TF/Mamba/RWKV/RNN/language/GPU/FLOP matching or broad H15/R16/R17/final-target claim.

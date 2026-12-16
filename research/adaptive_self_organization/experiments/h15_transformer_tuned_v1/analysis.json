@@ -1,0 +1,120 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_transformer_tuned_v1",
+  "kind": "new_preregistered_transformer_tuned_pilot",
+  "generated_utc": "2026-12-16T11:31:11.240908+00:00",
+  "config": {
+    "version": "h15_transformer_tuned_v1",
+    "data_seed": 2026124200,
+    "model_seeds": [
+      2026124201,
+      2026124202,
+      2026124203
+    ],
+    "families": [
+      "polynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "kind": "ARC",
+        "width": 14
+      },
+      {
+        "name": "TRANSFORMER_1L_D8_LR0001",
+        "kind": "TF",
+        "d_model": 8,
+        "nhead": 2,
+        "ff": 16,
+        "lr": 0.0001
+      },
+      {
+        "name": "TRANSFORMER_1L_D8_LR0003",
+        "kind": "TF",
+        "d_model": 8,
+        "nhead": 2,
+        "ff": 16,
+        "lr": 0.0003
+      },
+      {
+        "name": "TRANSFORMER_1L_D8_LR0010",
+        "kind": "TF",
+        "d_model": 8,
+        "nhead": 2,
+        "ff": 16,
+        "lr": 0.001
+      }
+    ],
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 1412,
+    "expected_cumulative_after": 1424,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_transformer_tuned_v1"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 1412,
+  "cumulative_learning_attempts": 1424,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "models": {
+    "ARC_N14": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00017724229065543191,
+      "median_final_val_mean": 0.00015748203844575688,
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 3.265625
+    },
+    "TRANSFORMER_1L_D8_LR0001": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.9219638822220338,
+      "median_final_val_mean": 0.9515611716489528,
+      "params": 633,
+      "analytic_mac_per_example": 3336,
+      "median_cpu_seconds": 13.71875
+    },
+    "TRANSFORMER_1L_D8_LR0003": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.921315661994646,
+      "median_final_val_mean": 0.9509523658354612,
+      "params": 633,
+      "analytic_mac_per_example": 3336,
+      "median_cpu_seconds": 13.609375
+    },
+    "TRANSFORMER_1L_D8_LR0010": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.9211092462964979,
+      "median_final_val_mean": 0.9507503640487109,
+      "params": 633,
+      "analytic_mac_per_example": 3336,
+      "median_cpu_seconds": 13.640625
+    }
+  },
+  "selected_tf_by_validation": "TRANSFORMER_1L_D8_LR0010",
+  "h15_quality_verdict": "H15_TF_TUNED_ARC_QUALITY_SUPPORTED",
+  "h15_param_efficiency_verdict": "H15_TF_TUNED_ARC_PARAM_EFFICIENCY_SUPPORTED",
+  "limits": "One task, 3 fresh seeds, LR grid only on one small untuned Transformer layer; ARC_N14 only; no Looped TF/Mamba/RWKV/RNN/language/GPU/FLOP matching or broad H15/R16/R17/final-target claim."
+}
