@@ -176,6 +176,19 @@ def main() -> int:
             h05_bad.append([item["path"], "hash_mismatch"])
     add("h05_manifest_hashes", len(h05_bad) == 0, f"files={len(h05_manifest['files'])} bad={h05_bad}")
 
+    h03_manifest = json.loads((exp / "h03_intermittent_plasticity_v1" / "h03_manifest.json").read_text(encoding="utf-8"))
+    h03_bad = []
+    for rel, info in h03_manifest["text_files"].items():
+        p = REPO / rel
+        if not p.is_file() or text_hash(p) != info["sha256"]:
+            h03_bad.append(rel)
+    h03_root = LIB / "ARC_AOS_h03_plasticity_v1"
+    h03_ds = h03_root / h03_manifest["dataset"]["path"]
+    h03_ds_ok = h03_ds.is_file() and raw_hash(h03_ds) == h03_manifest["dataset"]["sha256_raw"]
+    add("h03_prerun_manifest_and_dataset", len(h03_bad) == 0 and h03_ds_ok,
+        f"text_files={len(h03_manifest['text_files'])} bad={h03_bad} dataset_ok={h03_ds_ok}")
+    h03_arch = check_archive("h03_plasticity_v1", exp / "h03_intermittent_plasticity_v1" / "archive_manifest.csv", h03_root)
+
     # 3. Datasets and pre-run raw files.
     check_dataset("phase1", p1_root, {"explore": p1_manifest["dataset"]})
     check_dataset("kernel_v1", k_root, kernel_manifest["datasets"])
@@ -215,6 +228,7 @@ def main() -> int:
     v13 = json.loads((exp / "h13_memory_accounting_v1" / "verification.json").read_text(encoding="utf-8"))
     v12 = json.loads((exp / "h12_inference_cost_v1" / "verification.json").read_text(encoding="utf-8"))
     v05 = json.loads((exp / "h05_circuit_specialization_v1" / "verification.json").read_text(encoding="utf-8"))
+    v03 = json.loads((exp / "h03_intermittent_plasticity_v1" / "verification.json").read_text(encoding="utf-8"))
 
     add("verification_phase0", v0.get("status") == "PASS" and v0.get("failed") == [] and v0.get("checks") == 49,
         f"status={v0.get('status')} checks={v0.get('checks')} failed={v0.get('failed')}")
@@ -254,6 +268,10 @@ def main() -> int:
         v05.get("pass") is True and v05.get("checks_passed") == 8 and v05.get("checks_total") == 8
         and v05.get("new_learning_attempts") == 0,
         f"pass={v05.get('pass')} checks={v05.get('checks_passed')}/{v05.get('checks_total')}")
+    add("verification_h03",
+        v03.get("pass") is True and v03.get("checks_passed") == 7 and v03.get("checks_total") == 7
+        and v03.get("new_learning_attempts") == 36,
+        f"pass={v03.get('pass')} checks={v03.get('checks_passed')}/{v03.get('checks_total')}")
 
     # 6. Learning ledger and STATUS consistency.
     def is_record(path: str) -> bool:
@@ -265,21 +283,25 @@ def main() -> int:
                     if is_record(r["relative_path"]))
     p2_records = sum(1 for r in csv.DictReader((exp / "phase_02_fusion_v1" / "archive_manifest.csv").open(encoding="utf-8", newline=""))
                      if is_record(r["relative_path"]))
-    ledger_total = p1_records + k_records + p2_records
-    add("ledger_record_counts", (p1_records, k_records, p2_records, ledger_total) == (180, 320, 744, 1244),
-        f"phase1={p1_records} kernel={k_records} phase2={p2_records} total={ledger_total} "
-        f"diagnostic=0 h01=0")
+    h03_records = sum(1 for r in csv.DictReader((exp / "h03_intermittent_plasticity_v1" / "archive_manifest.csv").open(encoding="utf-8", newline=""))
+                      if r["relative_path"].startswith("records/"))
+    ledger_total = p1_records + k_records + p2_records + h03_records
+    add("ledger_record_counts", (p1_records, k_records, p2_records, h03_records, ledger_total) == (180, 320, 744, 36, 1280),
+        f"phase1={p1_records} kernel={k_records} phase2={p2_records} h03={h03_records} total={ledger_total} "
+        f"diagnostic=0 h01=0 h13=0 h12=0 h05=0")
 
     status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
     add("status_ledger_matches",
-        status.get("learning_runs_started") == 1244 and status.get("learning_runs_completed") == 1244
+        status.get("learning_runs_started") == 1280 and status.get("learning_runs_completed") == 1280
         and status.get("learning_run_cap") == 2000
         and vk.get("new_learning_attempts") == 320 and vk.get("cumulative_learning_attempts") == 500
         and v2.get("new_learning_attempts") == 744 and v2.get("cumulative_learning_attempts") == 1244
-        and v2.get("learning_run_cap") == 2000 and phase2_manifest.get("maximum_new_learning_runs") == 744,
+        and v2.get("learning_run_cap") == 2000 and phase2_manifest.get("maximum_new_learning_runs") == 744
+        and v03.get("new_learning_attempts") == 36,
         f"STATUS={status.get('learning_runs_completed')}/{status.get('learning_run_cap')} "
         f"kernel={vk.get('new_learning_attempts')}/{vk.get('cumulative_learning_attempts')} "
-        f"phase2={v2.get('new_learning_attempts')}/{v2.get('cumulative_learning_attempts')}")
+        f"phase2={v2.get('new_learning_attempts')}/{v2.get('cumulative_learning_attempts')} "
+        f"h03={v03.get('new_learning_attempts')}")
     add("status_verdict_fields",
         status.get("phase_1_diagnostic_v1", {}).get("verdict") == "FUNCTION_EVALUATION_DOMINATED"
         and status.get("phase_2_fusion_v1", {}).get("exploratory_gate") == "PASS"
@@ -296,9 +318,12 @@ def main() -> int:
         and status.get("h05_circuit_specialization_v1", {}).get("verifier") == "PASS 8/8"
         and status.get("h05_circuit_specialization_v1", {}).get("new_learning_attempts") == 0
         and status.get("h05_circuit_specialization_v1", {}).get("verdict") == "NO_CLEAR_OUTPUT_SPECIALIZATION_9_OF_12_CRITERION_NOT_MET"
+        and status.get("h03_intermittent_plasticity_v1", {}).get("verifier") == "PASS 7/7"
+        and status.get("h03_intermittent_plasticity_v1", {}).get("new_learning_attempts") == 36
+        and status.get("h03_intermittent_plasticity_v1", {}).get("verdict") == "H03_INTERMITTENT_PLASTICITY_NOT_SUPPORTED"
         and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
         and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
-        "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / R11 source / ledger provenance fields present")
+        "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / H03 PASS / R11 source / ledger provenance fields present")
 
     # 7. All repository JSON files parse.
     json_files = sorted((ROOT).rglob("*.json"))
@@ -320,6 +345,8 @@ def main() -> int:
         "research/adaptive_self_organization/reports/H12_INFERENCE_COST_V1.md",
         "research/adaptive_self_organization/experiments/h05_circuit_specialization_v1/README.md",
         "research/adaptive_self_organization/reports/H05_CIRCUIT_SPECIALIZATION_V1.md",
+        "research/adaptive_self_organization/experiments/h03_intermittent_plasticity_v1/README.md",
+        "research/adaptive_self_organization/reports/H03_INTERMITTENT_PLASTICITY_V1.md",
         "research/adaptive_self_organization/reports/R11_SOURCE_CHECK_2026_12_16.md",
         "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
         "research/adaptive_self_organization/experiments/phase_02_fusion_v1/README.md",
@@ -338,10 +365,12 @@ def main() -> int:
         "pass": passed == total,
         "checks_passed": passed,
         "checks_total": total,
-        "archives": {"phase1": p1_arch, "kernel_v1": k_arch, "phase2_fusion_v1": p2_arch},
+        "archives": {"phase1": p1_arch, "kernel_v1": k_arch, "phase2_fusion_v1": p2_arch,
+                     "h03_plasticity_v1": h03_arch},
         "ledger": {"phase1_records": p1_records, "kernel_records": k_records,
-                   "phase2_records": p2_records, "diagnostic_new_attempts": 0,
-                   "h01_new_attempts": 0, "total": ledger_total, "cap": 2000},
+                   "phase2_records": p2_records, "h03_records": h03_records,
+                   "diagnostic_new_attempts": 0, "h01_new_attempts": 0,
+                   "total": ledger_total, "cap": 2000},
         "new_learning_attempts": 0,
         "checks": checks,
     }

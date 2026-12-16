@@ -1,0 +1,162 @@
+{
+  "study": "ARC-AOS",
+  "version": "h03_intermittent_plasticity_v1",
+  "kind": "new_preregistered_training_study",
+  "generated_utc": "2026-12-16T09:58:06.530670+00:00",
+  "config": {
+    "version": "h03_intermittent_plasticity_v1",
+    "data_seed": 2026122700,
+    "model_seeds": [
+      2026122701,
+      2026122702,
+      2026122703
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "families": [
+      "polynomial",
+      "nonpolynomial",
+      "recurrent",
+      "mixed"
+    ],
+    "arms": [
+      "ALWAYS",
+      "FROZEN_AFTER_1000",
+      "PERIODIC_1000"
+    ],
+    "updates": 6000,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "validation_updates": [
+      0,
+      1000,
+      3000,
+      4000,
+      6000
+    ],
+    "snapshot_updates": [
+      0,
+      1000,
+      3000,
+      4000,
+      6000
+    ],
+    "c_update_windows": {
+      "ALWAYS": [
+        [
+          1,
+          6000
+        ]
+      ],
+      "FROZEN_AFTER_1000": [
+        [
+          1,
+          1000
+        ]
+      ],
+      "PERIODIC_1000": [
+        [
+          1,
+          1000
+        ],
+        [
+          3001,
+          4000
+        ]
+      ]
+    },
+    "new_learning_attempts": 36,
+    "global_learning_run_cap": 2000,
+    "prior_learning_attempts": 1244,
+    "expected_cumulative_after": 1280,
+    "archive": "~/ARC_Library/ARC_AOS_h03_plasticity_v1"
+  },
+  "new_learning_attempts": 36,
+  "prior_learning_attempts": 1244,
+  "cumulative_learning_attempts": 1280,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 36,
+    "status_ok": 36
+  },
+  "per_arm": {
+    "ALWAYS": {
+      "n": 12,
+      "final_val_pass_count": 12,
+      "final_test_pass_count": 12,
+      "median_final_mean_test_nmse": 0.00020416182436745143,
+      "median_final_mean_val_nmse": 0.00018807487797357786,
+      "median_cpu_seconds": 3.390625,
+      "median_wall_seconds": 3.450666100001399,
+      "by_family_test_pass": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      }
+    },
+    "FROZEN_AFTER_1000": {
+      "n": 12,
+      "final_val_pass_count": 10,
+      "final_test_pass_count": 10,
+      "median_final_mean_test_nmse": 0.0016771868747936687,
+      "median_final_mean_val_nmse": 0.0017190136668240462,
+      "median_cpu_seconds": 3.0078125,
+      "median_wall_seconds": 3.060159400001794,
+      "by_family_test_pass": {
+        "polynomial": 3,
+        "nonpolynomial": 1,
+        "recurrent": 3,
+        "mixed": 3
+      }
+    },
+    "PERIODIC_1000": {
+      "n": 12,
+      "final_val_pass_count": 11,
+      "final_test_pass_count": 11,
+      "median_final_mean_test_nmse": 0.000532673864034201,
+      "median_final_mean_val_nmse": 0.0005297124418873955,
+      "median_cpu_seconds": 3.09375,
+      "median_wall_seconds": 3.1501467499983846,
+      "by_family_test_pass": {
+        "polynomial": 3,
+        "nonpolynomial": 2,
+        "recurrent": 3,
+        "mixed": 3
+      }
+    }
+  },
+  "frozen_over_always_paired_mean_test_nmse_ratio": {
+    "median": 4.075197622203039,
+    "min": 1.782022741000449,
+    "max": 20.93087328009284,
+    "values": [
+      18.86229284606878,
+      2.1320603183801223,
+      13.226842669484302,
+      3.2048873044764634,
+      10.467089700766387,
+      3.7357400128728244,
+      2.5099777469947635,
+      1.782022741000449,
+      20.93087328009284,
+      11.302550289679273,
+      4.414655231533254,
+      1.9661759588030496
+    ]
+  },
+  "primary_criteria": {
+    "frozen_test_pass_ge_11_of_12": false,
+    "frozen_median_nmse_le_1p25_always_plus_1e-4": false,
+    "frozen_test_pass_ge_always": false
+  },
+  "verdict": "H03_INTERMITTENT_PLASTICITY_NOT_SUPPORTED",
+  "limits": "One width 14, K1 A2, four synthetic families, three fresh seeds, 6,000 updates, one CPU/backend. PERIODIC_1000 is time-scheduled, not anomaly-triggered; no reward, specialist-circuit, basis-formation or inference claim."
+}
