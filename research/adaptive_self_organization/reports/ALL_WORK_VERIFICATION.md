@@ -6,7 +6,7 @@ Zero-new-learning integrity verification of published ARC-AOS artifacts. Script:
 
 ## Result
 
-**PASS 249/249 checks**, learning ledger **1,889/2,000** (remaining 111), `failed_checks=[]`.
+**PASS 254/254 checks**, learning ledger **1,901/2,000** (remaining 99), `failed_checks=[]`.
 This includes all completed studies through:
 
 - `h08_autonomous_basis_v3` (15 runs, narrow transfer positive, broad H08/R07 NOT_VERIFIED)
@@ -16,6 +16,7 @@ This includes all completed studies through:
 - `h15_tuned_lstm_scaling_v1` (72 runs, verifier PASS 6/6; ARC_N56 beat selected LSTM_H32 on polynomial NMSE/params/MAC but lost nonpolynomial NMSE; overall quality and param/MAC NOT_SUPPORTED)
 - `h11_story_qa_v1` (18 runs, verifier PASS 6/6; bAbI-like latest-location story-QA; all 6 models NOT_LEARNED under 3/3 validation gate; one selected-TF seed reached val 1.0 / L36 test .886 while two seeds failed; overall NOT_SUPPORTED)
 - `h11_story_qa_v2` (18 fresh runs, verifier PASS 6/6; cross-entropy objective intervention; selected TF LR0030 2/3 seeds learned strongly with L36 .837/.900 but one seed failed, ARC near chance; still NOT_LEARNED under 3/3 gate; overall NOT_SUPPORTED)
+- `h10_rotation_rule_v4` (12 runs, verifier PASS 6/6; 90-degree rotation-equivariant quadratic/Pythagorean rule proxy; primary ROT_EQUIV failed quality and rotation criteria though algebraic improved; exploratory ROT_JEPA improved quality/rotation but algebraic worsened; JEPA_EMA raised CKA while worsening rule errors; primary and combined NOT_SUPPORTED)
 
 Prior independent verifier outputs were checked for recorded PASS states and re-checked against current frozen files and external archive manifests. No training or model replay is added by this verification script itself; recorded independent verification includes checkpoint replay for each study.
 
@@ -34,22 +35,24 @@ Every preregistered study's manifest text hashes are rechecked, and every extern
 - `h15_tuned_lstm_scaling_v1`: 145 files / 1,388,533 bytes, dataset raw SHA256 `34596016c8b739507c3983cbccef6cb5bf20f069dd1edae5bff52a8e901f9989`, 9 pre-run text hashes, 72/72 `ok` records, replay max NMSE diff 0.
 - `h11_story_qa_v1`: 37 files / 451,077 bytes, dataset raw SHA256 `a027e482611c37af16ef15346953c8f5b1cd8832ac5e17aa16ee27a8c5b8dbe9`, 10 pre-run text hashes, 18/18 `ok` records, checkpoint replay max logits diff 5.662e-7, KV cache bytes and state bytes rechecked.
 - `h11_story_qa_v2`: 37 files / 451,367 bytes, dataset raw SHA256 `9fefa2ce771f91274ed0e24c55d947a68a0fd611fb0bc8d617abe7c720263569`, 10 pre-run text hashes, 18/18 `ok` records, checkpoint replay max diff 7.629e-6, KV cache/state bytes and cross-entropy rechecked.
+- `h10_rotation_rule_v4`: 25 files / 184,706 bytes, dataset raw SHA256 `c77afb25113c4e9f0588d9e1f3b5641f0b73bcb140b645892a5f0bf31c0897bf`, 8 pre-run text hashes, 12/12 `ok` records, replay max abs diff 0 for quality/rotation/algebraic/CKA/JEPA metrics.
 
 ### 3. Independent verifier results, ledger arithmetic and links
 
-- All recorded verifications PASS; latest verifier results (`h11_story_qa_v2`, `h11_story_qa_v1`, `h15_tuned_lstm_scaling_v1`, `h11_grammar_v1`) independently recomputed summaries, selections, verdicts and ledger increments.
-- Ledger counts re-derived from archive `records/` manifests plus zero-learning studies = **1,889 / 2,000**; STATUS counts, verdict fields, JSON parseability and Markdown relative links checked.
+- All recorded verifications PASS; latest verifier results (`h10_rotation_rule_v4`, `h11_story_qa_v2`, `h11_story_qa_v1`, `h15_tuned_lstm_scaling_v1`, `h11_grammar_v1`) independently recomputed summaries, selections, verdicts and ledger increments.
+- Ledger counts re-derived from archive `records/` manifests plus zero-learning studies = **1,901 / 2,000**; STATUS counts, verdict fields, JSON parseability and Markdown relative links checked.
 - `failed_checks` is empty; all study READMEs and result reports are linked.
 
 ## Honest boundary
 
-This verification checks **artifact integrity, recorded/independent verifier results, hashes, ledger arithmetic and documentation links**. It does not add new scientific evidence beyond the frozen experiments. Broad claims remain **NOT_VERIFIED**: H08/R07 autonomous basis formation, broader H10/R11 ARC-JEPA/computation-rule agreement, H11/R14/R15 natural language/semantics/reasoning/stronger KV-cache capability, full tuned H15/R16/R17 multi-architecture and scaling laws, H06/R05 movement-cost/circuit sharing, complete circuit-level R12 cumulative reuse, and all final performance targets. Remaining learning budget: **111 attempts**.
+This verification checks **artifact integrity, recorded/independent verifier results, hashes, ledger arithmetic and documentation links**. It does not add new scientific evidence beyond the frozen experiments. Broad claims remain **NOT_VERIFIED**: H08/R07 autonomous basis formation, broader H10/R11 ARC-JEPA/computation-rule agreement, H11/R14/R15 natural language/semantics/reasoning/stronger KV-cache capability, full tuned H15/R16/R17 multi-architecture and scaling laws, H06/R05 movement-cost/circuit sharing, complete circuit-level R12 cumulative reuse, and all final performance targets. Remaining learning budget: **99 attempts**.
 
 ## Reproduction
 
 From `C:\Users\junny\ARC`:
 
 ```powershell
+python research\adaptive_self_organization\src\h10rot_verify.py
 python research\adaptive_self_organization\src\h11sq2_verify.py
 python research\adaptive_self_organization\src\h11st_verify.py
 python research\adaptive_self_organization\src\h15lsc_verify.py

@@ -1,0 +1,48 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_rotation_rule_v4",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=25 bytes=184706 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=12 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_rule_and_cka_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "primary=H10_ROTATION_RULE_CONSISTENCY_NOT_SUPPORTED combined=H10_ROTATION_JEPA_RULE_CONSISTENCY_NOT_SUPPORTED bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "quality_preserved": "H10_ROTATION_RULE_QUALITY_NOT_PRESERVED",
+    "rotation_equivariance_improved": "H10_ROTATION_EQUIVARIANCE_NOT_IMPROVED",
+    "algebraic_identity_improved": "H10_ROTATION_ALGEBRAIC_IDENTITY_IMPROVED",
+    "primary": "H10_ROTATION_RULE_CONSISTENCY_NOT_SUPPORTED",
+    "exploratory_combined": "H10_ROTATION_JEPA_RULE_CONSISTENCY_NOT_SUPPORTED"
+  },
+  "new_learning_attempts": 12
+}

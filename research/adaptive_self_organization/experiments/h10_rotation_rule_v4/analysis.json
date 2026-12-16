@@ -1,0 +1,125 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_rotation_rule_v4",
+  "kind": "new_preregistered_rotation_rule_consistency_intervention",
+  "generated_utc": "2026-12-16T15:07:32.175905+00:00",
+  "config": {
+    "version": "h10_rotation_rule_v4",
+    "data_seed": 2026126500,
+    "model_seeds": [
+      2026126501,
+      2026126502,
+      2026126503
+    ],
+    "arms": [
+      "SUPERVISED",
+      "JEPA_EMA",
+      "ROT_EQUIV",
+      "ROT_JEPA"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "pred_hidden": 16,
+    "updates": 5000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.01,
+    "lambda_jepa": 0.1,
+    "ema_tau": 0.99,
+    "lambda_equiv": 0.5,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 1889,
+    "expected_cumulative_after": 1901,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h10_rotation_rule_v4"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 1889,
+  "cumulative_learning_attempts": 1901,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "arms": {
+    "SUPERVISED": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00013985786429475408,
+      "median_latent_cka": 0.107984661549404,
+      "median_rotation_equivariance_error": 0.00021697180879181257,
+      "median_algebraic_identity_error": 7.578581804139582e-05,
+      "median_jepa_prediction_mse": 0.05519230694820484,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 23.09375
+    },
+    "JEPA_EMA": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0003223717209632743,
+      "median_latent_cka": 0.517733464095415,
+      "median_rotation_equivariance_error": 0.0007448976172522559,
+      "median_algebraic_identity_error": 0.0002693008135476636,
+      "median_jepa_prediction_mse": 0.028559302911162376,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 40.0
+    },
+    "ROT_EQUIV": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00017265946661292107,
+      "median_latent_cka": 0.19127067470241788,
+      "median_rotation_equivariance_error": 0.0003195399398212271,
+      "median_algebraic_identity_error": 5.9396141101090906e-05,
+      "median_jepa_prediction_mse": 0.04829922846208016,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 23.015625
+    },
+    "ROT_JEPA": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0001250504819696184,
+      "median_latent_cka": 0.23647351635103542,
+      "median_rotation_equivariance_error": 0.00019616009317148246,
+      "median_algebraic_identity_error": 9.887909028104922e-05,
+      "median_jepa_prediction_mse": 0.021655627215902012,
+      "params_W": 196,
+      "params_pred": 478,
+      "median_cpu_seconds": 40.546875
+    }
+  },
+  "criteria": {
+    "primary_ROT_EQUIV_vs_SUPERVISED": {
+      "quality_preserved": false,
+      "rotation_equivariance_improved": false,
+      "algebraic_identity_improved": true,
+      "all": false
+    },
+    "exploratory_ROT_JEPA_vs_SUPERVISED": {
+      "quality_preserved": true,
+      "rotation_equivariance_improved": true,
+      "algebraic_identity_improved": false,
+      "all": false
+    }
+  },
+  "verdicts": {
+    "quality_preserved": "H10_ROTATION_RULE_QUALITY_NOT_PRESERVED",
+    "rotation_equivariance_improved": "H10_ROTATION_EQUIVARIANCE_NOT_IMPROVED",
+    "algebraic_identity_improved": "H10_ROTATION_ALGEBRAIC_IDENTITY_IMPROVED",
+    "primary": "H10_ROTATION_RULE_CONSISTENCY_NOT_SUPPORTED",
+    "exploratory_combined": "H10_ROTATION_JEPA_RULE_CONSISTENCY_NOT_SUPPORTED"
+  },
+  "limits": "Tiny fixed-phi quadratic two-view 90-degree rotation proxy, width14, one lambda_equiv0.5 and lambda_jepa0.1, 4 arms\u00d73 fresh seeds, CPU only; output rotation/Pythagorean proxies and latent CKA only; no language/KV-cache/circuit-sharing/theorem or broad H10/R11/final-target claim."
+}
