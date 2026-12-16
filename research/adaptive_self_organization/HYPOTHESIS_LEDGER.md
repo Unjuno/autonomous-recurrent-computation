@@ -146,6 +146,7 @@ checks are zero-learning.
   - ASSOC_RECALL: not learned (both widths val pass 0/3, val medians 0.521/0.488; test medians L7 .526/.508, L15 .360/.345, L31 .274/.295, L63 .284/.273, L127 .236/.237); verdict `H11_LANG_ASSOC_RECALL_NOT_LEARNED`.
   - DYCK1: learned train length 8 (both widths val 3/3 acc 1.0; test L8 1.0) but length generalization NOT_SUPPORTED (width14 L16 .536/L32 .577/L64 .489/L128 .523; width28 L16–128 all .500); verdict `H11_LANG_DYCK1_NOT_SUPPORTED`.
   - Overall `H11_LANGUAGE_PROTOTYPE_NOT_SUPPORTED` (two tiny synthetic tasks, fixed readouts, CPU only). New attempts 12, ledger **1,445/2,000** (remaining 555).
+- **H03/R09 anomaly-triggered activation plasticity v1:** 18 fresh runs (data seed 2026124500, model seeds 2026124501–4503; width14 K1 A2, two directions polynomial<->nonpolynomial, 3 arms × 2 directions × 3 seeds, phase1 3000 + phase2 3000 updates, tau=0.05/probe interval25, CPU single thread); verifier PASS 7/7; archive 37 files / 584,826 bytes. Phase2 test pass / median mean NMSE: ALWAYS 4/6, 0.002846; FROZEN_PHASE2 0/6, 0.09045; ANOMALY_TRIGGERED 0/6, 0.017864. All 6 anomaly runs triggered once, updated c 150–875 steps (median 300) then froze; trigger audit true but pass>=5/6 false and median<=1.25*ALWAYS+1e-4 false, so verdict `H03_ANOMALY_PLASTICITY_NOT_SUPPORTED`. Phase1 retention test pass 0/6 all arms (median NMSE 2.75–3.30) showing severe forgetting. New attempts 18, ledger **1,463/2,000** (remaining 537).
 - **R11 source check:** arXiv:2610.39302 metadata and ideal-theorem
   assumptions checked; no independent re-proof and no ARC JEPA experiment.
 - **Prior studies retained unchanged:** Phase 0 PASS 49 checks; Phase 1 v1
@@ -156,8 +157,8 @@ checks are zero-learning.
   arithmetic, JSON parsing and document links; see
   `reports/ALL_WORK_VERIFICATION.md` for the latest PASS count.
 - **Learning ledger:** 180 (Phase 1 v1) + 320 (kernel v1) + 744 (Phase 2 v1) +
-  36 (H03 plasticity v1) + 48 (H04/H06 v1) + 9 (H08/H09 v1) + 6 (H15 pilot v1) + 9 (H15 scaling v1) + 3 (H11 token-I/O v1) + 9 (H15 tuned TF v1) + 3 (H11 last-token v1) + 6 (H10 JEPA proxy v1) + 6 (H10 ARC-JEPA v1) + 3 (H11 vocab v1) + 3 (H11 first-token v1) + 12 (H15 multiarch v1) + 9 (H15 GRU v1) + 6 (H15 Transformer v1) + 12 (H15 Transformer tuned v1) + 9 (H15 LSTM v1) + 12 (H11 language prototype v1) = **1,445 / 2,000**; diagnostic 0;
-  H01 0; H13 0; H12 0; H05 0; H14 0. Remaining budget **555**.
+  36 (H03 plasticity v1) + 48 (H04/H06 v1) + 9 (H08/H09 v1) + 6 (H15 pilot v1) + 9 (H15 scaling v1) + 3 (H11 token-I/O v1) + 9 (H15 tuned TF v1) + 3 (H11 last-token v1) + 6 (H10 JEPA proxy v1) + 6 (H10 ARC-JEPA v1) + 3 (H11 vocab v1) + 3 (H11 first-token v1) + 12 (H15 multiarch v1) + 9 (H15 GRU v1) + 6 (H15 Transformer v1) + 12 (H15 Transformer tuned v1) + 9 (H15 LSTM v1) + 12 (H11 language prototype v1) + 18 (H03 anomaly plasticity v1) = **1,463 / 2,000**; diagnostic 0;
+  H01 0; H13 0; H12 0; H05 0; H14 0. Remaining budget **537**.
 
 ## 5. Research priority mapping and next honest steps
 

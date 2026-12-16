@@ -1,0 +1,47 @@
+{
+  "study": "ARC-AOS",
+  "version": "h03_anomaly_plasticity_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 7,
+  "checks_total": 7,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=37 bytes=584826 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=18 bad=[]"
+    },
+    {
+      "name": "final_quality_and_snapshot_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "trigger_and_freeze_audit",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "analysis_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=H03_ANOMALY_PLASTICITY_NOT_SUPPORTED criteria={'anomaly_trigger_audit_all_6': True, 'anomaly_pass_ge_5_of_6': False, 'anomaly_median_nmse_le_1p25_always_plus_1e-4': False, 'anomaly_pass_ge_frozen': True} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=6/6"
+    }
+  ],
+  "verdict": "H03_ANOMALY_PLASTICITY_NOT_SUPPORTED",
+  "new_learning_attempts": 18
+}

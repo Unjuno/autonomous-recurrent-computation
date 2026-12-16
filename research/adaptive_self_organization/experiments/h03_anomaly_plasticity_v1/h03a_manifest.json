@@ -1,0 +1,62 @@
+{
+  "study": "ARC-AOS",
+  "version": "h03_anomaly_plasticity_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T11:47:35.640445+00:00",
+  "purpose": "Freeze H03/R09 anomaly-triggered activation plasticity plan, config, scripts and fresh dataset before new learning",
+  "prior_learning_attempts": 1445,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 18,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H03_ANOMALY_PLASTICITY_V1.md": {
+      "sha256": "e3f5b49a688567810e1f9de8cdfe501df3b4a01b38c94c262583701049a798b1",
+      "bytes": 4444
+    },
+    "research/adaptive_self_organization/configs/h03_anomaly_plasticity_v1.json": {
+      "sha256": "493b831fa952124ab5ffb6e1645b49f755ee2257fc4c8e61f31c9b51841f2b1c",
+      "bytes": 738
+    },
+    "research/adaptive_self_organization/src/h03a_freeze.py": {
+      "sha256": "2c193fe2f868911b655bfee4ae5ca90d0ff503e2f479b375a788151fd0b6d333",
+      "bytes": 3758
+    },
+    "research/adaptive_self_organization/src/h03a_runner.py": {
+      "sha256": "f84a4e3457816ef8df95070e59af9ed02fe15b0a9c3d58d15307cb1a6a944157",
+      "bytes": 13261
+    },
+    "research/adaptive_self_organization/src/h03a_archive_manifest.py": {
+      "sha256": "bee5007d4af4b234cc739c88655abdd6a469d62ce96f616872cc021dbb6f62d2",
+      "bytes": 1003
+    },
+    "research/adaptive_self_organization/src/h03a_verify.py": {
+      "sha256": "45d4b40b156b34947b3f4a04a4c0fdc838f1c21de428f5a23b0cb39511fa3ecc",
+      "bytes": 9712
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h03a_dataset.npz",
+    "sha256_raw": "c2f64deffce92abfbc4ac5e38e6f165e855edcd322a7ff963801b83cb8747e51",
+    "bytes": 316262,
+    "data_seed": 2026124500,
+    "rows": {
+      "train": 2048,
+      "validation": 512,
+      "test": 2048,
+      "probe": 512
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
