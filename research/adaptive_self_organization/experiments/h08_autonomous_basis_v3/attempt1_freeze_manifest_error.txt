@@ -1,0 +1,1 @@
+Freeze script h08c_freeze.py was copied from h08b and still wrote h08b_manifest.json due an unreplaced filename string. Dataset and manifest content/hashes were generated correctly before training; frozen script unchanged; manifest file renamed to expected h08c_manifest.json without changing content. No learning run was affected.
