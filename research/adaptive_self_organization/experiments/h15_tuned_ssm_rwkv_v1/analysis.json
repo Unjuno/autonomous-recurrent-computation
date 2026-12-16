@@ -1,0 +1,395 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_tuned_ssm_rwkv_v1",
+  "kind": "new_preregistered_tuned_ssm_rwkv_pilot",
+  "generated_utc": "2026-12-16T13:40:44.471522+00:00",
+  "config": {
+    "version": "h15_tuned_ssm_rwkv_v1",
+    "data_seed": 2026125700,
+    "model_seeds": [
+      2026125701,
+      2026125702,
+      2026125703
+    ],
+    "families": [
+      "polynomial",
+      "nonpolynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "arch": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_N28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "SSM_D16_LR0003",
+        "arch": "SSM",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.0003
+      },
+      {
+        "name": "SSM_D16_LR0010",
+        "arch": "SSM",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.001
+      },
+      {
+        "name": "SSM_D16_LR0030",
+        "arch": "SSM",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.003
+      },
+      {
+        "name": "SSM_D16_LR0100",
+        "arch": "SSM",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.01
+      },
+      {
+        "name": "RWKV_D16_LR0003",
+        "arch": "GDECAY",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.0003
+      },
+      {
+        "name": "RWKV_D16_LR0010",
+        "arch": "GDECAY",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.001
+      },
+      {
+        "name": "RWKV_D16_LR0030",
+        "arch": "GDECAY",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.003
+      },
+      {
+        "name": "RWKV_D16_LR0100",
+        "arch": "GDECAY",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.01
+      }
+    ],
+    "new_learning_attempts": 60,
+    "prior_learning_attempts": 1676,
+    "expected_cumulative_after": 1736,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_tuned_ssm_rwkv_v1"
+  },
+  "new_learning_attempts": 60,
+  "prior_learning_attempts": 1676,
+  "cumulative_learning_attempts": 1736,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 60,
+    "status_ok": 60
+  },
+  "summary": {
+    "polynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00024877555447152443,
+        "median_final_val_mean": 0.000241563659464088,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.359375,
+        "median_wall_seconds": 3.412532199996349
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 7.691294275138938e-05,
+        "median_final_val_mean": 8.917226127639278e-05,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.203125,
+        "median_wall_seconds": 4.308342700001958
+      },
+      "SSM_D16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.364224006610588,
+        "median_final_val_mean": 0.37351896164780135,
+        "params": 113,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 10.359375,
+        "median_wall_seconds": 10.584193200003938
+      },
+      "SSM_D16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.15724841697371592,
+        "median_final_val_mean": 0.1613228218760362,
+        "params": 113,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 10.140625,
+        "median_wall_seconds": 10.365959800001292
+      },
+      "SSM_D16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.052378601533997725,
+        "median_final_val_mean": 0.051493846475992366,
+        "params": 113,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 10.0625,
+        "median_wall_seconds": 10.207615200000873
+      },
+      "SSM_D16_LR0100": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.03602892259167597,
+        "median_final_val_mean": 0.037354733600144734,
+        "params": 113,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 10.03125,
+        "median_wall_seconds": 10.2496067999964
+      },
+      "RWKV_D16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.44569376533210686,
+        "median_final_val_mean": 0.45957231330253423,
+        "params": 129,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 9.078125,
+        "median_wall_seconds": 9.324799299996812
+      },
+      "RWKV_D16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.2047825552110276,
+        "median_final_val_mean": 0.2103735960514248,
+        "params": 129,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 9.0,
+        "median_wall_seconds": 9.21610569999757
+      },
+      "RWKV_D16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.05709516656058883,
+        "median_final_val_mean": 0.05743256314744669,
+        "params": 129,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 9.0,
+        "median_wall_seconds": 9.169127100001788
+      },
+      "RWKV_D16_LR0100": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.04114987428363482,
+        "median_final_val_mean": 0.04254696801487762,
+        "params": 129,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 9.0625,
+        "median_wall_seconds": 9.20702380000148
+      }
+    },
+    "nonpolynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0031253309321127936,
+        "median_final_val_mean": 0.0032324429924975398,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.53125,
+        "median_wall_seconds": 3.607152700002189
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0013970401515776868,
+        "median_final_val_mean": 0.001366504991205185,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.53125,
+        "median_wall_seconds": 4.6325184000015724
+      },
+      "SSM_D16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.8033052853292454,
+        "median_final_val_mean": 0.842106849875269,
+        "params": 113,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 10.015625,
+        "median_wall_seconds": 10.195787100004964
+      },
+      "SSM_D16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.18984713409429346,
+        "median_final_val_mean": 0.17089410666943383,
+        "params": 113,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 9.921875,
+        "median_wall_seconds": 10.199671800000942
+      },
+      "SSM_D16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.11451422606959775,
+        "median_final_val_mean": 0.10103145496639487,
+        "params": 113,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 10.109375,
+        "median_wall_seconds": 10.281772100002854
+      },
+      "SSM_D16_LR0100": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.10470367525725234,
+        "median_final_val_mean": 0.09507938322395883,
+        "params": 113,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 10.046875,
+        "median_wall_seconds": 10.208725600001344
+      },
+      "RWKV_D16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.8399043828114109,
+        "median_final_val_mean": 0.8701665299300959,
+        "params": 129,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 9.03125,
+        "median_wall_seconds": 9.266845399994054
+      },
+      "RWKV_D16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.2969645772952076,
+        "median_final_val_mean": 0.2689332200478965,
+        "params": 129,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 9.015625,
+        "median_wall_seconds": 9.163221999995585
+      },
+      "RWKV_D16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.15902551587166905,
+        "median_final_val_mean": 0.14253436048080217,
+        "params": 129,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 9.265625,
+        "median_wall_seconds": 9.414613500004634
+      },
+      "RWKV_D16_LR0100": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.1565076965159146,
+        "median_final_val_mean": 0.1454850225191058,
+        "params": 129,
+        "analytic_mac_per_example": 720,
+        "median_cpu_seconds": 8.96875,
+        "median_wall_seconds": 9.127458599999954
+      }
+    }
+  },
+  "selected_by_validation": {
+    "polynomial": {
+      "SSM": "SSM_D16_LR0100",
+      "GDECAY": "RWKV_D16_LR0100"
+    },
+    "nonpolynomial": {
+      "SSM": "SSM_D16_LR0100",
+      "GDECAY": "RWKV_D16_LR0030"
+    }
+  },
+  "criteria": {
+    "polynomial": {
+      "SSM": {
+        "arc_pass_ge_selected": true,
+        "arc_nmse_le_selected": true,
+        "arc_params_le_selected": false,
+        "arc_mac_le_selected": false,
+        "quality": true,
+        "param_mac_efficiency": false
+      },
+      "GDECAY": {
+        "arc_pass_ge_selected": true,
+        "arc_nmse_le_selected": true,
+        "arc_params_le_selected": false,
+        "arc_mac_le_selected": false,
+        "quality": true,
+        "param_mac_efficiency": false
+      }
+    },
+    "nonpolynomial": {
+      "SSM": {
+        "arc_pass_ge_selected": true,
+        "arc_nmse_le_selected": true,
+        "arc_params_le_selected": false,
+        "arc_mac_le_selected": false,
+        "quality": true,
+        "param_mac_efficiency": false
+      },
+      "GDECAY": {
+        "arc_pass_ge_selected": true,
+        "arc_nmse_le_selected": true,
+        "arc_params_le_selected": false,
+        "arc_mac_le_selected": false,
+        "quality": true,
+        "param_mac_efficiency": false
+      }
+    }
+  },
+  "verdicts": {
+    "SSM_quality": "H15_TUNED_SSM_ARC_QUALITY_SUPPORTED",
+    "SSM_param_mac_efficiency": "H15_TUNED_SSM_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+    "GDECAY_quality": "H15_TUNED_RWKV_ARC_QUALITY_SUPPORTED",
+    "GDECAY_param_mac_efficiency": "H15_TUNED_RWKV_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+    "overall_quality": "H15_TUNED_SSMRWKV_ARC_QUALITY_SUPPORTED",
+    "overall_param_mac_efficiency": "H15_TUNED_SSMRWKV_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "limits": "Two synthetic tasks, 3 fresh seeds, 6000 updates, one d16 hidden size per minimal SSM/RWKV-style model, 4-point validation LR grid, ARC widths14/28 only, CPU/NumPy-vs-PyTorch timing confounded; no full Mamba/RWKV blocks/Transformer/multi-width scaling/language/KV-cache/theorem or broad H15/R16/R17/final-target claim."
+}
