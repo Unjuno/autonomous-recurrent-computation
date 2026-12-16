@@ -292,6 +292,13 @@ def main() -> int:
     add("h15_multiarch_prerun_manifest_and_dataset", len(h15ma_bad) == 0 and h15ma_ok, f"text_files={len(h15mam['text_files'])} bad={h15ma_bad} dataset_ok={h15ma_ok}")
     h15ma_arch = check_archive("h15_multiarch_v1", exp / "h15_multiarch_v1" / "archive_manifest.csv", h15ma_root)
 
+    h15gm = json.loads((exp / "h15_gru_v1" / "h15g_manifest.json").read_text(encoding="utf-8"))
+    h15g_bad = [r for r, i in h15gm["text_files"].items() if not (REPO / r).is_file() or text_hash(REPO / r) != i["sha256"]]
+    h15g_root = LIB / "ARC_AOS_h15_gru_v1"; h15g_ds = h15g_root / h15gm["dataset"]["path"]
+    h15g_ok = h15g_ds.is_file() and raw_hash(h15g_ds) == h15gm["dataset"]["sha256_raw"]
+    add("h15_gru_prerun_manifest_and_dataset", len(h15g_bad) == 0 and h15g_ok, f"text_files={len(h15gm['text_files'])} bad={h15g_bad} dataset_ok={h15g_ok}")
+    h15g_arch = check_archive("h15_gru_v1", exp / "h15_gru_v1" / "archive_manifest.csv", h15g_root)
+
 
     h15t_manifest = json.loads((exp / "h15_tuned_tf_pilot_v1" / "h15_tuned_manifest.json").read_text(encoding="utf-8"))
     h15t_bad = [rel for rel, info in h15t_manifest["text_files"].items()
@@ -356,6 +363,7 @@ def main() -> int:
     v11v = json.loads((exp / "h11_vocab_v1" / "verification.json").read_text(encoding="utf-8"))
     v11f = json.loads((exp / "h11_first_token_v1" / "verification.json").read_text(encoding="utf-8"))
     v15ma = json.loads((exp / "h15_multiarch_v1" / "verification.json").read_text(encoding="utf-8"))
+    v15g = json.loads((exp / "h15_gru_v1" / "verification.json").read_text(encoding="utf-8"))
 
     add("verification_phase0", v0.get("status") == "PASS" and v0.get("failed") == [] and v0.get("checks") == 49,
         f"status={v0.get('status')} checks={v0.get('checks')} failed={v0.get('failed')}")
@@ -442,6 +450,7 @@ def main() -> int:
     add("verification_h11_vocab", v11v.get("pass") is True and v11v.get("checks_passed") == 6 and v11v.get("checks_total") == 6 and v11v.get("new_learning_attempts") == 3 and v11v.get("verdict") == "H11_VOCAB_LENGTH_GENERALIZATION_SUPPORTED", f"pass={v11v.get('pass')} checks={v11v.get('checks_passed')}/{v11v.get('checks_total')}")
     add("verification_h11_first", v11f.get("pass") is True and v11f.get("checks_passed") == 6 and v11f.get("checks_total") == 6 and v11f.get("new_learning_attempts") == 3 and v11f.get("verdict") == "H11_FIRST_TOKEN_LENGTH_GENERALIZATION_NOT_SUPPORTED", f"pass={v11f.get('pass')} checks={v11f.get('checks_passed')}/{v11f.get('checks_total')}")
     add("verification_h15_multiarch", v15ma.get("pass") is True and v15ma.get("checks_passed") == 6 and v15ma.get("checks_total") == 6 and v15ma.get("new_learning_attempts") == 12 and v15ma.get("h15_quality_verdict") == "H15_MULTIARCH_QUALITY_SUPPORTED" and v15ma.get("h15_param_mac_verdict") == "H15_MULTIARCH_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED", f"pass={v15ma.get('pass')} checks={v15ma.get('checks_passed')}/{v15ma.get('checks_total')}")
+    add("verification_h15_gru", v15g.get("pass") is True and v15g.get("checks_passed") == 6 and v15g.get("checks_total") == 6 and v15g.get("new_learning_attempts") == 9 and v15g.get("h15_quality_verdict") == "H15_RNN_ARC_QUALITY_SUPPORTED" and v15g.get("h15_param_efficiency_verdict") == "H15_RNN_ARC_PARAM_EFFICIENCY_NOT_SUPPORTED", f"pass={v15g.get('pass')} checks={v15g.get('checks_passed')}/{v15g.get('checks_total')}")
 
     # 6. Learning ledger and STATUS consistency.
     def is_record(path: str) -> bool:
@@ -473,21 +482,22 @@ def main() -> int:
     h11v_records = sum(1 for r in csv.DictReader((exp / "h11_vocab_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
     h11f_records = sum(1 for r in csv.DictReader((exp / "h11_first_token_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
     h15ma_records = sum(1 for r in csv.DictReader((exp / "h15_multiarch_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
-    ledger_total = p1_records + k_records + p2_records + h03_records + h04_records + h08_records + h15_records + h15s_records + h11_records + h15t_records + h11l_records + h10_records + h10a_records + h11v_records + h11f_records + h15ma_records
-    add("ledger_record_counts", (p1_records, k_records, p2_records, h03_records, h04_records, h08_records, h15_records, h15s_records, h11_records, h15t_records, h11l_records, h10_records, h10a_records, h11v_records, h11f_records, h15ma_records, ledger_total) == (180, 320, 744, 36, 48, 9, 6, 9, 3, 9, 3, 6, 6, 3, 3, 12, 1397),
+    h15g_records = sum(1 for r in csv.DictReader((exp / "h15_gru_v1" / "archive_manifest.csv").open(encoding="utf-8", newline="")) if r["relative_path"].startswith("records/"))
+    ledger_total = p1_records + k_records + p2_records + h03_records + h04_records + h08_records + h15_records + h15s_records + h11_records + h15t_records + h11l_records + h10_records + h10a_records + h11v_records + h11f_records + h15ma_records + h15g_records
+    add("ledger_record_counts", (p1_records, k_records, p2_records, h03_records, h04_records, h08_records, h15_records, h15s_records, h11_records, h15t_records, h11l_records, h10_records, h10a_records, h11v_records, h11f_records, h15ma_records, h15g_records, ledger_total) == (180, 320, 744, 36, 48, 9, 6, 9, 3, 9, 3, 6, 6, 3, 3, 12, 9, 1406),
         f"phase1={p1_records} kernel={k_records} phase2={p2_records} h03={h03_records} h04={h04_records} h08={h08_records} h15={h15_records} h15s={h15s_records} h11={h11_records} h15t={h15t_records} total={ledger_total} "
         f"diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0")
 
     status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
     add("status_ledger_matches",
-        status.get("learning_runs_started") == 1397 and status.get("learning_runs_completed") == 1397
+        status.get("learning_runs_started") == 1406 and status.get("learning_runs_completed") == 1406
         and status.get("learning_run_cap") == 2000
         and vk.get("new_learning_attempts") == 320 and vk.get("cumulative_learning_attempts") == 500
         and v2.get("new_learning_attempts") == 744 and v2.get("cumulative_learning_attempts") == 1244
         and v2.get("learning_run_cap") == 2000 and phase2_manifest.get("maximum_new_learning_runs") == 744
         and v03.get("new_learning_attempts") == 36 and v04.get("new_learning_attempts") == 48
         and v08.get("new_learning_attempts") == 9 and v15.get("new_learning_attempts") == 6
-        and v15s.get("new_learning_attempts") == 9 and v11.get("new_learning_attempts") == 3 and v15t.get("new_learning_attempts") == 9 and v11l.get("new_learning_attempts") == 3 and v10.get("new_learning_attempts") == 6 and v10a.get("new_learning_attempts") == 6 and v11v.get("new_learning_attempts") == 3 and v11f.get("new_learning_attempts") == 3 and v15ma.get("new_learning_attempts") == 12,
+        and v15s.get("new_learning_attempts") == 9 and v11.get("new_learning_attempts") == 3 and v15t.get("new_learning_attempts") == 9 and v11l.get("new_learning_attempts") == 3 and v10.get("new_learning_attempts") == 6 and v10a.get("new_learning_attempts") == 6 and v11v.get("new_learning_attempts") == 3 and v11f.get("new_learning_attempts") == 3 and v15ma.get("new_learning_attempts") == 12 and v15g.get("new_learning_attempts") == 9,
         f"STATUS={status.get('learning_runs_completed')}/{status.get('learning_run_cap')} "
         f"kernel={vk.get('new_learning_attempts')}/{vk.get('cumulative_learning_attempts')} "
         f"phase2={v2.get('new_learning_attempts')}/{v2.get('cumulative_learning_attempts')} "
@@ -553,6 +563,10 @@ def main() -> int:
         and status.get("h15_multiarch_v1", {}).get("new_learning_attempts") == 12
         and status.get("h15_multiarch_v1", {}).get("h15_quality_verdict") == "H15_MULTIARCH_QUALITY_SUPPORTED"
         and status.get("h15_multiarch_v1", {}).get("h15_param_mac_verdict") == "H15_MULTIARCH_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+        and status.get("h15_gru_v1", {}).get("verifier") == "PASS 6/6"
+        and status.get("h15_gru_v1", {}).get("new_learning_attempts") == 9
+        and status.get("h15_gru_v1", {}).get("h15_quality_verdict") == "H15_RNN_ARC_QUALITY_SUPPORTED"
+        and status.get("h15_gru_v1", {}).get("h15_param_efficiency_verdict") == "H15_RNN_ARC_PARAM_EFFICIENCY_NOT_SUPPORTED"
         and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
         and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
         "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / H03 PASS / H04/H06 PASS / R11 source / ledger provenance fields present")
@@ -605,6 +619,8 @@ def main() -> int:
         "research/adaptive_self_organization/reports/H11_FIRST_TOKEN_V1.md",
         "research/adaptive_self_organization/experiments/h15_multiarch_v1/README.md",
         "research/adaptive_self_organization/reports/H15_MULTIARCH_V1.md",
+        "research/adaptive_self_organization/experiments/h15_gru_v1/README.md",
+        "research/adaptive_self_organization/reports/H15_GRU_V1.md",
         "research/adaptive_self_organization/reports/R11_SOURCE_CHECK_2026_12_16.md",
         "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
         "research/adaptive_self_organization/experiments/phase_02_fusion_v1/README.md",
@@ -627,12 +643,12 @@ def main() -> int:
                      "h03_plasticity_v1": h03_arch, "h04_h06_v1": h04_arch,
                      "h08_h09_v1": h08_arch, "h15_looped_tf_v1": h15_arch,
                      "h15_scaling_v1": h15s_arch, "h11_token_io_v1": h11_arch,
-                     "h15_tuned_tf_v1": h15t_arch, "h11_last_token_v1": h11l_arch, "h10_jepa_v1": h10_arch, "h10_arc_jepa_v1": h10a_arch, "h11_vocab_v1": h11v_arch, "h11_first_token_v1": h11f_arch, "h15_multiarch_v1": h15ma_arch},
+                     "h15_tuned_tf_v1": h15t_arch, "h11_last_token_v1": h11l_arch, "h10_jepa_v1": h10_arch, "h10_arc_jepa_v1": h10a_arch, "h11_vocab_v1": h11v_arch, "h11_first_token_v1": h11f_arch, "h15_multiarch_v1": h15ma_arch, "h15_gru_v1": h15g_arch},
         "ledger": {"phase1_records": p1_records, "kernel_records": k_records,
                    "phase2_records": p2_records, "h03_records": h03_records,
                    "h04_records": h04_records, "h08_records": h08_records,
                    "h15_records": h15_records, "h15_scaling_records": h15s_records,
-                   "h11_records": h11_records, "h15_tuned_records": h15t_records, "h11_last_records": h11l_records, "h10_records": h10_records, "h10_arc_records": h10a_records, "h11_vocab_records": h11v_records, "h11_first_records": h11f_records, "h15_multiarch_records": h15ma_records,
+                   "h11_records": h11_records, "h15_tuned_records": h15t_records, "h11_last_records": h11l_records, "h10_records": h10_records, "h10_arc_records": h10a_records, "h11_vocab_records": h11v_records, "h11_first_records": h11f_records, "h15_multiarch_records": h15ma_records, "h15_gru_records": h15g_records,
                    "diagnostic_new_attempts": 0, "h01_new_attempts": 0,
                    "total": ledger_total, "cap": 2000},
         "new_learning_attempts": 0,

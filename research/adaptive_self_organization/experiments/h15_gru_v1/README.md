@@ -1,0 +1,5 @@
+# H15/R16 ARC vs GRU baseline pilot v1
+
+Status: **COMPLETE — `H15_RNN_ARC_QUALITY_SUPPORTED`, `H15_RNN_ARC_PARAM_EFFICIENCY_NOT_SUPPORTED`; verifier PASS 6/6.** New learning attempts **9**; ledger **1,406/2000** (remaining 594).
+
+Fresh data seed 2026124000, model seeds 2026124001–4003, polynomial task, 6000 updates, CPU single thread. ARC_N14: 3/3 pass, median test mean 0.0004336, 308 params, MAC 1,176, CPU 3.375 s; ARC_N28: 3/3, 0.0000884, 1,008 params, 4,704, 4.109 s; GRU_H8: 3/3, 0.0004725, 297 params, 1,467, 11.156 s. Quality supported (ARC_N14 passes >= GRU and NMSE slightly lower); param-efficiency NOT_SUPPORTED (308 > 297), though analytic MAC lower and CPU faster (NumPy-vs-PyTorch confounded). Verifier PASS 6/6 (9 pre-run hashes+dataset SHA `579c904f…`, 19-file archive/252,790 bytes, 9 runs, checkpoint replay max diff 0.0, verdict/ledger). Limits: one task/3 seeds/small untuned GRU/CPU; no Mamba/RWKV/Transformer/language/GPU/FLOP matching or broad superiority/final-target claim.
