@@ -1,0 +1,21 @@
+{
+  "version": "h11_last_token_v1",
+  "data_seed": 2026123400,
+  "model_seeds": [2026123401, 2026123402, 2026123403],
+  "width": 14,
+  "updates": 5000,
+  "batch": 64,
+  "learning_rate": 0.003,
+  "clip": 1.0,
+  "eval_interval": 500,
+  "train_length": 8,
+  "test_lengths": [8, 16, 32, 64, 128],
+  "train_rows": 2048,
+  "val_rows": 512,
+  "test_rows": 1024,
+  "new_learning_attempts": 3,
+  "prior_learning_attempts": 1364,
+  "expected_cumulative_after": 1367,
+  "global_learning_run_cap": 2000,
+  "archive": "~/ARC_Library/ARC_AOS_h11_last_token_v1"
+}

@@ -1,0 +1,67 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_last_token_v1",
+  "kind": "new_preregistered_token_io_prototype",
+  "generated_utc": "2026-12-16T10:48:26.941978+00:00",
+  "config": {
+    "version": "h11_last_token_v1",
+    "data_seed": 2026123400,
+    "model_seeds": [
+      2026123401,
+      2026123402,
+      2026123403
+    ],
+    "width": 14,
+    "updates": 5000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "train_length": 8,
+    "test_lengths": [
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "new_learning_attempts": 3,
+    "prior_learning_attempts": 1364,
+    "expected_cumulative_after": 1367,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h11_last_token_v1"
+  },
+  "new_learning_attempts": 3,
+  "prior_learning_attempts": 1364,
+  "cumulative_learning_attempts": 1367,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 3,
+    "status_ok": 3
+  },
+  "per_seed_final_val_acc": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "median_test_accuracy": {
+    "8": 1.0,
+    "16": 1.0,
+    "32": 1.0,
+    "64": 1.0,
+    "128": 1.0
+  },
+  "median_test_mse": {
+    "8": 2.095843806108888e-07,
+    "16": 4.851045034837131e-07,
+    "32": 4.4167354095250855e-07,
+    "64": 4.35046806863959e-07,
+    "128": 4.634653390685195e-07
+  },
+  "learned": true,
+  "verdict": "H11_LAST_TOKEN_LENGTH_GENERALIZATION_SUPPORTED",
+  "limits": "Binary parity only; tiny width 14 fixed-state token-I/O prototype with fixed readout; one data seed/3 model seeds; no natural language, vocab output, KV-cache baseline, memory-capacity bound or broad H11/R14/R15 claim. Fixed piecewise-quadratic arc/core phi reimplemented in torch (no bias)."
+}
