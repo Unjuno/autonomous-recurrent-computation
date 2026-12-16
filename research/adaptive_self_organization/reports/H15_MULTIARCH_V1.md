@@ -1,0 +1,7 @@
+# H15/R16/R17 tuned multi-architecture scaling pilot v1 — result report
+
+Date: 2026-12-16 (Asia/Tokyo). Prereg: `../preregistration/H15_MULTIARCH_V1.md`; experiment: `../experiments/h15_multiarch_v1/README.md`; ledger: `../HYPOTHESIS_LEDGER.md`.
+
+**Verdict:** `H15_MULTIARCH_QUALITY_SUPPORTED`; `H15_MULTIARCH_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED`; verifier PASS 6/6; new learning attempts 12; ledger 1,397/2000 (remaining 603).
+
+Fresh data seed 2026123900, model seeds 2026123901–3903; task `[0.5u²,0.5uv,0.5u³]`, horizon6, 6000 updates, batch32, CPU single thread; LR selected by prior validation (ARC 0.001, TF 0.003). ARC_N14: 3/3 pass, median test mean 0.0002305, 308 params, MAC 1,176, CPU 3.328 s; ARC_N28: 3/3, 0.0001000, 1,008 params, 4,704, 4.125 s; LOOPED_TF_N14_D4: 0/3, 0.03232, 241 params, 17,820, 41.328 s; LOOPED_TF_N28_D8: 2/3, 0.004036, 849 params, 141,144, 53.891 s. Quality dominance at both widths true; parameter/MAC efficiency false (ARC params larger by 67 and 159; analytic MAC much lower). Cross-width descriptive N28/N14 median test NMSE ratios: ARC 0.4339, TF 0.1249. Verifier PASS 6/6 (9 pre-run hashes + dataset SHA `c7d19520…`, 25-file archive / 300,037 bytes, 12 runs, checkpoint quality replay max diff 0.0, verdict/ledger). Limits: one task/2 widths/3 seeds/CPU, minimal TF backbone, no architecture/depth tuning, Mamba/RWKV/RNN, language, GPU/FLOP match or scaling-law claim; remaining 603/2000.

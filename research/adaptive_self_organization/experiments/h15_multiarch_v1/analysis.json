@@ -1,0 +1,140 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_multiarch_v1",
+  "kind": "new_preregistered_multiarch_scaling_pilot",
+  "generated_utc": "2026-12-16T11:15:52.004281+00:00",
+  "config": {
+    "version": "h15_multiarch_v1",
+    "data_seed": 2026123900,
+    "model_seeds": [
+      2026123901,
+      2026123902,
+      2026123903
+    ],
+    "families": [
+      "polynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "kind": "ARC",
+        "width": 14,
+        "lr": 0.001
+      },
+      {
+        "name": "ARC_N28",
+        "kind": "ARC",
+        "width": 28,
+        "lr": 0.001
+      },
+      {
+        "name": "LOOPED_TF_N14_D4",
+        "kind": "TF",
+        "width": 14,
+        "d_model": 4,
+        "mlp": 8,
+        "lr": 0.003
+      },
+      {
+        "name": "LOOPED_TF_N28_D8",
+        "kind": "TF",
+        "width": 28,
+        "d_model": 8,
+        "mlp": 16,
+        "lr": 0.003
+      }
+    ],
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 1385,
+    "expected_cumulative_after": 1397,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_multiarch_v1"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 1385,
+  "cumulative_learning_attempts": 1397,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "models": {
+    "ARC_N14": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00023050900341331973,
+      "median_final_val_mean": 0.00021512164161204307,
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 3.328125,
+      "median_wall_seconds": 3.3676254999991215
+    },
+    "ARC_N28": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00010000792337133277,
+      "median_final_val_mean": 9.26189689391103e-05,
+      "params": 1008,
+      "analytic_mac_per_example": 4704,
+      "median_cpu_seconds": 4.125,
+      "median_wall_seconds": 4.2805999999982305
+    },
+    "LOOPED_TF_N14_D4": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "final_test_pass_count": 0,
+      "median_final_test_mean": 0.03231823536725711,
+      "median_final_val_mean": 0.029721023391340962,
+      "params": 241,
+      "analytic_mac_per_example": 17820,
+      "median_cpu_seconds": 41.328125,
+      "median_wall_seconds": 42.062320900000486
+    },
+    "LOOPED_TF_N28_D8": {
+      "n": 3,
+      "final_val_pass_count": 2,
+      "final_test_pass_count": 2,
+      "median_final_test_mean": 0.004036042579662515,
+      "median_final_val_mean": 0.004132326601243098,
+      "params": 849,
+      "analytic_mac_per_example": 141144,
+      "median_cpu_seconds": 53.890625,
+      "median_wall_seconds": 54.9846452999991
+    }
+  },
+  "pairs": {
+    "ARC_N14_vs_LOOPED_TF_N14_D4": {
+      "quality_dominance": true,
+      "param_mac_efficiency": false,
+      "delta_params": 67,
+      "delta_mac": -16644
+    },
+    "ARC_N28_vs_LOOPED_TF_N28_D8": {
+      "quality_dominance": true,
+      "param_mac_efficiency": false,
+      "delta_params": 159,
+      "delta_mac": -136440
+    }
+  },
+  "h15_quality_verdict": "H15_MULTIARCH_QUALITY_SUPPORTED",
+  "h15_param_mac_verdict": "H15_MULTIARCH_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+  "r17_cross_width_descriptive": {
+    "ARC_N28_over_N14_median_test_mean": 0.4338569074979304,
+    "TF_N28_over_N14_median_test_mean": 0.12488437359892461
+  },
+  "limits": "One synthetic task, 2 widths, 3 fresh seeds, 6000 updates, CPU single thread; old validation-chosen LRs (ARC 0.001, TF 0.003); minimal untuned TF backbone; no architecture/depth tuning, Transformer/Mamba/RWKV/RNN, language, GPU/FLOP matching; CPU timing NumPy-vs-PyTorch confounded; no broad H15/R16/R17 superiority or scaling-law/final-target claim."
+}
