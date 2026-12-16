@@ -1,0 +1,72 @@
+{
+  "study": "ARC-AOS",
+  "version": "h01_one_step_square_v1",
+  "kind": "zero_new_learning_analytic_numerical_verification",
+  "generated_utc": "2026-12-16T07:41:54.376043+00:00",
+  "python": "3.11.9",
+  "numpy": "2.3.5",
+  "width": 14,
+  "grid": {
+    "n": 1001,
+    "low": -0.5,
+    "high": 0.5
+  },
+  "readout": "(h[12]-h[13])/sqrt(2)",
+  "input": "h0[0]=u/2, all other input coordinates zero",
+  "fixed": {
+    "claim": "one update cannot realize pure u^2 on an interval around 0",
+    "search_grid": {
+      "low": -4.0,
+      "high": 4.0,
+      "n": 201
+    },
+    "best_a": -4.0,
+    "best_b": -4.0,
+    "best_max_abs_error": 0.25,
+    "central_region_identity": {
+      "linear_coefficient": "(a-b)/(2*sqrt(2))",
+      "quadratic_coefficient": "(a^2-b^2)/(8*sqrt(2))",
+      "pure_square_requires": "a=b and a^2-b^2 != 0",
+      "contradiction": true
+    },
+    "central_formula_max_diff": 0.0,
+    "pass": true
+  },
+  "adaptive": {
+    "claim": "one update realizes u^2 on [-0.5,0.5] to FP64 precision",
+    "kernel": "K1 local-support anchored compact-cubic spline, A2",
+    "a": 1.0,
+    "b": 1.0,
+    "c12": [
+      1.0103029524088925e-14,
+      -2.708944180085382e-14,
+      5.185449728701311,
+      0.9428090415820658,
+      0.9428090415820651,
+      5.185449728701324,
+      0.0,
+      0.0
+    ],
+    "c12_l2": 7.453559924999257,
+    "design_matrix_rank": 4,
+    "design_singular_values": [
+      0.36767973747287486,
+      0.19307190305466426,
+      0.005312027835485741,
+      0.0025290124677631335
+    ],
+    "design_residual_max": 1.1102230246251565e-16,
+    "max_abs_error": 5.828670879282072e-16,
+    "preactivation_max_abs": 0.25,
+    "fitted_cubic_coefficients_ascending": [
+      -1.1954165585086652e-16,
+      1.117217630782688e-15,
+      1.0,
+      -4.9419260949886784e-15
+    ],
+    "pass": true
+  },
+  "verdict": "FIXED_ONE_STEP_PURE_SQUARE_IMPOSSIBLE; ADAPTIVE_ONE_STEP_SQUARE_EXACT_FP64",
+  "new_learning_attempts": 0,
+  "limits": "One scalar input, one update, one bounded interval. The construction is a witness, not a claim that training finds it or that cost improves. No circuit-sharing or architecture-superiority claim."
+}

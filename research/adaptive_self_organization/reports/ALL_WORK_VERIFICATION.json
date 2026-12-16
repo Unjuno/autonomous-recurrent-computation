@@ -1,0 +1,185 @@
+{
+  "study": "ARC-AOS",
+  "version": "all_work_verification_2026_12_16",
+  "kind": "zero_new_learning_repository_and_archive_verification",
+  "generated_utc": "2026-12-16T07:45:14.039650+00:00",
+  "pass": true,
+  "checks_passed": 30,
+  "checks_total": 30,
+  "archives": {
+    "phase1": {
+      "files": 5042,
+      "bytes": 178254763
+    },
+    "kernel_v1": {
+      "files": 8966,
+      "bytes": 473953185
+    },
+    "phase2_fusion_v1": {
+      "files": 3106,
+      "bytes": 153380197
+    }
+  },
+  "ledger": {
+    "phase1_records": 180,
+    "kernel_records": 320,
+    "phase2_records": 744,
+    "diagnostic_new_attempts": 0,
+    "h01_new_attempts": 0,
+    "total": 1244,
+    "cap": 2000
+  },
+  "new_learning_attempts": 0,
+  "checks": [
+    {
+      "name": "arc_core_unchanged",
+      "pass": true,
+      "detail": "text_sha256=888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+    },
+    {
+      "name": "phase1_text_manifest_hashes",
+      "pass": true,
+      "detail": "files=12 bad=[]"
+    },
+    {
+      "name": "diagnostic_text_manifest_hashes",
+      "pass": true,
+      "detail": "files=12 bad=[]"
+    },
+    {
+      "name": "kernel_v1_text_manifest_hashes",
+      "pass": true,
+      "detail": "files=23 bad=[]"
+    },
+    {
+      "name": "phase2_fusion_v1_text_manifest_hashes",
+      "pass": true,
+      "detail": "files=25 bad=[]"
+    },
+    {
+      "name": "h01_manifest_hashes",
+      "pass": true,
+      "detail": "files=7 bad=[]"
+    },
+    {
+      "name": "phase1_dataset_hashes",
+      "pass": true,
+      "detail": "datasets=1 bad=[]"
+    },
+    {
+      "name": "kernel_v1_dataset_hashes",
+      "pass": true,
+      "detail": "datasets=3 bad=[]"
+    },
+    {
+      "name": "phase2_fusion_v1_dataset_hashes",
+      "pass": true,
+      "detail": "datasets=3 bad=[]"
+    },
+    {
+      "name": "diagnostic_binary_files_raw_hashes",
+      "pass": true,
+      "detail": "files=2 bad=[]"
+    },
+    {
+      "name": "kernel_pre_run_files_raw_hashes",
+      "pass": true,
+      "detail": "files=3 bad=[]"
+    },
+    {
+      "name": "phase1_archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=5042 bytes=178254763 bad_count=0 bad_sample=[]"
+    },
+    {
+      "name": "kernel_v1_archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=8966 bytes=473953185 bad_count=0 bad_sample=[]"
+    },
+    {
+      "name": "phase2_fusion_v1_archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=3106 bytes=153380197 bad_count=0 bad_sample=[]"
+    },
+    {
+      "name": "verification_phase0",
+      "pass": true,
+      "detail": "status=PASS checks=49 failed=[]"
+    },
+    {
+      "name": "verification_phase1_exploration",
+      "pass": true,
+      "detail": "status=PASS checks=15 failed=[]"
+    },
+    {
+      "name": "verification_diagnostic",
+      "pass": true,
+      "detail": "status=PASS checks=11 verdict=FUNCTION_EVALUATION_DOMINATED"
+    },
+    {
+      "name": "verification_kernel_v1",
+      "pass": true,
+      "detail": "pass=True checks=20/20 cell={'cell_width': 56, 'family': 'nonpolynomial'} confirm=PASS major=PASS"
+    },
+    {
+      "name": "verification_phase2_fusion_v1",
+      "pass": true,
+      "detail": "pass=True checks=17/17 arm=CAUSAL confirm=PASS major=PASS"
+    },
+    {
+      "name": "verification_h01",
+      "pass": true,
+      "detail": "pass=True checks=7/7"
+    },
+    {
+      "name": "ledger_record_counts",
+      "pass": true,
+      "detail": "phase1=180 kernel=320 phase2=744 total=1244 diagnostic=0 h01=0"
+    },
+    {
+      "name": "status_ledger_matches",
+      "pass": true,
+      "detail": "STATUS=1244/2000 kernel=320/500 phase2=744/1244"
+    },
+    {
+      "name": "status_verdict_fields",
+      "pass": true,
+      "detail": "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / ledger provenance fields present"
+    },
+    {
+      "name": "all_repository_json_parse",
+      "pass": true,
+      "detail": "files=42 bad=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
+      "pass": true,
+      "detail": "links=7 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/reports/H01_ONE_STEP_SQUARE_V1.md",
+      "pass": true,
+      "detail": "links=3 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/experiments/phase_02_fusion_v1/README.md",
+      "pass": true,
+      "detail": "links=34 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/reports/PHASE2_FUSION_V1_RESULTS.md",
+      "pass": true,
+      "detail": "links=4 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/README.md",
+      "pass": true,
+      "detail": "links=33 broken=[]"
+    }
+  ]
+}

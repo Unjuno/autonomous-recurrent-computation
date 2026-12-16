@@ -1,0 +1,295 @@
+"""End-to-end verification of all published ARC-AOS work (zero new learning).
+
+Checks, without retraining:
+  * unchanged original arc/core.py hash;
+  * every frozen text file hash in the phase 1, diagnostic, kernel, Phase 2 and
+    H01 manifests;
+  * every dataset / pre-run binary hash against the external archives;
+  * every row (bytes + raw SHA256) of the phase 1, kernel and Phase 2 archive
+    manifests against the external archives;
+  * prior independent verification results (phase 0, phase 1, diagnostic,
+    kernel v1, Phase 2 fusion v1, H01);
+  * the learning ledger arithmetic (180 + 320 + 744 = 1,244 of 2,000);
+  * all repository JSON files parse;
+  * local Markdown links in the newly authored/edited documents resolve.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import os
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent          # research/adaptive_self_organization
+REPO = ROOT.parent.parent                               # C:\Users\junny\ARC
+LIB = Path(os.path.expanduser("~/ARC_Library"))
+ORIGINAL_CORE_SHA256 = "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+OUT = ROOT / "reports" / "ALL_WORK_VERIFICATION.json"
+
+checks: list[dict] = []
+
+
+def add(name: str, ok: bool, detail: str) -> None:
+    checks.append({"name": name, "pass": bool(ok), "detail": detail})
+
+
+def text_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def raw_hash(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def check_text_manifest(label: str, manifest_path: Path) -> dict:
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files = data.get("text_files", {})
+    bad = []
+    for rel, expected in files.items():
+        p = REPO / rel
+        if not p.is_file():
+            bad.append([rel, "missing"])
+        elif text_hash(p) != expected:
+            bad.append([rel, "hash_mismatch"])
+    add(f"{label}_text_manifest_hashes", len(bad) == 0, f"files={len(files)} bad={bad}")
+    return data
+
+
+def check_dataset(label: str, archive_root: Path, datasets: dict) -> None:
+    bad = []
+    for stage, info in datasets.items():
+        rel = info.get("path", info.get("archive_relative_path"))
+        p = archive_root / rel
+        if not p.is_file():
+            bad.append([stage, "missing"])
+        elif p.stat().st_size != info.get("bytes", p.stat().st_size) or raw_hash(p) != info["sha256_raw"]:
+            bad.append([stage, "hash_or_bytes_mismatch"])
+    add(f"{label}_dataset_hashes", len(bad) == 0, f"datasets={len(datasets)} bad={bad}")
+
+
+def check_archive(label: str, manifest_path: Path, archive_root: Path) -> dict:
+    rows = list(csv.DictReader(manifest_path.open(encoding="utf-8", newline="")))
+    bad = []
+    total_bytes = 0
+    for row in rows:
+        p = archive_root / row["relative_path"]
+        if not p.is_file():
+            bad.append([row["relative_path"], "missing"])
+            continue
+        size = p.stat().st_size
+        total_bytes += size
+        if str(size) != row["bytes"] or raw_hash(p) != row["sha256"]:
+            bad.append([row["relative_path"], "hash_or_bytes_mismatch"])
+    add(f"{label}_archive_manifest_full_hash",
+        len(bad) == 0,
+        f"files={len(rows)} bytes={total_bytes} bad_count={len(bad)} bad_sample={bad[:5]}")
+    return {"files": len(rows), "bytes": total_bytes}
+
+
+def check_markdown_links(rel: str) -> None:
+    path = REPO / rel
+    text = path.read_text(encoding="utf-8")
+    links = re.findall(r"\[[^\]]*\]\(([^)]+)\)", text)
+    bad = []
+    for target in links:
+        t = target.strip()
+        if t.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        t = t.split("#", 1)[0]
+        if not t:
+            continue
+        resolved = (path.parent / t).resolve()
+        if not resolved.exists():
+            bad.append(t)
+    add(f"markdown_links::{rel}", len(bad) == 0, f"links={len(links)} broken={bad}")
+
+
+def main() -> int:
+    # 1. arc/core.py unchanged.
+    core_sha = text_hash(REPO / "arc" / "core.py")
+    add("arc_core_unchanged", core_sha == ORIGINAL_CORE_SHA256, f"text_sha256={core_sha}")
+
+    # 2. Frozen manifests.
+    exp = ROOT / "experiments"
+    p1_root = LIB / "ARC_AOS_phase1_v1"
+    k_root = LIB / "ARC_AOS_phase1_kernel_v1"
+    p2_root = LIB / "ARC_AOS_phase2_fusion_v1"
+
+    p1_manifest = check_text_manifest("phase1", exp / "phase_01_exploration" / "phase1_manifest.json")
+    diag_manifest = check_text_manifest("diagnostic", exp / "phase_01_diagnostic_v1" / "diagnostic_manifest.json")
+    kernel_manifest = check_text_manifest("kernel_v1", exp / "phase_01_kernel_v1" / "kernel_manifest.json")
+    phase2_manifest = check_text_manifest("phase2_fusion_v1", exp / "phase_02_fusion_v1" / "phase2_manifest.json")
+
+    h01_manifest = json.loads((exp / "h01_one_step_square_v1" / "h01_manifest.json").read_text(encoding="utf-8"))
+    h01_bad = []
+    for item in h01_manifest["files"]:
+        p = REPO / item["path"]
+        if not p.is_file():
+            h01_bad.append([item["path"], "missing"])
+            continue
+        digest = text_hash(p) if item["kind"] == "text" else raw_hash(p)
+        if digest != item["sha256"]:
+            h01_bad.append([item["path"], "hash_mismatch"])
+    add("h01_manifest_hashes", len(h01_bad) == 0, f"files={len(h01_manifest['files'])} bad={h01_bad}")
+
+    # 3. Datasets and pre-run raw files.
+    check_dataset("phase1", p1_root, {"explore": p1_manifest["dataset"]})
+    check_dataset("kernel_v1", k_root, kernel_manifest["datasets"])
+    check_dataset("phase2_fusion_v1", p2_root, phase2_manifest["datasets"])
+
+    binary_bad = []
+    for rel, expected in diag_manifest["binary_files"].items():
+        if rel == "archive_manifest.csv":
+            p = exp / "phase_01_exploration" / "archive_manifest.csv"
+        else:
+            p = p1_root / rel
+        if not p.is_file() or raw_hash(p) != expected:
+            binary_bad.append(rel)
+    add("diagnostic_binary_files_raw_hashes", len(binary_bad) == 0,
+        f"files={len(diag_manifest['binary_files'])} bad={binary_bad}")
+
+    pre_bad = []
+    for rel, info in kernel_manifest.get("pre_run_files_raw", {}).items():
+        p = REPO / rel
+        if not p.is_file() or p.stat().st_size != info["bytes"] or raw_hash(p) != info["sha256_raw"]:
+            pre_bad.append(rel)
+    add("kernel_pre_run_files_raw_hashes", len(pre_bad) == 0,
+        f"files={len(kernel_manifest.get('pre_run_files_raw', {}))} bad={pre_bad}")
+
+    # 4. Full external archive verification.
+    p1_arch = check_archive("phase1", exp / "phase_01_exploration" / "archive_manifest.csv", p1_root)
+    k_arch = check_archive("kernel_v1", exp / "phase_01_kernel_v1" / "archive_manifest.csv", k_root)
+    p2_arch = check_archive("phase2_fusion_v1", exp / "phase_02_fusion_v1" / "archive_manifest.csv", p2_root)
+
+    # 5. Prior independent verification results.
+    v0 = json.loads((exp / "phase_00_validation" / "verification.json").read_text(encoding="utf-8"))
+    v1 = json.loads((exp / "phase_01_exploration" / "verification.json").read_text(encoding="utf-8"))
+    vd = json.loads((exp / "phase_01_diagnostic_v1" / "verification.json").read_text(encoding="utf-8"))
+    vk = json.loads((exp / "phase_01_kernel_v1" / "verification.json").read_text(encoding="utf-8"))
+    v2 = json.loads((exp / "phase_02_fusion_v1" / "verification.json").read_text(encoding="utf-8"))
+    vh = json.loads((exp / "h01_one_step_square_v1" / "verification.json").read_text(encoding="utf-8"))
+
+    add("verification_phase0", v0.get("status") == "PASS" and v0.get("failed") == [] and v0.get("checks") == 49,
+        f"status={v0.get('status')} checks={v0.get('checks')} failed={v0.get('failed')}")
+    add("verification_phase1_exploration",
+        v1.get("status") == "PASS" and v1.get("failed") == [] and v1.get("checks") == 15,
+        f"status={v1.get('status')} checks={v1.get('checks')} failed={v1.get('failed')}")
+    add("verification_diagnostic",
+        vd.get("status") == "PASS" and vd.get("failed") == [] and vd.get("checks") == 11
+        and vd.get("diagnostic_verdict_recomputed") == "FUNCTION_EVALUATION_DOMINATED",
+        f"status={vd.get('status')} checks={vd.get('checks')} verdict={vd.get('diagnostic_verdict_recomputed')}")
+    add("verification_kernel_v1",
+        vk.get("pass") is True and vk.get("checks_passed") == 20 and vk.get("checks_total") == 20
+        and vk.get("explore_gate") == "PASS"
+        and vk.get("selected_cell") == {"cell_width": 56, "family": "nonpolynomial"}
+        and vk.get("confirm_decision") == "PASS" and vk.get("major_decision") == "PASS",
+        f"pass={vk.get('pass')} checks={vk.get('checks_passed')}/{vk.get('checks_total')} "
+        f"cell={vk.get('selected_cell')} confirm={vk.get('confirm_decision')} major={vk.get('major_decision')}")
+    add("verification_phase2_fusion_v1",
+        v2.get("pass") is True and v2.get("checks_passed") == 17 and v2.get("checks_total") == 17
+        and v2.get("explore_gate") == "PASS" and v2.get("selected_arm") == "CAUSAL"
+        and v2.get("confirm_decision") == "PASS" and v2.get("major_decision") == "PASS",
+        f"pass={v2.get('pass')} checks={v2.get('checks_passed')}/{v2.get('checks_total')} "
+        f"arm={v2.get('selected_arm')} confirm={v2.get('confirm_decision')} major={v2.get('major_decision')}")
+    add("verification_h01",
+        vh.get("pass") is True and vh.get("checks_passed") == 7 and vh.get("checks_total") == 7
+        and vh.get("new_learning_attempts") == 0,
+        f"pass={vh.get('pass')} checks={vh.get('checks_passed')}/{vh.get('checks_total')}")
+
+    # 6. Learning ledger and STATUS consistency.
+    def is_record(path: str) -> bool:
+        return "/records/" in path or path.startswith("records/")
+
+    p1_records = sum(1 for r in csv.DictReader((exp / "phase_01_exploration" / "archive_manifest.csv").open(encoding="utf-8", newline=""))
+                     if is_record(r["relative_path"]))
+    k_records = sum(1 for r in csv.DictReader((exp / "phase_01_kernel_v1" / "archive_manifest.csv").open(encoding="utf-8", newline=""))
+                    if is_record(r["relative_path"]))
+    p2_records = sum(1 for r in csv.DictReader((exp / "phase_02_fusion_v1" / "archive_manifest.csv").open(encoding="utf-8", newline=""))
+                     if is_record(r["relative_path"]))
+    ledger_total = p1_records + k_records + p2_records
+    add("ledger_record_counts", (p1_records, k_records, p2_records, ledger_total) == (180, 320, 744, 1244),
+        f"phase1={p1_records} kernel={k_records} phase2={p2_records} total={ledger_total} "
+        f"diagnostic=0 h01=0")
+
+    status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
+    add("status_ledger_matches",
+        status.get("learning_runs_started") == 1244 and status.get("learning_runs_completed") == 1244
+        and status.get("learning_run_cap") == 2000
+        and vk.get("new_learning_attempts") == 320 and vk.get("cumulative_learning_attempts") == 500
+        and v2.get("new_learning_attempts") == 744 and v2.get("cumulative_learning_attempts") == 1244
+        and v2.get("learning_run_cap") == 2000 and phase2_manifest.get("maximum_new_learning_runs") == 744,
+        f"STATUS={status.get('learning_runs_completed')}/{status.get('learning_run_cap')} "
+        f"kernel={vk.get('new_learning_attempts')}/{vk.get('cumulative_learning_attempts')} "
+        f"phase2={v2.get('new_learning_attempts')}/{v2.get('cumulative_learning_attempts')}")
+    add("status_verdict_fields",
+        status.get("phase_1_diagnostic_v1", {}).get("verdict") == "FUNCTION_EVALUATION_DOMINATED"
+        and status.get("phase_2_fusion_v1", {}).get("exploratory_gate") == "PASS"
+        and status.get("phase_2_fusion_v1", {}).get("confirmation") == "PASS"
+        and status.get("phase_2_fusion_v1", {}).get("major_confirmation") == "PASS"
+        and status.get("phase_2_fusion_v1", {}).get("verification_final") == "PASS 17/17 (v2)"
+        and status.get("h01_one_step_square_v1", {}).get("verifier") == "PASS 7/7"
+        and status.get("h01_one_step_square_v1", {}).get("new_learning_attempts") == 0
+        and status.get("hypothesis_ledger", {}).get("source_documents_recoverable") is False,
+        "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / ledger provenance fields present")
+
+    # 7. All repository JSON files parse.
+    json_files = sorted((ROOT).rglob("*.json"))
+    json_bad = []
+    for p in json_files:
+        try:
+            json.loads(p.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            json_bad.append([str(p.relative_to(REPO)), str(exc)])
+    add("all_repository_json_parse", len(json_bad) == 0, f"files={len(json_files)} bad={json_bad[:5]}")
+
+    # 8. Markdown relative links in authored/edited documents.
+    for rel in [
+        "research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
+        "research/adaptive_self_organization/reports/H01_ONE_STEP_SQUARE_V1.md",
+        "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
+        "research/adaptive_self_organization/experiments/phase_02_fusion_v1/README.md",
+        "research/adaptive_self_organization/reports/PHASE2_FUSION_V1_RESULTS.md",
+        "research/README.md",
+    ]:
+        check_markdown_links(rel)
+
+    passed = sum(1 for c in checks if c["pass"])
+    total = len(checks)
+    report = {
+        "study": "ARC-AOS",
+        "version": "all_work_verification_2026_12_16",
+        "kind": "zero_new_learning_repository_and_archive_verification",
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "pass": passed == total,
+        "checks_passed": passed,
+        "checks_total": total,
+        "archives": {"phase1": p1_arch, "kernel_v1": k_arch, "phase2_fusion_v1": p2_arch},
+        "ledger": {"phase1_records": p1_records, "kernel_records": k_records,
+                   "phase2_records": p2_records, "diagnostic_new_attempts": 0,
+                   "h01_new_attempts": 0, "total": ledger_total, "cap": 2000},
+        "new_learning_attempts": 0,
+        "checks": checks,
+    }
+    OUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "pass": report["pass"],
+        "checks_passed": passed,
+        "checks_total": total,
+        "archives": report["archives"],
+        "ledger": report["ledger"],
+        "failed_checks": [c for c in checks if not c["pass"]],
+        "report": str(OUT),
+    }, indent=2))
+    return 0 if report["pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

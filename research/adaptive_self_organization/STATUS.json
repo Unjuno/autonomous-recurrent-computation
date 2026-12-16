@@ -141,11 +141,52 @@
     "archive_bytes": 153380197,
     "limits": "Single width 56, single K=28, finite synthetic tasks, CPU FP64. Shape/causal/combined/resource-only pairing all passed; causal grouping not shown necessary or superior. Resource result is parameter/storage only, no runtime speedup. Prototype tying is not circuit sharing or functional specialization. Does not rescue v1, alter diagnostic/kernel-v1, or authorize Phase 3."
   },
+  "h01_one_step_square_v1": {
+    "version": "h01_one_step_square_v1",
+    "kind": "zero_new_learning_analytic_numerical_verification",
+    "verdict": "FIXED_ONE_STEP_PURE_SQUARE_IMPOSSIBLE; ADAPTIVE_ONE_STEP_SQUARE_EXACT_FP64",
+    "new_learning_attempts": 0,
+    "fixed_best_max_abs_error": 0.25,
+    "adaptive_max_abs_error": 5.828670879282072e-16,
+    "adaptive_preactivation_max_abs": 0.25,
+    "verifier": "PASS 7/7",
+    "manifest_files": 7,
+    "preregistration": "research/adaptive_self_organization/preregistration/H01_ONE_STEP_SQUARE_V1.md",
+    "manifest": "research/adaptive_self_organization/experiments/h01_one_step_square_v1/h01_manifest.json",
+    "result_report": "research/adaptive_self_organization/reports/H01_ONE_STEP_SQUARE_V1.md",
+    "experiment_readme": "research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
+    "limits": "One scalar input, one update, width 14, bounded interval [-0.5,0.5]. Representability witness only; no training-finding, cost, circuit-sharing or superiority claim."
+  },
+  "all_work_verification": {
+    "version": "all_work_verification_2026_12_16",
+    "kind": "zero_new_learning_repository_and_archive_verification",
+    "pass": true,
+    "checks_passed": 30,
+    "checks_total": 30,
+    "new_learning_attempts": 0,
+    "archives_verified": {
+      "phase1": {"files": 5042, "bytes": 178254763},
+      "kernel_v1": {"files": 8966, "bytes": 473953185},
+      "phase2_fusion_v1": {"files": 3106, "bytes": 153380197}
+    },
+    "ledger": "180 + 320 + 744 = 1244/2000; diagnostic 0; H01 0",
+    "script": "research/adaptive_self_organization/src/verify_all_work.py",
+    "report_json": "research/adaptive_self_organization/reports/ALL_WORK_VERIFICATION.json",
+    "report_md": "research/adaptive_self_organization/reports/ALL_WORK_VERIFICATION.md",
+    "limits": "Integrity/recorded-verifier/ledger/link verification only; does not re-run the 1,244 training attempts and does not verify the unrecoverable attached MD document contents."
+  },
+  "hypothesis_ledger": {
+    "path": "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
+    "source_documents_recoverable": false,
+    "verified": "H01 narrow zero-learning verification; H02 partial implementation-specific existing evidence",
+    "not_verified": "H03 unspecified; H04-H15 not verified as stated; all R01-R17 item text unspecified",
+    "required_user_action": "Re-share the three attached MD documents for exact item-level verification"
+  },
   "phase_3": "NOT_RUN",
   "phase_4": "NOT_RUN",
   "phase_5": "NOT_RUN",
   "phase_6": "NOT_RUN",
   "phase_7": "NOT_RUN",
   "external_archive": "~/ARC_Library/ARC_AOS_phase1_v1 (170 MB; hashes in experiments/phase_01_exploration/archive_manifest.csv; unchanged by diagnostic) and ~/ARC_Library/ARC_AOS_phase1_kernel_v1 (473,953,185 bytes; 8966 files; hashes in experiments/phase_01_kernel_v1/archive_manifest.csv) and ~/ARC_Library/ARC_AOS_phase2_fusion_v1 (153,380,197 bytes; 3106 files; hashes in experiments/phase_02_fusion_v1/archive_manifest.csv)",
-  "next_action": "phase2_fusion_v1 protocol complete and frozen (PASS at all three stages under K1 A2 width 56, K=28 prototype tying; implementation-specific). Preserve v1 FAIL, diagnostic verdict, kernel-v1 results and all Phase 2 failures. Next: maintain the hypothesis ledger and verify tractable zero-learning claims; any Phase 3, new arm/K/width, GPU backend or new method requires a new separately preregistered plan/config/fresh seeds/run budget and independent verification before launch."
+  "next_action": "phase2_fusion_v1 protocol and zero-new-learning h01_one_step_square_v1 are complete and frozen. The three attached MD documents are not recoverable from session storage; exact verification of their H/R items is blocked pending user re-share (see HYPOTHESIS_LEDGER.md). Preserve v1 FAIL, diagnostic verdict, kernel-v1 results, all Phase 2 failures and the H01 limits. Any new training study requires a new separately preregistered plan/config/fresh seeds/run budget and independent verification before launch."
 }

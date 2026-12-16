@@ -1,0 +1,46 @@
+{
+  "study": "ARC-AOS",
+  "version": "h01_one_step_square_v1",
+  "kind": "zero_new_learning_independent_verification",
+  "pass": true,
+  "checks_passed": 7,
+  "checks_total": 7,
+  "checks": [
+    {
+      "name": "version_and_zero_learning",
+      "pass": true,
+      "detail": "version=h01_one_step_square_v1 attempts=0"
+    },
+    {
+      "name": "fixed_local_impossibility",
+      "pass": true,
+      "detail": "no (a,b) with L=0,Q=1; central formula max diff=5.421e-20"
+    },
+    {
+      "name": "fixed_witness_reproduced",
+      "pass": true,
+      "detail": "stored=0.250000 recomputed=0.250000 coarse_best=0.250000"
+    },
+    {
+      "name": "adaptive_exact_reconstruction",
+      "pass": true,
+      "detail": "max err=5.829e-16 preact=0.250 taylor=['-9.46e-17', '7.56e-16', '1.00e+00', '-2.68e-15']"
+    },
+    {
+      "name": "grid_csv_agreement",
+      "pass": true,
+      "detail": "rows=1001 csv_max_adaptive_error=5.829e-16"
+    },
+    {
+      "name": "manifest_hashes",
+      "pass": true,
+      "detail": "files=7 bad=[]"
+    },
+    {
+      "name": "verdict_matches_checks",
+      "pass": true,
+      "detail": "FIXED_ONE_STEP_PURE_SQUARE_IMPOSSIBLE; ADAPTIVE_ONE_STEP_SQUARE_EXACT_FP64"
+    }
+  ],
+  "new_learning_attempts": 0
+}

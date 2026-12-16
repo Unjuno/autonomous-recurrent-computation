@@ -1,0 +1,50 @@
+{
+  "study": "ARC-AOS",
+  "version": "h01_one_step_square_v1",
+  "kind": "zero_new_learning_frozen_manifest",
+  "new_learning_attempts": 0,
+  "files": [
+    {
+      "path": "research/adaptive_self_organization/preregistration/H01_ONE_STEP_SQUARE_V1.md",
+      "kind": "text",
+      "bytes": 3603,
+      "sha256": "4a37756b7b6bbd57aad8504b63007f8931ac694aa87c5b3c8b70384343417998"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h01_one_step_square.py",
+      "kind": "text",
+      "bytes": 9608,
+      "sha256": "5a55d979908f522b12361c655876309985c7cb0c337e62b92791cf0f5a557cf0"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h01_one_step_square_verify.py",
+      "kind": "text",
+      "bytes": 6790,
+      "sha256": "a46817cd03edae1f35982912c2512d7ce720c152bf68eb07a37edd850420bee6"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h01_manifest.py",
+      "kind": "text",
+      "bytes": 1906,
+      "sha256": "d79762ea1b702f626a8082690554f1a7e506b7367b0e0220bf94708605d91daf"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h01_one_step_square_v1/result.json",
+      "kind": "text",
+      "bytes": 2233,
+      "sha256": "a70b7a7ae51b7cc5c97cca4db6a0ed335291fe301174c44850c7f6b11293ad8c"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h01_one_step_square_v1/grid.csv",
+      "kind": "text",
+      "bytes": 107004,
+      "sha256": "f22b6323880195a54ef2a848882f041ab28558acd6d62b1f5e5839d077e284d5"
+    },
+    {
+      "path": "arc/core.py",
+      "kind": "text",
+      "bytes": 3615,
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+    }
+  ]
+}
