@@ -1,0 +1,261 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_tuned_transformer_v1",
+  "kind": "new_preregistered_tuned_transformer_pilot",
+  "generated_utc": "2026-12-16T13:20:23.699802+00:00",
+  "config": {
+    "version": "h15_tuned_transformer_v1",
+    "data_seed": 2026125500,
+    "model_seeds": [
+      2026125501,
+      2026125502,
+      2026125503
+    ],
+    "families": [
+      "polynomial",
+      "nonpolynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "arch": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_N28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "TF2L_D16_LR0001",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "lr": 0.0001
+      },
+      {
+        "name": "TF2L_D16_LR0003",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "lr": 0.0003
+      },
+      {
+        "name": "TF2L_D16_LR0010",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "lr": 0.001
+      },
+      {
+        "name": "TF2L_D16_LR0030",
+        "arch": "TF",
+        "width": 2,
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "lr": 0.003
+      }
+    ],
+    "new_learning_attempts": 36,
+    "prior_learning_attempts": 1625,
+    "expected_cumulative_after": 1661,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_tuned_transformer_v1"
+  },
+  "new_learning_attempts": 36,
+  "prior_learning_attempts": 1625,
+  "cumulative_learning_attempts": 1661,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 36,
+    "status_ok": 36
+  },
+  "summary": {
+    "polynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00019075624697887497,
+        "median_final_val_mean": 0.00018506974542520293,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.3125,
+        "median_wall_seconds": 3.384584500003257
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0003877384493307453,
+        "median_final_val_mean": 0.0003823766588090453,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.078125,
+        "median_wall_seconds": 4.167209799998091
+      },
+      "TF2L_D16_LR0001": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0016885526983916987,
+        "median_final_val_mean": 0.0016355750258911204,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.4375,
+        "median_wall_seconds": 23.023806299999706
+      },
+      "TF2L_D16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0013458068406208478,
+        "median_final_val_mean": 0.0012026778508770998,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.4375,
+        "median_wall_seconds": 22.91105989999778
+      },
+      "TF2L_D16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0038362066772670276,
+        "median_final_val_mean": 0.004029161585654203,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.640625,
+        "median_wall_seconds": 23.182578100000683
+      },
+      "TF2L_D16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0009814906853587819,
+        "median_final_val_mean": 0.0008923232173729969,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.421875,
+        "median_wall_seconds": 22.96984190000512
+      }
+    },
+    "nonpolynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.002591785601233918,
+        "median_final_val_mean": 0.002677528470534891,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.484375,
+        "median_wall_seconds": 3.548316900007194
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0012573241945936532,
+        "median_final_val_mean": 0.0011902816664224917,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.34375,
+        "median_wall_seconds": 4.378374899999471
+      },
+      "TF2L_D16_LR0001": {
+        "n": 3,
+        "final_val_pass_count": 2,
+        "final_test_pass_count": 2,
+        "median_final_test_mean": 0.005036998811991507,
+        "median_final_val_mean": 0.005175617813163089,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.28125,
+        "median_wall_seconds": 22.788031299998693
+      },
+      "TF2L_D16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.001659362094198514,
+        "median_final_val_mean": 0.001751532378456654,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.4375,
+        "median_wall_seconds": 22.937846400003764
+      },
+      "TF2L_D16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0006290111884391128,
+        "median_final_val_mean": 0.000608268056193556,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.625,
+        "median_wall_seconds": 22.99846819999948
+      },
+      "TF2L_D16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0006711165990073311,
+        "median_final_val_mean": 0.000699950505012842,
+        "params": 4609,
+        "analytic_mac_per_example": 24816,
+        "median_cpu_seconds": 22.171875,
+        "median_wall_seconds": 22.708775300001435
+      }
+    }
+  },
+  "selected_by_validation": {
+    "polynomial": "TF2L_D16_LR0030",
+    "nonpolynomial": "TF2L_D16_LR0010"
+  },
+  "criteria": {
+    "polynomial": {
+      "arc_pass_ge_selected": true,
+      "arc_nmse_le_selected": true,
+      "arc_params_le_selected": true,
+      "arc_mac_le_selected": true,
+      "quality": true,
+      "param_mac_efficiency": true
+    },
+    "nonpolynomial": {
+      "arc_pass_ge_selected": true,
+      "arc_nmse_le_selected": false,
+      "arc_params_le_selected": true,
+      "arc_mac_le_selected": true,
+      "quality": false,
+      "param_mac_efficiency": false
+    }
+  },
+  "verdicts": {
+    "quality": "H15_TUNED_TF2L_ARC_QUALITY_NOT_SUPPORTED",
+    "param_mac_efficiency": "H15_TUNED_TF2L_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "limits": "Two synthetic tasks, 3 fresh seeds, 6000 updates, one 2-layer d16 Transformer architecture with positional embeddings and 4-point validation LR grid, ARC widths14/28 fixed lr, CPU/NumPy-vs-PyTorch timing confounded; no modern LLM/Mamba/RWKV/S6/multi-width scaling/language/KV-cache/theorem or broad H15/R16/R17/final-target claim."
+}
