@@ -1,0 +1,337 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_tuned_multiarch_v1",
+  "kind": "new_preregistered_tuned_multiarch_pilot",
+  "generated_utc": "2026-12-16T13:03:57.032172+00:00",
+  "config": {
+    "version": "h15_tuned_multiarch_v1",
+    "data_seed": 2026125400,
+    "model_seeds": [
+      2026125401,
+      2026125402,
+      2026125403
+    ],
+    "families": [
+      "polynomial",
+      "nonpolynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "arch": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_N28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "LSTM_H16_LR0003",
+        "arch": "LSTM",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.0003
+      },
+      {
+        "name": "LSTM_H16_LR0010",
+        "arch": "LSTM",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.001
+      },
+      {
+        "name": "LSTM_H16_LR0030",
+        "arch": "LSTM",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.003
+      },
+      {
+        "name": "GRU_H16_LR0003",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.0003
+      },
+      {
+        "name": "GRU_H16_LR0010",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.001
+      },
+      {
+        "name": "GRU_H16_LR0030",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.003
+      }
+    ],
+    "new_learning_attempts": 48,
+    "prior_learning_attempts": 1577,
+    "expected_cumulative_after": 1625,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_tuned_multiarch_v1"
+  },
+  "new_learning_attempts": 48,
+  "prior_learning_attempts": 1577,
+  "cumulative_learning_attempts": 1625,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 48,
+    "status_ok": 48
+  },
+  "summary": {
+    "polynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 7.752379916550349e-05,
+        "median_final_val_mean": 8.272085872075444e-05,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.375,
+        "median_wall_seconds": 3.447131699998863
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00010476640727605014,
+        "median_final_val_mean": 0.00012005951506135111,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.1875,
+        "median_wall_seconds": 4.301839299994754
+      },
+      "LSTM_H16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0013460187317866784,
+        "median_final_val_mean": 0.0014901338551711442,
+        "params": 1297,
+        "analytic_mac_per_example": 6963,
+        "median_cpu_seconds": 7.90625,
+        "median_wall_seconds": 8.068569000002753
+      },
+      "LSTM_H16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00029173618830317634,
+        "median_final_val_mean": 0.0002994056061148181,
+        "params": 1297,
+        "analytic_mac_per_example": 6963,
+        "median_cpu_seconds": 7.734375,
+        "median_wall_seconds": 7.975217400002293
+      },
+      "LSTM_H16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00013393064696632937,
+        "median_final_val_mean": 0.00015094282964815353,
+        "params": 1297,
+        "analytic_mac_per_example": 6963,
+        "median_cpu_seconds": 7.796875,
+        "median_wall_seconds": 7.949191499996232
+      },
+      "GRU_H16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.002116274676460791,
+        "median_final_val_mean": 0.002278021486495191,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 11.03125,
+        "median_wall_seconds": 11.203947599999083
+      },
+      "GRU_H16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00030255941561870844,
+        "median_final_val_mean": 0.00033335869361416373,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 10.9375,
+        "median_wall_seconds": 11.14942819999851
+      },
+      "GRU_H16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00024619558905584446,
+        "median_final_val_mean": 0.00023383886936316524,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 10.953125,
+        "median_wall_seconds": 11.245051600002625
+      }
+    },
+    "nonpolynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0017009750313451673,
+        "median_final_val_mean": 0.0016861397748412536,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.546875,
+        "median_wall_seconds": 3.62992359999771
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0010222777627613463,
+        "median_final_val_mean": 0.0010332937169432906,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.34375,
+        "median_wall_seconds": 4.420403700001771
+      },
+      "LSTM_H16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.06783778415510354,
+        "median_final_val_mean": 0.07583429561585775,
+        "params": 1297,
+        "analytic_mac_per_example": 6963,
+        "median_cpu_seconds": 7.890625,
+        "median_wall_seconds": 8.042453800000658
+      },
+      "LSTM_H16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.00930100278654546,
+        "median_final_val_mean": 0.009722857929487252,
+        "params": 1297,
+        "analytic_mac_per_example": 6963,
+        "median_cpu_seconds": 7.859375,
+        "median_wall_seconds": 7.975507399998605
+      },
+      "LSTM_H16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.002329606191025176,
+        "median_final_val_mean": 0.0023002428077772276,
+        "params": 1297,
+        "analytic_mac_per_example": 6963,
+        "median_cpu_seconds": 7.8125,
+        "median_wall_seconds": 7.971412099999725
+      },
+      "GRU_H16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.11112048668268616,
+        "median_final_val_mean": 0.12472287241267949,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 10.96875,
+        "median_wall_seconds": 11.204464700000244
+      },
+      "GRU_H16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 2,
+        "final_test_pass_count": 2,
+        "median_final_test_mean": 0.005935988207375066,
+        "median_final_val_mean": 0.0059048441033808,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 11.0,
+        "median_wall_seconds": 11.15845889999764
+      },
+      "GRU_H16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.001818123021062337,
+        "median_final_val_mean": 0.0017941405378725085,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 11.0,
+        "median_wall_seconds": 11.232991500000935
+      }
+    }
+  },
+  "selected_by_validation": {
+    "polynomial": {
+      "LSTM": "LSTM_H16_LR0030",
+      "GRU": "GRU_H16_LR0030"
+    },
+    "nonpolynomial": {
+      "LSTM": "LSTM_H16_LR0030",
+      "GRU": "GRU_H16_LR0030"
+    }
+  },
+  "criteria": {
+    "polynomial": {
+      "LSTM": {
+        "arc_pass_ge_selected": true,
+        "arc_nmse_le_selected": true,
+        "arc_params_le_selected": true,
+        "arc_mac_le_selected": true,
+        "quality": true,
+        "param_mac_efficiency": true
+      },
+      "GRU": {
+        "arc_pass_ge_selected": true,
+        "arc_nmse_le_selected": true,
+        "arc_params_le_selected": false,
+        "arc_mac_le_selected": true,
+        "quality": true,
+        "param_mac_efficiency": false
+      }
+    },
+    "nonpolynomial": {
+      "LSTM": {
+        "arc_pass_ge_selected": true,
+        "arc_nmse_le_selected": true,
+        "arc_params_le_selected": true,
+        "arc_mac_le_selected": true,
+        "quality": true,
+        "param_mac_efficiency": true
+      },
+      "GRU": {
+        "arc_pass_ge_selected": true,
+        "arc_nmse_le_selected": true,
+        "arc_params_le_selected": false,
+        "arc_mac_le_selected": true,
+        "quality": true,
+        "param_mac_efficiency": false
+      }
+    }
+  },
+  "verdicts": {
+    "LSTM_quality": "H15_TUNED_LSTM_ARC_QUALITY_SUPPORTED",
+    "LSTM_param_mac_efficiency": "H15_TUNED_LSTM_ARC_PARAM_MAC_EFFICIENCY_SUPPORTED",
+    "GRU_quality": "H15_TUNED_GRU_ARC_QUALITY_SUPPORTED",
+    "GRU_param_mac_efficiency": "H15_TUNED_GRU_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+    "overall_quality": "H15_TUNED_MULTIARCH_ARC_QUALITY_SUPPORTED",
+    "overall_param_mac_efficiency": "H15_TUNED_MULTIARCH_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "limits": "Two synthetic tasks, 3 fresh seeds, 6000 updates, one hidden size16 per LSTM/GRU with 3-point LR grid selected on validation (test untouched), ARC widths14/28 fixed lr0.001, CPU/NumPy-vs-PyTorch timing confounded; no Transformer/Mamba/RWKV/S6/language/KV-cache/scaling-law or broad H15/R16/R17/final-target claim."
+}
