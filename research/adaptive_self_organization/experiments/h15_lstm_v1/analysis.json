@@ -1,0 +1,97 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_lstm_v1",
+  "kind": "new_preregistered_rnn_baseline_pilot",
+  "generated_utc": "2026-12-16T11:34:08.685429+00:00",
+  "config": {
+    "version": "h15_lstm_v1",
+    "data_seed": 2026124300,
+    "model_seeds": [
+      2026124301,
+      2026124302,
+      2026124303
+    ],
+    "families": [
+      "polynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "kind": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_N28",
+        "kind": "ARC",
+        "width": 28
+      },
+      {
+        "name": "LSTM_H8",
+        "kind": "LSTM",
+        "width": 2,
+        "hidden": 8,
+        "lr": 0.003
+      }
+    ],
+    "new_learning_attempts": 9,
+    "prior_learning_attempts": 1424,
+    "expected_cumulative_after": 1433,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h15_lstm_v1"
+  },
+  "new_learning_attempts": 9,
+  "prior_learning_attempts": 1424,
+  "cumulative_learning_attempts": 1433,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 9,
+    "status_ok": 9
+  },
+  "models": {
+    "ARC_N14": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00011882274073954907,
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 3.3125
+    },
+    "ARC_N28": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 8.153905861540168e-05,
+      "params": 1008,
+      "analytic_mac_per_example": 4704,
+      "median_cpu_seconds": 4.1875
+    },
+    "LSTM_H8": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00028565044724833773,
+      "params": 393,
+      "analytic_mac_per_example": 1947,
+      "median_cpu_seconds": 7.96875
+    }
+  },
+  "h15_quality_verdict": "H15_LSTM_ARC_QUALITY_SUPPORTED",
+  "h15_param_efficiency_verdict": "H15_LSTM_ARC_PARAM_EFFICIENCY_SUPPORTED",
+  "r17_cross_width_descriptive": {
+    "ARC_N28_over_N14_median_test_mean": 0.6862243549332822
+  },
+  "limits": "One task, 3 fresh seeds, ARC N14/N28 vs one small LSTM (learned scalar head, repeated input, hidden8); minimal untuned LSTM; CPU timing NumPy-vs-PyTorch confounded; no Mamba/RWKV/Transformer/language/GPU/FLOP matching or broad H15/R16/R17 or final-target claim."
+}

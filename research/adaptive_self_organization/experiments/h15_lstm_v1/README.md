@@ -1,0 +1,5 @@
+# H15/R16 ARC vs standard LSTM baseline pilot v1
+
+Status: **COMPLETE — `H15_LSTM_ARC_QUALITY_SUPPORTED`, `H15_LSTM_ARC_PARAM_EFFICIENCY_SUPPORTED`; verifier PASS 6/6.** New learning attempts **9**; ledger **1,433/2000** (remaining 567).
+
+Fresh data seed 2026124300, model seeds 2026124301–4303, polynomial task `[0.5u²,0.5uv,0.5u³]`, 6000 updates, CPU single thread. ARC_N14: 3/3 pass, median test mean 0.0001188, 308 params, MAC 1,176, CPU 3.313 s. ARC_N28: 3/3, 0.0000815, 1008 params, MAC 4,704, CPU 4.187 s. LSTM_H8 (one `nn.LSTM(2,8)`, learned scalar linear readout, 6 repeated input steps): 3/3, median 0.0002857, 393 params, analytic MAC 1,947, CPU 7.969 s. Matched prereg quality and param/MAC efficiency criteria met vs untuned minimal LSTM. Verifier PASS 6/6 (9 pre-run hashes + dataset SHA `52940999…`, 19-file archive / 254,376 bytes, 9 runs, checkpoint replay max diff 0, verdict/ledger). Limits: one task, 3 fresh seeds, ARC N14/N28 vs one small untuned LSTM (learned scalar head/repeated input), CPU timing NumPy-vs-PyTorch confounded; no Transformer/Mamba/RWKV/language/GPU/FLOP matching or broad H15/R16/R17/final-target claim.
