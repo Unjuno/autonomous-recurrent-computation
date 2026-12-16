@@ -1,0 +1,175 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_assoc_kv_v1",
+  "kind": "new_preregistered_assoc_kv_comparison",
+  "generated_utc": "2026-12-16T12:53:45.541320+00:00",
+  "config": {
+    "version": "h11_assoc_kv_v1",
+    "data_seed": 2026125300,
+    "model_seeds": [
+      2026125301,
+      2026125302,
+      2026125303
+    ],
+    "vocab": 21,
+    "n_keys": 16,
+    "n_values": 4,
+    "query_marker": 20,
+    "train_k": 2,
+    "test_k": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "updates": 5000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.9,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "thresholds": {
+      "4": 0.9,
+      "8": 0.85,
+      "16": 0.8
+    },
+    "models": [
+      {
+        "name": "ARC_W14",
+        "arch": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_W28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "TRANSFORMER_KV_D16",
+        "arch": "TF",
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "max_rel": 8,
+        "width": 2
+      }
+    ],
+    "new_learning_attempts": 9,
+    "prior_learning_attempts": 1568,
+    "expected_cumulative_after": 1577,
+    "global_learning_run_cap": 2000,
+    "archive": "~/ARC_Library/ARC_AOS_h11_assoc_kv_v1"
+  },
+  "new_learning_attempts": 9,
+  "prior_learning_attempts": 1568,
+  "cumulative_learning_attempts": 1577,
+  "global_learning_run_cap": 2000,
+  "counts": {
+    "runs": 9,
+    "status_ok": 9
+  },
+  "summary": {
+    "ARC_W14": {
+      "n": 3,
+      "val_pass_count": 0,
+      "median_final_val_acc": 0.669921875,
+      "median_test_accuracy": {
+        "2": 0.6337890625,
+        "4": 0.458984375,
+        "8": 0.3662109375,
+        "16": 0.2724609375
+      },
+      "params": 490,
+      "median_cpu_seconds": 20.46875,
+      "learned": false,
+      "length_generalization_supported": false,
+      "memory_example": {
+        "kv_cache_bytes_by_K": null,
+        "kv_cache_bytes_over_length": null,
+        "kv_cache_max_over_min": null,
+        "cached_vs_full_max_abs_diff": null,
+        "state_bytes": 56
+      }
+    },
+    "ARC_W28": {
+      "n": 3,
+      "val_pass_count": 0,
+      "median_final_val_acc": 0.669921875,
+      "median_test_accuracy": {
+        "2": 0.642578125,
+        "4": 0.42578125,
+        "8": 0.34765625,
+        "16": 0.26953125
+      },
+      "params": 1372,
+      "median_cpu_seconds": 21.3125,
+      "learned": false,
+      "length_generalization_supported": false,
+      "memory_example": {
+        "kv_cache_bytes_by_K": null,
+        "kv_cache_bytes_over_length": null,
+        "kv_cache_max_over_min": null,
+        "cached_vs_full_max_abs_diff": null,
+        "state_bytes": 112
+      }
+    },
+    "TRANSFORMER_KV_D16": {
+      "n": 3,
+      "val_pass_count": 3,
+      "median_final_val_acc": 1.0,
+      "median_test_accuracy": {
+        "2": 0.9990234375,
+        "4": 0.9697265625,
+        "8": 0.703125,
+        "16": 0.4970703125
+      },
+      "params": 4900,
+      "median_cpu_seconds": 23.96875,
+      "learned": true,
+      "length_generalization_supported": false,
+      "memory_example": {
+        "kv_cache_bytes_by_K": {
+          "2": 1536,
+          "4": 2560,
+          "8": 4608,
+          "16": 8704
+        },
+        "kv_cache_bytes_over_length": {
+          "6": 1536,
+          "10": 2560,
+          "18": 4608,
+          "34": 8704
+        },
+        "kv_cache_max_over_min": 5.666666666666667,
+        "cached_vs_full_max_abs_diff": 1.1324882507324219e-06,
+        "state_bytes": null
+      }
+    }
+  },
+  "model_verdicts": {
+    "ARC_W14": "NOT_LEARNED",
+    "ARC_W28": "NOT_LEARNED",
+    "TRANSFORMER_KV_D16": "NOT_SUPPORTED"
+  },
+  "overall_verdict": "H11_ASSOC_KV_COMPARISON_NOT_SUPPORTED",
+  "memory_comparison": {
+    "arc_any_width_supported": false,
+    "transformer_supported": false,
+    "arc_state_bytes_by_width": {
+      "ARC_W14": 56,
+      "ARC_W28": 112
+    },
+    "transformer_kv_cache_bytes_by_K": {
+      "2": 1536,
+      "4": 2560,
+      "8": 4608,
+      "16": 8704
+    },
+    "transformer_kv_cache_max_over_min": 5.666666666666667
+  },
+  "limits": "Synthetic 16-key/4-value associative recall, train K2 length6 test K2/4/8/16 length6/10/18/34; fixed-state ARC widths14/28 vs one minimal 2-layer relative-bias causal Transformer LM with real incremental KV cache, 3 fresh seeds, CPU only; measured tensor bytes implementation-specific, no wall-clock efficiency/natural-language/semantics/reasoning/scaled Transformer or broad H11/R14/R15/final-target claim."
+}
