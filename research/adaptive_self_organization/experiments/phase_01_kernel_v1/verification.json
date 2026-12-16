@@ -1,0 +1,84 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase1_kernel_v1",
+  "pass": true,
+  "checks_passed": 13,
+  "checks_total": 13,
+  "checks": [
+    {
+      "name": "manifest_version",
+      "pass": true,
+      "detail": "phase1_kernel_v1"
+    },
+    {
+      "name": "manifest_text_hashes",
+      "pass": true,
+      "detail": "23 files; bad=[]"
+    },
+    {
+      "name": "frozen_datasets_regenerated",
+      "pass": true,
+      "detail": "max target tol 1e-15; []"
+    },
+    {
+      "name": "fresh_seeds_disjoint_from_v1",
+      "pass": true,
+      "detail": "new data/model seeds; 3+8+20 unique model seeds"
+    },
+    {
+      "name": "prior_v1_diagnostic_unchanged",
+      "pass": true,
+      "detail": "v1 gate FAIL, diag verdict preserved, prior hash mismatches=[]"
+    },
+    {
+      "name": "explore_complete_grid_and_records",
+      "pass": true,
+      "detail": "expected 180, verified 180, records 180"
+    },
+    {
+      "name": "explore_no_unexpected_records",
+      "pass": true,
+      "detail": "disk 180, expected 180"
+    },
+    {
+      "name": "explore_checkpoint_count",
+      "pass": true,
+      "detail": "verified replay of 4860 scheduled checkpoints"
+    },
+    {
+      "name": "explore_selection_independent_recompute",
+      "pass": true,
+      "detail": "gate=PASS selected={'cell_width': 56, 'family': 'nonpolynomial'} ok"
+    },
+    {
+      "name": "kernel_equivalence_on_new_checkpoints",
+      "pass": true,
+      "detail": "count=108, max={'forward': 2.6229018956769323e-15, 'loss': 4.683753385137379e-17, 'grad_w': 5.3013149425851225e-15, 'grad_c': 1.2836953722228372e-14}, tol=1e-12"
+    },
+    {
+      "name": "confirm_absent_allowed_before_launch",
+      "pass": true,
+      "detail": "exploration PASS; confirm not present"
+    },
+    {
+      "name": "new_archive_manifest_integrity",
+      "pass": true,
+      "detail": "5044 files; "
+    },
+    {
+      "name": "learning_ledger_within_cap",
+      "pass": true,
+      "detail": "prior 180 + new 180 = 360/2000"
+    }
+  ],
+  "explore_gate": "PASS",
+  "selected_cell": {
+    "cell_width": 56,
+    "family": "nonpolynomial"
+  },
+  "confirm_decision": null,
+  "major_decision": null,
+  "new_learning_attempts": 180,
+  "cumulative_learning_attempts": 360,
+  "learning_run_cap": 2000
+}

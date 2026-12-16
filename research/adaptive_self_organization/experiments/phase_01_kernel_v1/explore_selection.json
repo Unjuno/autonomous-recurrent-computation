@@ -1,0 +1,515 @@
+{
+  "version": "phase1_kernel_v1",
+  "exploratory_gate": "PASS",
+  "selected_cell": {
+    "cell_width": 56,
+    "family": "nonpolynomial"
+  },
+  "next_action": "Run fresh 8-seed kernel-v1 confirmation on the selected cell.",
+  "candidates": [
+    {
+      "cell_width": 14,
+      "family": "polynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 2250.0,
+        "A4": 2250.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "median_ratio_upper_bound": {
+        "A0": 1.3414634146341464,
+        "A4": 1.1
+      },
+      "certified_cheaper_pairs": {
+        "A0": 0,
+        "A4": 1
+      },
+      "worst_median_ratio_upper_bound": 1.3414634146341464,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -2250.0,
+        "worst_median_ratio_upper_bound": 1.3414634146341464,
+        "width": 14,
+        "family_order": 0
+      },
+      "rank": null
+    },
+    {
+      "cell_width": 14,
+      "family": "nonpolynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": false,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": true,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": true,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 2,
+      "a2_final_val_pass_count": 2,
+      "baseline_median_update_lower_bound": {
+        "A0": 6000.0,
+        "A4": 6000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 3,
+        "A4": 3
+      },
+      "median_ratio_upper_bound": {
+        "A0": 0.7716535433070866,
+        "A4": 0.7101449275362319
+      },
+      "certified_cheaper_pairs": {
+        "A0": 2,
+        "A4": 2
+      },
+      "worst_median_ratio_upper_bound": 0.7716535433070866,
+      "ranking_key": {
+        "neg_min_censor_count": -3,
+        "neg_sum_censor_count": -6,
+        "neg_min_median_update_lower_bound": -6000.0,
+        "worst_median_ratio_upper_bound": 0.7716535433070866,
+        "width": 14,
+        "family_order": 1
+      },
+      "rank": null
+    },
+    {
+      "cell_width": 14,
+      "family": "recurrent",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 250.0,
+        "A4": 250.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "median_ratio_upper_bound": {
+        "A0": 1.4444444444444444,
+        "A4": 1.5
+      },
+      "certified_cheaper_pairs": {
+        "A0": 0,
+        "A4": 0
+      },
+      "worst_median_ratio_upper_bound": 1.5,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -250.0,
+        "worst_median_ratio_upper_bound": 1.5,
+        "width": 14,
+        "family_order": 2
+      },
+      "rank": null
+    },
+    {
+      "cell_width": 14,
+      "family": "mixed",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": true,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": true,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 2750.0,
+        "A4": 2250.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "median_ratio_upper_bound": {
+        "A0": 0.8333333333333334,
+        "A4": 0.8333333333333334
+      },
+      "certified_cheaper_pairs": {
+        "A0": 2,
+        "A4": 3
+      },
+      "worst_median_ratio_upper_bound": 0.8333333333333334,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -2250.0,
+        "worst_median_ratio_upper_bound": 0.8333333333333334,
+        "width": 14,
+        "family_order": 3
+      },
+      "rank": null
+    },
+    {
+      "cell_width": 28,
+      "family": "polynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": true,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": true,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 1750.0,
+        "A4": 1750.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "median_ratio_upper_bound": {
+        "A0": 0.9772727272727273,
+        "A4": 0.8666666666666667
+      },
+      "certified_cheaper_pairs": {
+        "A0": 2,
+        "A4": 2
+      },
+      "worst_median_ratio_upper_bound": 0.9772727272727273,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -1750.0,
+        "worst_median_ratio_upper_bound": 0.9772727272727273,
+        "width": 28,
+        "family_order": 0
+      },
+      "rank": null
+    },
+    {
+      "cell_width": 28,
+      "family": "nonpolynomial",
+      "eligible": true,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": true,
+        "A0_median_upper_bound_le_0.70": true,
+        "A4_certified_cheaper_ge_2_of_3": true,
+        "A4_median_upper_bound_le_0.70": true
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 6000.0,
+        "A4": 6000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 3,
+        "A4": 3
+      },
+      "median_ratio_upper_bound": {
+        "A0": 0.6628571428571428,
+        "A4": 0.6666666666666666
+      },
+      "certified_cheaper_pairs": {
+        "A0": 3,
+        "A4": 3
+      },
+      "worst_median_ratio_upper_bound": 0.6666666666666666,
+      "ranking_key": {
+        "neg_min_censor_count": -3,
+        "neg_sum_censor_count": -6,
+        "neg_min_median_update_lower_bound": -6000.0,
+        "worst_median_ratio_upper_bound": 0.6666666666666666,
+        "width": 28,
+        "family_order": 1
+      },
+      "rank": 2
+    },
+    {
+      "cell_width": 28,
+      "family": "recurrent",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 250.0,
+        "A4": 100.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "median_ratio_upper_bound": {
+        "A0": 1.5,
+        "A4": 1.6
+      },
+      "certified_cheaper_pairs": {
+        "A0": 1,
+        "A4": 1
+      },
+      "worst_median_ratio_upper_bound": 1.6,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -100.0,
+        "worst_median_ratio_upper_bound": 1.6,
+        "width": 28,
+        "family_order": 2
+      },
+      "rank": null
+    },
+    {
+      "cell_width": 28,
+      "family": "mixed",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 2000.0,
+        "A4": 1750.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "median_ratio_upper_bound": {
+        "A0": 1.5185185185185186,
+        "A4": 1.64
+      },
+      "certified_cheaper_pairs": {
+        "A0": 1,
+        "A4": 0
+      },
+      "worst_median_ratio_upper_bound": 1.64,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -1750.0,
+        "worst_median_ratio_upper_bound": 1.64,
+        "width": 28,
+        "family_order": 3
+      },
+      "rank": null
+    },
+    {
+      "cell_width": 56,
+      "family": "polynomial",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": true,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 1750.0,
+        "A4": 2000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "median_ratio_upper_bound": {
+        "A0": 1.1857142857142857,
+        "A4": 0.8469387755102041
+      },
+      "certified_cheaper_pairs": {
+        "A0": 1,
+        "A4": 2
+      },
+      "worst_median_ratio_upper_bound": 1.1857142857142857,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -1750.0,
+        "worst_median_ratio_upper_bound": 1.1857142857142857,
+        "width": 56,
+        "family_order": 0
+      },
+      "rank": null
+    },
+    {
+      "cell_width": 56,
+      "family": "nonpolynomial",
+      "eligible": true,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": true,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": true,
+        "A0_median_upper_bound_le_0.70": true,
+        "A4_certified_cheaper_ge_2_of_3": true,
+        "A4_median_upper_bound_le_0.70": true
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 6000.0,
+        "A4": 6000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 3,
+        "A4": 3
+      },
+      "median_ratio_upper_bound": {
+        "A0": 0.5884615384615385,
+        "A4": 0.5294117647058824
+      },
+      "certified_cheaper_pairs": {
+        "A0": 3,
+        "A4": 3
+      },
+      "worst_median_ratio_upper_bound": 0.5884615384615385,
+      "ranking_key": {
+        "neg_min_censor_count": -3,
+        "neg_sum_censor_count": -6,
+        "neg_min_median_update_lower_bound": -6000.0,
+        "worst_median_ratio_upper_bound": 0.5884615384615385,
+        "width": 56,
+        "family_order": 1
+      },
+      "rank": 1
+    },
+    {
+      "cell_width": 56,
+      "family": "recurrent",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": false,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 250.0,
+        "A4": 100.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "median_ratio_upper_bound": {
+        "A0": 1.125,
+        "A4": 1.3
+      },
+      "certified_cheaper_pairs": {
+        "A0": 1,
+        "A4": 1
+      },
+      "worst_median_ratio_upper_bound": 1.3,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -100.0,
+        "worst_median_ratio_upper_bound": 1.3,
+        "width": 56,
+        "family_order": 2
+      },
+      "rank": null
+    },
+    {
+      "cell_width": 56,
+      "family": "mixed",
+      "eligible": false,
+      "conditions": {
+        "a2_all_seeds_hit_and_final_val_pass": true,
+        "A0_median_update_lower_bound_ge_2000": false,
+        "A4_median_update_lower_bound_ge_2000": true,
+        "A0_certified_cheaper_ge_2_of_3": false,
+        "A0_median_upper_bound_le_0.70": false,
+        "A4_certified_cheaper_ge_2_of_3": false,
+        "A4_median_upper_bound_le_0.70": false
+      },
+      "a2_first_hit_count": 3,
+      "a2_final_val_pass_count": 3,
+      "baseline_median_update_lower_bound": {
+        "A0": 1750.0,
+        "A4": 2000.0
+      },
+      "baseline_admin_censor_counts": {
+        "A0": 0,
+        "A4": 0
+      },
+      "median_ratio_upper_bound": {
+        "A0": 1.4352941176470588,
+        "A4": 1.3181818181818181
+      },
+      "certified_cheaper_pairs": {
+        "A0": 1,
+        "A4": 1
+      },
+      "worst_median_ratio_upper_bound": 1.4352941176470588,
+      "ranking_key": {
+        "neg_min_censor_count": 0,
+        "neg_sum_censor_count": 0,
+        "neg_min_median_update_lower_bound": -1750.0,
+        "worst_median_ratio_upper_bound": 1.4352941176470588,
+        "width": 56,
+        "family_order": 3
+      },
+      "rank": null
+    }
+  ]
+}
