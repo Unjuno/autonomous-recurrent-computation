@@ -1,0 +1,16 @@
+Attempt 1 of h12_inference_cost.py (2026-12-16 Asia/Tokyo) stopped before writing any
+result/runs file.
+
+Cause: the timing protocol's INNER_BY_WIDTH map listed only widths 14, 28, 56, 60;
+exploration A4 checkpoints have matched widths 18, 32, 60 (records: A4_N14 -> width 18,
+A4_N28 -> width 32, A4_N56 -> width 60), so the loop raised KeyError: 18.
+
+No outcome file was produced. The incomplete stdout progress lines are not used.
+Fix: add adjacent matched-width mappings 18 -> 16 and 32 -> 8 (same block length class
+as cell widths 14 and 28) before the final measurement run. No decision rule changed.
+This file preserves the failed attempt.
+
+Traceback tail:
+  File "...\src\h12_inference_cost.py", line 135, in main
+    inner = INNER_BY_WIDTH[width]
+KeyError: 18

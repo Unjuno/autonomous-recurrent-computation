@@ -1,0 +1,57 @@
+{
+  "study": "ARC-AOS",
+  "version": "h12_inference_cost_v1",
+  "kind": "zero_new_learning_independent_verification",
+  "pass": true,
+  "checks_passed": 9,
+  "checks_total": 9,
+  "checks": [
+    {
+      "name": "version_zero_learning_and_counts",
+      "pass": true,
+      "detail": "runs=280 major=100 explore=180"
+    },
+    {
+      "name": "datasets_and_checkpoint_hashes",
+      "pass": true,
+      "detail": "datasets_bad=[] checkpoints_bad=[]"
+    },
+    {
+      "name": "independent_quality_replay_all_280",
+      "pass": true,
+      "detail": "max_abs_nmse_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "timing_arithmetic_recomputed",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "paired_ratios_and_verdict_recomputed",
+      "pass": true,
+      "detail": "verdict=H12_INFERENCE_COST_NOT_REDUCED ratios=A2/A0=1.4286(0/20), A2/A4=1.6667(0/20), A2/A1=1.0000(9/20) pass_counts={'A0': 0, 'A1': 20, 'A2': 20, 'A3': 0, 'A4': 0}"
+    },
+    {
+      "name": "analytic_mac_and_storage_accounting",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "width_scaling_recomputed",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "manifest_hashes",
+      "pass": true,
+      "detail": "files=11 bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "prior_checks=8 passed=8"
+    }
+  ],
+  "decision": "H12_INFERENCE_COST_NOT_REDUCED",
+  "new_learning_attempts": 0
+}

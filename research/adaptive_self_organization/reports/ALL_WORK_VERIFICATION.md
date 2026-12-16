@@ -6,11 +6,11 @@ result: [`ALL_WORK_VERIFICATION.json`](ALL_WORK_VERIFICATION.json).
 
 ## Result
 
-**PASS 35/35 checks**, 0 new learning attempts, learning ledger unchanged at
+**PASS 39/39 checks**, 0 new learning attempts, learning ledger unchanged at
 **1,244/2000**. No training or replay of models was needed beyond reading
 files and hashing them; prior independent verifier outputs were checked for
 their recorded PASS states and re-checked against the current frozen files.
-This run includes the zero-learning H01 and H13 experiments added on
+This run includes the zero-learning H01, H13 and H12 experiments added on
 2026-12-16.
 
 ## What was verified
@@ -31,6 +31,7 @@ This run includes the zero-learning H01 and H13 experiments added on
 | Phase 2 fusion v1 | `experiments/phase_02_fusion_v1/phase2_manifest.json` | 25 | all match |
 | H01 one-step square v1 | `experiments/h01_one_step_square_v1/h01_manifest.json` | 7 entries | all match |
 | H13 memory accounting v1 | `experiments/h13_memory_accounting_v1/h13_manifest.json` | 7 entries | all match |
+| H12 inference cost v1 | `experiments/h12_inference_cost_v1/h12_manifest.json` | 11 entries | all match |
 
 Datasets and pre-run binaries also match their raw hashes:
 
@@ -69,16 +70,17 @@ environment files listed in the three manifests.
 | Phase 2 fusion v1 | `experiments/phase_02_fusion_v1/verification.json` | PASS 17/17, selected `CAUSAL`, confirm PASS, major PASS |
 | H01 one-step square v1 | `experiments/h01_one_step_square_v1/verification.json` | PASS 7/7, 0 new learning attempts |
 | H13 memory accounting v1 | `experiments/h13_memory_accounting_v1/verification.json` | PASS 7/7, 0 new learning attempts |
+| H12 inference cost v1 | `experiments/h12_inference_cost_v1/verification.json` | PASS 9/9 (v2), decision `H12_INFERENCE_COST_NOT_REDUCED`, 0 new learning attempts |
 
 ### 5. Ledger and STATUS consistency
 
 - Record counts in archive manifests: Phase 1 **180** + kernel v1 **320** +
-  Phase 2 **744** = **1,244**; diagnostic v1 **0**; H01 **0**; H13 **0**.
-  Total **1,244/2000**, remaining **756**.
+  Phase 2 **744** = **1,244**; diagnostic v1 **0**; H01 **0**; H13 **0**;
+  H12 **0**. Total **1,244/2000**, remaining **756**.
 - `STATUS.json`: `learning_runs_started = learning_runs_completed = 1244`,
   `learning_run_cap = 2000`; kernel cumulative 500; Phase 2 cumulative 1,244;
   diagnostic verdict, Phase 2 stage PASS fields, H01 verifier PASS 7/7, H13
-  verifier PASS 7/7, R11 source-check fields and
+  verifier PASS 7/7, H12 verifier PASS 9/9 (v2), R11 source-check fields and
   `source_documents_reshared = true` all present and consistent.
 
 ### 6. Repository JSON and documentation links
@@ -90,6 +92,8 @@ environment files listed in the three manifests.
   `reports/H01_ONE_STEP_SQUARE_V1.md`,
   `experiments/h13_memory_accounting_v1/README.md`,
   `reports/H13_MEMORY_ACCOUNTING_V1.md`,
+  `experiments/h12_inference_cost_v1/README.md`,
+  `reports/H12_INFERENCE_COST_V1.md`,
   `reports/R11_SOURCE_CHECK_2026_12_16.md`, `HYPOTHESIS_LEDGER.md`,
   `experiments/phase_02_fusion_v1/README.md`,
   `reports/PHASE2_FUSION_V1_RESULTS.md`, `research/README.md`) all resolve.
@@ -103,6 +107,12 @@ environment files listed in the three manifests.
   NOT_VERIFIED in the ledger.
 - H13: `4.00 GiB` vs `8.0 KiB`, ratio 524,288x, conditional `O(S)` vs `O(1)`
   verified by `h13_memory_accounting_verify.py` PASS 7/7.
+- H12/R13 inference cost: 280 frozen kernel-v1 checkpoints measured
+  (100 major + 180 exploration), verifier v2 PASS 9/9, decision
+  `H12_INFERENCE_COST_NOT_REDUCED` (A2/A0 CPU ratio 1.4286, A2/A4 1.6667,
+  A2/A1 1.0; test pass A2/A1 20/20 vs A0/A4/A3 0/20). Negative result for
+  frozen K1 inference; preserved `attempt1_error.txt` and verifier v1 fail
+  (`verification_v1_fail.json`).
 - R11: arXiv:2610.39302 title/authors/assumptions checked in
   `reports/R11_SOURCE_CHECK_2026_12_16.md`; no independent theorem re-proof
   and no ARC JEPA experiment.
@@ -124,5 +134,6 @@ From `C:\Users\junny\ARC`:
 ```powershell
 python research\adaptive_self_organization\src\h01_one_step_square_verify.py
 python research\adaptive_self_organization\src\h13_memory_accounting_verify.py
+python research\adaptive_self_organization\src\h12_inference_cost_verify_v2.py
 python research\adaptive_self_organization\src\verify_all_work.py
 ```

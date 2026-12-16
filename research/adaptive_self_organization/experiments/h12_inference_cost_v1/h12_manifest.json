@@ -1,0 +1,74 @@
+{
+  "study": "ARC-AOS",
+  "version": "h12_inference_cost_v1",
+  "kind": "zero_new_learning_frozen_manifest",
+  "new_learning_attempts": 0,
+  "files": [
+    {
+      "path": "research/adaptive_self_organization/preregistration/H12_INFERENCE_COST_V1.md",
+      "kind": "text",
+      "bytes": 7057,
+      "sha256": "a45087e38e9afb94c6329622f28891568e55b383f109817180e78c086bb76031"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h12_inference_cost.py",
+      "kind": "text",
+      "bytes": 15886,
+      "sha256": "6d779a87a07680256b6e9f6eb08f5dab244f57cf907228317e583b6e5414b970"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h12_inference_cost_verify.py",
+      "kind": "text",
+      "bytes": 12693,
+      "sha256": "41ab1e3a6aaf5dd2b7cb648995594bd6f7ac5688505ee73e4787f903fd43fddf"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h12_inference_cost_verify_v2.py",
+      "kind": "text",
+      "bytes": 13211,
+      "sha256": "21588d2d21818ee65624ceb0d23717a7a7240b0c4223a4f8d915b47cec4bdf45"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h12_manifest.py",
+      "kind": "text",
+      "bytes": 2198,
+      "sha256": "22c918f64a0299efcc450433ebd9ddd3538e88abb6e2d8743ad6f965144f9639"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h12_inference_cost_v1/result.json",
+      "kind": "text",
+      "bytes": 14317,
+      "sha256": "032cbf073de5383d2248fc141f24b8b00440b1488c17d00085f4c98cbe8a4e95"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h12_inference_cost_v1/analysis.json",
+      "kind": "text",
+      "bytes": 11906,
+      "sha256": "0397fd1924358508346619cdf57d590a77085a48dfc7b6bfeb4f7add38773300"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h12_inference_cost_v1/runs.csv",
+      "kind": "text",
+      "bytes": 173830,
+      "sha256": "8310c09012a80010afe815225ef3bf15fc604d0332da7c7516535e59748d1944"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h12_inference_cost_v1/attempt1_error.txt",
+      "kind": "text",
+      "bytes": 767,
+      "sha256": "eecf945d4ada66c889ac275eeefbd5f45b7c59bf8c1fa77f016e3d3c2ed2e484"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h12_inference_cost_v1/verification_v1_fail.json",
+      "kind": "text",
+      "bytes": 1541,
+      "sha256": "794929f5f6a2ae0c8882dbe68188db0742842fcded95712fbaa1ddae492a9c1e"
+    },
+    {
+      "path": "arc/core.py",
+      "kind": "text",
+      "bytes": 3615,
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+    }
+  ]
+}

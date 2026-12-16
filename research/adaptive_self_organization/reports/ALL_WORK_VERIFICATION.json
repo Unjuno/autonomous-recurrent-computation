@@ -2,10 +2,10 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-16T07:57:58.684143+00:00",
+  "generated_utc": "2026-12-16T08:08:39.022401+00:00",
   "pass": true,
-  "checks_passed": 35,
-  "checks_total": 35,
+  "checks_passed": 39,
+  "checks_total": 39,
   "archives": {
     "phase1": {
       "files": 5042,
@@ -65,6 +65,11 @@
       "name": "h13_manifest_hashes",
       "pass": true,
       "detail": "files=7 bad=[]"
+    },
+    {
+      "name": "h12_manifest_hashes",
+      "pass": true,
+      "detail": "files=11 bad=[]"
     },
     {
       "name": "phase1_dataset_hashes",
@@ -142,6 +147,11 @@
       "detail": "pass=True checks=7/7"
     },
     {
+      "name": "verification_h12",
+      "pass": true,
+      "detail": "pass=True checks=9/9"
+    },
+    {
       "name": "ledger_record_counts",
       "pass": true,
       "detail": "phase1=180 kernel=320 phase2=744 total=1244 diagnostic=0 h01=0"
@@ -154,12 +164,12 @@
     {
       "name": "status_verdict_fields",
       "pass": true,
-      "detail": "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / R11 source / ledger provenance fields present"
+      "detail": "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / R11 source / ledger provenance fields present"
     },
     {
       "name": "all_repository_json_parse",
       "pass": true,
-      "detail": "files=45 bad=[]"
+      "detail": "files=51 bad=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
@@ -178,6 +188,16 @@
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/reports/H13_MEMORY_ACCOUNTING_V1.md",
+      "pass": true,
+      "detail": "links=3 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/experiments/h12_inference_cost_v1/README.md",
+      "pass": true,
+      "detail": "links=10 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/reports/H12_INFERENCE_COST_V1.md",
       "pass": true,
       "detail": "links=3 broken=[]"
     },
@@ -204,7 +224,7 @@
     {
       "name": "markdown_links::research/README.md",
       "pass": true,
-      "detail": "links=35 broken=[]"
+      "detail": "links=36 broken=[]"
     }
   ]
 }
