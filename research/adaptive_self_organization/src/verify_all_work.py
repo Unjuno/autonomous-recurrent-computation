@@ -183,6 +183,9 @@ def main() -> int:
         if not p.is_file() or (text_hash(p) if item["kind"] == "text" else raw_hash(p)) != item["sha256"]:
             h14_bad.append(item["path"])
     add("h14_manifest_hashes", len(h14_bad) == 0, f"files={len(h14_manifest['files'])} bad={h14_bad}")
+    h14cm = json.loads((exp / "h14_circuit_interventions_v2" / "h14c_manifest.json").read_text(encoding="utf-8"))
+    h14c_bad = [it["path"] for it in h14cm["files"] if not (REPO / it["path"]).is_file() or raw_hash(REPO / it["path"]) != it["sha256"]]
+    add("h14c_manifest_hashes", len(h14c_bad) == 0, f"files={len(h14cm['files'])} bad={h14c_bad}")
 
     h03_manifest = json.loads((exp / "h03_intermittent_plasticity_v1" / "h03_manifest.json").read_text(encoding="utf-8"))
     h03_bad = []
@@ -395,6 +398,7 @@ def main() -> int:
     v03 = json.loads((exp / "h03_intermittent_plasticity_v1" / "verification.json").read_text(encoding="utf-8"))
     v04 = json.loads((exp / "h04_h06_aggregation_cost_v1" / "verification.json").read_text(encoding="utf-8"))
     v14 = json.loads((exp / "h14_path_optimization_v1" / "verification.json").read_text(encoding="utf-8"))
+    v14c = json.loads((exp / "h14_circuit_interventions_v2" / "verification.json").read_text(encoding="utf-8"))
     v08 = json.loads((exp / "h08_h09_basis_composite_v1" / "verification.json").read_text(encoding="utf-8"))
     v15 = json.loads((exp / "h15_looped_tf_pilot_v1" / "verification.json").read_text(encoding="utf-8"))
     v15s = json.loads((exp / "h15_scaling_pilot_v1" / "verification.json").read_text(encoding="utf-8"))
@@ -469,6 +473,7 @@ def main() -> int:
         and v14.get("new_learning_attempts") == 0
         and v14.get("verdict") == "H14_PATH_OPTIMIZATION_SUPPORTED",
         f"pass={v14.get('pass')} checks={v14.get('checks_passed')}/{v14.get('checks_total')}")
+    add("verification_h14_circuit_interventions", v14c.get("pass") is True and v14c.get("checks_passed") == 6 and v14c.get("checks_total") == 6 and v14c.get("new_learning_attempts") == 0 and v14c.get("h04_verdict") == "H04_CIRCUIT_SHARING_NOT_SUPPORTED" and v14c.get("h14_verdict") == "H14_TEMPORAL_PATH_OPTIMIZATION_SUPPORTED", f"pass={v14c.get('pass')} checks={v14c.get('checks_passed')}/{v14c.get('checks_total')}")
     add("verification_h08_h09",
         v08.get("pass") is True and v08.get("checks_passed") == 6 and v08.get("checks_total") == 6
         and v08.get("new_learning_attempts") == 9
@@ -562,7 +567,7 @@ def main() -> int:
         and v2.get("learning_run_cap") == 2000 and phase2_manifest.get("maximum_new_learning_runs") == 744
         and v03.get("new_learning_attempts") == 36 and v04.get("new_learning_attempts") == 48
         and v08.get("new_learning_attempts") == 9 and v15.get("new_learning_attempts") == 6
-        and v15s.get("new_learning_attempts") == 9 and v11.get("new_learning_attempts") == 3 and v15t.get("new_learning_attempts") == 9 and v11l.get("new_learning_attempts") == 3 and v10.get("new_learning_attempts") == 6 and v10a.get("new_learning_attempts") == 6 and v11v.get("new_learning_attempts") == 3 and v11f.get("new_learning_attempts") == 3 and v15ma.get("new_learning_attempts") == 12 and v15g.get("new_learning_attempts") == 9 and v15tf.get("new_learning_attempts") == 6 and v15tt.get("new_learning_attempts") == 12 and v15l.get("new_learning_attempts") == 9 and v11lang.get("new_learning_attempts") == 12 and v03a.get("new_learning_attempts") == 18 and v08b.get("new_learning_attempts") == 15 and v15x.get("new_learning_attempts") == 12,
+        and v15s.get("new_learning_attempts") == 9 and v11.get("new_learning_attempts") == 3 and v15t.get("new_learning_attempts") == 9 and v11l.get("new_learning_attempts") == 3 and v10.get("new_learning_attempts") == 6 and v10a.get("new_learning_attempts") == 6 and v11v.get("new_learning_attempts") == 3 and v11f.get("new_learning_attempts") == 3 and v15ma.get("new_learning_attempts") == 12 and v15g.get("new_learning_attempts") == 9 and v15tf.get("new_learning_attempts") == 6 and v15tt.get("new_learning_attempts") == 12 and v15l.get("new_learning_attempts") == 9 and v11lang.get("new_learning_attempts") == 12 and v03a.get("new_learning_attempts") == 18 and v08b.get("new_learning_attempts") == 15 and v15x.get("new_learning_attempts") == 12 and v14c.get("new_learning_attempts") == 0,
         f"STATUS={status.get('learning_runs_completed')}/{status.get('learning_run_cap')} "
         f"kernel={vk.get('new_learning_attempts')}/{vk.get('cumulative_learning_attempts')} "
         f"phase2={v2.get('new_learning_attempts')}/{v2.get('cumulative_learning_attempts')} "
@@ -658,6 +663,10 @@ def main() -> int:
         and status.get("h15_extra_arch_v1", {}).get("new_learning_attempts") == 12
         and status.get("h15_extra_arch_v1", {}).get("verdicts", {}).get("overall_quality") == "H15_EXTRA_ARCH_ARC_QUALITY_SUPPORTED"
         and status.get("h15_extra_arch_v1", {}).get("verdicts", {}).get("overall_param_mac_efficiency") == "H15_EXTRA_ARCH_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+        and status.get("h14_circuit_interventions_v2", {}).get("verifier") == "PASS 6/6"
+        and status.get("h14_circuit_interventions_v2", {}).get("new_learning_attempts") == 0
+        and status.get("h14_circuit_interventions_v2", {}).get("h04_verdict") == "H04_CIRCUIT_SHARING_NOT_SUPPORTED"
+        and status.get("h14_circuit_interventions_v2", {}).get("h14_verdict") == "H14_TEMPORAL_PATH_OPTIMIZATION_SUPPORTED"
         and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
         and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
         "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / H03 PASS / H04/H06 PASS / R11 source / ledger provenance fields present")
@@ -687,6 +696,8 @@ def main() -> int:
         "research/adaptive_self_organization/experiments/h04_h06_aggregation_cost_v1/README.md",
         "research/adaptive_self_organization/reports/H04_H06_AGGREGATION_COST_V1.md",
         "research/adaptive_self_organization/experiments/h14_path_optimization_v1/README.md",
+        "research/adaptive_self_organization/experiments/h14_circuit_interventions_v2/README.md",
+        "research/adaptive_self_organization/reports/H14_CIRCUIT_INTERVENTIONS_V2.md",
         "research/adaptive_self_organization/reports/H14_PATH_OPTIMIZATION_V1.md",
         "research/adaptive_self_organization/experiments/h08_h09_basis_composite_v1/README.md",
         "research/adaptive_self_organization/reports/H08_H09_BASIS_COMPOSITE_V1.md",

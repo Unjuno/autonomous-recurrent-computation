@@ -1,0 +1,43 @@
+{
+  "study": "ARC-AOS",
+  "version": "h14_circuit_interventions_v2",
+  "kind": "zero_new_learning_independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "version_zero_learning_and_grid",
+      "pass": true,
+      "detail": "models=48"
+    },
+    {
+      "name": "source_dataset_and_checkpoint_hashes",
+      "pass": true,
+      "detail": "dataset_ok=True bad=[]"
+    },
+    {
+      "name": "model_metrics_replayed",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_and_verdicts_recomputed",
+      "pass": true,
+      "detail": "h04=H04_CIRCUIT_SHARING_NOT_SUPPORTED h14=H14_TEMPORAL_PATH_OPTIMIZATION_SUPPORTED bad=[]"
+    },
+    {
+      "name": "manifest_hashes",
+      "pass": true,
+      "detail": "files=6 bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "h04_verdict": "H04_CIRCUIT_SHARING_NOT_SUPPORTED",
+  "h14_verdict": "H14_TEMPORAL_PATH_OPTIMIZATION_SUPPORTED",
+  "new_learning_attempts": 0
+}

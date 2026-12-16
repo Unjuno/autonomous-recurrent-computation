@@ -2,10 +2,10 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-16T12:03:27.605094+00:00",
+  "generated_utc": "2026-12-16T12:07:07.474709+00:00",
   "pass": true,
-  "checks_passed": 152,
-  "checks_total": 152,
+  "checks_passed": 156,
+  "checks_total": 156,
   "archives": {
     "phase1": {
       "files": 5042,
@@ -185,6 +185,11 @@
       "name": "h14_manifest_hashes",
       "pass": true,
       "detail": "files=7 bad=[]"
+    },
+    {
+      "name": "h14c_manifest_hashes",
+      "pass": true,
+      "detail": "files=6 bad=[]"
     },
     {
       "name": "h03_prerun_manifest_and_dataset",
@@ -497,6 +502,11 @@
       "detail": "pass=True checks=6/6"
     },
     {
+      "name": "verification_h14_circuit_interventions",
+      "pass": true,
+      "detail": "pass=True checks=6/6"
+    },
+    {
       "name": "verification_h08_h09",
       "pass": true,
       "detail": "pass=True checks=6/6"
@@ -609,7 +619,7 @@
     {
       "name": "all_repository_json_parse",
       "pass": true,
-      "detail": "files=144 bad=[]"
+      "detail": "files=148 bad=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
@@ -675,6 +685,16 @@
       "name": "markdown_links::research/adaptive_self_organization/experiments/h14_path_optimization_v1/README.md",
       "pass": true,
       "detail": "links=6 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/experiments/h14_circuit_interventions_v2/README.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/reports/H14_CIRCUIT_INTERVENTIONS_V2.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/reports/H14_PATH_OPTIMIZATION_V1.md",

@@ -1,0 +1,45 @@
+{
+  "study": "ARC-AOS",
+  "version": "h14_circuit_interventions_v2",
+  "kind": "zero_new_learning_prerun_manifest",
+  "frozen_utc": "2026-12-16T12:06:04.220461+00:00",
+  "new_learning_attempts": 0,
+  "prior_learning_attempts": 1490,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "raw bytes SHA256 for all listed repo files",
+  "files": [
+    {
+      "path": "research/adaptive_self_organization/preregistration/H14_CIRCUIT_INTERVENTION_V2.md",
+      "sha256": "25cce44dab31c09fa7eeba25a76d901c3b38f34d0849abdd988938fa492ec342",
+      "bytes": 4566
+    },
+    {
+      "path": "research/adaptive_self_organization/configs/h14_circuit_interventions_v2.json",
+      "sha256": "c396676e2f37917c7bef71ec2f8996f144535820cc5085d0dddd23e09a285106",
+      "bytes": 712
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h14c_circuit_interventions.py",
+      "sha256": "f91cfa16a84b5b0d7f23b8fe8240df956303376c10dd8d237ead92d50672c61f",
+      "bytes": 11179
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h14c_freeze.py",
+      "sha256": "4d245a8055a86e677918fd154a7c496282a4f718dc4ad85d3cc67b50894b40d5",
+      "bytes": 1944
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h14c_verify.py",
+      "sha256": "a0885ffcf8ef9d4498ff938665928bf5554ced885e3fc84377cfaaa11999df5f",
+      "bytes": 10702
+    },
+    {
+      "path": "arc/core.py",
+      "sha256": "c1a5c534519905646404cb0009867f63b92456a680542ef971215ca56cb0bd41",
+      "bytes": 3615
+    }
+  ],
+  "source_study": "h04_h06_aggregation_cost_v1",
+  "source_dataset_sha256": "2127b491ba9a6333bb32b742dd4e3a8d3434d0f87d952e22afcff33ce0744cdc",
+  "source_archive": "~/ARC_Library/ARC_AOS_h04_h06_v1"
+}

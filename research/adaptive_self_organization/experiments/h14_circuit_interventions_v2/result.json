@@ -1,0 +1,183 @@
+{
+  "study": "ARC-AOS",
+  "version": "h14_circuit_interventions_v2",
+  "kind": "zero_new_learning_circuit_intervention_analysis",
+  "generated_utc": "2026-12-16T12:06:05.788478+00:00",
+  "new_learning_attempts": 0,
+  "prior_learning_attempts": 1490,
+  "global_learning_run_cap": 2000,
+  "source_study": "h04_h06_aggregation_cost_v1",
+  "source_dataset_sha256": "2127b491ba9a6333bb32b742dd4e3a8d3434d0f87d952e22afcff33ce0744cdc",
+  "counts": {
+    "models": 48
+  },
+  "metric_definitions": {
+    "output_profile_overlap_mean": "mean pairwise sum_j min(v_kj,v_lj) of positive output-normalized neuron-ablation profiles over hidden neurons0..11 on validation512",
+    "effective_temporal_paths": "exp entropy of positive normalized temporal-boundary knockout impacts at boundaries after steps1..5, hidden coords0..11 zeroed, readout12/13 kept",
+    "effective_neurons": "exp entropy of positive normalized mean neuron-ablation impacts (H14 v1 definition)"
+  },
+  "per_arm": {
+    "BASELINE": {
+      "n": 12,
+      "final_test_pass_count": 12,
+      "median_final_test_mean": 0.00012977395091126064,
+      "median_effective_neurons": 8.521188280238135,
+      "median_top1_neuron_share": 0.2550827269032492,
+      "median_output_profile_overlap_mean": 0.46651253455414077,
+      "median_top3_jaccard_mean": 0.16666666666666669,
+      "median_shared_neurons_count": 11.0,
+      "median_effective_temporal_paths": 3.9231426652112242,
+      "median_top1_temporal_share": 0.4333818185040112,
+      "median_active_positive_temporal_paths": 5.0
+    },
+    "CAUSAL_AGG": {
+      "n": 12,
+      "final_test_pass_count": 12,
+      "median_final_test_mean": 0.0003913804868877168,
+      "median_effective_neurons": 9.584220297798561,
+      "median_top1_neuron_share": 0.2251614828208291,
+      "median_output_profile_overlap_mean": 0.4705495240706602,
+      "median_top3_jaccard_mean": 0.21666666666666667,
+      "median_shared_neurons_count": 10.5,
+      "median_effective_temporal_paths": 3.8844085251656137,
+      "median_top1_temporal_share": 0.41924955432272054,
+      "median_active_positive_temporal_paths": 5.0
+    },
+    "SHAPE_AGG": {
+      "n": 12,
+      "final_test_pass_count": 11,
+      "median_final_test_mean": 0.00040897254683751344,
+      "median_effective_neurons": 9.358215663205913,
+      "median_top1_neuron_share": 0.20155496063347955,
+      "median_output_profile_overlap_mean": 0.4864113836956692,
+      "median_top3_jaccard_mean": 0.2333333333333333,
+      "median_shared_neurons_count": 10.0,
+      "median_effective_temporal_paths": 3.8584248179004277,
+      "median_top1_temporal_share": 0.4151010472032566,
+      "median_active_positive_temporal_paths": 5.0
+    },
+    "MOVE_COST": {
+      "n": 12,
+      "final_test_pass_count": 12,
+      "median_final_test_mean": 0.00019966640590469317,
+      "median_effective_neurons": 6.706789580369318,
+      "median_top1_neuron_share": 0.35950804731061026,
+      "median_output_profile_overlap_mean": 0.4444775609420548,
+      "median_top3_jaccard_mean": 0.3,
+      "median_shared_neurons_count": 8.0,
+      "median_effective_temporal_paths": 3.7885079481251305,
+      "median_top1_temporal_share": 0.4269291281540148,
+      "median_active_positive_temporal_paths": 5.0
+    }
+  },
+  "paired_ratios": {
+    "causal_over_baseline_overlap": {
+      "median": 1.0024435436981451,
+      "min": 0.802690483881692,
+      "max": 1.383302393745228,
+      "values": [
+        0.802690483881692,
+        1.0838234761973615,
+        1.383302393745228,
+        1.128187219636365,
+        0.981402771300248,
+        1.0006981415421956,
+        1.0406893639609884,
+        0.9674511412992743,
+        1.0652462355172545,
+        0.8946840431455367,
+        1.0041889458540945,
+        0.9707861194031004
+      ]
+    },
+    "causal_over_shape_overlap": {
+      "median": 0.981976192384821,
+      "min": 0.9446768719164241,
+      "max": 1.056777087351958,
+      "values": [
+        0.9591964710617432,
+        0.9494946141385608,
+        0.9624015509241672,
+        0.9805238453057753,
+        1.056777087351958,
+        0.9834285394638668,
+        0.9846210879375928,
+        0.9446768719164241,
+        1.000422404062875,
+        1.012364882937216,
+        0.9729982908424581,
+        1.00820521990257
+      ]
+    },
+    "move_over_baseline_effective_temporal_paths": {
+      "median": 0.9803097900628572,
+      "min": 0.32662705326937497,
+      "max": 1.1327532251121086,
+      "values": [
+        0.9569121116913555,
+        0.8851036593374574,
+        0.9103132935035846,
+        0.9972553025963852,
+        0.9977183484262677,
+        0.9633642775293293,
+        1.0394730615991223,
+        1.0049035225015235,
+        1.0897873651593213,
+        1.1327532251121086,
+        0.6142499362658967,
+        0.32662705326937497
+      ]
+    },
+    "move_over_baseline_effective_neurons": {
+      "median": 0.8296490355404147,
+      "min": 0.15180007196859205,
+      "max": 0.97258497980828,
+      "values": [
+        0.6203863903721202,
+        0.7213698892241172,
+        0.8618588957210803,
+        0.97258497980828,
+        0.8231059813058517,
+        0.8361920897749777,
+        0.9666021336809184,
+        0.9629132904015365,
+        0.8876902446735687,
+        0.3815741657037693,
+        0.5840053159736285,
+        0.15180007196859205
+      ]
+    },
+    "move_over_baseline_overlap": {
+      "median": 0.9901774589345498,
+      "min": 0.6748057726364384,
+      "max": 1.5888723500383084,
+      "values": [
+        0.7173360035843932,
+        0.6748057726364384,
+        0.9374725806505613,
+        0.9788591656127792,
+        0.9841248846465115,
+        0.970583268331917,
+        1.087207279876905,
+        1.0042522785766184,
+        0.996230033222588,
+        1.170007419821462,
+        1.314187384377142,
+        1.5888723500383084
+      ]
+    }
+  },
+  "h04_criteria": {
+    "causal_pass_ge_baseline": true,
+    "causal_overlap_gt_baseline": true,
+    "causal_overlap_gt_shape": false
+  },
+  "h14_criteria": {
+    "move_pass_ge_baseline": true,
+    "move_effective_temporal_paths_lt_baseline": true
+  },
+  "h04_verdict": "H04_CIRCUIT_SHARING_NOT_SUPPORTED",
+  "h14_verdict": "H14_TEMPORAL_PATH_OPTIMIZATION_SUPPORTED",
+  "r12_scope_note": "Within-model three-output circuit overlap computed as narrow structural context only; no cumulative cross-task reuse test; broad R12 remains NOT_VERIFIED. H06/R05 movement-cost/circuit sharing remains NOT_VERIFIED.",
+  "limits": "Fixed width14 horizon6 K1 A2, four synthetic families, H04 arms, validation512 causal interventions; temporal-boundary/output-overlap probes are narrow operational proxies, not exhaustive circuit discovery or movement-cost economics; no new learning, specialist-circuit/basis/language/Transformer/final-target claim."
+}
