@@ -1,0 +1,516 @@
+{
+  "study": "ARC-AOS",
+  "version": "phase2_fusion_v1",
+  "stage": "explore",
+  "run_count": 72,
+  "base_run_count": 12,
+  "fusion_run_count": 60,
+  "seeds": [
+    2026122401,
+    2026122402,
+    2026122403
+  ],
+  "arms": [
+    "NONE",
+    "SHAPE",
+    "CAUSAL",
+    "RESOURCE",
+    "COMBINED"
+  ],
+  "base_summary": {
+    "total": 12,
+    "status_ok": 12,
+    "complete": 12,
+    "final_val_pass_count": 12,
+    "final_test_pass_count": 12
+  },
+  "arm_summary": {
+    "NONE": {
+      "arm": "NONE",
+      "runs": 12,
+      "expected_runs": 12,
+      "status_ok": 12,
+      "base_ok": 12,
+      "base_expected": 12,
+      "validation_successes": 0,
+      "test_successes": 0,
+      "validation_successes_by_family": {
+        "polynomial": 0,
+        "nonpolynomial": 0,
+        "recurrent": 0,
+        "mixed": 0
+      },
+      "test_successes_by_family": {
+        "polynomial": 0,
+        "nonpolynomial": 0,
+        "recurrent": 0,
+        "mixed": 0
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.0017640530885901235,
+      "worst_validation_retention_nmse": 0.0021199788454198433,
+      "worst_test_task_nmse": 0.0019456557880182588,
+      "worst_test_retention_nmse": 0.0017367853679025966,
+      "eligible_exploration": false,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": false
+      }
+    },
+    "SHAPE": {
+      "arm": "SHAPE",
+      "runs": 12,
+      "expected_runs": 12,
+      "status_ok": 12,
+      "base_ok": 12,
+      "base_expected": 12,
+      "validation_successes": 12,
+      "test_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.003628751731478386,
+      "worst_validation_retention_nmse": 0.004509886637046948,
+      "worst_test_task_nmse": 0.003582856823080915,
+      "worst_test_retention_nmse": 0.0044492543864825245,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    },
+    "CAUSAL": {
+      "arm": "CAUSAL",
+      "runs": 12,
+      "expected_runs": 12,
+      "status_ok": 12,
+      "base_ok": 12,
+      "base_expected": 12,
+      "validation_successes": 12,
+      "test_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.00266385570115565,
+      "worst_validation_retention_nmse": 0.0031143972681899564,
+      "worst_test_task_nmse": 0.002667479901098651,
+      "worst_test_retention_nmse": 0.002969819505073698,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    },
+    "RESOURCE": {
+      "arm": "RESOURCE",
+      "runs": 12,
+      "expected_runs": 12,
+      "status_ok": 12,
+      "base_ok": 12,
+      "base_expected": 12,
+      "validation_successes": 12,
+      "test_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.0026601317614997266,
+      "worst_validation_retention_nmse": 0.0033795308407936074,
+      "worst_test_task_nmse": 0.0025913542020902097,
+      "worst_test_retention_nmse": 0.0031765109993960533,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    },
+    "COMBINED": {
+      "arm": "COMBINED",
+      "runs": 12,
+      "expected_runs": 12,
+      "status_ok": 12,
+      "base_ok": 12,
+      "base_expected": 12,
+      "validation_successes": 12,
+      "test_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "missing_pairs": [],
+      "base_invalid_pairs": [],
+      "worst_validation_task_nmse": 0.0031114840343334357,
+      "worst_validation_retention_nmse": 0.003955638498462177,
+      "worst_test_task_nmse": 0.003044130659632829,
+      "worst_test_retention_nmse": 0.0038757539195137143,
+      "eligible_exploration": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      }
+    }
+  },
+  "candidates": [
+    {
+      "arm": "NONE",
+      "eligible": false,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": false
+      },
+      "validation_successes": 0,
+      "validation_successes_by_family": {
+        "polynomial": 0,
+        "nonpolynomial": 0,
+        "recurrent": 0,
+        "mixed": 0
+      },
+      "test_successes": 0,
+      "test_successes_by_family": {
+        "polynomial": 0,
+        "nonpolynomial": 0,
+        "recurrent": 0,
+        "mixed": 0
+      },
+      "worst_validation_retention_nmse": 0.0021199788454198433,
+      "worst_validation_task_nmse": 0.0017640530885901235,
+      "ranking_key": {
+        "worst_validation_retention_nmse": 0.0021199788454198433,
+        "worst_validation_task_nmse": 0.0017640530885901235,
+        "arm_order": 0
+      }
+    },
+    {
+      "arm": "SHAPE",
+      "eligible": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      },
+      "validation_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes": 12,
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "worst_validation_retention_nmse": 0.004509886637046948,
+      "worst_validation_task_nmse": 0.003628751731478386,
+      "ranking_key": {
+        "worst_validation_retention_nmse": 0.004509886637046948,
+        "worst_validation_task_nmse": 0.003628751731478386,
+        "arm_order": 1
+      },
+      "rank": 4
+    },
+    {
+      "arm": "CAUSAL",
+      "eligible": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      },
+      "validation_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes": 12,
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "worst_validation_retention_nmse": 0.0031143972681899564,
+      "worst_validation_task_nmse": 0.00266385570115565,
+      "ranking_key": {
+        "worst_validation_retention_nmse": 0.0031143972681899564,
+        "worst_validation_task_nmse": 0.00266385570115565,
+        "arm_order": 2
+      },
+      "rank": 1
+    },
+    {
+      "arm": "RESOURCE",
+      "eligible": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      },
+      "validation_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes": 12,
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "worst_validation_retention_nmse": 0.0033795308407936074,
+      "worst_validation_task_nmse": 0.0026601317614997266,
+      "ranking_key": {
+        "worst_validation_retention_nmse": 0.0033795308407936074,
+        "worst_validation_task_nmse": 0.0026601317614997266,
+        "arm_order": 3
+      },
+      "rank": 2
+    },
+    {
+      "arm": "COMBINED",
+      "eligible": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      },
+      "validation_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes": 12,
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "worst_validation_retention_nmse": 0.003955638498462177,
+      "worst_validation_task_nmse": 0.0031114840343334357,
+      "ranking_key": {
+        "worst_validation_retention_nmse": 0.003955638498462177,
+        "worst_validation_task_nmse": 0.0031114840343334357,
+        "arm_order": 4
+      },
+      "rank": 3
+    }
+  ],
+  "ranked_eligible": [
+    {
+      "arm": "CAUSAL",
+      "eligible": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      },
+      "validation_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes": 12,
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "worst_validation_retention_nmse": 0.0031143972681899564,
+      "worst_validation_task_nmse": 0.00266385570115565,
+      "ranking_key": {
+        "worst_validation_retention_nmse": 0.0031143972681899564,
+        "worst_validation_task_nmse": 0.00266385570115565,
+        "arm_order": 2
+      },
+      "rank": 1
+    },
+    {
+      "arm": "RESOURCE",
+      "eligible": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      },
+      "validation_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes": 12,
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "worst_validation_retention_nmse": 0.0033795308407936074,
+      "worst_validation_task_nmse": 0.0026601317614997266,
+      "ranking_key": {
+        "worst_validation_retention_nmse": 0.0033795308407936074,
+        "worst_validation_task_nmse": 0.0026601317614997266,
+        "arm_order": 3
+      },
+      "rank": 2
+    },
+    {
+      "arm": "COMBINED",
+      "eligible": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      },
+      "validation_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes": 12,
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "worst_validation_retention_nmse": 0.003955638498462177,
+      "worst_validation_task_nmse": 0.0031114840343334357,
+      "ranking_key": {
+        "worst_validation_retention_nmse": 0.003955638498462177,
+        "worst_validation_task_nmse": 0.0031114840343334357,
+        "arm_order": 4
+      },
+      "rank": 3
+    },
+    {
+      "arm": "SHAPE",
+      "eligible": true,
+      "conditions": {
+        "all_expected_runs_present": true,
+        "all_base_runs_ok_and_complete": true,
+        "all_validation_runs_succeed": true
+      },
+      "validation_successes": 12,
+      "validation_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "test_successes": 12,
+      "test_successes_by_family": {
+        "polynomial": 3,
+        "nonpolynomial": 3,
+        "recurrent": 3,
+        "mixed": 3
+      },
+      "worst_validation_retention_nmse": 0.004509886637046948,
+      "worst_validation_task_nmse": 0.003628751731478386,
+      "ranking_key": {
+        "worst_validation_retention_nmse": 0.004509886637046948,
+        "worst_validation_task_nmse": 0.003628751731478386,
+        "arm_order": 1
+      },
+      "rank": 4
+    }
+  ],
+  "exploration_selection": {
+    "arm": "CAUSAL",
+    "eligible": true,
+    "conditions": {
+      "all_expected_runs_present": true,
+      "all_base_runs_ok_and_complete": true,
+      "all_validation_runs_succeed": true
+    },
+    "validation_successes": 12,
+    "validation_successes_by_family": {
+      "polynomial": 3,
+      "nonpolynomial": 3,
+      "recurrent": 3,
+      "mixed": 3
+    },
+    "test_successes": 12,
+    "test_successes_by_family": {
+      "polynomial": 3,
+      "nonpolynomial": 3,
+      "recurrent": 3,
+      "mixed": 3
+    },
+    "worst_validation_retention_nmse": 0.0031143972681899564,
+    "worst_validation_task_nmse": 0.00266385570115565,
+    "ranking_key": {
+      "worst_validation_retention_nmse": 0.0031143972681899564,
+      "worst_validation_task_nmse": 0.00266385570115565,
+      "arm_order": 2
+    },
+    "rank": 1
+  },
+  "selected_arm": "CAUSAL",
+  "exploratory_gate": "PASS",
+  "next_action": "Run fresh 8-seed phase2_fusion_v1 confirmation on the selected arm.",
+  "interpretation_note": "Selection uses only exploratory validation quality, old-output retention and real activation-shape parameter reduction. Held-out test metrics are reported for context only and are not used to select an arm."
+}
