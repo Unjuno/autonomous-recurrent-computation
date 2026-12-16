@@ -1,0 +1,1 @@
+Attempt 1 of h10arc_runner.py stopped before training because metric() called net(...) while ArcJepaNet defines forward_raw(); Module.__call__ raised NotImplementedError missing forward. No records/checkpoints/analysis produced. Frozen v1 scripts unchanged; v2 runner fixes only this call to net.forward_raw; manifest/dataset unchanged; planned completed runs remain 6.

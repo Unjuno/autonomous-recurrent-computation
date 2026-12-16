@@ -4,9 +4,9 @@
   "timezone": "Asia/Tokyo",
   "baseline_commit": "76e24fa83ebbb3945c69feec5f898c4780cba329",
   "current_phase": 2,
-  "status": "h10_jepa_structure_v1_complete_negative_proxy_plus_prior_milestones",
-  "learning_runs_started": 1373,
-  "learning_runs_completed": 1373,
+  "status": "h10_arc_jepa_v1_complete_negative_arc_proxy_plus_prior_milestones",
+  "learning_runs_started": 1379,
+  "learning_runs_completed": 1379,
   "learning_run_cap": 2000,
   "phase_0": "PASS_NUMERICAL_VERIFICATION_49_CHECKS; reference_capacity negative abs(v) observation preserved",
   "phase_1": "V1_EXPLORATION_FAIL; KERNEL_V1_SEPARATE_IMPLEMENTATION_ALL_STAGES_PASS",
@@ -476,8 +476,8 @@
   "phase_5": "NOT_RUN",
   "phase_6": "NOT_RUN",
   "phase_7": "NOT_RUN",
-  "external_archive": "~/ARC_Library/ARC_AOS_phase1_v1 (170 MB; experiments/phase_01_exploration/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase1_kernel_v1 (473,953,185 bytes; 8966 files; experiments/phase_01_kernel_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase2_fusion_v1 (153,380,197 bytes; 3106 files; experiments/phase_02_fusion_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h03_plasticity_v1 (894,149 bytes; 73 files; experiments/h03_intermittent_plasticity_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h04_h06_v1 (834,333 bytes; 97 files; experiments/h04_h06_aggregation_cost_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h08_h09_v1 (345,769 bytes; 19 files; experiments/h08_h09_basis_composite_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_looped_tf_v1 (227,301 bytes; 13 files; experiments/h15_looped_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_scaling_v1 (268,570 bytes; 19 files; experiments/h15_scaling_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_token_io_v1 (102,206 bytes; 7 files; experiments/h11_token_io_parity_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_tuned_tf_v1 (260,353 bytes; 19 files; experiments/h15_tuned_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_last_token_v1 (101,947 bytes; 7 files; experiments/h11_last_token_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_jepa_v1 (165,044 bytes; 13 files; experiments/h10_jepa_structure_v1/archive_manifest.csv)",
-  "next_action": "All completed studies through h10_jepa_structure_v1 are frozen; ledger 1,373/2,000 (remaining 627). H10/R11 minimal JEPA proxy NEGATIVE (both arms 0/3 task pass; JEPA prediction MSE 0.153?6.73e-5, CKA 0.948?0.979, no task gain); latent alignment is not computation-rule learning. Remaining: H08 autonomous basis, H10/R11 ARC adaptation, H11/R14/R15 language/KV-cache-free capability (only trivial last-token recall positive; parity negative), broad H15/R16/R17 multi-architecture/scaling comparisons, full H06/R05 movement-cost/circuit sharing, circuit-level H04/H14/R10/R12, H03 anomaly-triggered plasticity, final targets; need new preregistered architectures/tuned baselines/scaling within 627 attempts.",
+  "external_archive": "~/ARC_Library/ARC_AOS_phase1_v1 (170 MB; experiments/phase_01_exploration/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase1_kernel_v1 (473,953,185 bytes; 8966 files; experiments/phase_01_kernel_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_phase2_fusion_v1 (153,380,197 bytes; 3106 files; experiments/phase_02_fusion_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h03_plasticity_v1 (894,149 bytes; 73 files; experiments/h03_intermittent_plasticity_v1/archive_manifest.csv), ~/ARC_Library/ARC_AOS_h04_h06_v1 (834,333 bytes; 97 files; experiments/h04_h06_aggregation_cost_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h08_h09_v1 (345,769 bytes; 19 files; experiments/h08_h09_basis_composite_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_looped_tf_v1 (227,301 bytes; 13 files; experiments/h15_looped_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_scaling_v1 (268,570 bytes; 19 files; experiments/h15_scaling_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_token_io_v1 (102,206 bytes; 7 files; experiments/h11_token_io_parity_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h15_tuned_tf_v1 (260,353 bytes; 19 files; experiments/h15_tuned_tf_pilot_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h11_last_token_v1 (101,947 bytes; 7 files; experiments/h11_last_token_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_jepa_v1 (165,044 bytes; 13 files; experiments/h10_jepa_structure_v1/archive_manifest.csv); ~/ARC_Library/ARC_AOS_h10_arc_jepa_v1 (112,687 bytes; 13 files; experiments/h10_arc_jepa_v1/archive_manifest.csv)",
+  "next_action": "All completed studies through h10_arc_jepa_v1 are frozen; ledger 1,379/2,000 (remaining 621). H10/R11 ARC-style JEPA proxy NEGATIVE (both 3/3 pass; median test NMSE SUPERVISED 0.000110 vs JEPA_AUX 0.000241; CKA 0.539?0.962, pred MSE 0.0528?0.0020; latent alignment improved, task worsened). Remaining: H08 autonomous basis, H10/R11 broader ARC JEPA variants, H11/R14/R15 language/KV-free capability (only trivial last-token recall positive), broad H15/R16/R17 multi-architecture/scaling, full H06/R05 movement-cost/circuit sharing, circuit-level H04/H14/R10/R12, H03 anomaly-triggered plasticity, final targets; need new preregistered designs/tuned baselines within 621 attempts.",
   "h08_h09_basis_composite_v1": {
     "version": "h08_h09_basis_composite_v1",
     "kind": "new_preregistered_training_study",
@@ -790,5 +790,44 @@
     "verifier": "PASS 6/6",
     "new_learning_attempts": 0,
     "ledger_remaining": 627
+  },
+  "h10_arc_jepa_v1": {
+    "version": "h10_arc_jepa_v1",
+    "kind": "new_preregistered_arc_jepa_proxy",
+    "verdict": "H10_ARC_JEPA_NOT_SUPPORTED",
+    "new_learning_attempts": 6,
+    "prior_learning_attempts": 1373,
+    "cumulative_learning_attempts": 1379,
+    "global_learning_run_cap": 2000,
+    "arms": {
+      "SUPERVISED": {
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00011025869225207393,
+        "median_latent_cka": 0.53924479779364,
+        "median_jepa_prediction_mse": 0.05284177201489607,
+        "params_W": 196,
+        "params_pred": 478
+      },
+      "JEPA_AUX": {
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00024132289900563247,
+        "median_latent_cka": 0.9620696321590271,
+        "median_jepa_prediction_mse": 0.0020039775896899905,
+        "params_W": 196,
+        "params_pred": 478
+      }
+    },
+    "verifier": "PASS 6/6",
+    "attempt1_error_preserved": true,
+    "archive_manifest_files": 13,
+    "archive_manifest_bytes": 112687,
+    "dataset_sha256_raw": "5523bde02f7299b464b00ed7510b11e96b6c861b4935cbebc41cd306dd5ee415",
+    "preregistration": "research/adaptive_self_organization/preregistration/H10_ARC_JEPA_V1.md",
+    "config": "research/adaptive_self_organization/configs/h10_arc_jepa_v1.json",
+    "manifest": "research/adaptive_self_organization/experiments/h10_arc_jepa_v1/h10_arc_manifest.json",
+    "archive_manifest": "research/adaptive_self_organization/experiments/h10_arc_jepa_v1/archive_manifest.csv",
+    "result_report": "research/adaptive_self_organization/reports/H10_ARC_JEPA_V1.md",
+    "experiment_readme": "research/adaptive_self_organization/experiments/h10_arc_jepa_v1/README.md",
+    "limits": "Tiny fixed-phi ARC-style recurrence on two quadratic views, 3 fresh seeds; no kernel spline/language/KV cache/circuit sharing/final-target claim; latent alignment/CKA improved but task NMSE worsened."
   }
 }
