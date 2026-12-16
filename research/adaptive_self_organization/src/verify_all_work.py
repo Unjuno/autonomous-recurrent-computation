@@ -176,6 +176,14 @@ def main() -> int:
             h05_bad.append([item["path"], "hash_mismatch"])
     add("h05_manifest_hashes", len(h05_bad) == 0, f"files={len(h05_manifest['files'])} bad={h05_bad}")
 
+    h14_manifest = json.loads((exp / "h14_path_optimization_v1" / "h14_manifest.json").read_text(encoding="utf-8"))
+    h14_bad = []
+    for item in h14_manifest["files"]:
+        p = REPO / item["path"]
+        if not p.is_file() or (text_hash(p) if item["kind"] == "text" else raw_hash(p)) != item["sha256"]:
+            h14_bad.append(item["path"])
+    add("h14_manifest_hashes", len(h14_bad) == 0, f"files={len(h14_manifest['files'])} bad={h14_bad}")
+
     h03_manifest = json.loads((exp / "h03_intermittent_plasticity_v1" / "h03_manifest.json").read_text(encoding="utf-8"))
     h03_bad = []
     for rel, info in h03_manifest["text_files"].items():
@@ -243,6 +251,7 @@ def main() -> int:
     v05 = json.loads((exp / "h05_circuit_specialization_v1" / "verification.json").read_text(encoding="utf-8"))
     v03 = json.loads((exp / "h03_intermittent_plasticity_v1" / "verification.json").read_text(encoding="utf-8"))
     v04 = json.loads((exp / "h04_h06_aggregation_cost_v1" / "verification.json").read_text(encoding="utf-8"))
+    v14 = json.loads((exp / "h14_path_optimization_v1" / "verification.json").read_text(encoding="utf-8"))
 
     add("verification_phase0", v0.get("status") == "PASS" and v0.get("failed") == [] and v0.get("checks") == 49,
         f"status={v0.get('status')} checks={v0.get('checks')} failed={v0.get('failed')}")
@@ -292,6 +301,11 @@ def main() -> int:
         and v04.get("h04_verdict") == "H04_CAUSAL_AGGREGATION_SUPPORTED"
         and v04.get("h06_proxy_verdict") == "H06_WIRING_PROXY_REDUCED",
         f"pass={v04.get('pass')} checks={v04.get('checks_passed')}/{v04.get('checks_total')}")
+    add("verification_h14",
+        v14.get("pass") is True and v14.get("checks_passed") == 6 and v14.get("checks_total") == 6
+        and v14.get("new_learning_attempts") == 0
+        and v14.get("verdict") == "H14_PATH_OPTIMIZATION_SUPPORTED",
+        f"pass={v14.get('pass')} checks={v14.get('checks_passed')}/{v14.get('checks_total')}")
 
     # 6. Learning ledger and STATUS consistency.
     def is_record(path: str) -> bool:
@@ -347,6 +361,9 @@ def main() -> int:
         and status.get("h04_h06_aggregation_cost_v1", {}).get("new_learning_attempts") == 48
         and status.get("h04_h06_aggregation_cost_v1", {}).get("h04_verdict") == "H04_CAUSAL_AGGREGATION_SUPPORTED"
         and status.get("h04_h06_aggregation_cost_v1", {}).get("h06_proxy_verdict") == "H06_WIRING_PROXY_REDUCED"
+        and status.get("h14_path_optimization_v1", {}).get("verifier") == "PASS 6/6"
+        and status.get("h14_path_optimization_v1", {}).get("new_learning_attempts") == 0
+        and status.get("h14_path_optimization_v1", {}).get("verdict") == "H14_PATH_OPTIMIZATION_SUPPORTED"
         and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
         and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
         "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / H03 PASS / H04/H06 PASS / R11 source / ledger provenance fields present")
@@ -375,6 +392,8 @@ def main() -> int:
         "research/adaptive_self_organization/reports/H03_INTERMITTENT_PLASTICITY_V1.md",
         "research/adaptive_self_organization/experiments/h04_h06_aggregation_cost_v1/README.md",
         "research/adaptive_self_organization/reports/H04_H06_AGGREGATION_COST_V1.md",
+        "research/adaptive_self_organization/experiments/h14_path_optimization_v1/README.md",
+        "research/adaptive_self_organization/reports/H14_PATH_OPTIMIZATION_V1.md",
         "research/adaptive_self_organization/reports/R11_SOURCE_CHECK_2026_12_16.md",
         "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
         "research/adaptive_self_organization/experiments/phase_02_fusion_v1/README.md",

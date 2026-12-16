@@ -1,0 +1,50 @@
+{
+  "study": "ARC-AOS",
+  "version": "h14_path_optimization_v1",
+  "kind": "zero_new_learning_frozen_manifest",
+  "new_learning_attempts": 0,
+  "files": [
+    {
+      "path": "research/adaptive_self_organization/preregistration/H14_PATH_OPTIMIZATION_V1.md",
+      "kind": "text",
+      "bytes": 3249,
+      "sha256": "e3a34fbe46c8acbac186989bf47f59fdcc52035d7887c73f0f9b688288dfca94"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h14_path_optimization.py",
+      "kind": "text",
+      "bytes": 8232,
+      "sha256": "a1d10b83b4115b9c1fa8f7af58070eefb7100a82a30f59b7b2232fccbe3df7e8"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h14_path_optimization_verify.py",
+      "kind": "text",
+      "bytes": 7936,
+      "sha256": "651623f4b46ce731e1e957f0fdbcaad7249591be342b075bbc1f58a24c65ed25"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h14_manifest.py",
+      "kind": "text",
+      "bytes": 1655,
+      "sha256": "36edf6aedb361f5b2fdf365955ff03a00687147145aae265589aff9932c4f765"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h14_path_optimization_v1/result.json",
+      "kind": "text",
+      "bytes": 2002,
+      "sha256": "3c99022631fc54b646707fe134ac844956fd013c853d51865a1a5f7aa4447b90"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h14_path_optimization_v1/models.csv",
+      "kind": "text",
+      "bytes": 14402,
+      "sha256": "e9fed44cd34d2cc2f444d2c46402886cbfe07b82805e2a7290942123117f82b3"
+    },
+    {
+      "path": "arc/core.py",
+      "kind": "text",
+      "bytes": 3615,
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+    }
+  ]
+}

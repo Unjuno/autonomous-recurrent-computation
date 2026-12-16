@@ -1,0 +1,53 @@
+{
+  "study": "ARC-AOS",
+  "version": "h14_path_optimization_v1",
+  "kind": "zero_new_learning_path_usage_proxy_analysis",
+  "generated_utc": "2026-12-16T10:11:37.334639+00:00",
+  "new_learning_attempts": 0,
+  "source_study": "h04_h06_aggregation_cost_v1",
+  "source_dataset_sha256": "2127b491ba9a6333bb32b742dd4e3a8d3434d0f87d952e22afcff33ce0744cdc",
+  "counts": {
+    "models": 48
+  },
+  "per_arm": {
+    "BASELINE": {
+      "n": 12,
+      "final_test_pass_count": 12,
+      "median_effective_neurons": 8.521188280238135,
+      "median_top1_share": 0.2550827269032492,
+      "median_active_positive_neurons": 12.0,
+      "median_first_val_pass_update": 3000.0
+    },
+    "CAUSAL_AGG": {
+      "n": 12,
+      "final_test_pass_count": 12,
+      "median_effective_neurons": 9.584220297798561,
+      "median_top1_share": 0.2251614828208291,
+      "median_active_positive_neurons": 12.0,
+      "median_first_val_pass_update": 3000.0
+    },
+    "SHAPE_AGG": {
+      "n": 12,
+      "final_test_pass_count": 11,
+      "median_effective_neurons": 9.358215663205913,
+      "median_top1_share": 0.20155496063347955,
+      "median_active_positive_neurons": 12.0,
+      "median_first_val_pass_update": 3000.0
+    },
+    "MOVE_COST": {
+      "n": 12,
+      "final_test_pass_count": 12,
+      "median_effective_neurons": 6.706789580369318,
+      "median_top1_share": 0.35950804731061026,
+      "median_active_positive_neurons": 12.0,
+      "median_first_val_pass_update": 3000.0
+    }
+  },
+  "paired_move_over_base_effective_neurons": {
+    "median": 0.8296490355404147,
+    "min": 0.15180007196859205,
+    "max": 0.97258497980828
+  },
+  "verdict": "H14_PATH_OPTIMIZATION_SUPPORTED",
+  "limits": "Width fixed 14, horizon fixed 6; causal state-ablation effective-neuron proxy on validation 512; uses existing MOVE_COST reward from H04/H06 study. No reduced-width/horizon training, no new reward, no gate/pruning, no path-circuit measurement. Narrow proxy only."
+}

@@ -6,8 +6,9 @@ result: [`ALL_WORK_VERIFICATION.json`](ALL_WORK_VERIFICATION.json).
 
 ## Result
 
-**PASS 53/53 checks**, learning ledger now **1,328/2000** (180 + 320 + 744 +
-36 H03 + 48 H04/H06 runs; remaining 672). No new training or model replay was
+**PASS 57/57 checks**, learning ledger now **1,328/2000** (180 + 320 + 744 +
+36 H03 + 48 H04/H06 runs; remaining 672), including the zero-learning H14
+effective-neuron analysis (verifier PASS 6/6). No new training or model replay was
 needed for this verification itself beyond reading files and hashing them;
 prior independent verifier outputs were checked for their recorded PASS states
 and re-checked against the current frozen files. This run includes the
@@ -36,6 +37,7 @@ training studies added on 2026-12-16.
 | H05 circuit specialization v1 | `experiments/h05_circuit_specialization_v1/h05_manifest.json` | 8 entries | all match |
 | H03 intermittent plasticity v1 | `experiments/h03_intermittent_plasticity_v1/h03_manifest.json` | 8 text files + fresh dataset | all match |
 | H04/H06 aggregation cost v1 | `experiments/h04_h06_aggregation_cost_v1/h04_manifest.json` | 8 text files + fresh dataset | all match |
+| H14 path optimization v1 | `experiments/h14_path_optimization_v1/h14_manifest.json` | 7 entries | all match |
 
 Datasets and pre-run binaries also match their raw hashes:
 
@@ -80,6 +82,7 @@ environment files listed in the three manifests.
 | H05 circuit specialization v1 | `experiments/h05_circuit_specialization_v1/verification.json` | PASS 8/8, verdict `NO_CLEAR_OUTPUT_SPECIALIZATION_9_OF_12_CRITERION_NOT_MET`, 0 new learning attempts |
 | H03 intermittent plasticity v1 | `experiments/h03_intermittent_plasticity_v1/verification.json` | PASS 7/7, verdict `H03_INTERMITTENT_PLASTICITY_NOT_SUPPORTED`, 36 new learning attempts |
 | H04/H06 aggregation cost v1 | `experiments/h04_h06_aggregation_cost_v1/verification.json` | PASS 7/7, H04 `H04_CAUSAL_AGGREGATION_SUPPORTED`, H06 `H06_WIRING_PROXY_REDUCED`, 48 new learning attempts |
+| H14 path optimization v1 | `experiments/h14_path_optimization_v1/verification.json` | PASS 6/6, verdict `H14_PATH_OPTIMIZATION_SUPPORTED`, 0 new learning attempts |
 
 ### 5. Ledger and STATUS consistency
 
@@ -146,6 +149,10 @@ environment files listed in the three manifests.
   pass, weighted coeff RMS 0.0129 vs 0.3482; SHAPE control 0.0071 but 11/12),
   H06 `H06_WIRING_PROXY_REDUCED` narrowly (MOVE_COST 12/12, mean|W| 0.1043 vs
   0.2246). Archive 97 files / 834,333 bytes passed; ledger 1,328/2000.
+- H14/R10 path proxy: zero-learning re-analysis of 48 frozen H04/H06
+  checkpoints; verifier PASS 6/6; verdict `H14_PATH_OPTIMIZATION_SUPPORTED`
+  narrowly (MOVE_COST effective neurons 6.707 vs BASELINE 8.521, paired ratio
+  median 0.830, 12/12 vs 12/12 test pass; width/horizon fixed).
 - R11: arXiv:2610.39302 title/authors/assumptions checked in
   `reports/R11_SOURCE_CHECK_2026_12_16.md`; no independent theorem re-proof
   and no ARC JEPA experiment.
@@ -171,5 +178,6 @@ python research\adaptive_self_organization\src\h12_inference_cost_verify_v2.py
 python research\adaptive_self_organization\src\h05_circuit_specialization_verify.py
 python research\adaptive_self_organization\src\h03_verify.py
 python research\adaptive_self_organization\src\h04_verify.py
+python research\adaptive_self_organization\src\h14_path_optimization_verify.py
 python research\adaptive_self_organization\src\verify_all_work.py
 ```
