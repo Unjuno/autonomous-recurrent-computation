@@ -2,10 +2,10 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-16T15:16:31.079066+00:00",
+  "generated_utc": "2026-12-16T15:20:48.209083+00:00",
   "pass": true,
-  "checks_passed": 259,
-  "checks_total": 259,
+  "checks_passed": 263,
+  "checks_total": 263,
   "archives": {
     "phase1": {
       "files": 5042,
@@ -290,6 +290,11 @@
       "name": "r12c_manifest_hashes",
       "pass": true,
       "detail": "files=6 bad=[]"
+    },
+    {
+      "name": "r12c2_manifest_hashes",
+      "pass": true,
+      "detail": "files=7 bad=[]"
     },
     {
       "name": "r11r_manifest_hashes",
@@ -807,6 +812,11 @@
       "detail": "pass=True checks=5/5"
     },
     {
+      "name": "verification_r12_circuit_reuse_v2",
+      "pass": true,
+      "detail": "pass=True checks=5/5"
+    },
+    {
       "name": "verification_r11_rule_agreement",
       "pass": true,
       "detail": "pass=True checks=4/4"
@@ -1019,7 +1029,7 @@
     {
       "name": "all_repository_json_parse",
       "pass": true,
-      "detail": "files=232 bad=[]"
+      "detail": "files=236 bad=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
@@ -1303,6 +1313,16 @@
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/reports/H06_PARTIAL_SHARING_V2.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/experiments/r12_circuit_reuse_v2/README.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/reports/R12_CIRCUIT_REUSE_V2.md",
       "pass": true,
       "detail": "links=0 broken=[]"
     },

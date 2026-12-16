@@ -6,7 +6,7 @@ Zero-new-learning integrity verification of published ARC-AOS artifacts. Script:
 
 ## Result
 
-**PASS 259/259 checks**, learning ledger **1,919/2,000** (remaining 81), `failed_checks=[]`.
+**PASS 263/263 checks**, learning ledger **1,919/2,000** (remaining 81), `failed_checks=[]`.
 This includes all completed studies through:
 
 - `h08_autonomous_basis_v3` (15 runs, narrow transfer positive, broad H08/R07 NOT_VERIFIED)
@@ -18,6 +18,7 @@ This includes all completed studies through:
 - `h11_story_qa_v2` (18 fresh runs, verifier PASS 6/6; cross-entropy objective intervention; selected TF LR0030 2/3 seeds learned strongly with L36 .837/.900 but one seed failed, ARC near chance; still NOT_LEARNED under 3/3 gate; overall NOT_SUPPORTED)
 - `h10_rotation_rule_v4` (12 runs, verifier PASS 6/6; 90-degree rotation-equivariant quadratic/Pythagorean rule proxy; primary ROT_EQUIV failed quality and rotation criteria though algebraic improved; exploratory ROT_JEPA improved quality/rotation but algebraic worsened; JEPA_EMA raised CKA while worsening rule errors; primary and combined NOT_SUPPORTED)
 - `h06_partial_sharing_v2` (18 fresh runs, verifier PASS 6/6; shared-core plus task-specific low-rank corrections; primary PARTIAL_R2 narrowly supported: task pass6/6, median NMSE ratio0.8077≤1.25, params420 vs616, physical wiring62.18 vs92.13; R1/full failed quality and R4 failed resource threshold; attempt1 runner parse failure preserved and v2 reused9 valid runs)
+- `r12_circuit_reuse_v2` (0 new learning; verifier v3 PASS 5/5; zero-learning neuron-ablation overlap re-analysis of 18 frozen H06 partial-sharing checkpoints; R2 profile overlap0.7916 vs dedicated0.6709 all3 seeds, shared-neuron criterion saturated12=12, source quality preserved → narrow R12_CIRCUIT_REUSE_V2_SUPPORTED; top4 Jaccard unchanged and coordinate-init control caveat; verifier failure logs preserved)
 
 Prior independent verifier outputs were checked for recorded PASS states and re-checked against current frozen files and external archive manifests. No training or model replay is added by this verification script itself; recorded independent verification includes checkpoint replay for each study.
 
@@ -38,10 +39,11 @@ Every preregistered study's manifest text hashes are rechecked, and every extern
 - `h11_story_qa_v2`: 37 files / 451,367 bytes, dataset raw SHA256 `9fefa2ce771f91274ed0e24c55d947a68a0fd611fb0bc8d617abe7c720263569`, 10 pre-run text hashes, 18/18 `ok` records, checkpoint replay max diff 7.629e-6, KV cache/state bytes and cross-entropy rechecked.
 - `h10_rotation_rule_v4`: 25 files / 184,706 bytes, dataset raw SHA256 `c77afb25113c4e9f0588d9e1f3b5641f0b73bcb140b645892a5f0bf31c0897bf`, 8 pre-run text hashes, 12/12 `ok` records, replay max abs diff 0 for quality/rotation/algebraic/CKA/JEPA metrics.
 - `h06_partial_sharing_v2`: 37 files / 441,620 bytes, dataset raw SHA256 `cb0c0a813898908bb62d0614982be99a43025463d26c7689b2f1fcf7409c50f9`, 8 pre-run text hashes, 18/18 `ok` records, replay reconstructed partial matrices with max abs diff 0.
+- `r12_circuit_reuse_v2`: zero new learning; local manifest 7 files hashed, source H06 archive manifest+37 files rehashed, all 18 source checkpoints replayed for neuron ablation profiles with max abs diff 0.
 
 ### 3. Independent verifier results, ledger arithmetic and links
 
-- All recorded verifications PASS; latest verifier results (`h06_partial_sharing_v2`, `h10_rotation_rule_v4`, `h11_story_qa_v2`, `h11_story_qa_v1`, `h15_tuned_lstm_scaling_v1`, `h11_grammar_v1`) independently recomputed summaries, selections, verdicts and ledger increments.
+- All recorded verifications PASS; latest verifier results (`r12_circuit_reuse_v2`, `h06_partial_sharing_v2`, `h10_rotation_rule_v4`, `h11_story_qa_v2`, `h11_story_qa_v1`, `h15_tuned_lstm_scaling_v1`, `h11_grammar_v1`) independently recomputed summaries, selections, verdicts and ledger increments.
 - Ledger counts re-derived from archive `records/` manifests plus zero-learning studies = **1,919 / 2,000**; STATUS counts, verdict fields, JSON parseability and Markdown relative links checked.
 - `failed_checks` is empty; all study READMEs and result reports are linked.
 
@@ -54,6 +56,7 @@ This verification checks **artifact integrity, recorded/independent verifier res
 From `C:\Users\junny\ARC`:
 
 ```powershell
+python research\adaptive_self_organization\src\r12c2_verify_v3.py
 python research\adaptive_self_organization\src\h06ps_verify.py
 python research\adaptive_self_organization\src\h10rot_verify.py
 python research\adaptive_self_organization\src\h11sq2_verify.py

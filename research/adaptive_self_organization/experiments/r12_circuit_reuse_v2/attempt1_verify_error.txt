@@ -1,0 +1,1 @@
+Frozen r12c2_verify.py crashed before writing verification.json: set(cfg['groups'] | {'DEDICATED_A','DEDICATED_B'}) attempted list | set TypeError. r12c2_analyze.py completed result.json successfully; frozen manifest, analytics and verifier v1 unchanged. r12c2_verify_v2.py fixes only set(cfg['groups']) conversion.

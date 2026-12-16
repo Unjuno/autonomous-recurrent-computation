@@ -1,0 +1,53 @@
+{
+  "study": "ARC-AOS",
+  "version": "r12_circuit_reuse_v2",
+  "stage": "zero_new_learning_analysis",
+  "frozen_utc": "2026-12-16T15:18:44.838676+00:00",
+  "purpose": "Freeze zero-learning R12 neuron-impact circuit reuse analysis on h06_partial_sharing_v2 checkpoints before analysis",
+  "prior_learning_attempts": 1919,
+  "new_learning_attempts": 0,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; source data/checkpoints: source archive manifest raw hashes",
+  "files": {
+    "research/adaptive_self_organization/preregistration/R12_CIRCUIT_REUSE_V2.md": {
+      "sha256": "b180ee7a1af6baebf8c0239d6abb1a9ada87060ad6ceff10c3c55f691771f09b",
+      "bytes": 4330
+    },
+    "research/adaptive_self_organization/configs/r12_circuit_reuse_v2.json": {
+      "sha256": "b31acbf039f9e9db8c791ef84ec8b5117d9ff099f0cb26607f900b322780ab0f",
+      "bytes": 931
+    },
+    "research/adaptive_self_organization/src/r12c2_freeze.py": {
+      "sha256": "eaf9b68bcf9bb3a38d7e2571e4918f425843f29516c0aa0bed83732759fdb9b2",
+      "bytes": 3717
+    },
+    "research/adaptive_self_organization/src/r12c2_analyze.py": {
+      "sha256": "52db643cc1b43b43ae598b5ed454eeedbd049b6db5d584f4738bfa3dd4431cef",
+      "bytes": 10343
+    },
+    "research/adaptive_self_organization/src/r12c2_verify.py": {
+      "sha256": "ab4cea4313a27a3c5e69bb4bd286684a5b793d6529264251ac930220952c986e",
+      "bytes": 4116
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "source": {
+    "study": "h06_partial_sharing_v2",
+    "archive": "C:\\Users\\junny\\ARC_Library\\ARC_AOS_h06_partial_sharing_v2",
+    "source_manifest": "research/adaptive_self_organization/experiments/h06_partial_sharing_v2/h06ps_manifest.json",
+    "source_manifest_raw_sha256": "5363df57b589996587c814575be652d96f60d011af8baf5a56effff35808f193",
+    "source_archive_manifest": "research/adaptive_self_organization/experiments/h06_partial_sharing_v2/archive_manifest.csv",
+    "source_archive_manifest_raw_sha256": "fdad838dc8984b76152ca4e5762fd098c415aee0c89af1fdbbba0a1cf0b97fdf",
+    "source_dataset_sha256_raw": "cb0c0a813898908bb62d0614982be99a43025463d26c7689b2f1fcf7409c50f9"
+  },
+  "environment": {
+    "python": "3.11.9"
+  }
+}

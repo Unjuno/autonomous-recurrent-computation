@@ -1,0 +1,42 @@
+{
+  "study": "ARC-AOS",
+  "version": "r12_circuit_reuse_v2",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 5,
+  "checks_total": 5,
+  "checks": [
+    {
+      "name": "manifest_and_source_archive_hashes",
+      "pass": true,
+      "detail": "files=7 bad=[] source_files=37 source_bad=[]"
+    },
+    {
+      "name": "source_run_grid_and_status",
+      "pass": true,
+      "detail": "records=18 groups=['DEDICATED_A', 'DEDICATED_B', 'FULL_SHARED', 'PARTIAL_R1', 'PARTIAL_R2', 'PARTIAL_R4']"
+    },
+    {
+      "name": "per_seed_ablation_metrics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00"
+    },
+    {
+      "name": "analysis_criteria_verdict_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=R12_CIRCUIT_REUSE_V2_SUPPORTED criteria={'overlap_improved': True, 'shared_neurons_not_lower': True, 'source_task_quality_preserved': True} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=4/4"
+    }
+  ],
+  "verdict": "R12_CIRCUIT_REUSE_V2_SUPPORTED",
+  "criteria": {
+    "overlap_improved": true,
+    "shared_neurons_not_lower": true,
+    "source_task_quality_preserved": true
+  },
+  "new_learning_attempts": 0
+}

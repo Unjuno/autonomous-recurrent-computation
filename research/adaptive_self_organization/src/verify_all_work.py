@@ -189,6 +189,9 @@ def main() -> int:
     r12cm = json.loads((exp / "r12_circuit_reuse_v1" / "r12c_manifest.json").read_text(encoding="utf-8"))
     r12c_bad = [it["path"] for it in r12cm["files"] if not (REPO / it["path"]).is_file() or raw_hash(REPO / it["path"]) != it["sha256"]]
     add("r12c_manifest_hashes", len(r12c_bad) == 0, f"files={len(r12cm['files'])} bad={r12c_bad}")
+    r12c2m = json.loads((exp / "r12_circuit_reuse_v2" / "r12c2_manifest.json").read_text(encoding="utf-8"))
+    r12c2_bad = [r for r, i in r12c2m["files"].items() if not (REPO / r).is_file() or text_hash(REPO / r) != i["sha256"]]
+    add("r12c2_manifest_hashes", len(r12c2_bad) == 0, f"files={len(r12c2m['files'])} bad={r12c2_bad}")
     r11rm = json.loads((exp / "r11_rule_agreement_v1" / "r11r_manifest.json").read_text(encoding="utf-8"))
     r11r_bad = [it["path"] for it in r11rm["files"] if not (REPO / it["path"]).is_file() or raw_hash(REPO / it["path"]) != it["sha256"]]
     add("r11r_manifest_hashes", len(r11r_bad) == 0, f"files={len(r11rm['files'])} bad={r11r_bad}")
@@ -520,6 +523,7 @@ def main() -> int:
     v14 = json.loads((exp / "h14_path_optimization_v1" / "verification.json").read_text(encoding="utf-8"))
     v14c = json.loads((exp / "h14_circuit_interventions_v2" / "verification.json").read_text(encoding="utf-8"))
     v12c = json.loads((exp / "r12_circuit_reuse_v1" / "verification.json").read_text(encoding="utf-8"))
+    v12c2 = json.loads((exp / "r12_circuit_reuse_v2" / "verification.json").read_text(encoding="utf-8"))
     v11r = json.loads((exp / "r11_rule_agreement_v1" / "verification.json").read_text(encoding="utf-8"))
     v08 = json.loads((exp / "h08_h09_basis_composite_v1" / "verification.json").read_text(encoding="utf-8"))
     v15 = json.loads((exp / "h15_looped_tf_pilot_v1" / "verification.json").read_text(encoding="utf-8"))
@@ -616,6 +620,7 @@ def main() -> int:
         f"pass={v14.get('pass')} checks={v14.get('checks_passed')}/{v14.get('checks_total')}")
     add("verification_h14_circuit_interventions", v14c.get("pass") is True and v14c.get("checks_passed") == 6 and v14c.get("checks_total") == 6 and v14c.get("new_learning_attempts") == 0 and v14c.get("h04_verdict") == "H04_CIRCUIT_SHARING_NOT_SUPPORTED" and v14c.get("h14_verdict") == "H14_TEMPORAL_PATH_OPTIMIZATION_SUPPORTED", f"pass={v14c.get('pass')} checks={v14c.get('checks_passed')}/{v14c.get('checks_total')}")
     add("verification_r12_circuit_reuse", v12c.get("pass") is True and v12c.get("checks_passed") == 5 and v12c.get("checks_total") == 5 and v12c.get("new_learning_attempts") == 0 and v12c.get("verdict") == "R12_CIRCUIT_REUSE_SUPPORTED", f"pass={v12c.get('pass')} checks={v12c.get('checks_passed')}/{v12c.get('checks_total')}")
+    add("verification_r12_circuit_reuse_v2", v12c2.get("pass") is True and v12c2.get("checks_passed") == 5 and v12c2.get("checks_total") == 5 and v12c2.get("new_learning_attempts") == 0 and v12c2.get("verdict") == "R12_CIRCUIT_REUSE_V2_SUPPORTED", f"pass={v12c2.get('pass')} checks={v12c2.get('checks_passed')}/{v12c2.get('checks_total')}")
     add("verification_r11_rule_agreement", v11r.get("pass") is True and v11r.get("checks_passed") == 4 and v11r.get("checks_total") == 4 and v11r.get("new_learning_attempts") == 0 and v11r.get("verdict") == "R11_STATE_RULE_DISSOCIATION_SUPPORTED", f"pass={v11r.get('pass')} checks={v11r.get('checks_passed')}/{v11r.get('checks_total')}")
     add("verification_h08_h09",
         v08.get("pass") is True and v08.get("checks_passed") == 6 and v08.get("checks_total") == 6
@@ -920,6 +925,9 @@ def main() -> int:
         and status.get("h06_partial_sharing_v2", {}).get("new_learning_attempts") == 18
         and status.get("h06_partial_sharing_v2", {}).get("verdicts", {}).get("primary") == "H06_PARTIAL_SHARING_SUPPORTED"
         and status.get("h06_partial_sharing_v2", {}).get("verdicts", {}).get("PARTIAL_R2") == "H06_PARTIAL_R2_SHARING_SUPPORTED"
+        and status.get("r12_circuit_reuse_v2", {}).get("verifier") == "PASS 5/5 (v3)"
+        and status.get("r12_circuit_reuse_v2", {}).get("new_learning_attempts") == 0
+        and status.get("r12_circuit_reuse_v2", {}).get("verdict") == "R12_CIRCUIT_REUSE_V2_SUPPORTED"
         and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
         and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
         "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / H12 PASS / H05 PASS / H03 PASS / H04/H06 PASS / R11 source / ledger provenance fields present")
@@ -993,6 +1001,8 @@ def main() -> int:
         "research/adaptive_self_organization/reports/H10_ROTATION_RULE_V4.md",
         "research/adaptive_self_organization/experiments/h06_partial_sharing_v2/README.md",
         "research/adaptive_self_organization/reports/H06_PARTIAL_SHARING_V2.md",
+        "research/adaptive_self_organization/experiments/r12_circuit_reuse_v2/README.md",
+        "research/adaptive_self_organization/reports/R12_CIRCUIT_REUSE_V2.md",
         "research/adaptive_self_organization/reports/H14_PATH_OPTIMIZATION_V1.md",
         "research/adaptive_self_organization/experiments/h08_h09_basis_composite_v1/README.md",
         "research/adaptive_self_organization/reports/H08_H09_BASIS_COMPOSITE_V1.md",
