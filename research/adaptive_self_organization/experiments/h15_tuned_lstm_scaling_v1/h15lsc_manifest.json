@@ -1,0 +1,60 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_tuned_lstm_scaling_v1",
+  "stage": "explore",
+  "frozen_utc": "2026-12-16T14:08:46.941329+00:00",
+  "purpose": "Freeze H15/R16/R17 tuned LSTM width-scaling multi-task pilot before training",
+  "prior_learning_attempts": 1781,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 72,
+  "global_learning_run_cap": 2000,
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H15_TUNED_LSTM_SCALING_V1.md": {
+      "sha256": "5fe210403d06d977c54e055fba6568297cd2b831fae251aa62059b302e37a558",
+      "bytes": 3178
+    },
+    "research/adaptive_self_organization/configs/h15_tuned_lstm_scaling_v1.json": {
+      "sha256": "c215805d20e13fa8673cb1dfac0545d24d24ba11669abc583b9917e240868a54",
+      "bytes": 1265
+    },
+    "research/adaptive_self_organization/src/h15lsc_freeze.py": {
+      "sha256": "049aa6c2007b020d6b39c02b97095835645d74e1c8e86466940c7ea607de7572",
+      "bytes": 3460
+    },
+    "research/adaptive_self_organization/src/h15lsc_runner.py": {
+      "sha256": "34c65e928f736428e688c2bfd48703210d3518a28877d1119f9aa8f91372468d",
+      "bytes": 12587
+    },
+    "research/adaptive_self_organization/src/h15lsc_archive_manifest.py": {
+      "sha256": "d5f646d257ac93103e2a2a226e4e06d6f790892654a1fde3604b07233fb215f2",
+      "bytes": 1003
+    },
+    "research/adaptive_self_organization/src/h15lsc_verify.py": {
+      "sha256": "903de33cdc01f48187a08307464af393cc6b4207b85ce0e2e3f3018128629f79",
+      "bytes": 9829
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "research/adaptive_self_organization/src/h15_lstm_model.py": {
+      "sha256": "7465735aac804ce6921da40855893482fff49022d8a1bfd4b6d16d3c6a1a75ee",
+      "bytes": 570
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h15lsc_dataset.npz",
+    "sha256_raw": "34596016c8b739507c3983cbccef6cb5bf20f069dd1edae5bff52a8e901f9989",
+    "bytes": 284220,
+    "data_seed": 2026126200
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
