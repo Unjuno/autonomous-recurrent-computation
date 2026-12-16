@@ -56,10 +56,13 @@ matrix rank 4; design residual max `1.11e-16`.
 One scalar input, one update, one bounded interval, width 14. This is a
 representability witness (`u^2 = 0 + 0*u + 1*u^2 + 0*u^3`), not evidence that
 gradient training finds it, that it holds outside `[-0.5,0.5]`, that it lowers
-cost, or that it shows circuit sharing or architecture superiority. It says
-nothing about the other H/R items in the attached documents, whose full text is
-not recoverable in this session (see
-[`../../HYPOTHESIS_LEDGER.md`](../../HYPOTHESIS_LEDGER.md)).
+cost, or that it shows circuit sharing or architecture superiority. The
+source documents were re-shared in full on 2026-12-16; this experiment verifies
+only the narrow H01 adaptive one-step claim and replays the fixed one-step
+impossibility (the fixed minimum of two steps is established by the existing
+minimal-horizon theorem in `theory/expressivity.md` /
+`research/analytic_difficulty`). See
+[`../../HYPOTHESIS_LEDGER.md`](../../HYPOTHESIS_LEDGER.md) for all H/R items.
 
 ## Reproduction
 

@@ -1,94 +1,129 @@
-# ARC-AOS hypothesis ledger and source provenance
+# ARC-AOS hypothesis ledger — exact source re-shared 2026-12-16
 
-Date: 2026-12-16 (Asia/Tokyo). This ledger tracks the verification status of
-the research-idea items supplied by the user and separates **verified
-evidence** from **paraphrased topics** and **untested claims**.
+Date: 2026-12-16 (Asia/Tokyo). This ledger maps the three research documents
+re-shared by the user on 2026-12-16 to concrete repository evidence:
 
-## 1. Provenance of the three attached documents
+1. 「ARC研究：未検証アイデアの総整理」 — ideas H01–H12 and the research
+   priority list.
+2. 「ARC — Autonomous Continuous Research Goal」 — goals R01–R17, final
+   performance targets, autonomous research cycle and constraints.
+3. 「〈本論〉ARCの構造的優位性と報酬設計」 — structural comparison, H13–H15,
+   and reward-design proposal.
 
-The user attached three Markdown documents as pasted `text/plain` text. Their
-full bodies were **not stored** in the session database, logs, or workspace,
-and are not recoverable from this session. Only the document titles and the
-topic-level notes recorded earlier in the agent's own session remain:
+Status vocabulary:
 
-1. 「ARC研究：未検証アイデアの総整理」 — research-idea ledger, labels H01–H12
-   (with H13–H15 referenced).
-2. 「ARC — Autonomous Continuous Research Goal」 — continuous-research goal,
-   labels R01–R17.
-3. 「〈本論〉ARCの構造的優位性と報酬設計」 — structural advantage and reward
-   design, labels H13–H15.
+- **VERIFIED** — proved mathematically or checked by a completed independent
+  artifact/experiment whose verification PASSed.
+- **PARTIAL** — a narrow component has verified evidence, while the full
+  stated hypothesis is not established (limits are stated).
+- **NOT_VERIFIED** — no completed test or the existing evidence does not test
+  the claim. This is not a refutation unless explicitly said.
+- **NOT_ACHIEVED** — a stated target has not been attained or measured.
 
-Consequences, stated plainly:
+All claims below are claim-level summaries of the re-shared text, not
+quotations of every sentence. No threshold, seed, arm or pass criterion of any
+frozen study was changed. No new training was run for this ledger; all new
+checks are zero-learning.
 
-- Nothing below is a quotation of the original documents. Topic descriptions
-  marked **paraphrased** come from the agent's session notes, not from the
-  documents as verified text.
-- **H03** and the individual **R01–R17** items were not recorded even as
-  paraphrases; they are `UNSPECIFIED` and cannot be verified.
-- Exact wording, assumptions, quantitative thresholds and claimed mechanisms
-  for all H/R items need the user to re-share the three files. Until then,
-  only the narrow H01 topic recorded in the notes has been tested, and every
-  other item is honestly `NOT_VERIFIED`.
+## 1. H01–H15 result table
 
-## 2. H01–H15 status
-
-| Item | Topic (paraphrased where noted; exact source text unavailable) | Status | Evidence / reason |
+| ID | Claim in the source documents (summary) | Status | Evidence and limits |
 |---|---|---|---|
-| H01 | Adaptive activation can realize a pure square `u^2` in one update near the origin, where the fixed activation cannot (**paraphrased**). | **VERIFIED — narrow, zero learning** | `experiments/h01_one_step_square_v1/`, `reports/H01_ONE_STEP_SQUARE_V1.md`: fixed one-step pure square on an interval around 0 is impossible by the central-branch coefficient contradiction (`a=b` and `a^2 != b^2`); best fixed grid witness error 0.25. A2 K1 adaptive activation with width 14 realizes `u^2` on `[-0.5,0.5]` to max error `5.83e-16` in one update. Independent verifier PASS 7/7. Limits: one input, one update, bounded interval, representability only. |
-| H02 | Adaptive activation quality/cost (**paraphrased**). | **PARTIAL — implementation-specific** | Phase 0 numerical verification PASS 49 checks. Phase 1 v1 exploration **FAIL** (0/12 eligible cells; selected cell `null`) because adaptive cells missed the predeclared resource gates; v1 confirmation/major NOT_RUN. Diagnostic v1 verdict `FUNCTION_EVALUATION_DOMINATED` unchanged. Kernel-v1 **PASS** but implementation/cell-specific: A2 final test 8/8 confirmation, 20/20 major at N56 nonpolynomial; cheaper 7/8 and 20/20 on the bounded acquisition metric (median paired UB 0.570 vs A0, 0.517 vs A4 in confirmation; 0.575 vs A0, 0.555 vs A4 in major), while full-6000-update median CPU remains about 1.9x baseline. Not general superiority or efficiency. |
-| H03 | Not recorded in session notes. | **UNSPECIFIED — NOT_VERIFIED** | Exact claim needed from the source document. |
-| H04 | Functional aggregation reward (**paraphrased**). | **NOT_VERIFIED as reward-driven** | Phase 2 fusion v1 tested *post-training parameter tying* in five fixed arms (not a learned reward). Protocol PASS under frozen width-56 A2 K1 base, K=28, four synthetic task families: selected `CAUSAL` 32/32 confirmation and 80/80 major held-out test successes; `SHAPE` 80/80, `COMBINED` 80/80, `RESOURCE` 79/80, `NONE` 0/80 on the resource condition only. This shows shape rows can be tied to half as many prototypes and recovered by 2,000 joint updates; it does **not** test a reward mechanism or show that aggregation is driven by reward. |
-| H05 | Specialized circuit formation (**paraphrased**). | **NOT_VERIFIED** | No neuron/subnetwork/path specialization or circuit measure exists in any completed study. Phase 2 prototype tying inside dense `W` is not circuit formation or circuit sharing. |
-| H06 | Information-movement cost and sharing (**paraphrased**). | **NOT_VERIFIED** | No information-routing, path-use or sharing measurement was performed. Phase 2 tied activation coefficients only; `W` stayed dense and freely trained. |
-| H07 | Overlapping / intermediate specialists (**paraphrased**). | **NOT_VERIFIED** | Phase 2 shared prototypes retained all tested tasks after fine-tuning, but no functional overlap, specialist identity or intermediate computation was measured. |
-| H08 | Basis formation (**paraphrased**). | **NOT_VERIFIED** | No basis-formation experiment. H01 only constructs a single polynomial witness; it does not show learned basis formation. |
-| H09 | Composite specialization (**paraphrased**). | **NOT_VERIFIED** | No composite/specialist experiment. |
-| H10 | JEPA (**paraphrased**). | **NOT_VERIFIED** | No representation-prediction or JEPA-style experiment was run. |
-| H11 | Next-token prediction (**paraphrased**). | **NOT_VERIFIED** | No language-modeling/next-token experiment; Phase 1/2 tasks are synthetic regression families. |
-| H12 | Inference efficiency (**paraphrased**). | **NOT_VERIFIED** | No inference-latency/MAC measurement study was preregistered or run. Phase 2's 50% activation-shape coefficient reduction is parameter/storage accounting only; per-run CPU figures compare different budgets and are not a speedup claim. |
-| H13 | KV-cache-free memory (**paraphrased**). | **NOT_VERIFIED** | No memory-accounting script or empirical long-context comparison exists yet. Generic recurrent state O(N) vs transformer KV cache O(L·H·d) is background intuition, not a verification of the document's claim. |
-| H14 | Reward-driven path optimization (**paraphrased**). | **NOT_VERIFIED** | No path-optimization or reward-shaping experiment beyond the prior reward-control exploratory studies, which are not mapped to this item. |
-| H15 | Superiority vs Looped Transformer (**paraphrased**). | **NOT_VERIFIED** | No Looped Transformer baseline was implemented or compared. No superiority claim is made anywhere in the repository. |
+| **H01** | Activation-function suitability changes which computations are easy/hard and the required internal length. Known result: adaptive activation realizes pure `u^2` exactly near the origin in one step, whereas original ARC needed at least two steps. | **PARTIAL — exact narrow core verified** | **Verified core:** `h01_one_step_square_v1` (independent verifier PASS 7/7, zero learning): fixed activation cannot produce pure `u^2` on an interval around 0 in one update (central-branch coefficient contradiction; best grid witness max error 0.25); A2 K1 adaptive activation achieves `u^2` on `[-0.5,0.5]` in one update with max error `5.83e-16` (width 14, one scalar input `h0[0]=u/2`, readout `(h[12]-h[13])/sqrt(2)`). **Minimum two steps for fixed:** `theory/expressivity.md` and `research/analytic_difficulty/README.md` prove the exact minimal horizon `T = 1 + log2(d)` for pure powers with the fixed differential readout (`T>=2` for `d=2`) and give the six-edge witness attaining `T=2`. **Not yet verified:** a general theorem/ordering of difficulty changes across activations, widths and optimization conditions. |
+| **H02** | KAN-type adaptive activation: learn per-neuron activation functions so each neuron acquires needed operation properties; current implementation is a node-wise learnable spline correction, not KAN itself. | **PARTIAL — implementation-specific** | Phase 0 numerical verification PASS 49 checks. Phase 1 v1 exploration **FAIL** (0/12 eligible cells; A2 quality 36/36 but resource gates missed; selected cell `null`); diagnostic v1 verdict `FUNCTION_EVALUATION_DOMINATED` (basis evaluation dominates cost). Kernel-v1 (separate preregistration, K1 local cubic kernel) **PASS** at selected N56 nonpolynomial, implementation/cell-specific: A2 final test 8/8 confirmation, 20/20 major; cheaper 7/8 and 20/20 on acquisition metric (median paired upper-bound CPU ratio 0.570 vs A0, 0.517 vs A4 confirmation; 0.575/0.555 major), while full-6000-update median CPU remains about 1.9x baseline. No general efficiency or KAN-equivalence claim. |
+| **H03** | Intermittent structural plasticity: free exploration early, freeze when stable, re-optimize only on new tasks/degradation; initial exploration, fixation, anomaly detection, re-adaptation. | **NOT_VERIFIED** | No experiment (Phase 4 NOT_RUN). No freezing/re-adaptation protocol or anomaly trigger has been preregistered or tested. |
+| **H04** | Functional aggregation reward: reward reducing duplicated same-function computation; activation-shape similarity alone is not sufficient; evaluate actual computational dependency and causal function. | **NOT_VERIFIED as stated** | No reward of this kind was tested. Phase 2 fusion v1 tested *post-training activation-shape tying* without a reward (five fixed arms `NONE`, `SHAPE`, `CAUSAL` using validation ablation profiles, `RESOURCE`, `COMBINED`; K=28, width-56 A2 K1 base, four synthetic task families, fixed 2,000 joint updates). Selected `CAUSAL` passed 32/32 confirmation and 80/80 major; `SHAPE` and `COMBINED` 80/80 major; even uninformed `RESOURCE` 79/80 (one task-gate failure at 0.011734); `NONE` 0/80 only on the 0% resource condition. This shows shape rows can be tied and recovered under the gates, **not** reward-driven causal aggregation; causal grouping was not shown necessary or superior, and no causal circuit sharing was measured. |
+| **H05** | Specialist circuits form autonomously according to computational demand; no explicit MoE router or predefined experts; conditions for formation/non-formation. | **NOT_VERIFIED** | No specialist-circuit formation or functional localization measure exists in any completed study. Phase 2 tied activation-shape coefficient rows inside a dense `W`; it introduced no router (consistent with the constraint) but did not show circuit formation. |
+| **H06** | Information-movement cost with shared specialist circuits: compare duplication vs transport cost; share circuits when total cost is lower; operational definition of movement cost in fully connected ARC is the key unresolved problem. | **NOT_VERIFIED** | No operational definition, no transport-cost measurement, no shared-circuit experiment. Phase 2 parameter tying is not circuit sharing or information movement. |
+| **H07** | Overlapping/intermediate specialist regions: multiple operations can share intermediate or partially overlapping regions; full exclusivity is not required. | **NOT_VERIFIED** | No overlapping/intermediate specialist region was identified or measured. Phase 2 shared prototype rows are parameter sharing, not demonstrated functional intermediate regions. |
+| **H08** | Autonomous formation of a computational basis: frequently used operation primitives emerge; number, type, scale unspecified; may be unnamed by known math functions; study definition, generative capacity, independence, equivalence, resource cost. | **NOT_VERIFIED** | No basis-formation study. H01 is a hand-constructed single spline witness; it does not show autonomous basis formation. |
+| **H09** | Composite-operation specialist circuits: combine acquired basis functions into new computations and specialize frequently reused composites; computation capability accumulates. | **NOT_VERIFIED** | No experiment. No composite operation acquisition, specialization or recursive capability accumulation was tested. |
+| **H10** | JEPA-type common computational-structure learning: use JEPA/Platonic Representation Hypothesis ideas to discover common operations behind different computational demands; distinguish representation agreement from computation-function agreement. | **NOT_VERIFIED for ARC; source paper checked** | R11 source check (`reports/R11_SOURCE_CHECK_2026_12_16.md`): arXiv:2610.39302 exists, title/authors match, and its theorem relies on ideal finite-world spectral JEPA assumptions (shared positive-pair distribution, injective renderings, population optima, minimizers unique up to rotation, identity predictor not covered for learned predictors). No ARC JEPA experiment or shared-operation discovery test was run. Representation agreement is not evidence of computation-rule agreement. |
+| **H11** | Apply ARC to next-token prediction: combine temporal state updates and repeated reuse of specialist circuits; test first on artificial grammar, long-range dependencies, symbol manipulation, variable retention, then natural language; current ARC one-shot input/fixed scalar output needs a separate token-input/vocabulary-output design. | **NOT_VERIFIED** | No token input/vocabulary output design was implemented and no language/grammar experiment was run. All completed ARC-AOS tasks are synthetic fixed-output regression families. |
+| **H12** | Tolerate training cost to maximize inference efficiency; recover training search cost through inference reuse; optional conversion of learned splines to low-degree polynomials; long-term targets vs equal-quality Transformer: parameters <=1/10, inference MACs <=1/10, measured inference speed >=3x (targets explicitly not achieved). | **NOT_VERIFIED; TARGETS NOT_ACHIEVED** | No inference latency/MAC benchmark against a Transformer exists. Phase 2 gives a real 50% reduction in activation-shape coefficients (448 -> 224; metadata 3,584 -> 1,848 bytes, 48.4%) but total trainable W+shape parameters fall only 3,584 -> 3,360 (6.25%), with no runtime-speedup claim and 2,000 extra joint fine-tune updates per arm. Kernel-v1 cost evidence is training-acquisition CPU only. H13 is persistent-state memory accounting only; spline-to-polynomial conversion and inference measurements remain untested. |
+| **H13** | KV-cache-free context processing: store past information in a fixed-size recurrent state; memory formula `M_KV = 2 L S D_KV b`, `M_ARC = N b`; Transformer `O(S)` vs ARC `O(1)` for fixed dimensions; example `4.00 GiB` vs `8.0 KiB`; measure memory and inference-time change with context; compare Transformer, Looped Transformer, Mamba, RWKV, prior ARC; preserve long-range dependency, exact retrieval, memory retention, context understanding. | **PARTIAL — arithmetic verified, capability not verified** | `h13_memory_accounting_v1` (verifier PASS 7/7, zero learning): for `L=32, S=32768, D_KV=1024, N=4096, b=2`, KV = 4,294,967,296 bytes = 4.00 GiB, ARC = 8,192 bytes = 8.0 KiB, ratio 524,288x; across `S={1024,4096,32768,131072}`, KV is linear in `S` and ARC state bytes are constant, so conditional `O(S)` vs `O(1)` holds under batch 1, one state vector, equal precision, excluding weights/buffers/vocab/extra memory. **Not verified:** language modeling, long-range dependency, exact retrieval, context understanding, inference-time scaling, baseline comparisons, finite-capacity/finite-precision limits, equal quality. |
+| **H14** | Reward-driven autonomous optimization of computation paths: with reward shaping, reduce required width/internal time at equal accuracy. | **NOT_VERIFIED** | No path-optimization reward experiment. Earlier `research/reward_control` and `research/reward_conflict` studies are separate exploratory reward-weight/conflict studies on the original fixed architecture, not ARC-AOS structural path formation; H04 remains untested, so H14 is not verified. |
+| **H15** | Resource-efficiency superiority over Looped Transformer at equal quality on identical hardware. | **NOT_VERIFIED** | No Looped Transformer, Transformer, Mamba or RWKV baseline was implemented/run. The source document itself states a comparison experiment is necessary and that dense-matrix ARC does not become faster through specialization alone. No superiority claim is made. |
 
-## 3. R01–R17 status
+## 2. R01–R17 research-goal status
 
-The document 「ARC — Autonomous Continuous Research Goal」 lists R01–R17, but
-the individual item text was not recorded in session notes and the original
-attachment is unavailable. Therefore:
+| ID | Goal in the source document (summary) | Status | Evidence / gap |
+|---|---|---|---|
+| **R01** | Explain why simple computations can be hard and complex ones easy; relations among activation, state transition, circuit structure, expressivity, optimization. | **PARTIAL** | Exact minimal-horizon theorem for pure powers with fixed differential readout (`research/analytic_difficulty`), degree-growth and construction proofs (`theory/expressivity.md`), H01 one-step square, Phase 0/1 activation comparisons. No general theory of difficulty ordering or optimization dynamics; finite-budget acquisition is empirical and target-specific. |
+| **R02** | Autonomous acquisition of operation elements beyond fixed activations; KAN/splines as a start only; suitable function representation for expressivity, learnability, inference efficiency. | **PARTIAL — implementation-specific** | A0–A4 node-wise anchored compact-cubic spline tests (Phase 0/1/diagnostic/kernel-v1): quality demonstrated in parts, training cost negative for dense spline and only one K1 cell cheaper on acquisition CPU; inference efficiency unmeasured; no other function families tested. |
+| **R03** | Autonomous specialist-circuit formation without human-specified type/count; conditions for formation vs non-formation; no explicit router/predefined experts. | **NOT_VERIFIED** | No specialist formation or localization experiment. Phase 2 parameter tying is not circuit formation. |
+| **R04** | Aggregate duplicate same-function computations without functional loss; study functional equivalence, redundancy, shareability rather than activation-shape similarity. | **PARTIAL — narrow analogue** | Phase 2 fusion v1 shows post-training tying of 56 activation-shape rows to K=28 prototypes preserves task/retention gates for tested families under joint fine-tune, but all K=28 arms (including uninformed pairing) mostly pass, causal grouping is not necessary/superior, no reward and no direct functional-equivalence/circuit test. |
+| **R05** | Operationalize information-movement cost in a fully connected network; compare new-circuit build, duplication, movement, result transport, sharing benefit, contention; when centralize vs decentralize. | **NOT_VERIFIED** | Definition and experiment both absent; source document calls this the largest unsolved problem. |
+| **R06** | Overlapping and intermediate specialist regions; optimal relation between full and partial specialization. | **NOT_VERIFIED** | No experiment. |
+| **R07** | Autonomous formation of reusable computational basis with unspecified type, count, location, scale; unnamed operations; mathematical definition, generative capacity, independence, equivalence, resource. | **NOT_VERIFIED** | No basis-formation study; no definitions/measurements of discovered primitive reuse. |
+| **R08** | Hierarchical growth: composites become new specialist circuits recursively; accumulated reusable computation capability. | **NOT_VERIFIED** | No experiment. |
+| **R09** | Intermittent structural plasticity: exploration, stabilization, fixation, anomaly detection, re-adaptation; decide what/when/how much to reorganize. | **NOT_VERIFIED** | No experiment (Phase 4 NOT_RUN). |
+| **R10** | Reward design for computation-system formation, not only correct output; explore reward, loss, optimizer, curriculum, restructuring; architecture expressivity may not be the bottleneck. | **NOT_VERIFIED for ARC-AOS** | No structural reward experiment in ARC-AOS. Adjacent `research/reward_control`, `research/reward_conflict`, `research/reward_calibration` etc. study reward weights/conflicts in earlier exploratory settings; none demonstrates ARC computation-system formation, H04/H05/H14 remain untested. |
+| **R11** | Retrieve arXiv:2610.39302, independently inspect content/mathematical premises, and test transfer of JEPA/Platonic Representation Hypothesis to discovering common computational structure; distinguish state agreement from rule agreement. | **SOURCE CHECK DONE; adaptation NOT_VERIFIED** | `reports/R11_SOURCE_CHECK_2026_12_16.md`: paper metadata/title/authors verified; ideal spectral-JEPA theorem assumptions recorded (shared positives, injective rendering, population optima, uniqueness up to rotation, spectral gap, identity predictor caveat). No independent re-proof, no ARC JEPA adaptation, no computation-rule transfer test. |
+| **R12** | Cumulative computation capability: reuse existing functions to reduce cost of acquiring new ones; distinguish pretraining/optimization/capacity effects from actual circuit reuse; forgetting, interference, integration, unknown composition. | **NOT_VERIFIED** | No ARC-AOS experiment. Adjacent `research/nonlinear_reuse` study (related-square pretraining) is mixed: specified controls accelerated, total cost depended on cohort, target-only transfer lost old function, unrewarded continued power failed; it does not verify ARC circuit reuse. |
+| **R13** | Separate training and inference cost: allow large training search; fix/compress/simplify learned activations, circuits and paths; treat learning as building/compiling a computer and inference as execution. | **PARTIAL — narrow** | Phase 2 compression of activation-shape coefficients (50% fewer shape params, 48.4% metadata bytes, 6.25% total params) with retention, after 2,000 joint updates; kernel-v1 shows implementation-specific acquisition CPU saving. No inference latency/MAC measurement, no actual compilation/path simplification beyond tying, no Transformer target achievement. |
+| **R14** | Recursive language processing: apply ARC to next-token and latent-state prediction; separate external token time from internal computation steps; reuse mechanism across tokens/contexts; emergent grammar, semantics, memory, reasoning, counting. | **NOT_VERIFIED** | No token I/O design, no language/artificial-grammar experiment. |
+| **R15** | KV-cache-free context processing with fixed-size recurrent state; reduce context-length memory while achieving long-range dependency, exact retrieval, memory retention, context understanding; establish information-theoretic limits of fixed-capacity finite-precision state. | **PARTIAL — accounting only** | `h13_memory_accounting_v1` verifies the memory formulas and conditional `O(1)` state vs `O(S)` KV cache. No language model, no long-context capability test, no retrieval/memory experiment, no capacity/information-theoretic bound, no comparisons to Transformer/Looped/Mamba/RWKV. |
+| **R16** | Structural advantage of ARC's free recursive computation space vs Transformer, Looped Transformer, RNN, Mamba, RWKV; identify conditions where it is favorable; distinguish block iteration from learned operation-element/specialist/path formation; account for existing models' compute reuse. | **NOT_VERIFIED** | No baseline implementation or equal-quality same-hardware comparison. Existing evidence is limited to ARC's own expressivity/cost studies; no ARC-specific superiority established. |
+| **R17** | Scaling relations among number of computation functions, parameters, state width, internal horizon, specialist count, sharing rate, movement cost; theoretical bounds and measured resource scaling, especially when shareable functions grow. | **NOT_VERIFIED** | `theory/scaling.md` gives local coefficient dimension, path-count and conditional no-interference formulas, not autonomous function-sharing scaling laws. Phase 2 is a single width/K resource accounting point; no multi-width/K scaling study or theoretical sharing-limit result. |
 
-- All R01–R17 items: **UNSPECIFIED source text — NOT_VERIFIED at item level**.
-- The repository's completed studies (Phase 0/1 v1/diagnostic/kernel-v1/Phase 2
-  fusion v1 and H01) provide evidence relevant to research directions, but
-  cannot be mapped to specific R-item numbers without the original text.
+## 3. Final performance targets (source goal document)
 
-## 4. What is verified today
+| Target vs equal-quality Transformer | Status |
+|---|---|
+| Parameters <= 1/10 | **NOT_ACHIEVED / NOT_MEASURED.** No equal-quality Transformer comparison. Phase 2's 50% shape-coefficient reduction is 6.25% total W+shape reduction at width 56; far from 1/10 and not a Transformer comparison. |
+| Inference MACs <= 1/10 | **NOT_ACHIEVED / NOT_MEASURED.** No MAC accounting or inference benchmark in any completed ARC-AOS study. |
+| Measured inference speed >= 3x | **NOT_ACHIEVED / NOT_MEASURED.** No inference speed benchmark. Kernel-v1 CPU ratios are training-acquisition measurements against ARC baselines, not Transformer inference speed. |
+| No Transformer-style KV cache | **STRUCTURALLY POSSIBLE; ACCOUNTING VERIFIED; MODEL NOT BUILT.** H13 accounting confirms the formula and conditional `O(1)` persistent-state claim under stated assumptions; no language model or context-capability result exists. |
+| Cumulative computation acquisition and reuse | **NOT_VERIFIED.** No experiment demonstrates reuse reducing new-function acquisition cost or actual circuit sharing. |
+| Autonomous formation/development of the computation system | **NOT_VERIFIED.** No specialist-circuit, basis, composite or intermittent-plasticity experiment has been completed. |
 
-1. **Phase 2 fusion v1**: complete at all three frozen stages; 744/744 runs
-   `ok`; verifier v2 **PASS 17/17**; archive manifest 3,106 files /
-   153,380,197 bytes; ledger 1,244/2000. Limits and all failures/near-misses
-   are preserved in `reports/PHASE2_FUSION_V1_RESULTS.md`.
-2. **H01 one-step square v1**: zero-learning verification **PASS**;
-   independent verifier **PASS 7/7**; manifest hashes check unchanged
-   `arc/core.py`; ledger unchanged (0 new learning attempts).
-3. **Prior studies** remain as previously verified and are not rewritten:
-   Phase 1 v1 FAIL, diagnostic v1 `FUNCTION_EVALUATION_DOMINATED`, kernel-v1
-   PASS (implementation/cell-specific), all with their original verifier
-   results and preserved fail artifacts.
+## 4. What is verified in the repository as of this date
 
-## 5. Unblocking exact verification
+- **Phase 2 fusion v1 (separate preregistration):** full three-stage protocol
+  PASS; 744/744 runs `ok`; selected `CAUSAL` 32/32 confirmation and 80/80
+  major held-out test successes; verifier v2 PASS 17/17; all failures and
+  near-misses preserved; archive 3,106 files / 153,380,197 bytes. Limits:
+  single width/K/task suite/CPU backend, parameter/storage accounting only,
+  no circuit sharing or causal-grouping superiority.
+- **H01 one-step square v1:** zero-learning verification PASS; verifier 7/7;
+  fixed one-step pure square impossible on an interval; adaptive one-step
+  exact to `5.83e-16`; zero new learning attempts.
+- **H13 memory accounting v1:** zero-learning verification PASS; verifier 7/7;
+  `4.00 GiB` vs `8.0 KiB`, conditional `O(S)` vs `O(1)` arithmetic verified;
+  capability/language claims remain unverified.
+- **R11 source check:** arXiv:2610.39302 metadata and ideal-theorem
+  assumptions checked; no independent re-proof and no ARC JEPA experiment.
+- **Prior studies retained unchanged:** Phase 0 PASS 49 checks; Phase 1 v1
+  exploration FAIL (0/12 eligible); diagnostic v1 `FUNCTION_EVALUATION_DOMINATED`;
+  kernel v1 PASS (implementation/cell-specific).
+- **All-work verification:** script `src/verify_all_work.py` verifies frozen
+  manifests, all external archive hashes, prior verifier records, ledger
+  arithmetic, JSON parsing and document links; see
+  `reports/ALL_WORK_VERIFICATION.md` for the latest PASS count.
+- **Learning ledger:** 180 (Phase 1 v1) + 320 (kernel v1) + 744 (Phase 2 v1) =
+  **1,244 / 2,000**; diagnostic 0; H01 0; H13 0. Remaining budget **756**.
 
-Please re-share the three original Markdown documents (or confirm the
-reconstructed topics). Once their exact text is available:
+## 5. Research priority mapping and next honest steps
 
-1. Extract each numbered claim and its stated assumptions/thresholds.
-2. Classify each as already tested, analytically decidable with zero new
-   learning, or requiring a new training/comparison experiment.
-3. For anything requiring training or a new implementation, write a **new
-   separately preregistered version** with its own plan, config, fresh seeds,
-   bounded run counter and independent verifier; never relax thresholds or
-   modify frozen v1/diagnostic/kernel-v1/Phase 2 files. The remaining ledger
-   budget is 2,000 − 1,244 = **756** new learning attempts.
-4. Publish verified results and preserve all negative/inconclusive outcomes.
+The source priority list (H01/H02 first, then H12, then H04–H07, H03, H08–H10,
+H11) and the source "central hypothesis" (accumulate acquired computational
+functions as reusable capital to reduce future computation resources) remain
+research directions, not verified results.
 
-No claim of having verified the full contents of the three documents is made
-until that re-share occurs.
+1. **H12 / R13 inference-cost study (priority 2):** preregister a
+   zero-learning measurement on frozen checkpoints comparing per-example
+   inference CPU/wall time and analytic MACs across methods and widths, with
+   quality reported alongside and no speedup claim where quality differs;
+   also evaluate spline-to-polynomial approximations only as a new versioned
+   file with equivalence error bounds. Not yet run.
+2. **H04–H07 / R03–R06 structural-reward and circuit-sharing studies:** need
+   an operational definition of functional equivalence/movement cost in dense
+   `W` and a new separately preregistered training study; cannot be inferred
+   from Phase 2 tying.
+3. **H03/H08/H09/H10/H11/H14/H15 and R07–R12/R14/R16/R17:** require new
+   tournament/analysis designs; no positive claim is made now.
+4. Any new experiment must be a **new separately preregistered version** with
+   frozen plan/config/fresh seeds/bounded run counter <=756 remaining attempts
+   and an independent verifier; never edit frozen manifests or relax existing
+   gates; preserve all failures and censored outcomes.

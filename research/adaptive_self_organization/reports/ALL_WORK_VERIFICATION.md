@@ -6,10 +6,12 @@ result: [`ALL_WORK_VERIFICATION.json`](ALL_WORK_VERIFICATION.json).
 
 ## Result
 
-**PASS 30/30 checks**, 0 new learning attempts, learning ledger unchanged at
+**PASS 35/35 checks**, 0 new learning attempts, learning ledger unchanged at
 **1,244/2000**. No training or replay of models was needed beyond reading
 files and hashing them; prior independent verifier outputs were checked for
 their recorded PASS states and re-checked against the current frozen files.
+This run includes the zero-learning H01 and H13 experiments added on
+2026-12-16.
 
 ## What was verified
 
@@ -28,6 +30,7 @@ their recorded PASS states and re-checked against the current frozen files.
 | Kernel v1 | `experiments/phase_01_kernel_v1/kernel_manifest.json` | 23 | all match |
 | Phase 2 fusion v1 | `experiments/phase_02_fusion_v1/phase2_manifest.json` | 25 | all match |
 | H01 one-step square v1 | `experiments/h01_one_step_square_v1/h01_manifest.json` | 7 entries | all match |
+| H13 memory accounting v1 | `experiments/h13_memory_accounting_v1/h13_manifest.json` | 7 entries | all match |
 
 Datasets and pre-run binaries also match their raw hashes:
 
@@ -65,16 +68,18 @@ environment files listed in the three manifests.
 | Kernel v1 | `experiments/phase_01_kernel_v1/verification.json` | PASS 20/20, cell `{width:56, family:nonpolynomial}`, confirm PASS, major PASS |
 | Phase 2 fusion v1 | `experiments/phase_02_fusion_v1/verification.json` | PASS 17/17, selected `CAUSAL`, confirm PASS, major PASS |
 | H01 one-step square v1 | `experiments/h01_one_step_square_v1/verification.json` | PASS 7/7, 0 new learning attempts |
+| H13 memory accounting v1 | `experiments/h13_memory_accounting_v1/verification.json` | PASS 7/7, 0 new learning attempts |
 
 ### 5. Ledger and STATUS consistency
 
 - Record counts in archive manifests: Phase 1 **180** + kernel v1 **320** +
-  Phase 2 **744** = **1,244**; diagnostic v1 **0**; H01 **0**. Total
-  **1,244/2000**, remaining **756**.
+  Phase 2 **744** = **1,244**; diagnostic v1 **0**; H01 **0**; H13 **0**.
+  Total **1,244/2000**, remaining **756**.
 - `STATUS.json`: `learning_runs_started = learning_runs_completed = 1244`,
   `learning_run_cap = 2000`; kernel cumulative 500; Phase 2 cumulative 1,244;
-  diagnostic verdict, Phase 2 stage PASS fields, H01 verifier PASS 7/7 and
-  `source_documents_recoverable = false` all present and consistent.
+  diagnostic verdict, Phase 2 stage PASS fields, H01 verifier PASS 7/7, H13
+  verifier PASS 7/7, R11 source-check fields and
+  `source_documents_reshared = true` all present and consistent.
 
 ### 6. Repository JSON and documentation links
 
@@ -82,19 +87,35 @@ environment files listed in the three manifests.
   successfully.
 - Relative Markdown links in the newly authored/edited documents
   (`experiments/h01_one_step_square_v1/README.md`,
-  `reports/H01_ONE_STEP_SQUARE_V1.md`, `HYPOTHESIS_LEDGER.md`,
+  `reports/H01_ONE_STEP_SQUARE_V1.md`,
+  `experiments/h13_memory_accounting_v1/README.md`,
+  `reports/H13_MEMORY_ACCOUNTING_V1.md`,
+  `reports/R11_SOURCE_CHECK_2026_12_16.md`, `HYPOTHESIS_LEDGER.md`,
   `experiments/phase_02_fusion_v1/README.md`,
   `reports/PHASE2_FUSION_V1_RESULTS.md`, `research/README.md`) all resolve.
+
+### 7. Source-document follow-ups
+
+- The three user documents were re-shared as text on 2026-12-16 and
+  [`../HYPOTHESIS_LEDGER.md`](../HYPOTHESIS_LEDGER.md) was rewritten against
+  their exact claims. H13 arithmetic and R11 source metadata/assumptions are
+  verified; all remaining H/R items are explicitly classified as PARTIAL or
+  NOT_VERIFIED in the ledger.
+- H13: `4.00 GiB` vs `8.0 KiB`, ratio 524,288x, conditional `O(S)` vs `O(1)`
+  verified by `h13_memory_accounting_verify.py` PASS 7/7.
+- R11: arXiv:2610.39302 title/authors/assumptions checked in
+  `reports/R11_SOURCE_CHECK_2026_12_16.md`; no independent theorem re-proof
+  and no ARC JEPA experiment.
 
 ## Honest boundary
 
 This verification checks **artifact integrity, recorded verifier results,
 hashes, ledger arithmetic and documentation links**. It does not add new
-scientific evidence beyond the previously verified experiments, does not
-re-run the 1,244 training attempts, and does not verify the full contents of
-the three user-attached MD documents (their text is not recoverable in this
-session; see [`../HYPOTHESIS_LEDGER.md`](../HYPOTHESIS_LEDGER.md)). The only
-new H-item evidence is the narrow zero-learning H01 verification.
+scientific evidence beyond the verified experiments and the zero-learning H01
+and H13 checks, does not re-run the 1,244 training attempts, and does not
+re-prove the R11 paper's theorems. All capability claims about KV-cache-free
+language modeling, long-context memory, inference speed, circuit sharing or
+architecture superiority remain unverified as recorded in the ledger.
 
 ## Reproduction
 
@@ -102,5 +123,6 @@ From `C:\Users\junny\ARC`:
 
 ```powershell
 python research\adaptive_self_organization\src\h01_one_step_square_verify.py
+python research\adaptive_self_organization\src\h13_memory_accounting_verify.py
 python research\adaptive_self_organization\src\verify_all_work.py
 ```

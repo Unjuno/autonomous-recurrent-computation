@@ -1,0 +1,50 @@
+{
+  "study": "ARC-AOS",
+  "version": "h13_memory_accounting_v1",
+  "kind": "zero_new_learning_frozen_manifest",
+  "new_learning_attempts": 0,
+  "files": [
+    {
+      "path": "research/adaptive_self_organization/preregistration/H13_MEMORY_ACCOUNTING_V1.md",
+      "kind": "text",
+      "bytes": 2945,
+      "sha256": "c9a7602723807b23cbb51a8f1b69a07b674c3b23ffb72757d33d17b45656b8f3"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h13_memory_accounting.py",
+      "kind": "text",
+      "bytes": 6103,
+      "sha256": "bf76e37ea8cfcdbc8c547812702695558e829e9a791f1c73586db72ec980ee68"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h13_memory_accounting_verify.py",
+      "kind": "text",
+      "bytes": 5068,
+      "sha256": "e06a7689c993c870a5cb76614e99151652a2e66d8ab410f7e35fa1d5f81b1a42"
+    },
+    {
+      "path": "research/adaptive_self_organization/src/h13_manifest.py",
+      "kind": "text",
+      "bytes": 1851,
+      "sha256": "d086c6d7e8b479afffc18fb3f522fff71a90bcd7f4e6797fe9423ba6fb29f813"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h13_memory_accounting_v1/result.json",
+      "kind": "text",
+      "bytes": 2576,
+      "sha256": "25718a1ba562ebdcd7b7c41a39dbba30f66e129568e1b285c491988883d11aa2"
+    },
+    {
+      "path": "research/adaptive_self_organization/experiments/h13_memory_accounting_v1/scaling.csv",
+      "kind": "text",
+      "bytes": 206,
+      "sha256": "3335cbf3e557b1f08662b1773530714e7291b11ddc1bfda77fccc2bdbcaa968c"
+    },
+    {
+      "path": "arc/core.py",
+      "kind": "text",
+      "bytes": 3615,
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+    }
+  ]
+}

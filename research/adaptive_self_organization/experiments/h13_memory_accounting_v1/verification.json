@@ -1,0 +1,46 @@
+{
+  "study": "ARC-AOS",
+  "version": "h13_memory_accounting_v1",
+  "kind": "zero_new_learning_independent_verification",
+  "pass": true,
+  "checks_passed": 7,
+  "checks_total": 7,
+  "checks": [
+    {
+      "name": "version_and_zero_learning",
+      "pass": true,
+      "detail": "version=h13_memory_accounting_v1 attempts=0"
+    },
+    {
+      "name": "main_formula_recomputed",
+      "pass": true,
+      "detail": "kv=4294967296 bytes=4.0 GiB; arc=8192 bytes=8.0 KiB; ratio=524288"
+    },
+    {
+      "name": "documented_constants_and_assumptions",
+      "pass": true,
+      "detail": "L=32 S=32768 D_KV=1024 N=4096 b=2 batch=1 equal_quality_assumed=False"
+    },
+    {
+      "name": "scaling_csv_recomputed",
+      "pass": true,
+      "detail": "rows=4 kv_linear=True arc_constant=True S=[1024, 4096, 32768, 131072]"
+    },
+    {
+      "name": "manifest_hashes",
+      "pass": true,
+      "detail": "files=7 bad=[]"
+    },
+    {
+      "name": "verdict_matches_checks",
+      "pass": true,
+      "detail": "H13_MEMORY_ACCOUNTING_EXACT; CONDITIONAL_OS_VS_O1_VERIFIED"
+    },
+    {
+      "name": "all_checks_final",
+      "pass": true,
+      "detail": "pass=True"
+    }
+  ],
+  "new_learning_attempts": 0
+}

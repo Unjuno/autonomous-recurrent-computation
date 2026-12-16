@@ -1,0 +1,92 @@
+{
+  "study": "ARC-AOS",
+  "version": "h13_memory_accounting_v1",
+  "kind": "zero_new_learning_analytic_numerical_verification",
+  "generated_utc": "2026-12-16T07:54:28.484749+00:00",
+  "python": "3.11.9",
+  "numpy": "2.3.5",
+  "source_claims": {
+    "document": "ARC structural advantage and reward design (re-shared 2026-12-16)",
+    "formula_kv": "M_KV = 2 * L * S * D_KV * b",
+    "formula_arc": "M_ARC = N * b",
+    "claimed_complexity": "Transformer O(S), ARC O(1) for fixed width/layers",
+    "exclusions": [
+      "model weights",
+      "temporary buffers",
+      "vocab output",
+      "extra memory mechanisms"
+    ],
+    "equal_quality_assumed": false
+  },
+  "assumptions": {
+    "batch_size": 1,
+    "arc_holds_single_state_vector": true,
+    "same_numeric_precision": true,
+    "unit_conventions": "1 KiB = 2^10 bytes; 1 GiB = 2^30 bytes"
+  },
+  "parameters": {
+    "L": 32,
+    "S": 32768,
+    "D_KV": 1024,
+    "N": 4096,
+    "b_bytes": 2
+  },
+  "main": {
+    "kv_bytes": 4294967296,
+    "kv_gib": 4.0,
+    "arc_bytes": 8192,
+    "arc_kib": 8.0,
+    "kv_to_arc_ratio": 524288.0,
+    "claimed_kv_gib": 4.0,
+    "claimed_arc_kib": 8.0,
+    "match": true
+  },
+  "scaling": {
+    "context_tokens": [
+      1024,
+      4096,
+      32768,
+      131072
+    ],
+    "rows": [
+      {
+        "context_tokens": 1024,
+        "kv_bytes": 134217728,
+        "kv_gib": 0.125,
+        "arc_bytes": 8192,
+        "arc_kib": 8.0,
+        "kv_to_arc_ratio": 16384.0
+      },
+      {
+        "context_tokens": 4096,
+        "kv_bytes": 536870912,
+        "kv_gib": 0.5,
+        "arc_bytes": 8192,
+        "arc_kib": 8.0,
+        "kv_to_arc_ratio": 65536.0
+      },
+      {
+        "context_tokens": 32768,
+        "kv_bytes": 4294967296,
+        "kv_gib": 4.0,
+        "arc_bytes": 8192,
+        "arc_kib": 8.0,
+        "kv_to_arc_ratio": 524288.0
+      },
+      {
+        "context_tokens": 131072,
+        "kv_bytes": 17179869184,
+        "kv_gib": 16.0,
+        "arc_bytes": 8192,
+        "arc_kib": 8.0,
+        "kv_to_arc_ratio": 2097152.0
+      }
+    ],
+    "kv_linear_in_S": true,
+    "arc_constant_in_S": true
+  },
+  "verdict": "H13_MEMORY_ACCOUNTING_EXACT; CONDITIONAL_OS_VS_O1_VERIFIED",
+  "pass": true,
+  "new_learning_attempts": 0,
+  "limits": "Arithmetic/unit and conditional O(S) vs O(1) persistent-state statement only. Does not verify equal quality, long-context retrieval, language modeling, inference time/MACs, or information-theoretic limits of fixed-capacity state."
+}

@@ -140,6 +140,18 @@ def main() -> int:
             h01_bad.append([item["path"], "hash_mismatch"])
     add("h01_manifest_hashes", len(h01_bad) == 0, f"files={len(h01_manifest['files'])} bad={h01_bad}")
 
+    h13_manifest = json.loads((exp / "h13_memory_accounting_v1" / "h13_manifest.json").read_text(encoding="utf-8"))
+    h13_bad = []
+    for item in h13_manifest["files"]:
+        p = REPO / item["path"]
+        if not p.is_file():
+            h13_bad.append([item["path"], "missing"])
+            continue
+        digest = text_hash(p) if item["kind"] == "text" else raw_hash(p)
+        if digest != item["sha256"]:
+            h13_bad.append([item["path"], "hash_mismatch"])
+    add("h13_manifest_hashes", len(h13_bad) == 0, f"files={len(h13_manifest['files'])} bad={h13_bad}")
+
     # 3. Datasets and pre-run raw files.
     check_dataset("phase1", p1_root, {"explore": p1_manifest["dataset"]})
     check_dataset("kernel_v1", k_root, kernel_manifest["datasets"])
@@ -176,6 +188,7 @@ def main() -> int:
     vk = json.loads((exp / "phase_01_kernel_v1" / "verification.json").read_text(encoding="utf-8"))
     v2 = json.loads((exp / "phase_02_fusion_v1" / "verification.json").read_text(encoding="utf-8"))
     vh = json.loads((exp / "h01_one_step_square_v1" / "verification.json").read_text(encoding="utf-8"))
+    v13 = json.loads((exp / "h13_memory_accounting_v1" / "verification.json").read_text(encoding="utf-8"))
 
     add("verification_phase0", v0.get("status") == "PASS" and v0.get("failed") == [] and v0.get("checks") == 49,
         f"status={v0.get('status')} checks={v0.get('checks')} failed={v0.get('failed')}")
@@ -203,6 +216,10 @@ def main() -> int:
         vh.get("pass") is True and vh.get("checks_passed") == 7 and vh.get("checks_total") == 7
         and vh.get("new_learning_attempts") == 0,
         f"pass={vh.get('pass')} checks={vh.get('checks_passed')}/{vh.get('checks_total')}")
+    add("verification_h13",
+        v13.get("pass") is True and v13.get("checks_passed") == 7 and v13.get("checks_total") == 7
+        and v13.get("new_learning_attempts") == 0,
+        f"pass={v13.get('pass')} checks={v13.get('checks_passed')}/{v13.get('checks_total')}")
 
     # 6. Learning ledger and STATUS consistency.
     def is_record(path: str) -> bool:
@@ -237,8 +254,11 @@ def main() -> int:
         and status.get("phase_2_fusion_v1", {}).get("verification_final") == "PASS 17/17 (v2)"
         and status.get("h01_one_step_square_v1", {}).get("verifier") == "PASS 7/7"
         and status.get("h01_one_step_square_v1", {}).get("new_learning_attempts") == 0
-        and status.get("hypothesis_ledger", {}).get("source_documents_recoverable") is False,
-        "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / ledger provenance fields present")
+        and status.get("h13_memory_accounting_v1", {}).get("verifier") == "PASS 7/7"
+        and status.get("h13_memory_accounting_v1", {}).get("new_learning_attempts") == 0
+        and status.get("r11_source_check", {}).get("metadata_and_assumptions_checked") is True
+        and status.get("hypothesis_ledger", {}).get("source_documents_reshared") is True,
+        "v1 FAIL / diagnostic verdict / kernel PASS / Phase 2 PASS / H01 PASS / H13 PASS / R11 source / ledger provenance fields present")
 
     # 7. All repository JSON files parse.
     json_files = sorted((ROOT).rglob("*.json"))
@@ -254,6 +274,9 @@ def main() -> int:
     for rel in [
         "research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
         "research/adaptive_self_organization/reports/H01_ONE_STEP_SQUARE_V1.md",
+        "research/adaptive_self_organization/experiments/h13_memory_accounting_v1/README.md",
+        "research/adaptive_self_organization/reports/H13_MEMORY_ACCOUNTING_V1.md",
+        "research/adaptive_self_organization/reports/R11_SOURCE_CHECK_2026_12_16.md",
         "research/adaptive_self_organization/HYPOTHESIS_LEDGER.md",
         "research/adaptive_self_organization/experiments/phase_02_fusion_v1/README.md",
         "research/adaptive_self_organization/reports/PHASE2_FUSION_V1_RESULTS.md",

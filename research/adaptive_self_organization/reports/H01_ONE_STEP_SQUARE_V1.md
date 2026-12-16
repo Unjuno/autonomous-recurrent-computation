@@ -70,10 +70,15 @@ files: preregistration, 3 source scripts, `result.json`, `grid.csv`,
 - It is not evidence of circuit sharing, functional specialization, reward
   optimization or architecture superiority, and it creates **0** new learning
   attempts (ledger remains 1,244/2000).
-- The source documents attached by the user are not recoverable in full; this
-  report verifies only the H01 topic recorded in session notes. See
-  [`../HYPOTHESIS_LEDGER.md`](../HYPOTHESIS_LEDGER.md) for provenance and the
-  status of all other items.
+- The three source documents were re-shared in full on 2026-12-16. Their H01
+  statement (“adaptive activation realizes the pure square in one step near
+  the origin, while original ARC needed at least two steps”) is verified here
+  for the adaptive one-step direction; the fixed “minimum two steps” direction
+  is established by the existing minimal-horizon theorem in
+  `theory/expressivity.md` / `research/analytic_difficulty` (`T=1+log2(d)`,
+  six-edge witness attaining `T=2` for the square). The broader H01 ranking
+  claim across activations remains partial. See
+  [`../HYPOTHESIS_LEDGER.md`](../HYPOTHESIS_LEDGER.md) for all H/R items.
 
 ## Reproduction
 
