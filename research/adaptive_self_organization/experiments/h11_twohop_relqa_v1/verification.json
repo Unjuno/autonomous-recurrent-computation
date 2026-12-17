@@ -1,0 +1,48 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_twohop_relqa_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=25 bytes=361764 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=12 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_memory_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdicts_memory_and_ledger_recomputed",
+      "pass": true,
+      "detail": "overall=H11_RELQA_KV_COMPARISON_NOT_SUPPORTED selected=TFKV_D16_LR0010 model_verdicts={'ARC_W28': 'NOT_LEARNED', 'ARC_W56': 'NOT_LEARNED', 'TFKV_D16_LR0010': 'NOT_LEARNED', 'TFKV_D16_LR0030': 'NOT_LEARNED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "overall_verdict": "H11_RELQA_KV_COMPARISON_NOT_SUPPORTED",
+  "model_verdicts": {
+    "ARC_W28": "NOT_LEARNED",
+    "ARC_W56": "NOT_LEARNED",
+    "TFKV_D16_LR0010": "NOT_LEARNED",
+    "TFKV_D16_LR0030": "NOT_LEARNED"
+  },
+  "new_learning_attempts": 12
+}
