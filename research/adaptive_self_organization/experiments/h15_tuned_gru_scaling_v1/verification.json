@@ -1,0 +1,45 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_tuned_gru_scaling_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=9 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=145 bytes=1275847 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=72 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_selection_scaling_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'quality': 'H15_TUNED_GRUSCALE_ARC_QUALITY_NOT_SUPPORTED', 'param_mac_efficiency': 'H15_TUNED_GRUSCALE_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED'} selected={'polynomial': {'H8': 'GRU_H8_LR0030', 'H16': 'GRU_H16_LR0030', 'H32': 'GRU_H32_LR0030'}, 'nonpolynomial': {'H8': 'GRU_H8_LR0030', 'H16': 'GRU_H16_LR0030', 'H32': 'GRU_H32_LR0030'}} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "quality": "H15_TUNED_GRUSCALE_ARC_QUALITY_NOT_SUPPORTED",
+    "param_mac_efficiency": "H15_TUNED_GRUSCALE_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "new_learning_attempts": 72
+}

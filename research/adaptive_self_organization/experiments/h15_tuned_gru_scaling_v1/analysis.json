@@ -1,0 +1,511 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_tuned_gru_scaling_v1",
+  "kind": "new_preregistered_tuned_gru_scaling_pilot",
+  "generated_utc": "2026-12-17T03:06:44.796934+00:00",
+  "config": {
+    "version": "h15_tuned_gru_scaling_v1",
+    "data_seed": 2026127500,
+    "model_seeds": [
+      2026127501,
+      2026127502,
+      2026127503
+    ],
+    "families": [
+      "polynomial",
+      "nonpolynomial"
+    ],
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "horizon": 6,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "models": [
+      {
+        "name": "ARC_N14",
+        "arch": "ARC",
+        "width": 14
+      },
+      {
+        "name": "ARC_N28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "ARC_N56",
+        "arch": "ARC",
+        "width": 56
+      },
+      {
+        "name": "GRU_H8_LR0003",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 8,
+        "lr": 0.0003
+      },
+      {
+        "name": "GRU_H8_LR0010",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 8,
+        "lr": 0.001
+      },
+      {
+        "name": "GRU_H8_LR0030",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 8,
+        "lr": 0.003
+      },
+      {
+        "name": "GRU_H16_LR0003",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.0003
+      },
+      {
+        "name": "GRU_H16_LR0010",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.001
+      },
+      {
+        "name": "GRU_H16_LR0030",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 16,
+        "lr": 0.003
+      },
+      {
+        "name": "GRU_H32_LR0003",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 32,
+        "lr": 0.0003
+      },
+      {
+        "name": "GRU_H32_LR0010",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 32,
+        "lr": 0.001
+      },
+      {
+        "name": "GRU_H32_LR0030",
+        "arch": "GRU",
+        "width": 2,
+        "hidden": 32,
+        "lr": 0.003
+      }
+    ],
+    "new_learning_attempts": 72,
+    "prior_learning_attempts": 2078,
+    "expected_cumulative_after": 2150,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h15_tuned_gru_scaling_v1"
+  },
+  "new_learning_attempts": 72,
+  "prior_learning_attempts": 2078,
+  "cumulative_learning_attempts": 2150,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 72,
+    "status_ok": 72
+  },
+  "summary": {
+    "polynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0001723208214710247,
+        "median_final_val_mean": 0.00018754320910173447,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.28125
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 4.467461464993057e-05,
+        "median_final_val_mean": 4.637438645691728e-05,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.140625
+      },
+      "ARC_N56": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 8.945791016827975e-05,
+        "median_final_val_mean": 9.762614760245874e-05,
+        "params": 3584,
+        "analytic_mac_per_example": 18816,
+        "median_cpu_seconds": 5.78125
+      },
+      "GRU_H8_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.01720561796262698,
+        "median_final_val_mean": 0.018584781249631255,
+        "params": 297,
+        "analytic_mac_per_example": 1467,
+        "median_cpu_seconds": 11.34375
+      },
+      "GRU_H8_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0014924699889636345,
+        "median_final_val_mean": 0.0014873994586356908,
+        "params": 297,
+        "analytic_mac_per_example": 1467,
+        "median_cpu_seconds": 11.265625
+      },
+      "GRU_H8_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00048481949393230976,
+        "median_final_val_mean": 0.0005592346893508285,
+        "params": 297,
+        "analytic_mac_per_example": 1467,
+        "median_cpu_seconds": 11.3125
+      },
+      "GRU_H16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0014618533068437064,
+        "median_final_val_mean": 0.0016311398563054417,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 11.125
+      },
+      "GRU_H16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0006149663455831564,
+        "median_final_val_mean": 0.0006053752976363084,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 11.125
+      },
+      "GRU_H16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0001647352354542739,
+        "median_final_val_mean": 0.00016480374853026876,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 11.109375
+      },
+      "GRU_H32_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0007664890454973265,
+        "median_final_val_mean": 0.0007606305242303031,
+        "params": 3489,
+        "analytic_mac_per_example": 19683,
+        "median_cpu_seconds": 11.59375
+      },
+      "GRU_H32_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0002557279259823277,
+        "median_final_val_mean": 0.00024879243591744885,
+        "params": 3489,
+        "analytic_mac_per_example": 19683,
+        "median_cpu_seconds": 11.484375
+      },
+      "GRU_H32_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 7.109289153656634e-05,
+        "median_final_val_mean": 7.944416806234557e-05,
+        "params": 3489,
+        "analytic_mac_per_example": 19683,
+        "median_cpu_seconds": 11.5
+      }
+    },
+    "nonpolynomial": {
+      "ARC_N14": {
+        "n": 3,
+        "final_val_pass_count": 2,
+        "final_test_pass_count": 2,
+        "median_final_test_mean": 0.002443366447758739,
+        "median_final_val_mean": 0.002613621160477648,
+        "params": 308,
+        "analytic_mac_per_example": 1176,
+        "median_cpu_seconds": 3.609375
+      },
+      "ARC_N28": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0015500682214527443,
+        "median_final_val_mean": 0.0015964921681113013,
+        "params": 1008,
+        "analytic_mac_per_example": 4704,
+        "median_cpu_seconds": 4.453125
+      },
+      "ARC_N56": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0007114969284506435,
+        "median_final_val_mean": 0.0007689592774601573,
+        "params": 3584,
+        "analytic_mac_per_example": 18816,
+        "median_cpu_seconds": 6.015625
+      },
+      "GRU_H8_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.11720498932027949,
+        "median_final_val_mean": 0.127677966938311,
+        "params": 297,
+        "analytic_mac_per_example": 1467,
+        "median_cpu_seconds": 11.265625
+      },
+      "GRU_H8_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.01671527510106874,
+        "median_final_val_mean": 0.016697994561098873,
+        "params": 297,
+        "analytic_mac_per_example": 1467,
+        "median_cpu_seconds": 11.34375
+      },
+      "GRU_H8_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 2,
+        "final_test_pass_count": 1,
+        "median_final_test_mean": 0.0056502944537310425,
+        "median_final_val_mean": 0.005369293109040974,
+        "params": 297,
+        "analytic_mac_per_example": 1467,
+        "median_cpu_seconds": 11.5625
+      },
+      "GRU_H16_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.1051328148321694,
+        "median_final_val_mean": 0.11436852108537833,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 11.21875
+      },
+      "GRU_H16_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 2,
+        "final_test_pass_count": 2,
+        "median_final_test_mean": 0.006798272294991876,
+        "median_final_val_mean": 0.006556530677753271,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 11.328125
+      },
+      "GRU_H16_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.0005039918371968539,
+        "median_final_val_mean": 0.0005110260796456564,
+        "params": 977,
+        "analytic_mac_per_example": 5235,
+        "median_cpu_seconds": 11.1875
+      },
+      "GRU_H32_LR0003": {
+        "n": 3,
+        "final_val_pass_count": 0,
+        "final_test_pass_count": 0,
+        "median_final_test_mean": 0.01857951903650988,
+        "median_final_val_mean": 0.019292366366569697,
+        "params": 3489,
+        "analytic_mac_per_example": 19683,
+        "median_cpu_seconds": 11.453125
+      },
+      "GRU_H32_LR0010": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.001950674031801381,
+        "median_final_val_mean": 0.0019986420505702135,
+        "params": 3489,
+        "analytic_mac_per_example": 19683,
+        "median_cpu_seconds": 11.515625
+      },
+      "GRU_H32_LR0030": {
+        "n": 3,
+        "final_val_pass_count": 3,
+        "final_test_pass_count": 3,
+        "median_final_test_mean": 0.00048236644274439466,
+        "median_final_val_mean": 0.0004944478600937227,
+        "params": 3489,
+        "analytic_mac_per_example": 19683,
+        "median_cpu_seconds": 11.75
+      }
+    }
+  },
+  "selected_by_validation": {
+    "polynomial": {
+      "H8": "GRU_H8_LR0030",
+      "H16": "GRU_H16_LR0030",
+      "H32": "GRU_H32_LR0030"
+    },
+    "nonpolynomial": {
+      "H8": "GRU_H8_LR0030",
+      "H16": "GRU_H16_LR0030",
+      "H32": "GRU_H32_LR0030"
+    }
+  },
+  "criteria": {
+    "polynomial": {
+      "arc_pass_ge_selected": true,
+      "arc_nmse_le_selected": false,
+      "arc_params_le_selected": false,
+      "arc_mac_le_selected": true,
+      "quality": false,
+      "param_mac_efficiency": false
+    },
+    "nonpolynomial": {
+      "arc_pass_ge_selected": true,
+      "arc_nmse_le_selected": false,
+      "arc_params_le_selected": false,
+      "arc_mac_le_selected": true,
+      "quality": false,
+      "param_mac_efficiency": false
+    }
+  },
+  "scaling_descriptive": {
+    "polynomial": {
+      "ARC": {
+        "models": [
+          "ARC_N14",
+          "ARC_N28",
+          "ARC_N56"
+        ],
+        "param_range": [
+          308,
+          3584
+        ],
+        "mac_range": [
+          1176,
+          18816
+        ],
+        "nmse_range": [
+          4.467461464993057e-05,
+          0.0001723208214710247
+        ],
+        "params_max_over_min": 11.636363636363637,
+        "mac_max_over_min": 16.0,
+        "nmse_max_over_min": 3.857242481470235,
+        "cpu_max_over_min": 1.7619047619047619,
+        "slope_log_nmse_vs_log_params": -0.25766061334775536,
+        "slope_log_nmse_vs_log_mac": -0.2364540178811911
+      },
+      "GRU": {
+        "models": [
+          "GRU_H8_LR0030",
+          "GRU_H16_LR0030",
+          "GRU_H32_LR0030"
+        ],
+        "param_range": [
+          297,
+          3489
+        ],
+        "mac_range": [
+          1467,
+          19683
+        ],
+        "nmse_range": [
+          7.109289153656634e-05,
+          0.00048481949393230976
+        ],
+        "params_max_over_min": 11.747474747474747,
+        "mac_max_over_min": 13.417177914110429,
+        "nmse_max_over_min": 6.819521381866214,
+        "cpu_max_over_min": 1.0351617440225036,
+        "slope_log_nmse_vs_log_params": -0.7778831035798641,
+        "slope_log_nmse_vs_log_mac": -0.7386484174261073
+      }
+    },
+    "nonpolynomial": {
+      "ARC": {
+        "models": [
+          "ARC_N14",
+          "ARC_N28",
+          "ARC_N56"
+        ],
+        "param_range": [
+          308,
+          3584
+        ],
+        "mac_range": [
+          1176,
+          18816
+        ],
+        "nmse_range": [
+          0.0007114969284506435,
+          0.002443366447758739
+        ],
+        "params_max_over_min": 11.636363636363637,
+        "mac_max_over_min": 16.0,
+        "nmse_max_over_min": 3.434120865538263,
+        "cpu_max_over_min": 1.6666666666666667,
+        "slope_log_nmse_vs_log_params": -0.5040202965356976,
+        "slope_log_nmse_vs_log_mac": -0.444985204145151
+      },
+      "GRU": {
+        "models": [
+          "GRU_H8_LR0030",
+          "GRU_H16_LR0030",
+          "GRU_H32_LR0030"
+        ],
+        "param_range": [
+          297,
+          3489
+        ],
+        "mac_range": [
+          1467,
+          19683
+        ],
+        "nmse_range": [
+          0.00048236644274439466,
+          0.0056502944537310425
+        ],
+        "params_max_over_min": 11.747474747474747,
+        "mac_max_over_min": 13.417177914110429,
+        "nmse_max_over_min": 11.713697208255272,
+        "cpu_max_over_min": 1.0502793296089385,
+        "slope_log_nmse_vs_log_params": -0.9877617315534049,
+        "slope_log_nmse_vs_log_mac": -0.9414521143691381
+      }
+    }
+  },
+  "verdicts": {
+    "quality": "H15_TUNED_GRUSCALE_ARC_QUALITY_NOT_SUPPORTED",
+    "param_mac_efficiency": "H15_TUNED_GRUSCALE_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "limits": "Two synthetic tasks, 3 fresh seeds, 6000 updates, GRU widths8/16/32 with 3-point validation LR grid, ARC widths14/28/56 fixed lr, CPU/NumPy-vs-PyTorch timing confounded; no Transformer/Mamba/RWKV/S6/multi-width Transformer scaling/language/KV-cache/theorem or broad H15/R16/R17/final-target claim."
+}

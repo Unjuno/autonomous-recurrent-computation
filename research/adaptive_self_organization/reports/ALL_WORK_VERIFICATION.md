@@ -6,7 +6,7 @@ Zero-new-learning integrity verification of published ARC-AOS artifacts. Script:
 
 ## Result
 
-**PASS 303/303 checks**, cumulative learning ledger **2,078** under explicit user-authorized no-fixed-cap phase (2026-12-17; prior self-imposed 2,000 cap superseded), `failed_checks=[]`.
+**PASS 308/308 checks**, cumulative learning ledger **2,150** under explicit user-authorized no-fixed-cap phase (2026-12-17; prior self-imposed 2,000 cap superseded), `failed_checks=[]`.
 This includes all completed studies through:
 
 - `h08_autonomous_basis_v3` (15 runs, narrow transfer positive, broad H08/R07 NOT_VERIFIED)
@@ -27,6 +27,7 @@ This includes all completed studies through:
 - `rl_reward_provision_v2` (15 fresh runs, verifier PASS 6/6; 3-teacher 120-assignment meta-RL scaling; FIXED_TIMES3/3 median .00113544, GREEDY1/3 .02844459, REINFORCE3/3 .00123106, A2C2/3 .00078968, PPO1/3 .04831374; REINFORCE/A2C beat greedy but not frozen fixed criteria because REINFORCE median slightly worse and A2C lost one pass; overall `RL_REWARD_PROVISION_V2_NOT_SUPPORTED`)
 - `h06_rl_task_scheduling_v1` (15 fresh runs, verifier PASS 6/6; shared-model task scheduling actions trainA/trainB/joint; JOINT3/6 .00703896, ALTERNATE1/6 .11561837, REINFORCE3/6 .00587127 beats both, A2C/PPO equal JOINT .00703896; narrow overall `H06_RL_TASK_SCHEDULING_SUPPORTED` driven by REINFORCE only; ~16.6% median gain from brief early non-joint blocks on2/3 seeds)
 - `h08_rl_basis_transfer_v5` (18 fresh runs, verifier PASS 6/6; RL scheduling during P1/P2 basis pretraining then P3 fine-tune; JOINT1/3 .00873418, ALTERNATE1/3 .01842198, REINFORCE1/3 .02016816, A2C1/3 .00873418 equals JOINT, PPO1/3 .02421454, SCRATCH3/3 .00168502 dominates; severe forgetting retention .68–4.27; overall `H08_RL_BASIS_TRANSFER_NOT_SUPPORTED`)
+- `h15_tuned_gru_scaling_v1` (72 fresh runs, verifier PASS 6/6; ARC widths14/28/56 vs GRU hidden8/16/32×3 LRs validation-selected on two tasks; all selected LR0030; ARC_N56 vs selected GRU_H32 both3/3 but ARC worse NMSE poly .00008946>.00007109 and nonpoly .00071150>.00048237, params3584>3489 though MAC18816<19683; quality and param/MAC NOT_SUPPORTED; GRU monotone both tasks, ARC poly nonmonotone)
 
 Prior independent verifier outputs were checked for recorded PASS states and re-checked against current frozen files and external archive manifests. No training or model replay is added by this verification script itself; recorded independent verification includes checkpoint replay for each study.
 
@@ -56,22 +57,24 @@ Every preregistered study's manifest text hashes are rechecked, and every extern
 - `rl_reward_provision_v2`: 40 files / 513,018 bytes, dataset raw SHA256 `15e2d92e1f9967a894378cc0b1261194268c4de9ea780bdf3de9b3e9ff81c1c9`, 8 pre-run text hashes, 15/15 `ok` records, independent replay of held-out evaluation trajectories/policy greedy actions/model updates max diff 0, criteria/verdicts/ledger rechecked.
 - `h06_rl_task_scheduling_v1`: 40 files / 484,129 bytes, dataset raw SHA256 `cd9f57dbdb57668696cbdf8ca218ca50adafef882f58a8a921d2737e0f19811c`, 8 pre-run text hashes, 15/15 `ok` records, independent replay of held-out task-scheduling trajectories/model updates/policy greedy actions max diff 0, criteria/verdicts/ledger rechecked.
 - `h08_rl_basis_transfer_v5`: 46 files / 622,875 bytes, dataset raw SHA256 `5edda0e6741d48fbe810560140ab4dad24bf1c62d19a3052c5356b698d8aface`, 8 pre-run text hashes, 18/18 `ok` records, independent replay of pretrain/fine-tune/scratch trajectories and policy greedy actions max diff 0, criteria/verdicts/ledger rechecked.
+- `h15_tuned_gru_scaling_v1`: 145 files / 1,275,847 bytes, dataset raw SHA256 `e9c9fe158d22b7b9bdfabff5535f6b0ede9c6168e47044f06368e4770b223f9e`, 9 pre-run text hashes, 72/72 `ok` records, replay max NMSE diff 0 with params/MAC/pass/selection/scaling rechecked.
 
 ### 3. Independent verifier results, ledger arithmetic and links
 
-- All recorded verifications PASS; latest verifier results (`h08_rl_basis_transfer_v5`, `h06_rl_task_scheduling_v1`, `rl_reward_provision_v2`, `h11_story_rl_v1`, `rl_reward_provision_v1`, `h10_reflection_rule_v5`, `h08_autonomous_basis_v4`, `h15_tuned_transformer_scaling_v2`, `r12_circuit_reuse_v2`, `h06_partial_sharing_v2`, `h10_rotation_rule_v4`, `h11_story_qa_v2`, `h11_story_qa_v1`, `h15_tuned_lstm_scaling_v1`, `h11_grammar_v1`) independently recomputed summaries, selections, verdicts and ledger increments.
-- Ledger counts re-derived from archive `records/` manifests plus zero-learning studies = **2,078 cumulative** under explicit user-authorized no-fixed-cap phase (prior 2,000 cap superseded); STATUS counts, verdict fields, JSON parseability and Markdown relative links checked.
+- All recorded verifications PASS; latest verifier results (`h15_tuned_gru_scaling_v1`, `h08_rl_basis_transfer_v5`, `h06_rl_task_scheduling_v1`, `rl_reward_provision_v2`, `h11_story_rl_v1`, `rl_reward_provision_v1`, `h10_reflection_rule_v5`, `h08_autonomous_basis_v4`, `h15_tuned_transformer_scaling_v2`, `r12_circuit_reuse_v2`, `h06_partial_sharing_v2`, `h10_rotation_rule_v4`, `h11_story_qa_v2`, `h11_story_qa_v1`, `h15_tuned_lstm_scaling_v1`, `h11_grammar_v1`) independently recomputed summaries, selections, verdicts and ledger increments.
+- Ledger counts re-derived from archive `records/` manifests plus zero-learning studies = **2,150 cumulative** under explicit user-authorized no-fixed-cap phase (prior 2,000 cap superseded); STATUS counts, verdict fields, JSON parseability and Markdown relative links checked.
 - `failed_checks` is empty; all study READMEs and result reports are linked.
 
 ## Honest boundary
 
-This verification checks **artifact integrity, recorded/independent verifier results, hashes, ledger arithmetic and documentation links**. It does not add new scientific evidence beyond the frozen experiments. Broad claims remain **NOT_VERIFIED**: H08/R07 autonomous basis formation, broader H10/R11 ARC-JEPA/computation-rule agreement, H11/R14/R15 natural language/semantics/reasoning/stronger KV-cache capability, full tuned H15/R16/R17 multi-architecture and scaling laws, H06/R05 movement-cost/circuit sharing, complete circuit-level R12 cumulative reuse, and all final performance targets. RL reward-provision v1 is a narrow synthetic positive proxy; v2 and RL story-QA are negative; H06 RL task scheduling is a narrow REINFORCE-only positive proxy; H08 RL basis transfer v5 is negative. The prior self-imposed 2,000-run cap is superseded by explicit user authorization (2026-12-17; no fixed learning budget; local PC free), so the ledger continues cumulatively without a fixed cap.
+This verification checks **artifact integrity, recorded/independent verifier results, hashes, ledger arithmetic and documentation links**. It does not add new scientific evidence beyond the frozen experiments. Broad claims remain **NOT_VERIFIED**: H08/R07 autonomous basis formation, broader H10/R11 ARC-JEPA/computation-rule agreement, H11/R14/R15 natural language/semantics/reasoning/stronger KV-cache capability, full tuned H15/R16/R17 multi-architecture and scaling laws, H06/R05 movement-cost/circuit sharing, complete circuit-level R12 cumulative reuse, and all final performance targets. RL reward-provision v1 is a narrow synthetic positive proxy; v2 and RL story-QA are negative; H06 RL task scheduling is a narrow REINFORCE-only positive proxy; H08 RL basis transfer v5 is negative; H15 tuned GRU scaling is negative against ARC_N56 quality/param-MAC. The prior self-imposed 2,000-run cap is superseded by explicit user authorization (2026-12-17; no fixed learning budget; local PC free), so the ledger continues cumulatively without a fixed cap.
 
 ## Reproduction
 
 From `C:\Users\junny\ARC`:
 
 ```powershell
+python research\adaptive_self_organization\src\h15gsc_verify.py
 python research\adaptive_self_organization\src\h08rl_verify.py
 python research\adaptive_self_organization\src\h06rl_verify.py
 python research\adaptive_self_organization\src\rlrp2_verify.py
