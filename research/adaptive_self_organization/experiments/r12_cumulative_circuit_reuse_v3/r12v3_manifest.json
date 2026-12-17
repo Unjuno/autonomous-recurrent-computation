@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "r12_cumulative_circuit_reuse_v3",
+  "stage": "explore_cumulative_circuit_reuse",
+  "frozen_utc": "2026-12-17T07:12:42.229532+00:00",
+  "purpose": "Freeze R12 cumulative circuit-level reuse with pretrained dense core, rehearsal RL and neuron-ablation diagnostics v3 before training",
+  "prior_learning_attempts": 2318,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 18,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/R12_CUMULATIVE_CIRCUIT_REUSE_V3.md": {
+      "sha256": "f4ec057d7659cad15623297e2fffca997ae65df901a0235d2e8750fe49d5c743",
+      "bytes": 6093
+    },
+    "research/adaptive_self_organization/configs/r12_cumulative_circuit_reuse_v3.json": {
+      "sha256": "455503c914f375800746b6b848a9b0f948636be79214924b350398addabbbf12",
+      "bytes": 970
+    },
+    "research/adaptive_self_organization/src/r12v3_freeze.py": {
+      "sha256": "40ab391b570d9a355eebde6d510326e742185a9bc91ce88495d5d0ccf98e7f40",
+      "bytes": 4357
+    },
+    "research/adaptive_self_organization/src/r12v3_runner.py": {
+      "sha256": "0ebac1ebfc4adcb55243b926da36026e234adcebe025a4f8801b364323cbc2c5",
+      "bytes": 29888
+    },
+    "research/adaptive_self_organization/src/r12v3_archive_manifest.py": {
+      "sha256": "3bdc5763c2c4feaf18279892bdc044e3b100eda61e858ec6e394ff0accde0657",
+      "bytes": 1114
+    },
+    "research/adaptive_self_organization/src/r12v3_verify.py": {
+      "sha256": "1aad7eaa03395d07ebaa12bd49150b23fc68378f0c3f08ca04e850a5ddcea7dc",
+      "bytes": 23365
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/r12v3_dataset.npz",
+    "sha256_raw": "74a24307b57c21a5bb2a9bb377bae02812f8871370bc9c234757590aba8b29a9",
+    "bytes": 434250,
+    "data_seed": 2026128700
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

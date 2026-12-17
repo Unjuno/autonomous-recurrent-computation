@@ -1,0 +1,81 @@
+{
+  "study": "ARC-AOS",
+  "version": "r12_cumulative_circuit_reuse_v3",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=46 bytes=671698 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=18 bad=[]"
+    },
+    {
+      "name": "checkpoint_policy_trace_metrics_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=R12_CUMULATIVE_CIRCUIT_REUSE_V3_NOT_SUPPORTED criteria={'PRETRAIN_CURRENT': {'acquisition_cost_reduced': True, 'old_tasks_retained': False, 'circuit_reuse_evidence': False, 'arm_supported': False}, 'PRETRAIN_EQUAL_JOINT': {'acquisition_cost_reduced': False, 'old_tasks_retained': True, 'circuit_reuse_evidence': True, 'arm_supported': False}, 'REINFORCE': {'acquisition_cost_reduced': False, 'old_tasks_retained': False, 'circuit_reuse_evidence': True, 'arm_supported': False}, 'A2C': {'acquisition_cost_reduced': False, 'old_tasks_retained': True, 'circuit_reuse_evidence': True, 'arm_supported': False}, 'PPO': {'acquisition_cost_reduced': False, 'old_tasks_retained': True, 'circuit_reuse_evidence': True, 'arm_supported': False}} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "PRETRAIN_CURRENT": "R12_PRETRAIN_CURRENT_CUMULATIVE_REUSE_NOT_SUPPORTED",
+    "PRETRAIN_EQUAL_JOINT": "R12_PRETRAIN_EQUAL_JOINT_CUMULATIVE_REUSE_NOT_SUPPORTED",
+    "REINFORCE": "R12_REINFORCE_CUMULATIVE_REUSE_NOT_SUPPORTED",
+    "A2C": "R12_A2C_CUMULATIVE_REUSE_NOT_SUPPORTED",
+    "PPO": "R12_PPO_CUMULATIVE_REUSE_NOT_SUPPORTED",
+    "overall": "R12_CUMULATIVE_CIRCUIT_REUSE_V3_NOT_SUPPORTED"
+  },
+  "criteria": {
+    "PRETRAIN_CURRENT": {
+      "acquisition_cost_reduced": true,
+      "old_tasks_retained": false,
+      "circuit_reuse_evidence": false,
+      "arm_supported": false
+    },
+    "PRETRAIN_EQUAL_JOINT": {
+      "acquisition_cost_reduced": false,
+      "old_tasks_retained": true,
+      "circuit_reuse_evidence": true,
+      "arm_supported": false
+    },
+    "REINFORCE": {
+      "acquisition_cost_reduced": false,
+      "old_tasks_retained": false,
+      "circuit_reuse_evidence": true,
+      "arm_supported": false
+    },
+    "A2C": {
+      "acquisition_cost_reduced": false,
+      "old_tasks_retained": true,
+      "circuit_reuse_evidence": true,
+      "arm_supported": false
+    },
+    "PPO": {
+      "acquisition_cost_reduced": false,
+      "old_tasks_retained": true,
+      "circuit_reuse_evidence": true,
+      "arm_supported": false
+    }
+  },
+  "new_learning_attempts": 18
+}
