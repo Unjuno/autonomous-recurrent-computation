@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_rl_rotation_rule_v6",
+  "stage": "explore_rl_scheduling",
+  "frozen_utc": "2026-12-17T04:39:26.573813+00:00",
+  "purpose": "Freeze H10/R11 RL-adaptive equivariance-loss scheduling for rotation rule consistency v6 before training",
+  "prior_learning_attempts": 2228,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 15,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H10_RL_ROTATION_RULE_V6.md": {
+      "sha256": "97f774fe6a9f1f7dc8759c41f4e0c6788cb879f07ae9117242060518c506e628",
+      "bytes": 5278
+    },
+    "research/adaptive_self_organization/configs/h10_rl_rotation_rule_v6.json": {
+      "sha256": "171a6207b04066161c7efd86eec5e4b91e733b8620dbcd0be2ebaf69e5bd76c2",
+      "bytes": 911
+    },
+    "research/adaptive_self_organization/src/h10rl_freeze.py": {
+      "sha256": "769c95a67d897deaa2398e5d54b709ac81a527df91092c787054858eaf7f3000",
+      "bytes": 3908
+    },
+    "research/adaptive_self_organization/src/h10rl_runner.py": {
+      "sha256": "295ab9fe6d65dfb5383e1d3acd7a8ab291c8841409914af3e4e93cab7243a949",
+      "bytes": 23783
+    },
+    "research/adaptive_self_organization/src/h10rl_archive_manifest.py": {
+      "sha256": "4f0b72bafe25d8811bbac60b4d7fe059b273cb9038266e8f9ceeaa0c96be26cd",
+      "bytes": 1090
+    },
+    "research/adaptive_self_organization/src/h10rl_verify.py": {
+      "sha256": "f03630e49c45f74350f2a969d88a3824e8ae29c5d580ddcce4784f8c3c593536",
+      "bytes": 18350
+    },
+    "research/adaptive_self_organization/src/h10_arc_jepa_v2_model.py": {
+      "sha256": "64a290229ff9d31c0cf8442a1244be31d71d4f1cc1d6df4431c724cb5cde0cfc",
+      "bytes": 1767
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h10rl_dataset.npz",
+    "sha256_raw": "5dffffdb87779c21b8fb3857d9e892315880952fff42d967235c3af2737c1975",
+    "bytes": 158576,
+    "data_seed": 2026128100
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

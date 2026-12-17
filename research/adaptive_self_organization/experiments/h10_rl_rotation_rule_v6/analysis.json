@@ -1,0 +1,395 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_rl_rotation_rule_v6",
+  "kind": "new_preregistered_rl_rotation_rule_scheduling",
+  "generated_utc": "2026-12-17T05:10:07.191506+00:00",
+  "config": {
+    "version": "h10_rl_rotation_rule_v6",
+    "data_seed": 2026128100,
+    "model_seeds": [
+      2026128101,
+      2026128102,
+      2026128103
+    ],
+    "arms": [
+      "SUPERVISED",
+      "ROT_EQUIV",
+      "REINFORCE",
+      "A2C",
+      "PPO"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "pred_hidden": 16,
+    "ema_tau": 0.99,
+    "blocks": 12,
+    "updates_per_block": 250,
+    "updates_total": 3000,
+    "episodes": 25,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 1024,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "gate": 0.01,
+    "lambda_values": [
+      0.0,
+      0.1,
+      0.5
+    ],
+    "fixed_lambda_supervised": 0.0,
+    "fixed_lambda_rot_equiv": 0.5,
+    "gamma": 0.95,
+    "policy_hidden": 32,
+    "policy_lr": 0.003,
+    "entropy_coef": 0.01,
+    "ppo_episodes_per_update": 5,
+    "ppo_epochs": 4,
+    "ppo_clip": 0.2,
+    "workers": 5,
+    "new_learning_attempts": 15,
+    "prior_learning_attempts": 2228,
+    "expected_cumulative_after": 2243,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h10_rl_rotation_rule_v6"
+  },
+  "new_learning_attempts": 15,
+  "prior_learning_attempts": 2228,
+  "cumulative_learning_attempts": 2243,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 15,
+    "status_ok": 15
+  },
+  "summary": {
+    "SUPERVISED": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0004771520431164946,
+      "median_final_val_mean": 0.0004336734434454451,
+      "median_rotation_equivariance_error": 0.0010341052264532357,
+      "median_algebraic_identity_error": 0.0005487430563015177,
+      "median_joint_objective_test": 0.0007115747403150843,
+      "median_latent_cka": 0.6737999211893454,
+      "eval_action_sequences_by_seed": {
+        "2026128101": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128102": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128103": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 18.078125
+    },
+    "ROT_EQUIV": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.000625311448317138,
+      "median_final_val_mean": 0.0005677320871413656,
+      "median_rotation_equivariance_error": 0.0012008709613734604,
+      "median_algebraic_identity_error": 0.0003526031945624556,
+      "median_joint_objective_test": 0.0007262618680843512,
+      "median_latent_cka": 0.5593415839189709,
+      "eval_action_sequences_by_seed": {
+        "2026128101": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026128102": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026128103": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 18.203125
+    },
+    "REINFORCE": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0002902926129897373,
+      "median_final_val_mean": 0.0002662027977370725,
+      "median_rotation_equivariance_error": 0.0006641512164898038,
+      "median_algebraic_identity_error": 0.0003436546170728364,
+      "median_joint_objective_test": 0.0004326994821841259,
+      "median_latent_cka": 0.6747264943464827,
+      "eval_action_sequences_by_seed": {
+        "2026128101": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026128102": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026128103": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 431.375
+    },
+    "A2C": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0004251944394445501,
+      "median_final_val_mean": 0.00038858677290565827,
+      "median_rotation_equivariance_error": 0.0009619202411360019,
+      "median_algebraic_identity_error": 0.0005219637181555082,
+      "median_joint_objective_test": 0.0006363594662453534,
+      "median_latent_cka": 0.6626122205468764,
+      "eval_action_sequences_by_seed": {
+        "2026128101": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026128102": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128103": [
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 427.984375
+    },
+    "PPO": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0004771520431164946,
+      "median_final_val_mean": 0.0004336734434454451,
+      "median_rotation_equivariance_error": 0.0010341052264532357,
+      "median_algebraic_identity_error": 0.00021715618662692334,
+      "median_joint_objective_test": 0.0006602035385565603,
+      "median_latent_cka": 0.6737999211893454,
+      "eval_action_sequences_by_seed": {
+        "2026128101": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128102": [
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026128103": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 402.296875
+    }
+  },
+  "criteria": {
+    "REINFORCE": {
+      "quality_preserved": true,
+      "rotation_improved": true,
+      "algebraic_improved": true,
+      "arm_supported": true,
+      "descriptive_vs_fixed_rot_equiv": {
+        "quality_preserved": true,
+        "rotation_lower": true,
+        "algebraic_lower": true
+      }
+    },
+    "A2C": {
+      "quality_preserved": true,
+      "rotation_improved": true,
+      "algebraic_improved": true,
+      "arm_supported": true,
+      "descriptive_vs_fixed_rot_equiv": {
+        "quality_preserved": true,
+        "rotation_lower": true,
+        "algebraic_lower": false
+      }
+    },
+    "PPO": {
+      "quality_preserved": true,
+      "rotation_improved": false,
+      "algebraic_improved": true,
+      "arm_supported": false,
+      "descriptive_vs_fixed_rot_equiv": {
+        "quality_preserved": true,
+        "rotation_lower": true,
+        "algebraic_lower": true
+      }
+    }
+  },
+  "verdicts": {
+    "REINFORCE": "H10_RL_REINFORCE_ROTATION_RULE_CONSISTENCY_SUPPORTED",
+    "A2C": "H10_RL_A2C_ROTATION_RULE_CONSISTENCY_SUPPORTED",
+    "PPO": "H10_RL_PPO_ROTATION_RULE_CONSISTENCY_NOT_SUPPORTED",
+    "overall": "H10_RL_ROTATION_RULE_CONSISTENCY_SUPPORTED"
+  },
+  "limits": "Synthetic quadratic rotation proxy, one width14 model incl unused JEPA predictor params,12 blocksx250 updates=3000 updates/episode, only three discrete lambda_equiv levels {0,0.1,0.5},25 meta-episodes per RL seed,3 fresh seeds, CPU PyTorch MLP policy vs PyTorch model (independent runs may execute in parallel; per-run CPU timing reported), probe-split reward; verifier replays all evaluation episodes from saved policy/model checkpoints but does not re-run meta-training trajectories; no language/KV-cache/circuit-sharing/theorem or broad H10/R11/final-target claim."
+}
