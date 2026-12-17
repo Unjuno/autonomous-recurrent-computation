@@ -1,0 +1,1 @@
+h17m_verify_v2.py fixed torch nmse_cols and replayed forward, but crashed when comparing `bool(np.all(fv <= gate))` where torch-branch fv/ft were Python lists. Frozen manifest/v1 unchanged; output metrics already computed in analysis.json and archive complete. h17m_verify_v3.py fixes comparison via np.asarray(fv/ft) <= gate.
