@@ -1,0 +1,439 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_rl_movement_scheduling_v1",
+  "kind": "new_preregistered_rl_movement_cost_scheduling",
+  "generated_utc": "2026-12-17T05:33:47.084223+00:00",
+  "config": {
+    "version": "h06_rl_movement_scheduling_v1",
+    "data_seed": 2026128200,
+    "model_seeds": [
+      2026128201,
+      2026128202,
+      2026128203
+    ],
+    "arms": [
+      "FIXED_FREE",
+      "FIXED_MID",
+      "FIXED_STRONG",
+      "REINFORCE",
+      "A2C",
+      "PPO"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "blocks": 10,
+    "updates_per_block": 300,
+    "phase1_updates": 3000,
+    "episodes": 50,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "movement_cost_values": [
+      0.0,
+      0.05,
+      0.5
+    ],
+    "gamma": 0.95,
+    "policy_hidden": 32,
+    "policy_lr": 0.003,
+    "entropy_coef": 0.01,
+    "ppo_episodes_per_update": 5,
+    "ppo_epochs": 4,
+    "ppo_clip": 0.2,
+    "workers": 5,
+    "new_learning_attempts": 18,
+    "prior_learning_attempts": 2243,
+    "expected_cumulative_after": 2261,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_rl_movement_scheduling_v1"
+  },
+  "new_learning_attempts": 18,
+  "prior_learning_attempts": 2243,
+  "cumulative_learning_attempts": 2261,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 18,
+    "status_ok": 18
+  },
+  "summary": {
+    "FIXED_FREE": {
+      "n": 3,
+      "task_val_pass_count": 3,
+      "task_test_pass_count": 3,
+      "both_tasks_pass_count": 0,
+      "median_final_test_mean_taskA": 0.9879933160371636,
+      "median_final_test_mean_taskB": 0.0005842529731537342,
+      "median_combined_test_mean": 0.4942887845051587,
+      "median_combined_val_mean": 0.44504223682660904,
+      "median_movement_w_l1": 0.04899979039828196,
+      "median_movement_w_l2": 0.06288129425569082,
+      "median_movement_c_l1": 0.07580702115973317,
+      "median_w_l1_mass": 0.2250315636557701,
+      "median_phase1_w_l1_mass": 0.2337811980602162,
+      "median_probe_A_retention_ratio": 627.4304249648543,
+      "action_sequences_by_seed": {
+        "2026128201": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128202": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128203": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 4.5625
+    },
+    "FIXED_MID": {
+      "n": 3,
+      "task_val_pass_count": 3,
+      "task_test_pass_count": 3,
+      "both_tasks_pass_count": 0,
+      "median_final_test_mean_taskA": 1.0776358637031624,
+      "median_final_test_mean_taskB": 0.0010885686536037447,
+      "median_combined_test_mean": 0.5394744331216802,
+      "median_combined_val_mean": 0.47891783373311364,
+      "median_movement_w_l1": 0.03172273283317724,
+      "median_movement_w_l2": 0.0502025512948708,
+      "median_movement_c_l1": 0.08286484817770474,
+      "median_w_l1_mass": 0.22741894001925014,
+      "median_phase1_w_l1_mass": 0.2337811980602162,
+      "median_probe_A_retention_ratio": 745.7964807931655,
+      "action_sequences_by_seed": {
+        "2026128201": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026128202": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026128203": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 4.40625
+    },
+    "FIXED_STRONG": {
+      "n": 3,
+      "task_val_pass_count": 3,
+      "task_test_pass_count": 3,
+      "both_tasks_pass_count": 0,
+      "median_final_test_mean_taskA": 1.3937329865307737,
+      "median_final_test_mean_taskB": 0.001892367339474274,
+      "median_combined_test_mean": 0.6977112345029534,
+      "median_combined_val_mean": 0.6307660805777097,
+      "median_movement_w_l1": 0.011816554483397848,
+      "median_movement_w_l2": 0.03497061816316873,
+      "median_movement_c_l1": 0.1199376242754336,
+      "median_w_l1_mass": 0.23204481762632884,
+      "median_phase1_w_l1_mass": 0.2337811980602162,
+      "median_probe_A_retention_ratio": 975.9213335849572,
+      "action_sequences_by_seed": {
+        "2026128201": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026128202": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026128203": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 4.578125
+    },
+    "REINFORCE": {
+      "n": 3,
+      "task_val_pass_count": 3,
+      "task_test_pass_count": 3,
+      "both_tasks_pass_count": 0,
+      "median_final_test_mean_taskA": 1.0387373979851349,
+      "median_final_test_mean_taskB": 0.0016894824751330327,
+      "median_combined_test_mean": 0.5197193454993267,
+      "median_combined_val_mean": 0.50039541028207,
+      "median_movement_w_l1": 0.021713690007752105,
+      "median_movement_w_l2": 0.049545502247946085,
+      "median_movement_c_l1": 0.0899688169720364,
+      "median_w_l1_mass": 0.23204481762632884,
+      "median_phase1_w_l1_mass": 0.2337811980602162,
+      "median_probe_A_retention_ratio": 635.498320713193,
+      "action_sequences_by_seed": {
+        "2026128201": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "2026128202": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128203": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 219.203125
+    },
+    "A2C": {
+      "n": 3,
+      "task_val_pass_count": 3,
+      "task_test_pass_count": 3,
+      "both_tasks_pass_count": 0,
+      "median_final_test_mean_taskA": 1.436886945093618,
+      "median_final_test_mean_taskB": 0.000993968895869779,
+      "median_combined_test_mean": 0.7189404569947438,
+      "median_combined_val_mean": 0.6520469219439347,
+      "median_movement_w_l1": 0.01980300381957478,
+      "median_movement_w_l2": 0.04039534456658886,
+      "median_movement_c_l1": 0.09362263215966525,
+      "median_w_l1_mass": 0.23092744631453332,
+      "median_phase1_w_l1_mass": 0.2337811980602162,
+      "median_probe_A_retention_ratio": 959.9079977717761,
+      "action_sequences_by_seed": {
+        "2026128201": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026128202": [
+          1,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0
+        ],
+        "2026128203": [
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 216.90625
+    },
+    "PPO": {
+      "n": 3,
+      "task_val_pass_count": 3,
+      "task_test_pass_count": 3,
+      "both_tasks_pass_count": 0,
+      "median_final_test_mean_taskA": 1.0387373979851349,
+      "median_final_test_mean_taskB": 0.0007012930135185535,
+      "median_combined_test_mean": 0.5197193454993267,
+      "median_combined_val_mean": 0.50039541028207,
+      "median_movement_w_l1": 0.038011805965215056,
+      "median_movement_w_l2": 0.05841158103887657,
+      "median_movement_c_l1": 0.07626296637594233,
+      "median_w_l1_mass": 0.23204481762632884,
+      "median_phase1_w_l1_mass": 0.2337811980602162,
+      "median_probe_A_retention_ratio": 635.498320713193,
+      "action_sequences_by_seed": {
+        "2026128201": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026128202": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128203": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "params": 308,
+      "analytic_mac_per_example": 1176,
+      "median_cpu_seconds": 201.625
+    }
+  },
+  "criteria": {
+    "REINFORCE": {
+      "beats_fixed_free": false,
+      "beats_fixed_mid": true,
+      "beats_fixed_strong": true,
+      "arm_supported": false
+    },
+    "A2C": {
+      "beats_fixed_free": false,
+      "beats_fixed_mid": false,
+      "beats_fixed_strong": false,
+      "arm_supported": false
+    },
+    "PPO": {
+      "beats_fixed_free": false,
+      "beats_fixed_mid": true,
+      "beats_fixed_strong": true,
+      "arm_supported": false
+    }
+  },
+  "verdicts": {
+    "REINFORCE": "H06_RL_REINFORCE_MOVEMENT_SCHEDULING_NOT_SUPPORTED",
+    "A2C": "H06_RL_A2C_MOVEMENT_SCHEDULING_NOT_SUPPORTED",
+    "PPO": "H06_RL_PPO_MOVEMENT_SCHEDULING_NOT_SUPPORTED",
+    "overall": "H06_RL_MOVEMENT_COST_SCHEDULING_NOT_SUPPORTED"
+  },
+  "limits": "Synthetic shared-basis two-task quadratic proxy, one width14 K1 A2 model308 params, Phase1 3000 updates + Phase2 10 blocksx300=3000 updates total6000, three discrete L1 movement-cost levels {0,0.05,0.5},50 meta-episodes per RL seed,3 fresh seeds,CPU/NumPy ARC vs PyTorch policy, probe-state MDP and weight-movement proxy only; verifier replays evaluation episodes from saved policy/model checkpoints but does not re-run meta-training trajectories; no build/transport/contention economics, full circuit sharing/equivalence, unknown primitives, language/KV-cache/scaled architecture, biological or broad H06/R05/H08/R07/final-target claim."
+}

@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_rl_movement_scheduling_v1",
+  "stage": "explore_rl_movement_cost",
+  "frozen_utc": "2026-12-17T05:26:16.757494+00:00",
+  "purpose": "Freeze H06/R05 RL-adaptive movement-cost scheduling for sequential task retention/reuse before training",
+  "prior_learning_attempts": 2243,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 18,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H06_RL_MOVEMENT_SCHEDULING_V1.md": {
+      "sha256": "d0e91cc3cebaa2369c33208d1cf20c718cb1f39372cc70953d9a2686d7b9c364",
+      "bytes": 5738
+    },
+    "research/adaptive_self_organization/configs/h06_rl_movement_scheduling_v1.json": {
+      "sha256": "1aa1714053abfdfecad3e982689d55293982bf28c3f0c2c9fffd2a9d4b36d66e",
+      "bytes": 879
+    },
+    "research/adaptive_self_organization/src/h06rlm_freeze.py": {
+      "sha256": "f3f75fda57a6ee77a9cb735bb5e186d8f044a475ed9abd5f479c5c8d6534bdb2",
+      "bytes": 4126
+    },
+    "research/adaptive_self_organization/src/h06rlm_runner.py": {
+      "sha256": "835af45e9f9dae32fb5b07e89cf345f4088a0fada7b839e241b36491b941f453",
+      "bytes": 26484
+    },
+    "research/adaptive_self_organization/src/h06rlm_archive_manifest.py": {
+      "sha256": "b5c66397cecc09a8b9599d97f526b3ddca470bf6561119f37e385362e081233a",
+      "bytes": 1108
+    },
+    "research/adaptive_self_organization/src/h06rlm_verify.py": {
+      "sha256": "0ae2ff64476fd6855f374b5151d55a7cb2bd28f572ba9fa2acb6e745bf2fe93a",
+      "bytes": 20497
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h06rlm_dataset.npz",
+    "sha256_raw": "a85e6f507e8722c701fb7bd9c24116f65325ae6791ea699254697881619211cb",
+    "bytes": 315683,
+    "data_seed": 2026128200
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

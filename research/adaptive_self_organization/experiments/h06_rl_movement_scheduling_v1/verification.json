@@ -1,0 +1,67 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_rl_movement_scheduling_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=46 bytes=599194 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=18 bad=[]"
+    },
+    {
+      "name": "checkpoint_policy_trace_and_eval_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=H06_RL_MOVEMENT_COST_SCHEDULING_NOT_SUPPORTED criteria={'REINFORCE': {'beats_fixed_free': False, 'beats_fixed_mid': True, 'beats_fixed_strong': True, 'arm_supported': False}, 'A2C': {'beats_fixed_free': False, 'beats_fixed_mid': False, 'beats_fixed_strong': False, 'arm_supported': False}, 'PPO': {'beats_fixed_free': False, 'beats_fixed_mid': True, 'beats_fixed_strong': True, 'arm_supported': False}} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "REINFORCE": "H06_RL_REINFORCE_MOVEMENT_SCHEDULING_NOT_SUPPORTED",
+    "A2C": "H06_RL_A2C_MOVEMENT_SCHEDULING_NOT_SUPPORTED",
+    "PPO": "H06_RL_PPO_MOVEMENT_SCHEDULING_NOT_SUPPORTED",
+    "overall": "H06_RL_MOVEMENT_COST_SCHEDULING_NOT_SUPPORTED"
+  },
+  "criteria": {
+    "REINFORCE": {
+      "beats_fixed_free": false,
+      "beats_fixed_mid": true,
+      "beats_fixed_strong": true,
+      "arm_supported": false
+    },
+    "A2C": {
+      "beats_fixed_free": false,
+      "beats_fixed_mid": false,
+      "beats_fixed_strong": false,
+      "arm_supported": false
+    },
+    "PPO": {
+      "beats_fixed_free": false,
+      "beats_fixed_mid": true,
+      "beats_fixed_strong": true,
+      "arm_supported": false
+    }
+  },
+  "new_learning_attempts": 18
+}
