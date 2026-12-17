@@ -1,0 +1,82 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_d4_rl_rule_scheduling_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=40 bytes=313536 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=15 bad=[]"
+    },
+    {
+      "name": "checkpoint_policy_trace_and_eval_replay",
+      "pass": true,
+      "detail": "max_abs_diff=5.551e-17 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdict=H10_D4_RL_RULE_CONSISTENCY_SUPPORTED criteria={'REINFORCE': {'quality_preserved': True, 'equivariance_improved': True, 'algebraic_improved': False, 'arm_supported': False, 'descriptive_vs_fixed_equiv': {'quality_preserved': False, 'equivariance_lower': False, 'algebraic_lower': True}}, 'A2C': {'quality_preserved': True, 'equivariance_improved': True, 'algebraic_improved': True, 'arm_supported': True, 'descriptive_vs_fixed_equiv': {'quality_preserved': True, 'equivariance_lower': True, 'algebraic_lower': True}}, 'PPO': {'quality_preserved': True, 'equivariance_improved': True, 'algebraic_improved': True, 'arm_supported': True, 'descriptive_vs_fixed_equiv': {'quality_preserved': True, 'equivariance_lower': True, 'algebraic_lower': True}}} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "REINFORCE": "H10_D4_REINFORCE_RULE_CONSISTENCY_NOT_SUPPORTED",
+    "A2C": "H10_D4_A2C_RULE_CONSISTENCY_SUPPORTED",
+    "PPO": "H10_D4_PPO_RULE_CONSISTENCY_SUPPORTED",
+    "overall": "H10_D4_RL_RULE_CONSISTENCY_SUPPORTED"
+  },
+  "criteria": {
+    "REINFORCE": {
+      "quality_preserved": true,
+      "equivariance_improved": true,
+      "algebraic_improved": false,
+      "arm_supported": false,
+      "descriptive_vs_fixed_equiv": {
+        "quality_preserved": false,
+        "equivariance_lower": false,
+        "algebraic_lower": true
+      }
+    },
+    "A2C": {
+      "quality_preserved": true,
+      "equivariance_improved": true,
+      "algebraic_improved": true,
+      "arm_supported": true,
+      "descriptive_vs_fixed_equiv": {
+        "quality_preserved": true,
+        "equivariance_lower": true,
+        "algebraic_lower": true
+      }
+    },
+    "PPO": {
+      "quality_preserved": true,
+      "equivariance_improved": true,
+      "algebraic_improved": true,
+      "arm_supported": true,
+      "descriptive_vs_fixed_equiv": {
+        "quality_preserved": true,
+        "equivariance_lower": true,
+        "algebraic_lower": true
+      }
+    }
+  },
+  "new_learning_attempts": 15
+}

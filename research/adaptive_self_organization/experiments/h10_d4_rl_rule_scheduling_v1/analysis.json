@@ -1,0 +1,395 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_d4_rl_rule_scheduling_v1",
+  "kind": "new_preregistered_d4_rl_rule_scheduling",
+  "generated_utc": "2026-12-17T07:01:47.719267+00:00",
+  "config": {
+    "version": "h10_d4_rl_rule_scheduling_v1",
+    "data_seed": 2026128600,
+    "model_seeds": [
+      2026128601,
+      2026128602,
+      2026128603
+    ],
+    "arms": [
+      "SUPERVISED",
+      "FIXED_EQUIV",
+      "REINFORCE",
+      "A2C",
+      "PPO"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "pred_hidden": 16,
+    "ema_tau": 0.99,
+    "blocks": 12,
+    "updates_per_block": 250,
+    "updates_total": 3000,
+    "episodes": 25,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 1024,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "gate": 0.01,
+    "lambda_values": [
+      0.0,
+      0.05,
+      0.2
+    ],
+    "fixed_lambda_supervised": 0.0,
+    "fixed_lambda_equiv": 0.2,
+    "gamma": 0.95,
+    "policy_hidden": 32,
+    "policy_lr": 0.003,
+    "entropy_coef": 0.01,
+    "ppo_episodes_per_update": 5,
+    "ppo_epochs": 4,
+    "ppo_clip": 0.2,
+    "workers": 9,
+    "new_learning_attempts": 15,
+    "prior_learning_attempts": 2303,
+    "expected_cumulative_after": 2318,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h10_d4_rl_rule_scheduling_v1"
+  },
+  "new_learning_attempts": 15,
+  "prior_learning_attempts": 2303,
+  "cumulative_learning_attempts": 2318,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 15,
+    "status_ok": 15
+  },
+  "summary": {
+    "SUPERVISED": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0007672288136015905,
+      "median_final_val_mean": 0.0007757349164452672,
+      "median_equivariance_error": 0.0012945512084231933,
+      "median_algebraic_identity_error": 0.0002943516285973935,
+      "median_joint_objective_test": 0.0007811666611545175,
+      "median_latent_cka": 0.43366233822027267,
+      "action_sequences_by_seed": {
+        "2026128601": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128602": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128603": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 48.484375
+    },
+    "FIXED_EQUIV": {
+      "n": 3,
+      "final_val_pass_count": 2,
+      "final_test_pass_count": 2,
+      "median_final_test_mean": 0.0005050578044504071,
+      "median_final_val_mean": 0.000517360069851333,
+      "median_equivariance_error": 0.001112646638665723,
+      "median_algebraic_identity_error": 0.000619344819096333,
+      "median_joint_objective_test": 0.0007359079957172263,
+      "median_latent_cka": 0.36771531902334315,
+      "action_sequences_by_seed": {
+        "2026128601": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026128602": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026128603": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 48.625
+    },
+    "REINFORCE": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.000536486617353928,
+      "median_final_val_mean": 0.0005378784447324062,
+      "median_equivariance_error": 0.0011640782121285415,
+      "median_algebraic_identity_error": 0.0003287362649941336,
+      "median_joint_objective_test": 0.0006764336981588677,
+      "median_latent_cka": 0.5277958394201575,
+      "action_sequences_by_seed": {
+        "2026128601": [
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2
+        ],
+        "2026128602": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        "2026128603": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 1318.28125
+    },
+    "A2C": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0003104928261620967,
+      "median_final_val_mean": 0.0003143322681594585,
+      "median_equivariance_error": 0.0006467852737819606,
+      "median_algebraic_identity_error": 0.00020565722561913068,
+      "median_joint_objective_test": 0.0003876451085210627,
+      "median_latent_cka": 0.5036924813123034,
+      "action_sequences_by_seed": {
+        "2026128601": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026128602": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128603": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 1307.921875
+    },
+    "PPO": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.00027242459800865465,
+      "median_final_val_mean": 0.00027870951262626823,
+      "median_equivariance_error": 0.0005799997135009685,
+      "median_algebraic_identity_error": 0.0001993189889753152,
+      "median_joint_objective_test": 0.0003505811001616461,
+      "median_latent_cka": 0.5036924813123034,
+      "action_sequences_by_seed": {
+        "2026128601": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128602": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026128603": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "params_total": 674,
+      "median_cpu_seconds": 1308.296875
+    }
+  },
+  "criteria": {
+    "REINFORCE": {
+      "quality_preserved": true,
+      "equivariance_improved": true,
+      "algebraic_improved": false,
+      "arm_supported": false,
+      "descriptive_vs_fixed_equiv": {
+        "quality_preserved": false,
+        "equivariance_lower": false,
+        "algebraic_lower": true
+      }
+    },
+    "A2C": {
+      "quality_preserved": true,
+      "equivariance_improved": true,
+      "algebraic_improved": true,
+      "arm_supported": true,
+      "descriptive_vs_fixed_equiv": {
+        "quality_preserved": true,
+        "equivariance_lower": true,
+        "algebraic_lower": true
+      }
+    },
+    "PPO": {
+      "quality_preserved": true,
+      "equivariance_improved": true,
+      "algebraic_improved": true,
+      "arm_supported": true,
+      "descriptive_vs_fixed_equiv": {
+        "quality_preserved": true,
+        "equivariance_lower": true,
+        "algebraic_lower": true
+      }
+    }
+  },
+  "verdicts": {
+    "REINFORCE": "H10_D4_REINFORCE_RULE_CONSISTENCY_NOT_SUPPORTED",
+    "A2C": "H10_D4_A2C_RULE_CONSISTENCY_SUPPORTED",
+    "PPO": "H10_D4_PPO_RULE_CONSISTENCY_SUPPORTED",
+    "overall": "H10_D4_RL_RULE_CONSISTENCY_SUPPORTED"
+  },
+  "limits": "Synthetic quadratic four-view D4 proxy, one width14 ArcJEPA2Net including unused predictor params,12 blocksx250 updates=3000 updates/episode, only three discrete lambda levels {0,0.05,0.2},25 meta-episodes per RL seed,3 fresh seeds,CPU PyTorch model vs MLP policy (9 parallel workers; per-run CPU timing), probe-split reward; verifier replays evaluation episodes from saved policy/model checkpoints but does not re-run meta-training trajectories; no movement-cost/circuit sharing, language/KV-cache/scaled architecture/biological or broad H10/R11/final-target claim."
+}

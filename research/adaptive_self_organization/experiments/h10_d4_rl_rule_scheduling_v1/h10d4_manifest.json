@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h10_d4_rl_rule_scheduling_v1",
+  "stage": "explore_d4_rl_rule",
+  "frozen_utc": "2026-12-17T06:38:21.473614+00:00",
+  "purpose": "Freeze H10/R11 D4 multi-view rule consistency RL-adaptive equivariance scheduling before training",
+  "prior_learning_attempts": 2303,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 15,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H10_D4_RL_RULE_SCHEDULING_V1.md": {
+      "sha256": "c7ae7fdc7ca348575f5622a8ca36995333188b4ee09bd1b8c5d9e1abc1da50ac",
+      "bytes": 5457
+    },
+    "research/adaptive_self_organization/configs/h10_d4_rl_rule_scheduling_v1.json": {
+      "sha256": "00a56ccb30a348ce6941a3acd79ca5b1e2213e797aa30bf3b0c94c3d381d7d6e",
+      "bytes": 920
+    },
+    "research/adaptive_self_organization/src/h10d4_freeze.py": {
+      "sha256": "af0fd5ae4e871e7d45c2a6e355d83e4237a7f9ad46055352a93d9d9df9bb917e",
+      "bytes": 3631
+    },
+    "research/adaptive_self_organization/src/h10d4_runner.py": {
+      "sha256": "2b137a184206ebf196beb05e85ec34cd4d42fc4922c4d714c499dd80755a363d",
+      "bytes": 23399
+    },
+    "research/adaptive_self_organization/src/h10d4_archive_manifest.py": {
+      "sha256": "b17d3ee49ad4766b89f427133f6d0819ac4c5446d11cd6cfdd80d189cfecb841",
+      "bytes": 1105
+    },
+    "research/adaptive_self_organization/src/h10d4_verify.py": {
+      "sha256": "8a37ad3573992d9ab657ef2268be0173e14cd357695e274afe6dd0ac5feee6f7",
+      "bytes": 18069
+    },
+    "research/adaptive_self_organization/src/h10_arc_jepa_v2_model.py": {
+      "sha256": "64a290229ff9d31c0cf8442a1244be31d71d4f1cc1d6df4431c724cb5cde0cfc",
+      "bytes": 1767
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h10d4_dataset.npz",
+    "sha256_raw": "f33c43e97b1e3293973b52464d00271199e67d0030ca9c94b94470515a59cc35",
+    "bytes": 63555,
+    "data_seed": 2026128600
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
