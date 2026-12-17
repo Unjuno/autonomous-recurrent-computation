@@ -1,0 +1,2539 @@
+{
+  "study": "ARC-AOS",
+  "version": "h08_rl_basis_transfer_v5",
+  "kind": "new_preregistered_h08_rl_pretrain_scheduling",
+  "generated_utc": "2026-12-17T02:44:55.174596+00:00",
+  "config": {
+    "version": "h08_rl_basis_transfer_v5",
+    "data_seed": 2026127400,
+    "model_seeds": [
+      2026127401,
+      2026127402,
+      2026127403
+    ],
+    "arms": [
+      "JOINT",
+      "ALTERNATE",
+      "REINFORCE",
+      "A2C",
+      "PPO",
+      "SCRATCH"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "active_times": [
+      1,
+      3,
+      5
+    ],
+    "blocks": 10,
+    "updates_per_block": 200,
+    "updates_finetune": 1000,
+    "updates_scratch": 3000,
+    "episodes": 50,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "gamma": 0.95,
+    "policy_hidden": 32,
+    "policy_lr": 0.003,
+    "entropy_coef": 0.01,
+    "ppo_episodes_per_update": 5,
+    "ppo_epochs": 4,
+    "ppo_clip": 0.2,
+    "new_learning_attempts": 18,
+    "prior_learning_attempts": 2060,
+    "expected_cumulative_after": 2078,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h08_rl_basis_transfer_v5"
+  },
+  "new_learning_attempts": 18,
+  "prior_learning_attempts": 2060,
+  "cumulative_learning_attempts": 2078,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 18,
+    "status_ok": 18
+  },
+  "summary": {
+    "JOINT": {
+      "n": 3,
+      "final_val_pass_count": 1,
+      "final_test_pass_count": 1,
+      "median_final_test_mean": 0.00873418027366993,
+      "median_final_val_mean": 0.008158148140771726,
+      "median_retention_task1_test_mean": 1.6348800531434067,
+      "median_retention_task2_test_mean": 1.4765213519800866,
+      "pretrain_actions_by_seed": {
+        "2026127401": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026127402": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026127403": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "median_cpu_seconds": 2.828125
+    },
+    "ALTERNATE": {
+      "n": 3,
+      "final_val_pass_count": 1,
+      "final_test_pass_count": 1,
+      "median_final_test_mean": 0.018421984981110286,
+      "median_final_val_mean": 0.017387578785971164,
+      "median_retention_task1_test_mean": 0.6833518506894997,
+      "median_retention_task2_test_mean": 1.145466372796833,
+      "pretrain_actions_by_seed": {
+        "2026127401": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "2026127402": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "2026127403": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "median_cpu_seconds": 1.75
+    },
+    "REINFORCE": {
+      "n": 3,
+      "final_val_pass_count": 1,
+      "final_test_pass_count": 1,
+      "median_final_test_mean": 0.02016816400197032,
+      "median_final_val_mean": 0.018725428801556847,
+      "median_retention_task1_test_mean": 1.8581302475005097,
+      "median_retention_task2_test_mean": 0.9352549447988406,
+      "pretrain_actions_by_seed": {
+        "2026127401": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          2,
+          0,
+          2
+        ],
+        "2026127402": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026127403": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "median_cpu_seconds": 77.65625
+    },
+    "A2C": {
+      "n": 3,
+      "final_val_pass_count": 1,
+      "final_test_pass_count": 1,
+      "median_final_test_mean": 0.00873418027366993,
+      "median_final_val_mean": 0.008158148140771726,
+      "median_retention_task1_test_mean": 1.6348800531434067,
+      "median_retention_task2_test_mean": 1.4765213519800866,
+      "pretrain_actions_by_seed": {
+        "2026127401": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026127402": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026127403": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "median_cpu_seconds": 107.203125
+    },
+    "PPO": {
+      "n": 3,
+      "final_val_pass_count": 1,
+      "final_test_pass_count": 1,
+      "median_final_test_mean": 0.024214543963123475,
+      "median_final_val_mean": 0.022047576810780414,
+      "median_retention_task1_test_mean": 0.8721085921004063,
+      "median_retention_task2_test_mean": 0.8139110763817238,
+      "pretrain_actions_by_seed": {
+        "2026127401": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026127402": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "2026127403": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "median_cpu_seconds": 87.109375
+    },
+    "SCRATCH": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "final_test_pass_count": 3,
+      "median_final_test_mean": 0.0016850246941429933,
+      "median_final_val_mean": 0.0020383243738178805,
+      "median_retention_task1_test_mean": 3.0304010577396205,
+      "median_retention_task2_test_mean": 4.272114952596907,
+      "pretrain_actions_by_seed": {
+        "2026127401": [],
+        "2026127402": [],
+        "2026127403": []
+      },
+      "median_cpu_seconds": 1.75
+    }
+  },
+  "criteria": {
+    "REINFORCE": {
+      "beats_joint": false,
+      "beats_alternate": false,
+      "arm_supported": false
+    },
+    "A2C": {
+      "beats_joint": false,
+      "beats_alternate": true,
+      "arm_supported": false
+    },
+    "PPO": {
+      "beats_joint": false,
+      "beats_alternate": false,
+      "arm_supported": false
+    }
+  },
+  "verdicts": {
+    "REINFORCE": "H08_RL_REINFORCE_TRANSFER_NOT_SUPPORTED",
+    "A2C": "H08_RL_A2C_TRANSFER_NOT_SUPPORTED",
+    "PPO": "H08_RL_PPO_TRANSFER_NOT_SUPPORTED",
+    "overall": "H08_RL_BASIS_TRANSFER_NOT_SUPPORTED"
+  },
+  "records": [
+    {
+      "run_id": "H08RL_JOINT_s2026127401",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "JOINT",
+      "seed": 2026127401,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 0,
+      "params": 308,
+      "pretrain_actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.4882176962166803,
+        0.19680055732724674,
+        0.06578261724226961,
+        0.04216960148537382,
+        0.033778921690000505,
+        0.02795558571803084,
+        0.020656384882363082,
+        0.014699399515043975,
+        0.010197705584513815,
+        0.007288409128727403
+      ],
+      "policy_episode_returns": null,
+      "final_task3": {
+        "val_nmse": [
+          0.007780388638385623,
+          0.0015387350855313303,
+          0.0028601409939042564
+        ],
+        "test_nmse": [
+          0.006821798072916463,
+          0.0015602999937809753,
+          0.003010570845879323
+        ],
+        "val_mean": 0.004059754905940403,
+        "test_mean": 0.003797556304192254,
+        "val_pass": true,
+        "test_pass": true
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            2.5761991102970376,
+            1.3581390662657524,
+            3.1873450815616495
+          ],
+          "test_nmse": [
+            2.468296910473149,
+            1.3774926573046096,
+            3.2356121210074917
+          ],
+          "val_mean": 2.3738944193748135,
+          "test_mean": 2.3604672295950837,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            1.2913799060742948,
+            4.318453488965645,
+            4.013715571570124
+          ],
+          "test_nmse": [
+            1.2706911203154383,
+            4.574970504682862,
+            4.087443209633133
+          ],
+          "val_mean": 3.2078496555366875,
+          "test_mean": 3.3110349448771443,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.004059754905940403,
+      "final_test_mean": 0.003797556304192254,
+      "final_val_pass": true,
+      "final_test_pass": true,
+      "cpu_seconds": 2.828125,
+      "wall_seconds": 2.8716027999907965,
+      "model_checkpoint": "checkpoints/H08RL_JOINT_s2026127401_model.npz",
+      "model_checkpoint_sha256": "1ecc9b555dc731ef9dd5bfc05bdd115677719f3aaad48e3a43eaa64f28614bec",
+      "policy_checkpoint": null,
+      "policy_checkpoint_sha256": null,
+      "generated_utc": "2026-12-17T02:30:29.731020+00:00"
+    },
+    {
+      "run_id": "H08RL_JOINT_s2026127402",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "JOINT",
+      "seed": 2026127402,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 0,
+      "params": 308,
+      "pretrain_actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.44472410620021263,
+        0.14201070375288205,
+        0.06251213920875347,
+        0.04060102019717771,
+        0.02987506655741705,
+        0.023823918367704283,
+        0.019860879548051345,
+        0.017250682520693297,
+        0.015531547303839405,
+        0.014028176335246941
+      ],
+      "policy_episode_returns": null,
+      "final_task3": {
+        "val_nmse": [
+          0.01693670577876134,
+          0.0034359162933702394,
+          0.0041018223501836015
+        ],
+        "test_nmse": [
+          0.01774475657040298,
+          0.0037283041470168128,
+          0.004729480103589995
+        ],
+        "val_mean": 0.008158148140771726,
+        "test_mean": 0.00873418027366993,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.9547321969695518,
+            1.0552629668841997,
+            1.0256335154304201
+          ],
+          "test_nmse": [
+            0.926718291547662,
+            1.1403932029224049,
+            0.9964852333702553
+          ],
+          "val_mean": 1.0118762264280572,
+          "test_mean": 1.0211989092801075,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            2.059239243590947,
+            1.0792929701071923,
+            1.2868595037100086
+          ],
+          "test_nmse": [
+            2.0378870953174077,
+            1.0978268260055137,
+            1.2938501346173379
+          ],
+          "val_mean": 1.4751305724693824,
+          "test_mean": 1.4765213519800866,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.008158148140771726,
+      "final_test_mean": 0.00873418027366993,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 2.796875,
+      "wall_seconds": 2.9027194999944186,
+      "model_checkpoint": "checkpoints/H08RL_JOINT_s2026127402_model.npz",
+      "model_checkpoint_sha256": "f62558f8ff0e7feeb22dc2cbec89e456089bf7ee862bb81cf125e6d59abe7b66",
+      "policy_checkpoint": null,
+      "policy_checkpoint_sha256": null,
+      "generated_utc": "2026-12-17T02:30:32.651244+00:00"
+    },
+    {
+      "run_id": "H08RL_JOINT_s2026127403",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "JOINT",
+      "seed": 2026127403,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 0,
+      "params": 308,
+      "pretrain_actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.2728493773263808,
+        0.07821445627900003,
+        0.051058152412208443,
+        0.040787007875110096,
+        0.03567663070288577,
+        0.0307908619677449,
+        0.02671230547143361,
+        0.02430142489018028,
+        0.02228337090693355,
+        0.01943950083806073
+      ],
+      "policy_episode_returns": null,
+      "final_task3": {
+        "val_nmse": [
+          0.06645523231790469,
+          0.003114724896712717,
+          0.002822351829766623
+        ],
+        "test_nmse": [
+          0.07306499995146654,
+          0.0033784393038361438,
+          0.0027833940432130757
+        ],
+        "val_mean": 0.024130769681461342,
+        "test_mean": 0.026408944432838588,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.5625905357179154,
+            3.7001740126655416,
+            0.8070166309367017
+          ],
+          "test_nmse": [
+            0.5588983280217387,
+            3.512759974609113,
+            0.8329818567993684
+          ],
+          "val_mean": 1.6899270597733862,
+          "test_mean": 1.6348800531434067,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            0.7473398668285445,
+            1.2390132391778352,
+            1.120854194458805
+          ],
+          "test_nmse": [
+            0.7099406845693589,
+            1.2561184241188967,
+            1.1017316560606687
+          ],
+          "val_mean": 1.0357357668217284,
+          "test_mean": 1.0225969215829747,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.024130769681461342,
+      "final_test_mean": 0.026408944432838588,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 2.859375,
+      "wall_seconds": 2.9148609999974724,
+      "model_checkpoint": "checkpoints/H08RL_JOINT_s2026127403_model.npz",
+      "model_checkpoint_sha256": "77deb08804ac44a27023df69d307f1b8cef74a35a226e35d19044ca15d8c2aea",
+      "policy_checkpoint": null,
+      "policy_checkpoint_sha256": null,
+      "generated_utc": "2026-12-17T02:30:35.583108+00:00"
+    },
+    {
+      "run_id": "H08RL_ALTERNATE_s2026127401",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "ALTERNATE",
+      "seed": 2026127401,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 0,
+      "params": 308,
+      "pretrain_actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "pretrain_probe_scores": [
+        0.8855261899251563,
+        0.7552742509742231,
+        0.3168969883472975,
+        0.2270485999143717,
+        0.21967856022393498,
+        0.14786325205127054,
+        0.14236840654752314,
+        0.1409604019841119,
+        0.12033857319360579,
+        0.14057829332056043
+      ],
+      "policy_episode_returns": null,
+      "final_task3": {
+        "val_nmse": [
+          0.04089323421893514,
+          0.007836613627882148,
+          0.003432888511096202
+        ],
+        "test_nmse": [
+          0.04427146514745605,
+          0.007910254979947979,
+          0.003084234815926824
+        ],
+        "val_mean": 0.017387578785971164,
+        "test_mean": 0.018421984981110286,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.4161442175802288,
+            6.0070533533627515,
+            1.9751804361405114
+          ],
+          "test_nmse": [
+            0.3880096729784515,
+            5.7082681558649675,
+            2.026962572551649
+          ],
+          "val_mean": 2.7994593356944972,
+          "test_mean": 2.707746800465023,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            0.8983279433437665,
+            0.9971157179295779,
+            1.5360693471539433
+          ],
+          "test_nmse": [
+            0.8717926608922008,
+            1.008999782559333,
+            1.5556066749389654
+          ],
+          "val_mean": 1.1438376694757626,
+          "test_mean": 1.145466372796833,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.017387578785971164,
+      "final_test_mean": 0.018421984981110286,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 1.75,
+      "wall_seconds": 1.7910047999903327,
+      "model_checkpoint": "checkpoints/H08RL_ALTERNATE_s2026127401_model.npz",
+      "model_checkpoint_sha256": "b024ba6453bc3563e7cc3e3276e17de014741d16713a1cd9d803c992b2ac2f93",
+      "policy_checkpoint": null,
+      "policy_checkpoint_sha256": null,
+      "generated_utc": "2026-12-17T02:30:37.391206+00:00"
+    },
+    {
+      "run_id": "H08RL_ALTERNATE_s2026127402",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "ALTERNATE",
+      "seed": 2026127402,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 0,
+      "params": 308,
+      "pretrain_actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "pretrain_probe_scores": [
+        2.121861806852548,
+        0.7151908656657231,
+        0.7601706812289541,
+        0.6584350153717569,
+        0.3422625786010905,
+        0.1973788142288634,
+        0.20595362133299777,
+        0.1484002763888863,
+        0.15464094522850272,
+        0.12229643860641395
+      ],
+      "policy_episode_returns": null,
+      "final_task3": {
+        "val_nmse": [
+          0.004934281561351001,
+          0.002333737720920831,
+          0.001682675772119402
+        ],
+        "test_nmse": [
+          0.004659636725473191,
+          0.002292718002865265,
+          0.0015824342096196478
+        ],
+        "val_mean": 0.002983565018130411,
+        "test_mean": 0.002844929645986035,
+        "val_pass": true,
+        "test_pass": true
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.6843050327226837,
+            1.1135989650614186,
+            0.3453625398008877
+          ],
+          "test_nmse": [
+            0.6476928061379137,
+            1.0685880607056597,
+            0.3337746852249253
+          ],
+          "val_mean": 0.7144221791949966,
+          "test_mean": 0.6833518506894997,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            2.995426960953448,
+            1.196423468145078,
+            0.8146936436497857
+          ],
+          "test_nmse": [
+            2.876609311414119,
+            1.1864466398235192,
+            0.7911242206084937
+          ],
+          "val_mean": 1.6688480242494375,
+          "test_mean": 1.618060057282044,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.002983565018130411,
+      "final_test_mean": 0.002844929645986035,
+      "final_val_pass": true,
+      "final_test_pass": true,
+      "cpu_seconds": 1.78125,
+      "wall_seconds": 1.8378417999920202,
+      "model_checkpoint": "checkpoints/H08RL_ALTERNATE_s2026127402_model.npz",
+      "model_checkpoint_sha256": "f46bc53d7206eb4586ba1ba85b0690de8bf2b96da06a4525f5606f67a51c3bd2",
+      "policy_checkpoint": null,
+      "policy_checkpoint_sha256": null,
+      "generated_utc": "2026-12-17T02:30:39.241125+00:00"
+    },
+    {
+      "run_id": "H08RL_ALTERNATE_s2026127403",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "ALTERNATE",
+      "seed": 2026127403,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 0,
+      "params": 308,
+      "pretrain_actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "pretrain_probe_scores": [
+        1.9769215335995256,
+        0.8361893493571106,
+        0.28690644652239,
+        0.2335556530247999,
+        0.21346172025597396,
+        0.1493857602555695,
+        0.19760284409286347,
+        0.1299077115954372,
+        0.2116935259543344,
+        0.14064886764315296
+      ],
+      "policy_episode_returns": null,
+      "final_task3": {
+        "val_nmse": [
+          0.06218337747517424,
+          0.0021263750829558087,
+          0.001954111997746979
+        ],
+        "test_nmse": [
+          0.06740953532954475,
+          0.002125006409037999,
+          0.0020419989563898915
+        ],
+        "val_mean": 0.022087954851959007,
+        "test_mean": 0.02385884689832421,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.4543268863797299,
+            0.8488804449139015,
+            0.7051468314769384
+          ],
+          "test_nmse": [
+            0.46050005116828735,
+            0.8287916465856224,
+            0.6696047986751691
+          ],
+          "val_mean": 0.6694513875901899,
+          "test_mean": 0.652965498809693,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            1.0513640546163323,
+            0.8352086083356842,
+            0.4441067141136209
+          ],
+          "test_nmse": [
+            1.0273751885324671,
+            0.8542482000142811,
+            0.5055687388019967
+          ],
+          "val_mean": 0.7768931256885457,
+          "test_mean": 0.7957307091162483,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.022087954851959007,
+      "final_test_mean": 0.02385884689832421,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 1.75,
+      "wall_seconds": 1.8073965999938082,
+      "model_checkpoint": "checkpoints/H08RL_ALTERNATE_s2026127403_model.npz",
+      "model_checkpoint_sha256": "e4bee1dbf5c493aca08eef8f9a36d8241f357025ad8852f7c4b5e74978747e5f",
+      "policy_checkpoint": null,
+      "policy_checkpoint_sha256": null,
+      "generated_utc": "2026-12-17T02:30:41.061525+00:00"
+    },
+    {
+      "run_id": "H08RL_REINFORCE_s2026127401",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "REINFORCE",
+      "seed": 2026127401,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 50,
+      "params": 308,
+      "pretrain_actions": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.8855261899251563,
+        0.5259366289168659,
+        0.6096628311853151,
+        0.6978327164723642,
+        0.3262208689120481,
+        0.04129771064916016,
+        0.052712850118875144,
+        0.03200573567893874,
+        0.047876658920586554,
+        0.0250563623547616
+      ],
+      "policy_episode_returns": [
+        3.4154877196045312,
+        2.353065840453956,
+        5.338961471967139,
+        4.778095046304028,
+        2.136023430893537,
+        3.3712171000150297,
+        4.693401239861598,
+        4.326288188177267,
+        5.18686452854784,
+        3.609171465595369,
+        5.1538620930334105,
+        3.7083947573055043,
+        5.3735561346456,
+        3.478082776753537,
+        3.492635149294159,
+        4.016550773119556,
+        3.627265065069263,
+        3.9976560026887946,
+        3.390699948178327,
+        3.1794980773768216,
+        1.8173142907881599,
+        3.873889872392585,
+        5.172079804780315,
+        2.634509011508764,
+        3.1871106036662993,
+        4.3080509304006505,
+        3.1873077328181414,
+        3.558646558056979,
+        3.5837504617806646,
+        4.809982658606879,
+        2.8539612429774484,
+        3.47245240332357,
+        4.4204039482421935,
+        2.613585907010599,
+        4.8966652427478525,
+        3.687859057721859,
+        6.119486762526651,
+        5.3234705874246515,
+        4.251046436659038,
+        4.550185145348424,
+        3.951306075021794,
+        4.771529589442204,
+        2.817303636719851,
+        3.6796877731387534,
+        4.548008307844372,
+        3.3130903507481255,
+        4.640005608841273,
+        4.1602846948131615,
+        5.583132977445465,
+        3.8249171984742234
+      ],
+      "final_task3": {
+        "val_nmse": [
+          0.05074414473476376,
+          0.0031864617995031926,
+          0.00224567987040359
+        ],
+        "test_nmse": [
+          0.05549086003622185,
+          0.0028950018902071154,
+          0.0021186300794819955
+        ],
+        "val_mean": 0.018725428801556847,
+        "test_mean": 0.02016816400197032,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.5701486020515237,
+            3.651396841866885,
+            1.3337190115781852
+          ],
+          "test_nmse": [
+            0.5313108649627866,
+            3.589204597318258,
+            1.453875280220484
+          ],
+          "val_mean": 1.8517548184988646,
+          "test_mean": 1.8581302475005097,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            1.1343241528139472,
+            1.1294175776255093,
+            0.5917405708374079
+          ],
+          "test_nmse": [
+            1.0807722439075573,
+            1.1314528419030188,
+            0.5935397485859459
+          ],
+          "val_mean": 0.9518274337589547,
+          "test_mean": 0.9352549447988406,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.018725428801556847,
+      "final_test_mean": 0.02016816400197032,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 77.65625,
+      "wall_seconds": 79.19818520000263,
+      "model_checkpoint": "checkpoints/H08RL_REINFORCE_s2026127401_model.npz",
+      "model_checkpoint_sha256": "0bb14dcba8c9d6e89b0c29b5cc973d26b9029c9758acf76c4306b1ea8375d4d1",
+      "policy_checkpoint": "checkpoints/H08RL_REINFORCE_s2026127401_policy.pt",
+      "policy_checkpoint_sha256": "d15547033eb841b2506f6b7593c879cdec10d412ac73e2c40fb026f500f0e7eb",
+      "generated_utc": "2026-12-17T02:32:00.289682+00:00"
+    },
+    {
+      "run_id": "H08RL_REINFORCE_s2026127402",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "REINFORCE",
+      "seed": 2026127402,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 50,
+      "params": 308,
+      "pretrain_actions": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "pretrain_probe_scores": [
+        2.121861806852548,
+        0.7151908656657231,
+        1.5377326622855478,
+        3.0236344556734225,
+        3.553335209445228,
+        3.5371664382139434,
+        3.3216852385454256,
+        3.252057914219861,
+        3.201944882604863,
+        3.193836375011991
+      ],
+      "policy_episode_returns": [
+        5.578299247914778,
+        2.655532126564512,
+        4.155304089968126,
+        5.859863769518983,
+        4.505138067739809,
+        2.5113631441717787,
+        6.026060414592964,
+        2.7599830274345107,
+        4.841690310267904,
+        4.571671275126233,
+        4.706050223187054,
+        2.9664268741721886,
+        2.860772602562019,
+        3.285728553290488,
+        5.44156306403246,
+        3.0056884240621247,
+        3.1494644964176848,
+        4.855394917002683,
+        5.517610369320241,
+        3.538309471565149,
+        4.658060739015008,
+        3.393693511141636,
+        4.730705647335583,
+        3.2364883648117937,
+        3.2768583404118545,
+        1.5027446528489627,
+        4.4183667564272895,
+        2.800365741796874,
+        4.591090736723608,
+        2.1922287901764186,
+        4.504703450277679,
+        3.2047783080182843,
+        3.481373466483621,
+        2.8073118988531833,
+        4.403044596989951,
+        2.960834321788539,
+        4.863966978629417,
+        2.215236801691204,
+        2.509954417496314,
+        4.469118832163144,
+        3.6047557638642838,
+        2.150101124704378,
+        5.014522140119587,
+        3.4609188017461574,
+        6.39613819786243,
+        1.1372530845016136,
+        2.405390366690679,
+        2.548597639668002,
+        3.710084998913123,
+        3.670608377697443
+      ],
+      "final_task3": {
+        "val_nmse": [
+          0.006139039060189041,
+          0.001334135076818472,
+          0.002054640503060014
+        ],
+        "test_nmse": [
+          0.0057145356007632184,
+          0.001442532890547041,
+          0.0023575541894502107
+        ],
+        "val_mean": 0.0031759382133558427,
+        "test_mean": 0.003171540893586823,
+        "val_pass": true,
+        "test_pass": true
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            3.866925004724805,
+            15.75966556350428,
+            1.86121746010143
+          ],
+          "test_nmse": [
+            3.8231879269362983,
+            15.692158854831854,
+            1.8231999267099
+          ],
+          "val_mean": 7.162602676110171,
+          "test_mean": 7.112848902826017,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            1.4497173050426881,
+            2.189034786208706,
+            2.57986068661962
+          ],
+          "test_nmse": [
+            1.4181428614330303,
+            2.1063545566003863,
+            2.593096556471588
+          ],
+          "val_mean": 2.072870925957005,
+          "test_mean": 2.039197991501668,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.0031759382133558427,
+      "final_test_mean": 0.003171540893586823,
+      "final_val_pass": true,
+      "final_test_pass": true,
+      "cpu_seconds": 76.328125,
+      "wall_seconds": 78.12489300000016,
+      "model_checkpoint": "checkpoints/H08RL_REINFORCE_s2026127402_model.npz",
+      "model_checkpoint_sha256": "5308d6fe2cf76894214a65f1ec9264d4d9cb474c8a3425a4b0f9095389f12fae",
+      "policy_checkpoint": "checkpoints/H08RL_REINFORCE_s2026127402_policy.pt",
+      "policy_checkpoint_sha256": "57385272190784ae11ede4212d80d6e8ee5faf5dca14f2d4da053fd5cdcf1c5f",
+      "generated_utc": "2026-12-17T02:33:18.445284+00:00"
+    },
+    {
+      "run_id": "H08RL_REINFORCE_s2026127403",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "REINFORCE",
+      "seed": 2026127403,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 50,
+      "params": 308,
+      "pretrain_actions": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.4769943149969177,
+        0.07996791361248123,
+        0.0509483845944354,
+        0.040621934422537115,
+        0.033453049387920084,
+        0.028538042156511047,
+        0.0227581289381332,
+        0.019761422994995954,
+        0.0174759752095807,
+        0.015689074606146658
+      ],
+      "policy_episode_returns": [
+        4.448876453048192,
+        3.2871257416423507,
+        4.593239039605498,
+        4.0348566096401814,
+        2.7177120732746625,
+        3.040713642448871,
+        2.7678006628213083,
+        3.4750710413211543,
+        5.078901777819259,
+        4.683058918293511,
+        4.121035632569943,
+        3.486082599075748,
+        4.625667824964961,
+        3.983772556485789,
+        3.5289875462380325,
+        5.002761420391147,
+        6.272227164633163,
+        4.287206208154283,
+        5.322052207512407,
+        4.6604049550446485,
+        4.712414671112709,
+        4.703798061556165,
+        3.907624999001462,
+        5.102957367663932,
+        4.817669844160861,
+        4.997649088965973,
+        5.4748580049048385,
+        4.415106427466646,
+        3.959930664222286,
+        5.311195429419624,
+        4.107784637748515,
+        5.704820977282053,
+        3.8004535989118478,
+        4.770504681042963,
+        5.974917749984215,
+        4.106288405709337,
+        4.374308813068434,
+        5.041518335034561,
+        5.775226709475672,
+        5.240801089924526,
+        5.556236884066022,
+        3.2572855831164724,
+        6.201601655752182,
+        4.264457079295605,
+        5.187476804743412,
+        3.1323724432037143,
+        5.149113855182902,
+        4.692071047244046,
+        6.235299978572922,
+        5.6864237132904
+      ],
+      "final_task3": {
+        "val_nmse": [
+          0.05936368682508625,
+          0.002651479643459479,
+          0.004127563963795521
+        ],
+        "test_nmse": [
+          0.06592018419417264,
+          0.002497220067102416,
+          0.004226227628095366
+        ],
+        "val_mean": 0.022047576810780414,
+        "test_mean": 0.024214543963123475,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.8165957368251727,
+            0.7938894549608642,
+            0.9780207511505584
+          ],
+          "test_nmse": [
+            0.8303130306997062,
+            0.8364052743849355,
+            0.9496074712165771
+          ],
+          "val_mean": 0.8628353143121985,
+          "test_mean": 0.8721085921004063,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            0.6363957511309496,
+            0.7240155603901156,
+            1.1491134696890564
+          ],
+          "test_nmse": [
+            0.623482309161489,
+            0.7727012102133092,
+            1.0455497097703736
+          ],
+          "val_mean": 0.8365082604033738,
+          "test_mean": 0.8139110763817238,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.022047576810780414,
+      "final_test_mean": 0.024214543963123475,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 92.125,
+      "wall_seconds": 93.68299499999557,
+      "model_checkpoint": "checkpoints/H08RL_REINFORCE_s2026127403_model.npz",
+      "model_checkpoint_sha256": "acdb41547f04c7d392bcec67f645bd11916adb72c06c6a0337d3406e42295c53",
+      "policy_checkpoint": "checkpoints/H08RL_REINFORCE_s2026127403_policy.pt",
+      "policy_checkpoint_sha256": "88fbd70e7015ff7101f01586a9d155c8dbd06c5e1210a3b8393325b7947ba4f9",
+      "generated_utc": "2026-12-17T02:34:52.160559+00:00"
+    },
+    {
+      "run_id": "H08RL_A2C_s2026127401",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "A2C",
+      "seed": 2026127401,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 50,
+      "params": 308,
+      "pretrain_actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.4882176962166803,
+        0.19680055732724674,
+        0.06578261724226961,
+        0.04216960148537382,
+        0.033778921690000505,
+        0.02795558571803084,
+        0.020656384882363082,
+        0.014699399515043975,
+        0.010197705584513815,
+        0.007288409128727403
+      ],
+      "policy_episode_returns": [
+        3.4154877196045312,
+        2.353065840453956,
+        5.338961471967139,
+        4.632487380752927,
+        2.6139883254598284,
+        3.3712171000150297,
+        3.9866712219316316,
+        4.277059263596797,
+        4.468812925119767,
+        4.748335125001408,
+        4.970540341617019,
+        3.507991682857975,
+        6.286058449245358,
+        4.175354858544949,
+        4.440010440037666,
+        6.493391940642366,
+        5.801914036544531,
+        6.79727320335287,
+        5.492036491444029,
+        4.57907273054974,
+        4.493418911872978,
+        6.723615778665775,
+        5.340750255046863,
+        4.241785443362011,
+        5.201647832488832,
+        5.392172041751685,
+        4.652241770133078,
+        5.565631244548405,
+        5.50334700749514,
+        6.06727427771448,
+        5.481815006414789,
+        4.606088224442482,
+        5.2432060577192035,
+        4.5423729873651055,
+        5.8934191006549375,
+        5.123371354097359,
+        6.263616242393002,
+        6.39474287983819,
+        4.996135138275058,
+        5.944977560354995,
+        4.4572063225920155,
+        6.198697328598355,
+        4.299369147898672,
+        6.073965619680092,
+        5.318750730951033,
+        5.68721200327558,
+        6.432679322507858,
+        4.7020699428890405,
+        6.406671478056661,
+        5.407375109683056
+      ],
+      "final_task3": {
+        "val_nmse": [
+          0.007780388638385623,
+          0.0015387350855313303,
+          0.0028601409939042564
+        ],
+        "test_nmse": [
+          0.006821798072916463,
+          0.0015602999937809753,
+          0.003010570845879323
+        ],
+        "val_mean": 0.004059754905940403,
+        "test_mean": 0.003797556304192254,
+        "val_pass": true,
+        "test_pass": true
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            2.5761991102970376,
+            1.3581390662657524,
+            3.1873450815616495
+          ],
+          "test_nmse": [
+            2.468296910473149,
+            1.3774926573046096,
+            3.2356121210074917
+          ],
+          "val_mean": 2.3738944193748135,
+          "test_mean": 2.3604672295950837,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            1.2913799060742948,
+            4.318453488965645,
+            4.013715571570124
+          ],
+          "test_nmse": [
+            1.2706911203154383,
+            4.574970504682862,
+            4.087443209633133
+          ],
+          "val_mean": 3.2078496555366875,
+          "test_mean": 3.3110349448771443,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.004059754905940403,
+      "final_test_mean": 0.003797556304192254,
+      "final_val_pass": true,
+      "final_test_pass": true,
+      "cpu_seconds": 107.203125,
+      "wall_seconds": 109.24893770000199,
+      "model_checkpoint": "checkpoints/H08RL_A2C_s2026127401_model.npz",
+      "model_checkpoint_sha256": "1ecc9b555dc731ef9dd5bfc05bdd115677719f3aaad48e3a43eaa64f28614bec",
+      "policy_checkpoint": "checkpoints/H08RL_A2C_s2026127401_policy.pt",
+      "policy_checkpoint_sha256": "475909b55b0adeda47723964746b9ae1d678a735ff45d2fe6c838f83a8398447",
+      "generated_utc": "2026-12-17T02:36:41.423108+00:00"
+    },
+    {
+      "run_id": "H08RL_A2C_s2026127402",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "A2C",
+      "seed": 2026127402,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 50,
+      "params": 308,
+      "pretrain_actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.44472410620021263,
+        0.14201070375288205,
+        0.06251213920875347,
+        0.04060102019717771,
+        0.02987506655741705,
+        0.023823918367704283,
+        0.019860879548051345,
+        0.017250682520693297,
+        0.015531547303839405,
+        0.014028176335246941
+      ],
+      "policy_episode_returns": [
+        5.578299247914778,
+        2.6201553417138728,
+        4.254293533997614,
+        6.424112700635893,
+        4.524757883575741,
+        4.086454534731307,
+        6.323611642014976,
+        3.1215720264386713,
+        4.671042774667242,
+        5.110321627747306,
+        4.8354496690816795,
+        3.4960253344627095,
+        3.031461906927275,
+        3.5718380109420793,
+        5.466751533323676,
+        5.186009509909283,
+        5.421624736047275,
+        5.615993996502325,
+        5.414213445362956,
+        4.843376872451578,
+        5.147155466562871,
+        4.845834324800732,
+        5.405720155225111,
+        4.9325206066814165,
+        4.409475930890853,
+        5.11822140086514,
+        5.109052621480115,
+        5.220795225903314,
+        6.00427826409908,
+        5.422034705798488,
+        5.491926601182525,
+        6.000862602477908,
+        5.480709281366465,
+        5.605728870590032,
+        5.18260071577393,
+        5.274589599711588,
+        6.278559884019253,
+        5.750221744339441,
+        6.340021857045756,
+        5.316936746283716,
+        5.062228688340852,
+        5.6145551308018895,
+        6.597572134451412,
+        4.82608234816772,
+        6.595834755929571,
+        4.679621466475251,
+        5.042908147907353,
+        5.736338946667237,
+        4.717817479217306,
+        5.149044288029517
+      ],
+      "final_task3": {
+        "val_nmse": [
+          0.01693670577876134,
+          0.0034359162933702394,
+          0.0041018223501836015
+        ],
+        "test_nmse": [
+          0.01774475657040298,
+          0.0037283041470168128,
+          0.004729480103589995
+        ],
+        "val_mean": 0.008158148140771726,
+        "test_mean": 0.00873418027366993,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.9547321969695518,
+            1.0552629668841997,
+            1.0256335154304201
+          ],
+          "test_nmse": [
+            0.926718291547662,
+            1.1403932029224049,
+            0.9964852333702553
+          ],
+          "val_mean": 1.0118762264280572,
+          "test_mean": 1.0211989092801075,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            2.059239243590947,
+            1.0792929701071923,
+            1.2868595037100086
+          ],
+          "test_nmse": [
+            2.0378870953174077,
+            1.0978268260055137,
+            1.2938501346173379
+          ],
+          "val_mean": 1.4751305724693824,
+          "test_mean": 1.4765213519800866,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.008158148140771726,
+      "final_test_mean": 0.00873418027366993,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 106.546875,
+      "wall_seconds": 108.53793409999344,
+      "model_checkpoint": "checkpoints/H08RL_A2C_s2026127402_model.npz",
+      "model_checkpoint_sha256": "f62558f8ff0e7feeb22dc2cbec89e456089bf7ee862bb81cf125e6d59abe7b66",
+      "policy_checkpoint": "checkpoints/H08RL_A2C_s2026127402_policy.pt",
+      "policy_checkpoint_sha256": "4bb8c9b40aa280b81c973a54519583ff15919d36d1e56a087633228e5118834b",
+      "generated_utc": "2026-12-17T02:38:29.982904+00:00"
+    },
+    {
+      "run_id": "H08RL_A2C_s2026127403",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "A2C",
+      "seed": 2026127403,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 50,
+      "params": 308,
+      "pretrain_actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.2728493773263808,
+        0.07821445627900003,
+        0.051058152412208443,
+        0.040787007875110096,
+        0.03567663070288577,
+        0.0307908619677449,
+        0.02671230547143361,
+        0.02430142489018028,
+        0.02228337090693355,
+        0.01943950083806073
+      ],
+      "policy_episode_returns": [
+        4.448876453048192,
+        3.2871257416423507,
+        4.593239039605498,
+        3.9814531734577354,
+        4.20290833524221,
+        4.349420807415928,
+        5.017211506725997,
+        4.791945451264876,
+        5.180254828750963,
+        5.469287208460624,
+        5.796896877071681,
+        4.852708604827146,
+        6.2729587068413615,
+        5.0707112935690635,
+        5.065644785238408,
+        5.335192674620749,
+        6.511742641152867,
+        5.472189560194906,
+        5.824795989854912,
+        4.651245697856086,
+        4.961816280327592,
+        5.5016748585229935,
+        4.662186349874713,
+        5.955436011790982,
+        6.602498514782835,
+        5.202231227094557,
+        5.676500888915967,
+        4.6740093584691795,
+        5.395811924590905,
+        6.316150086578646,
+        4.309440774792338,
+        4.724509080721473,
+        5.1913924076153135,
+        5.413617803918149,
+        6.064015576352849,
+        5.0303365052712365,
+        4.205567359805662,
+        5.207924492445064,
+        6.150585374831784,
+        6.023661464265108,
+        6.0687783717139165,
+        6.447486438024637,
+        6.193038200140757,
+        5.838278992813905,
+        5.827757312778294,
+        4.308427795141451,
+        6.247570001990902,
+        5.539808533337601,
+        6.100887908642276,
+        5.927463833242848
+      ],
+      "final_task3": {
+        "val_nmse": [
+          0.06645523231790469,
+          0.003114724896712717,
+          0.002822351829766623
+        ],
+        "test_nmse": [
+          0.07306499995146654,
+          0.0033784393038361438,
+          0.0027833940432130757
+        ],
+        "val_mean": 0.024130769681461342,
+        "test_mean": 0.026408944432838588,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.5625905357179154,
+            3.7001740126655416,
+            0.8070166309367017
+          ],
+          "test_nmse": [
+            0.5588983280217387,
+            3.512759974609113,
+            0.8329818567993684
+          ],
+          "val_mean": 1.6899270597733862,
+          "test_mean": 1.6348800531434067,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            0.7473398668285445,
+            1.2390132391778352,
+            1.120854194458805
+          ],
+          "test_nmse": [
+            0.7099406845693589,
+            1.2561184241188967,
+            1.1017316560606687
+          ],
+          "val_mean": 1.0357357668217284,
+          "test_mean": 1.0225969215829747,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.024130769681461342,
+      "final_test_mean": 0.026408944432838588,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 109.0625,
+      "wall_seconds": 111.06719349999912,
+      "model_checkpoint": "checkpoints/H08RL_A2C_s2026127403_model.npz",
+      "model_checkpoint_sha256": "77deb08804ac44a27023df69d307f1b8cef74a35a226e35d19044ca15d8c2aea",
+      "policy_checkpoint": "checkpoints/H08RL_A2C_s2026127403_policy.pt",
+      "policy_checkpoint_sha256": "08f5316f36c43590344098b77266ed511bb96e865190d9b5645ca6c07abb69c7",
+      "generated_utc": "2026-12-17T02:40:21.063411+00:00"
+    },
+    {
+      "run_id": "H08RL_PPO_s2026127401",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "PPO",
+      "seed": 2026127401,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 50,
+      "params": 308,
+      "pretrain_actions": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.7001136218209361,
+        0.25879972039955884,
+        0.09970306201185591,
+        0.05068189736007288,
+        0.040970307815861876,
+        0.03545768970416931,
+        0.03100552473270785,
+        0.02662426744078366,
+        0.020472901970904272,
+        0.015091536721628804
+      ],
+      "policy_episode_returns": [
+        3.4154877196045312,
+        2.353065840453956,
+        5.338961471967139,
+        4.632487380752927,
+        2.3584611975701266,
+        3.635543963818379,
+        3.7384894896449987,
+        3.4061722637270493,
+        3.2465935138304975,
+        3.7210752381795014,
+        4.756027907952152,
+        3.7083947573055043,
+        3.6321211624160745,
+        3.5602872388838493,
+        3.276249859618638,
+        3.5471622630247364,
+        3.627265065069263,
+        4.920903843200826,
+        5.241846602384381,
+        3.2602745517747067,
+        3.3945554640668556,
+        4.381070038480035,
+        5.172079804780315,
+        4.199334926759996,
+        3.0864561982190692,
+        4.081821316315803,
+        3.2877001156123775,
+        4.957069241067744,
+        3.3931720296724808,
+        4.809982658606879,
+        3.2879620523808755,
+        3.352966626595113,
+        4.4725040538897565,
+        2.3776817137247965,
+        4.8213997639148864,
+        3.35427479957809,
+        5.7793034595047255,
+        5.920702699099669,
+        4.403289601574472,
+        3.6230667943871624,
+        4.1074172179999895,
+        5.833411485650096,
+        4.244317741937077,
+        3.4959476970955943,
+        5.034070703224754,
+        4.090657428244666,
+        5.346495296977789,
+        4.418721266644857,
+        6.26097241650246,
+        5.219232828211015
+      ],
+      "final_task3": {
+        "val_nmse": [
+          0.009636678631954493,
+          0.0020965326428501914,
+          0.0039046263971494475
+        ],
+        "test_nmse": [
+          0.007438087483096215,
+          0.0019852396012560573,
+          0.0032827881233076363
+        ],
+        "val_mean": 0.005212612557318044,
+        "test_mean": 0.004235371735886636,
+        "val_pass": true,
+        "test_pass": true
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            3.2462919405990562,
+            7.4812650343004705,
+            2.801380965489395
+          ],
+          "test_nmse": [
+            3.076255189862695,
+            7.414037884242552,
+            3.0026123353812193
+          ],
+          "val_mean": 4.5096459801296405,
+          "test_mean": 4.4976351364954885,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            1.6705551395446319,
+            1.329652928619041,
+            6.4128530142252655
+          ],
+          "test_nmse": [
+            1.6762579799958082,
+            1.3322015373813865,
+            6.483881505470862
+          ],
+          "val_mean": 3.1376870274629796,
+          "test_mean": 3.164113674282685,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.005212612557318044,
+      "final_test_mean": 0.004235371735886636,
+      "final_val_pass": true,
+      "final_test_pass": true,
+      "cpu_seconds": 83.71875,
+      "wall_seconds": 85.37034619999758,
+      "model_checkpoint": "checkpoints/H08RL_PPO_s2026127401_model.npz",
+      "model_checkpoint_sha256": "55265f79355d8057654b1bcfe30a3cba45438d512f3c4e1dbd9ab80f3ad06f73",
+      "policy_checkpoint": "checkpoints/H08RL_PPO_s2026127401_policy.pt",
+      "policy_checkpoint_sha256": "b843f74585ddf0cc3deee8a3779a0d7ec9b0ed92d5f972882993aa9196921785",
+      "generated_utc": "2026-12-17T02:41:46.466705+00:00"
+    },
+    {
+      "run_id": "H08RL_PPO_s2026127402",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "PPO",
+      "seed": 2026127402,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 50,
+      "params": 308,
+      "pretrain_actions": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        1.696868920382031,
+        0.20177495768073672,
+        0.06766907698866619,
+        0.03871827380030143,
+        0.02787732312791749,
+        0.021934330844611216,
+        0.01869287749418838,
+        0.016313953885225312,
+        0.014255155449559246,
+        0.012552046625101704
+      ],
+      "policy_episode_returns": [
+        5.578299247914778,
+        2.2863410591292688,
+        4.155304089968126,
+        5.859863769518983,
+        4.505138067739809,
+        4.086454534731307,
+        5.826700477999881,
+        3.1215720264386713,
+        4.185569736966104,
+        4.706421503357193,
+        4.728027596001781,
+        2.769946060304712,
+        2.0342248077170795,
+        3.8047527428628483,
+        5.41907005742539,
+        3.873112640267025,
+        5.026230113563072,
+        5.317259246520891,
+        5.877747632916958,
+        3.802197130348208,
+        4.74050544989871,
+        3.4016794694067016,
+        5.033900187665564,
+        3.3589939331023513,
+        2.693358476607248,
+        4.7228747647523335,
+        4.859718836109895,
+        2.7364669058326996,
+        5.705015999305369,
+        4.021846860896863,
+        4.504703450277679,
+        5.5552899023618,
+        3.4703188941669776,
+        5.474508499642444,
+        4.511739679742775,
+        6.0467899512644685,
+        5.435762186064494,
+        5.194991930609091,
+        5.452422661702402,
+        4.559436587389674,
+        4.792478219692143,
+        5.464144048936283,
+        5.670545283587562,
+        4.300783391246597,
+        6.059128829547687,
+        2.5076128171237793,
+        4.99329880298971,
+        5.381615086892113,
+        3.5927535474379813,
+        4.886929682711509
+      ],
+      "final_task3": {
+        "val_nmse": [
+          0.0655636152941074,
+          0.0015415085502881074,
+          0.0019649641492642403
+        ],
+        "test_nmse": [
+          0.07122642361895912,
+          0.0017798041040403064,
+          0.0021525030168631767
+        ],
+        "val_mean": 0.023023362664553248,
+        "test_mean": 0.025052910246620864,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.5971088992833439,
+            1.1766177558406823,
+            0.8098612856523036
+          ],
+          "test_nmse": [
+            0.5837872221848337,
+            1.2356139337800078,
+            0.7620434860013328
+          ],
+          "val_mean": 0.8611959802587766,
+          "test_mean": 0.8604815473220581,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            1.2760578940114082,
+            0.394961474526099,
+            0.5281554836153576
+          ],
+          "test_nmse": [
+            1.261875375490949,
+            0.3794962383712485,
+            0.5663001966649099
+          ],
+          "val_mean": 0.733058284050955,
+          "test_mean": 0.7358906035090359,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.023023362664553248,
+      "final_test_mean": 0.025052910246620864,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 93.0625,
+      "wall_seconds": 94.73761519999243,
+      "model_checkpoint": "checkpoints/H08RL_PPO_s2026127402_model.npz",
+      "model_checkpoint_sha256": "e4f56fb0f22c868dd854475b72e22a1faa0474b2a028f2cf03244943a43d5764",
+      "policy_checkpoint": "checkpoints/H08RL_PPO_s2026127402_policy.pt",
+      "policy_checkpoint_sha256": "a24485e210266fdaa539f6e372ccc82f37bb8183350374973b6dba11bcd72281",
+      "generated_utc": "2026-12-17T02:43:21.229031+00:00"
+    },
+    {
+      "run_id": "H08RL_PPO_s2026127403",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "PPO",
+      "seed": 2026127403,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 1000,
+      "episodes": 50,
+      "params": 308,
+      "pretrain_actions": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pretrain_probe_scores": [
+        0.4769943149969177,
+        0.07996791361248123,
+        0.0509483845944354,
+        0.040621934422537115,
+        0.033453049387920084,
+        0.028538042156511047,
+        0.0227581289381332,
+        0.019761422994995954,
+        0.0174759752095807,
+        0.015689074606146658
+      ],
+      "policy_episode_returns": [
+        4.448876453048192,
+        3.2871257416423507,
+        4.550055685951876,
+        3.6480464320070523,
+        2.7177120732746625,
+        3.040713642448871,
+        2.7678006628213083,
+        3.603300657273215,
+        5.078901777819259,
+        4.69993645770951,
+        3.689488623212778,
+        3.3932913268101137,
+        3.7660261057821205,
+        3.9552254953836847,
+        4.341591080824865,
+        4.192626949437107,
+        6.109412983566596,
+        4.280412191719426,
+        5.0568720842899335,
+        4.349980098568233,
+        4.425711563420786,
+        4.438195140770566,
+        3.7617168148906477,
+        4.838270729537744,
+        3.4884324448069854,
+        3.553600843459296,
+        5.279961384902995,
+        4.262556759532156,
+        3.4667394398924607,
+        3.53157359854731,
+        3.269324136151978,
+        5.450896407250392,
+        4.773144706150468,
+        4.970463594652019,
+        5.2419383810188975,
+        4.204932756905821,
+        4.296756681638064,
+        5.206068075577465,
+        5.775226709475672,
+        5.240801089924526,
+        5.556236884066022,
+        5.357563209068725,
+        6.383763391547017,
+        4.443582409340825,
+        5.39158447293832,
+        4.101285505243641,
+        4.7554369327451385,
+        5.863796552187129,
+        6.155466205533055,
+        5.599711741152512
+      ],
+      "final_task3": {
+        "val_nmse": [
+          0.05936368682508625,
+          0.002651479643459479,
+          0.004127563963795521
+        ],
+        "test_nmse": [
+          0.06592018419417264,
+          0.002497220067102416,
+          0.004226227628095366
+        ],
+        "val_mean": 0.022047576810780414,
+        "test_mean": 0.024214543963123475,
+        "val_pass": false,
+        "test_pass": false
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            0.8165957368251727,
+            0.7938894549608642,
+            0.9780207511505584
+          ],
+          "test_nmse": [
+            0.8303130306997062,
+            0.8364052743849355,
+            0.9496074712165771
+          ],
+          "val_mean": 0.8628353143121985,
+          "test_mean": 0.8721085921004063,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            0.6363957511309496,
+            0.7240155603901156,
+            1.1491134696890564
+          ],
+          "test_nmse": [
+            0.623482309161489,
+            0.7727012102133092,
+            1.0455497097703736
+          ],
+          "val_mean": 0.8365082604033738,
+          "test_mean": 0.8139110763817238,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.022047576810780414,
+      "final_test_mean": 0.024214543963123475,
+      "final_val_pass": false,
+      "final_test_pass": false,
+      "cpu_seconds": 87.109375,
+      "wall_seconds": 88.58228339999914,
+      "model_checkpoint": "checkpoints/H08RL_PPO_s2026127403_model.npz",
+      "model_checkpoint_sha256": "acdb41547f04c7d392bcec67f645bd11916adb72c06c6a0337d3406e42295c53",
+      "policy_checkpoint": "checkpoints/H08RL_PPO_s2026127403_policy.pt",
+      "policy_checkpoint_sha256": "3481f183785020316465996d4b05e581c891c44f6e59edafe50b6ed09adf30a1",
+      "generated_utc": "2026-12-17T02:44:49.832581+00:00"
+    },
+    {
+      "run_id": "H08RL_SCRATCH_s2026127401",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "SCRATCH",
+      "seed": 2026127401,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 3000,
+      "episodes": 0,
+      "params": 308,
+      "pretrain_actions": [],
+      "pretrain_probe_scores": [],
+      "policy_episode_returns": null,
+      "final_task3": {
+        "val_nmse": [
+          0.0015184414404609407,
+          0.0002227030413880111,
+          0.00026303800427318743
+        ],
+        "test_nmse": [
+          0.0012064004501617929,
+          0.00023524594361735168,
+          0.0002750511315319099
+        ],
+        "val_mean": 0.0006680608287073798,
+        "test_mean": 0.0005722325084370181,
+        "val_pass": true,
+        "test_pass": true
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            1.5827623807989863,
+            2.8284286465182404,
+            2.069271914618013
+          ],
+          "test_nmse": [
+            1.6696438564224876,
+            2.708197176721823,
+            2.195830936192027
+          ],
+          "val_mean": 2.160154313978413,
+          "test_mean": 2.1912239897787793,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            1.9716976553266976,
+            2.2425160576999663,
+            8.918396005274275
+          ],
+          "test_nmse": [
+            1.8922861696458322,
+            2.2667311460361,
+            8.65732754210879
+          ],
+          "val_mean": 4.37753657276698,
+          "test_mean": 4.272114952596907,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.0006680608287073798,
+      "final_test_mean": 0.0005722325084370181,
+      "final_val_pass": true,
+      "final_test_pass": true,
+      "cpu_seconds": 1.75,
+      "wall_seconds": 1.7643268999963766,
+      "model_checkpoint": "checkpoints/H08RL_SCRATCH_s2026127401_model.npz",
+      "model_checkpoint_sha256": "58c70b09c2f2da56a9fd099433a6b5dd6c8dddfa2909943427ac5cf0189dcb48",
+      "policy_checkpoint": null,
+      "policy_checkpoint_sha256": null,
+      "generated_utc": "2026-12-17T02:44:51.610150+00:00"
+    },
+    {
+      "run_id": "H08RL_SCRATCH_s2026127402",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "SCRATCH",
+      "seed": 2026127402,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 3000,
+      "episodes": 0,
+      "params": 308,
+      "pretrain_actions": [],
+      "pretrain_probe_scores": [],
+      "policy_episode_returns": null,
+      "final_task3": {
+        "val_nmse": [
+          0.0037986725753180943,
+          0.0014328453479034889,
+          0.0012389949692377454
+        ],
+        "test_nmse": [
+          0.002885342842562584,
+          0.0012588139340967512,
+          0.0011847050171945673
+        ],
+        "val_mean": 0.002156837630819776,
+        "test_mean": 0.0017762872646179676,
+        "val_pass": true,
+        "test_pass": true
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            4.217751921411611,
+            1.877466156368034,
+            3.3009963159387685
+          ],
+          "test_nmse": [
+            4.081799332907981,
+            1.836018013153493,
+            3.173385827157388
+          ],
+          "val_mean": 3.1320714645728045,
+          "test_mean": 3.0304010577396205,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            2.387191596377423,
+            1.7661925569237695,
+            12.825193751080649
+          ],
+          "test_nmse": [
+            2.3194434469189638,
+            1.7343673553044066,
+            13.364307401403579
+          ],
+          "val_mean": 5.659525968127281,
+          "test_mean": 5.8060394012089835,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.002156837630819776,
+      "final_test_mean": 0.0017762872646179676,
+      "final_val_pass": true,
+      "final_test_pass": true,
+      "cpu_seconds": 1.75,
+      "wall_seconds": 1.7858008000039263,
+      "model_checkpoint": "checkpoints/H08RL_SCRATCH_s2026127402_model.npz",
+      "model_checkpoint_sha256": "9009726db7412211f8f2494641cfb0d333e979da0d54049efd49f95ea9464bce",
+      "policy_checkpoint": null,
+      "policy_checkpoint_sha256": null,
+      "generated_utc": "2026-12-17T02:44:53.415046+00:00"
+    },
+    {
+      "run_id": "H08RL_SCRATCH_s2026127403",
+      "version": "h08_rl_basis_transfer_v5",
+      "arm": "SCRATCH",
+      "seed": 2026127403,
+      "status": "ok",
+      "width": 14,
+      "horizon": 6,
+      "blocks": 10,
+      "updates_per_block": 200,
+      "updates_total_final": 3000,
+      "episodes": 0,
+      "params": 308,
+      "pretrain_actions": [],
+      "pretrain_probe_scores": [],
+      "policy_episode_returns": null,
+      "final_task3": {
+        "val_nmse": [
+          0.0039745805834903915,
+          0.0012605389476690275,
+          0.0008798535902942221
+        ],
+        "test_nmse": [
+          0.003074775565116512,
+          0.0011240486982049124,
+          0.0008562498191075557
+        ],
+        "val_mean": 0.0020383243738178805,
+        "test_mean": 0.0016850246941429933,
+        "val_pass": true,
+        "test_pass": true
+      },
+      "retention": {
+        "P_task1": {
+          "val_nmse": [
+            1.2743467479080837,
+            1.6204608295326501,
+            7.327789616736123
+          ],
+          "test_nmse": [
+            1.2819497376986912,
+            1.663153465280756,
+            7.203898081262964
+          ],
+          "val_mean": 3.4075323980589522,
+          "test_mean": 3.3830004280808037,
+          "val_pass": false,
+          "test_pass": false
+        },
+        "P_task2": {
+          "val_nmse": [
+            3.6567645810553304,
+            3.5738217272001602,
+            1.7054731832098968
+          ],
+          "test_nmse": [
+            3.6477414808517716,
+            3.581313139449721,
+            1.6406676181013895
+          ],
+          "val_mean": 2.9786864971551292,
+          "test_mean": 2.9565740794676274,
+          "val_pass": false,
+          "test_pass": false
+        }
+      },
+      "final_val_mean": 0.0020383243738178805,
+      "final_test_mean": 0.0016850246941429933,
+      "final_val_pass": true,
+      "final_test_pass": true,
+      "cpu_seconds": 1.71875,
+      "wall_seconds": 1.7505705999938073,
+      "model_checkpoint": "checkpoints/H08RL_SCRATCH_s2026127403_model.npz",
+      "model_checkpoint_sha256": "8243b01f573adc4dcc76c0ce860fffadedbc8a3dc90290f3407a9c648d0810d7",
+      "policy_checkpoint": null,
+      "policy_checkpoint_sha256": null,
+      "generated_utc": "2026-12-17T02:44:55.174596+00:00"
+    }
+  ],
+  "limits": "Synthetic quadratic-basis3-task setting, one width14 K1 A2,10 pretrain blocksx200 updates+1,000 fine-tune,3-action scheduling MDP,50 meta-episodes per RL seed,3 fresh seeds, CPU/NumPy ARC vs PyTorch policy, probe-state MDP only; no unknown-primitive discovery/unnamed/independence/equivalence/circuit/language/theorem/final-target claim."
+}
