@@ -1,0 +1,203 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_twohop_relqa_curriculum_v2",
+  "kind": "new_preregistered_twohop_relational_qa_curriculum_comparison",
+  "generated_utc": "2026-12-17T04:23:59.587922+00:00",
+  "config": {
+    "version": "h11_twohop_relqa_curriculum_v2",
+    "data_seed": 2026127900,
+    "model_seeds": [
+      2026127901,
+      2026127902,
+      2026127903
+    ],
+    "vocab": 10,
+    "train_k": 4,
+    "test_ks": [
+      4,
+      6,
+      8
+    ],
+    "updates_stage1": 2000,
+    "updates_stage2": 8000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.9,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "thresholds": {
+      "6": 0.75,
+      "8": 0.65
+    },
+    "models": [
+      {
+        "name": "ARC_W28",
+        "arch": "ARC",
+        "width": 28
+      },
+      {
+        "name": "ARC_W56",
+        "arch": "ARC",
+        "width": 56
+      },
+      {
+        "name": "TFKV_D16_LR0010",
+        "arch": "TF",
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "max_rel": 8,
+        "lr": 0.001,
+        "width": 4
+      },
+      {
+        "name": "TFKV_D16_LR0030",
+        "arch": "TF",
+        "d_model": 16,
+        "nhead": 2,
+        "ff": 32,
+        "nlayers": 2,
+        "max_rel": 8,
+        "lr": 0.003,
+        "width": 4
+      }
+    ],
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 2216,
+    "expected_cumulative_after": 2228,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h11_twohop_relqa_curriculum_v2"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 2216,
+  "cumulative_learning_attempts": 2228,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "summary": {
+    "ARC_W28": {
+      "n": 3,
+      "val_pass_count": 0,
+      "median_final_val_acc": 0.578125,
+      "median_final_val_ce": 1.0865254402160645,
+      "median_test_accuracy": {
+        "4": 0.556640625,
+        "6": 0.4755859375,
+        "8": 0.4228515625
+      },
+      "median_test_ce": {
+        "4": 1.1070139408111572,
+        "6": 1.3005627393722534,
+        "8": 1.4337406158447266
+      },
+      "params": 1064,
+      "median_cpu_seconds": 82.171875,
+      "memory_example": {
+        "state_bytes": 112,
+        "kv_cache_bytes_by_length": null
+      }
+    },
+    "ARC_W56": {
+      "n": 3,
+      "val_pass_count": 0,
+      "median_final_val_acc": 0.560546875,
+      "median_final_val_ce": 1.1361396312713623,
+      "median_test_accuracy": {
+        "4": 0.578125,
+        "6": 0.48828125,
+        "8": 0.43359375
+      },
+      "median_test_ce": {
+        "4": 1.0859293937683105,
+        "6": 1.3169423341751099,
+        "8": 1.4526466131210327
+      },
+      "params": 3696,
+      "median_cpu_seconds": 95.921875,
+      "memory_example": {
+        "state_bytes": 224,
+        "kv_cache_bytes_by_length": null
+      }
+    },
+    "TFKV_D16_LR0010": {
+      "n": 3,
+      "val_pass_count": 0,
+      "median_final_val_acc": 0.7734375,
+      "median_final_val_ce": 1.0268630981445312,
+      "median_test_accuracy": {
+        "4": 0.8056640625,
+        "6": 0.6494140625,
+        "8": 0.5634765625
+      },
+      "median_test_ce": {
+        "4": 0.8379173278808594,
+        "6": 1.6277137994766235,
+        "8": 2.2038488388061523
+      },
+      "params": 4724,
+      "median_cpu_seconds": 77.75,
+      "memory_example": {
+        "state_bytes": null,
+        "kv_cache_bytes_by_length": {
+          "21": 5376,
+          "29": 7424,
+          "37": 9472
+        }
+      }
+    },
+    "TFKV_D16_LR0030": {
+      "n": 3,
+      "val_pass_count": 0,
+      "median_final_val_acc": 0.8125,
+      "median_final_val_ce": 1.3330997228622437,
+      "median_test_accuracy": {
+        "4": 0.83203125,
+        "6": 0.6923828125,
+        "8": 0.603515625
+      },
+      "median_test_ce": {
+        "4": 1.1964657306671143,
+        "6": 2.4540023803710938,
+        "8": 3.3056800365448
+      },
+      "params": 4724,
+      "median_cpu_seconds": 77.5625,
+      "memory_example": {
+        "state_bytes": null,
+        "kv_cache_bytes_by_length": {
+          "21": 5376,
+          "29": 7424,
+          "37": 9472
+        }
+      }
+    }
+  },
+  "model_verdicts": {
+    "ARC_W28": "NOT_LEARNED",
+    "ARC_W56": "NOT_LEARNED",
+    "TFKV_D16_LR0010": "NOT_LEARNED",
+    "TFKV_D16_LR0030": "NOT_LEARNED"
+  },
+  "overall_verdict": "H11_RELQA_CURRICULUM_KV_COMPARISON_NOT_SUPPORTED",
+  "memory_comparison": {
+    "selected_tf_by_validation": "TFKV_D16_LR0010",
+    "arc_any_width_supported": false,
+    "transformer_selected_supported": false,
+    "arc_state_bytes_by_model": {
+      "ARC_W28": 112,
+      "ARC_W56": 224
+    },
+    "transformer_kv_cache_bytes_by_length": {
+      "21": 5376,
+      "29": 7424,
+      "37": 9472
+    }
+  },
+  "limits": "Synthetic10-token two-hop relational composition QA toy,4 entities/3 relations, trainL21/testL21/29/37, ARC widths28/56 vs one minimal2-layer relative-bias Transformer d16 with2 LR candidates selected on validation,3 fresh seeds,8000 updates, CPU only; implementation-specific bytes; no wall-clock efficiency/natural-language/open-domain semantics/reasoning/scaled Transformer or broad H11/R14/R15/final-target claim."
+}
