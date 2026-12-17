@@ -1,0 +1,60 @@
+{
+  "study": "ARC-AOS",
+  "version": "h16_sync_coupled_v1",
+  "stage": "explore_sync_coupled",
+  "frozen_utc": "2026-12-17T15:38:34.594695+00:00",
+  "purpose": "Freeze H16/R18 independent synchronization mechanism coupled to ARC recurrent computation v1 before training",
+  "prior_learning_attempts": 2462,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 21,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H16_SYNC_COUPLED_V1.md": {
+      "sha256": "0c79756df0255f507b2cd2a9e3a62625e983db75c2446f75d941afda65f5eb04",
+      "bytes": 6932
+    },
+    "research/adaptive_self_organization/configs/h16_sync_coupled_v1.json": {
+      "sha256": "478ef396f81ca94f91b58aca8db56fd2cbf4d52f123976c97ce6d228151db309",
+      "bytes": 724
+    },
+    "research/adaptive_self_organization/src/h16_sync_model.py": {
+      "sha256": "7ec154e3dd97b07313c098c23299931117289598bd0239f0478c5ac0fc90ccf6",
+      "bytes": 3894
+    },
+    "research/adaptive_self_organization/src/h16sc_freeze.py": {
+      "sha256": "e321709a3b6ef7d5a834454e6b672ef3562d08e333e802257734d9ba307085b2",
+      "bytes": 4122
+    },
+    "research/adaptive_self_organization/src/h16sc_runner.py": {
+      "sha256": "13635c613881f586e29b77c120e28e81a6225770a9f84c367ec636be7d8af891",
+      "bytes": 19818
+    },
+    "research/adaptive_self_organization/src/h16sc_archive_manifest.py": {
+      "sha256": "4124ddc743c4a59d9b50781a2cc879731241edfdacdf3f018246696f9ccff2da",
+      "bytes": 1078
+    },
+    "research/adaptive_self_organization/src/h16sc_verify.py": {
+      "sha256": "293a0a0f3345f123319c68a2da208310c98cdcbcb84f86de6418f8e7639b9591",
+      "bytes": 17703
+    },
+    "research/adaptive_self_organization/src/h10_arc_jepa_v2_model.py": {
+      "sha256": "64a290229ff9d31c0cf8442a1244be31d71d4f1cc1d6df4431c724cb5cde0cfc",
+      "bytes": 1767
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h16sc_dataset.npz",
+    "sha256_raw": "56fb7882abfc6e67cc656855061ee79495d3e2237e317911a95f82f8e006118a",
+    "bytes": 315513,
+    "data_seed": 2026129200
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

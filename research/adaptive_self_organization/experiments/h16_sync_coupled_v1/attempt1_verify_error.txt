@@ -1,0 +1,1 @@
+Frozen h16sc_verify.py failed archive_manifest_full_hash: len(arch)>=46 threshold was wrong for this study's complete archive (data1 + records21 + checkpoints21 = 43 files; no policy checkpoints because no RL arms). All 43 hashes matched (bad=[]). Frozen v1 verifier unchanged; h16sc_verify_v2.py fixes only the minimum file-count threshold to 43.
