@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "rl_reward_provision_v1",
+  "stage": "explore_rl_meta_optimization",
+  "frozen_utc": "2026-12-17T01:09:49.181238+00:00",
+  "purpose": "Freeze reinforcement-learning reward-provision meta-optimization study v1 before training",
+  "prior_learning_attempts": 2000,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 15,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; prior self-imposed 2000-run cap lifted; no fixed cap for new phase",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/RL_REWARD_PROVISION_V1.md": {
+      "sha256": "41e7f6a63ddfef1a2de6cc13fd6a9fc2ec97fd07acdd5507b1fd0b887bea2988",
+      "bytes": 6389
+    },
+    "research/adaptive_self_organization/configs/rl_reward_provision_v1.json": {
+      "sha256": "eae8fd4a1ff41d9cf4c88cc776fb8b4f12030b6b919f5951ff21262984141a91",
+      "bytes": 833
+    },
+    "research/adaptive_self_organization/src/rlrp_freeze.py": {
+      "sha256": "729a800de3a5d566d9c0fe2da9398fbc6d5eeb1cba856602d25c004de3a0c416",
+      "bytes": 3765
+    },
+    "research/adaptive_self_organization/src/rlrp_runner.py": {
+      "sha256": "c80530120874d3cf982cd61c19c127328a83ba4730d3c0d29a71166175694869",
+      "bytes": 20946
+    },
+    "research/adaptive_self_organization/src/rlrp_archive_manifest.py": {
+      "sha256": "df3774edda4f0fe41ef40000e9abc07e75586be301a6f940272b5ae20a1d79b4",
+      "bytes": 1065
+    },
+    "research/adaptive_self_organization/src/rlrp_verify.py": {
+      "sha256": "efbc695731e8521c46ecf66862a1e6980ada3c0c116c2cdb445baaff69aa9c7f",
+      "bytes": 12956
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/rlrp_dataset.npz",
+    "sha256_raw": "851bc8a77bc5ff16870d241ae97f1619c9d6dd64412325b408ba627aafb24492",
+    "bytes": 158421,
+    "data_seed": 2026127000
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

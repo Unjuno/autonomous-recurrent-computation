@@ -1,0 +1,26 @@
+# Reinforcement-learning reward-provision meta-optimization v1 (user-authorized post-cap phase)
+
+Status: **COMPLETE — `RL_REWARD_PROVISION_SUPPORTED` (narrow synthetic proxy); REINFORCE, A2C and PPO all beat FIXED_TIMES and GREEDY_PROBE medians with 3/3 test passes; independent verifier PASS 6/6.** New learning attempts **15** (5 arms×3 fresh seeds); cumulative ledger **2,015** under user-authorized no-fixed-cap phase (prior 2,000 cap superseded by explicit 2026-12-17 instruction).
+
+User authorization recorded in prereg/config: no learning budget was presented by the user, local PC may be used freely; prior self-imposed 2,000-run cap is lifted for this new phase. Task: two teachers `[0.5u²,0.5uv]` from `(u,v)~Uniform[-1,1]^2`, width14 K1 A2 horizon6, 10 decision blocks ×200 updates=2,000 updates per training episode, batch32 lr0.001 CPU single thread. Controllers choose among30 ordered injective teacher-to-time assignments `(t0,t1)` over horizon6. Probe state `log1p(E_probe)` flattened (2×6) plus block fraction; reward = log reduction in probe objective `mean_k min_j E[k,j]` over a block. Final model quality is evaluated at a validation-calibrated assignment (chosen among30 to minimize validation mean NMSE), then applied unchanged to test.
+
+## Arms and results (medians over3 seeds)
+
+| Arm | Val pass | Test pass | Median final test mean NMSE | Median final val mean NMSE | Selected times by seed | Median CPU s |
+|---|---:|---:|---:|---:|---|---:|
+| FIXED_TIMES [1,3] | 3/3 | 3/3 | 0.00082143 | 0.00070236 | [1,3]/[1,3]/[1,3] | 1.17 |
+| GREEDY_PROBE | 0/3 | 0/3 | 0.30229055 | 0.30968358 | [5,0]/[2,0]/[5,0] | 1.09 |
+| REINFORCE | 3/3 | 3/3 | **0.00018409** | 0.00014842 | [5,4]/[3,4]/[4,3] | 59.36 |
+| A2C | 3/3 | 3/3 | 0.00019412 | 0.00016675 | [5,4]/[4,3]/[4,5] | 58.72 |
+| PPO | 3/3 | 3/3 | 0.00032082 | 0.00025116 | [4,3]/[4,3]/[5,3] | 57.81 |
+
+- Frozen criteria: each RL arm beats FIXED if median test NMSE lower and test pass count≥FIXED; beats GREEDY analogously. All three RL arms satisfy both: `RL_REINFORCE_REWARD_OPT_SUPPORTED`, `RL_A2C_REWARD_OPT_SUPPORTED`, `RL_PPO_REWARD_OPT_SUPPORTED`; overall **`RL_REWARD_PROVISION_SUPPORTED`**.
+- Relative to FIXED_TIMES median0.0008214, RL medians are ~4.46× (REINFORCE), ~4.23× (A2C), ~2.56× (PPO) lower final test mean NMSE, all3/3 pass. GREEDY_PROBE is disastrous here (~368× worse than fixed, 0/3 pass) because oracle-probe greedy assignment oscillates across times and prevents learning; RL policies instead converge in deterministic evaluation to a constant late-time assignment per episode.
+- Deterministic greedy evaluation selected constant assignment sequences: REINFORCE [5,4] / [3,4] / [4,3]; A2C [5,4] / [4,3] / [4,5]; PPO [4,3] / [4,3] / [5,3]. All are late-time assignments (times3–5), unlike fixed early [1,3], yielding better task accuracy at validation-calibrated times. Note final calibration could choose any of30 times from validation; RL training steered learning into late-time outputs.
+- Policy meta-training over50 episodes×2,000 ARC updates each: A2C episode-return medians rose from4.66 (first10 episodes) to6.74 (last10), though late returns remain variable (0.18–9.37); REINFORCE/PPO returns were noisy (early→late medians4.70→4.11, 4.75→4.63) but their greedy policies nevertheless achieved strongest final calibrations. Full episode-return curves in records.
+- CPU per major run: baselines~1.1s (one 2,000-update episode); RL arms~58–59s including50 meta-training episodes plus held-out evaluation. No inference-cost/wall-clock efficiency claim versus baselines; RL meta-training is extra compute.
+- **Preserved failure:** frozen v1 runner completed6 baseline runs then crashed evaluating first RL arm because `make_selector` inner parameter `policy` shadowed outer policy (`attempt1_runner_error.txt`). Frozen v1 unchanged; `rlrp_runner_v2.py` captured `trained_policy` explicitly, validated/reused6 baseline records and completed9 RL runs; planned unique runs remain15. Baseline observations above came from these valid preserved runs.
+
+## Verification and limits
+
+Independent verifier `rlrp_verify.py`: **PASS 6/6**. Pre-run manifest8 text files + dataset SHA256 `851bc8a77bc5ff16870d241ae97f1619c9d6dd64412325b408ba627aafb24492`; archive40 files /357,970 bytes full-hash checked (data1, records15, model checkpoints15, policy checkpoints9); 15-run grid all `ok`; verifier independently replays every held-out evaluation episode from initial orthogonal W: checks baseline fixed/greedy actions or RL policy argmax actions at every block, performs all2,000 updates with same action sequence/masked RNG, matches final checkpoints with max diff0, recomputes validation-calibrated assignment and test metrics max diff0, verifies policy checkpoints and ledger. Limits: synthetic two-teacher quadratic task, one width14 K1 A2, 10 blocks×200 updates, 30 discrete assignments, 50 meta-training episodes per RL seed,3 fresh seeds, CPU/NumPy ARC vs PyTorch policy, probe-state MDP only; no universal reward-optimizer, large-scale ARC, language, circuit-sharing, theorem or final-target claim. Even though RL arm beats fixed/greedy, fixed already passes gate; this is a relative optimization result, not proof RL is necessary.
