@@ -1,0 +1,65 @@
+{
+  "study": "ARC-AOS",
+  "version": "h15_large_multiarch_scaling_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=157 bytes=3644828 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=78 bad=[]"
+    },
+    {
+      "name": "full_training_history_checkpoint_and_metrics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_selection_scaling_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'vs_gru_quality': 'H15_LARGE_ARC_VS_GRU_QUALITY_NOT_SUPPORTED', 'vs_gru_param_mac': 'H15_LARGE_ARC_VS_GRU_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED', 'vs_tf_quality': 'H15_LARGE_ARC_VS_TF_QUALITY_NOT_SUPPORTED', 'vs_tf_param_mac': 'H15_LARGE_ARC_VS_TF_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED', 'overall_quality': 'H15_LARGE_MULTIARCH_ARC_QUALITY_NOT_SUPPORTED', 'overall_param_mac_efficiency': 'H15_LARGE_MULTIARCH_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "vs_gru_quality": "H15_LARGE_ARC_VS_GRU_QUALITY_NOT_SUPPORTED",
+    "vs_gru_param_mac": "H15_LARGE_ARC_VS_GRU_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+    "vs_tf_quality": "H15_LARGE_ARC_VS_TF_QUALITY_NOT_SUPPORTED",
+    "vs_tf_param_mac": "H15_LARGE_ARC_VS_TF_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED",
+    "overall_quality": "H15_LARGE_MULTIARCH_ARC_QUALITY_NOT_SUPPORTED",
+    "overall_param_mac_efficiency": "H15_LARGE_MULTIARCH_ARC_PARAM_MAC_EFFICIENCY_NOT_SUPPORTED"
+  },
+  "selected_by_validation": {
+    "trig": {
+      "GRU_H16": "GRU_H16_LR0030",
+      "GRU_H32": "GRU_H32_LR0030",
+      "GRU_H64": "GRU_H64_LR0030",
+      "TF_D16": "TF_D16_LR0030",
+      "TF_D32": "TF_D32_LR0030"
+    },
+    "radial": {
+      "GRU_H16": "GRU_H16_LR0010",
+      "GRU_H32": "GRU_H32_LR0030",
+      "GRU_H64": "GRU_H64_LR0010",
+      "TF_D16": "TF_D16_LR0030",
+      "TF_D32": "TF_D32_LR0010"
+    }
+  },
+  "new_learning_attempts": 78
+}
