@@ -1,0 +1,205 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_relqa_mixed_cot_rl_v2",
+  "kind": "new_preregistered_mixed_cot_rl_stabilization",
+  "generated_utc": "2026-12-17T06:27:42.469118+00:00",
+  "config": {
+    "version": "h11_relqa_mixed_cot_rl_v2",
+    "data_seed": 2026128500,
+    "model_seeds": [
+      2026128501,
+      2026128502,
+      2026128503
+    ],
+    "arms": [
+      "SUP_TEACHER",
+      "HYBRID_SWITCH",
+      "MIXED_CE_RL",
+      "MIXED_CE_NO_RL"
+    ],
+    "vocab": 10,
+    "train_k": 4,
+    "test_ks": [
+      4,
+      6,
+      8
+    ],
+    "d_model": 16,
+    "nhead": 2,
+    "ff": 32,
+    "nlayers": 2,
+    "max_rel": 8,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "gate": 0.9,
+    "thresholds": {
+      "6": 0.75,
+      "8": 0.65
+    },
+    "hybrid_ce_updates": 1500,
+    "rl_coef": 0.5,
+    "entropy_coef": 0.01,
+    "baseline_init": 0.25,
+    "baseline_ema": 0.9,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "workers": 5,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 2291,
+    "expected_cumulative_after": 2303,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h11_relqa_mixed_cot_rl_v2"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 2291,
+  "cumulative_learning_attempts": 2303,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "summary": {
+    "SUP_TEACHER": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "mid_val_pass_count": 3,
+      "median_final_val_acc": 0.98046875,
+      "median_final_val_ce": 0.11279177665710449,
+      "median_mid_val_acc": 0.9921875,
+      "median_mid_val_ce": 0.04988621175289154,
+      "median_test_final_accuracy": {
+        "4": 0.9853515625,
+        "6": 0.9453125,
+        "8": 0.900390625
+      },
+      "median_test_mid_accuracy": {
+        "4": 0.98828125,
+        "6": 0.9619140625,
+        "8": 0.9267578125
+      },
+      "median_test_final_ce": {
+        "4": 0.11486366391181946,
+        "6": 0.44630885124206543,
+        "8": 0.8530028462409973
+      },
+      "median_test_mid_ce": {
+        "4": 0.048499684780836105,
+        "6": 0.16436134278774261,
+        "8": 0.44558918476104736
+      },
+      "params": 4792,
+      "median_cpu_seconds": 106.265625
+    },
+    "HYBRID_SWITCH": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "mid_val_pass_count": 3,
+      "median_final_val_acc": 0.96484375,
+      "median_final_val_ce": 0.15053190290927887,
+      "median_mid_val_acc": 0.97265625,
+      "median_mid_val_ce": 0.1906852126121521,
+      "median_test_final_accuracy": {
+        "4": 0.9677734375,
+        "6": 0.9375,
+        "8": 0.8818359375
+      },
+      "median_test_mid_accuracy": {
+        "4": 0.9609375,
+        "6": 0.92578125,
+        "8": 0.8818359375
+      },
+      "median_test_final_ce": {
+        "4": 0.15809521079063416,
+        "6": 0.3281751275062561,
+        "8": 0.6315339207649231
+      },
+      "median_test_mid_ce": {
+        "4": 0.32817158102989197,
+        "6": 0.5798265933990479,
+        "8": 0.9935527443885803
+      },
+      "params": 4792,
+      "median_cpu_seconds": 110.265625
+    },
+    "MIXED_CE_RL": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "mid_val_pass_count": 0,
+      "median_final_val_acc": 0.58203125,
+      "median_final_val_ce": 1.0592838525772095,
+      "median_mid_val_acc": 0.65234375,
+      "median_mid_val_ce": 1.0784270763397217,
+      "median_test_final_accuracy": {
+        "4": 0.5625,
+        "6": 0.484375,
+        "8": 0.41015625
+      },
+      "median_test_mid_accuracy": {
+        "4": 0.6513671875,
+        "6": 0.49609375,
+        "8": 0.44140625
+      },
+      "median_test_final_ce": {
+        "4": 1.0877585411071777,
+        "6": 1.4494776725769043,
+        "8": 1.6449050903320312
+      },
+      "median_test_mid_ce": {
+        "4": 1.1009836196899414,
+        "6": 2.302192211151123,
+        "8": 2.995837450027466
+      },
+      "params": 4792,
+      "median_cpu_seconds": 108.421875
+    },
+    "MIXED_CE_NO_RL": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "mid_val_pass_count": 0,
+      "median_final_val_acc": 0.55078125,
+      "median_final_val_ce": 1.1347899436950684,
+      "median_mid_val_acc": 0.63671875,
+      "median_mid_val_ce": 1.1037683486938477,
+      "median_test_final_accuracy": {
+        "4": 0.5712890625,
+        "6": 0.4609375,
+        "8": 0.4091796875
+      },
+      "median_test_mid_accuracy": {
+        "4": 0.6494140625,
+        "6": 0.50390625,
+        "8": 0.4365234375
+      },
+      "median_test_final_ce": {
+        "4": 1.0828449726104736,
+        "6": 1.561079978942871,
+        "8": 1.8292068243026733
+      },
+      "median_test_mid_ce": {
+        "4": 1.0584146976470947,
+        "6": 2.1158785820007324,
+        "8": 2.7038557529449463
+      },
+      "params": 4792,
+      "median_cpu_seconds": 92.390625
+    }
+  },
+  "model_verdicts": {
+    "SUP_TEACHER": "SUPPORTED",
+    "HYBRID_SWITCH": "SUPPORTED",
+    "MIXED_CE_RL": "NOT_LEARNED",
+    "MIXED_CE_NO_RL": "NOT_LEARNED"
+  },
+  "verdicts": {
+    "SUP_TEACHER": "H11_MIXED_COT_SUP_TEACHER_SUPPORTED",
+    "HYBRID_SWITCH": "H11_MIXED_COT_HYBRID_SWITCH_SUPPORTED",
+    "MIXED_CE_RL": "H11_MIXED_COT_MIXED_CE_RL_NOT_LEARNED",
+    "MIXED_CE_NO_RL": "H11_MIXED_COT_MIXED_CE_NO_RL_NOT_LEARNED",
+    "overall": "H11_RELQA_MIXED_COT_RL_NOT_SUPPORTED"
+  },
+  "limits": "Synthetic10-token two-hop relational QA toy,4 entities/3 relations,k4 train/val/test k4/6/8, one minimal2-layer Transformer d16/out8 wrapper,4 armsx3 fresh seeds,6000 updates,batch64,lr.003,CPU single-thread per run (parallel workers; per-run CPU timing); two-pass CoT inference, single-sample discrete mid sampling with process+final reward; verifier replays full training trajectories from seeds/minibatch RNG/torch sampling RNG; no KV-cache efficiency measurement, natural language/open-domain semantics/reasoning scalability/scaled LLM/wall-clock efficiency or broad H11/R14/R15/final-target claim."
+}
