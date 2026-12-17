@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h08_rl_basis_selection_v6",
+  "stage": "explore_rl_basis_selection",
+  "frozen_utc": "2026-12-17T07:59:11.357460+00:00",
+  "purpose": "Freeze H08/R07 RL-selected primitive pretraining from candidate pool with held-out acquisition, retention and neuron-profile reuse v6 before training",
+  "prior_learning_attempts": 2414,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 18,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H08_RL_BASIS_SELECTION_V6.md": {
+      "sha256": "f321286c393652c545639126916c819133d7c5f647e58b117e50f10c87dc6330",
+      "bytes": 6068
+    },
+    "research/adaptive_self_organization/configs/h08_rl_basis_selection_v6.json": {
+      "sha256": "1ff46f791fb0031aa25abb74047bfc8c1dd6a26bf210a1242a75e96ab3cc2505",
+      "bytes": 1039
+    },
+    "research/adaptive_self_organization/src/h08bs_freeze.py": {
+      "sha256": "26a1e3dbeb3c7f2e83646c02615e81be6e6654c41076b984a2de7e8ae0c7be97",
+      "bytes": 4688
+    },
+    "research/adaptive_self_organization/src/h08bs_runner.py": {
+      "sha256": "db9f197a63e34b11e96e72bc8b5033ed46e2261af8635df16aacce6d2fa5c31a",
+      "bytes": 30402
+    },
+    "research/adaptive_self_organization/src/h08bs_archive_manifest.py": {
+      "sha256": "763c3ca3b80bfbfe07a460527e6903c50297c4a0c5c3036e8aad67631a85f4d3",
+      "bytes": 1096
+    },
+    "research/adaptive_self_organization/src/h08bs_verify.py": {
+      "sha256": "6556a8a226dacdd70c188d290250d69a71dbd81538e2222a02440dda61ce0b98",
+      "bytes": 23762
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h08bs_dataset.npz",
+    "sha256_raw": "3dac5c105c29bf3f5c9dcb345761a87f1847a55bc613d7603e9f8761b9f675c3",
+    "bytes": 671392,
+    "data_seed": 2026128900
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
