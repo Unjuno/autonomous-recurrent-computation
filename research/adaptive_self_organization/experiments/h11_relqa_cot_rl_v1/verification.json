@@ -1,0 +1,54 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_relqa_cot_rl_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=11 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=25 bytes=487629 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=12 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_history_and_metrics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'SUP_FINAL': 'H11_COT_SUP_FINAL_NOT_LEARNED', 'SUP_COT_TEACHER': 'H11_COT_SUP_COT_TEACHER_SUPPORTED', 'RL_COT_PROCESS': 'H11_COT_RL_COT_PROCESS_NOT_LEARNED', 'HYBRID_COT_RL': 'H11_COT_HYBRID_COT_RL_NOT_LEARNED', 'overall': 'H11_RELQA_COT_RL_NOT_SUPPORTED'} model_verdicts={'SUP_FINAL': 'NOT_LEARNED', 'SUP_COT_TEACHER': 'SUPPORTED', 'RL_COT_PROCESS': 'NOT_LEARNED', 'HYBRID_COT_RL': 'NOT_LEARNED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "SUP_FINAL": "H11_COT_SUP_FINAL_NOT_LEARNED",
+    "SUP_COT_TEACHER": "H11_COT_SUP_COT_TEACHER_SUPPORTED",
+    "RL_COT_PROCESS": "H11_COT_RL_COT_PROCESS_NOT_LEARNED",
+    "HYBRID_COT_RL": "H11_COT_HYBRID_COT_RL_NOT_LEARNED",
+    "overall": "H11_RELQA_COT_RL_NOT_SUPPORTED"
+  },
+  "model_verdicts": {
+    "SUP_FINAL": "NOT_LEARNED",
+    "SUP_COT_TEACHER": "SUPPORTED",
+    "RL_COT_PROCESS": "NOT_LEARNED",
+    "HYBRID_COT_RL": "NOT_LEARNED"
+  },
+  "new_learning_attempts": 12
+}

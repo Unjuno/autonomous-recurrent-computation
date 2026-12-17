@@ -1,0 +1,197 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_relqa_cot_rl_v1",
+  "kind": "new_preregistered_relqa_cot_rl_hybrid",
+  "generated_utc": "2026-12-17T06:13:45.417594+00:00",
+  "config": {
+    "version": "h11_relqa_cot_rl_v1",
+    "data_seed": 2026128400,
+    "model_seeds": [
+      2026128401,
+      2026128402,
+      2026128403
+    ],
+    "arms": [
+      "SUP_FINAL",
+      "SUP_COT_TEACHER",
+      "RL_COT_PROCESS",
+      "HYBRID_COT_RL"
+    ],
+    "vocab": 10,
+    "train_k": 4,
+    "test_ks": [
+      4,
+      6,
+      8
+    ],
+    "d_model": 16,
+    "nhead": 2,
+    "ff": 32,
+    "nlayers": 2,
+    "max_rel": 8,
+    "updates": 6000,
+    "eval_interval": 500,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "gate": 0.9,
+    "thresholds": {
+      "6": 0.75,
+      "8": 0.65
+    },
+    "hybrid_ce_updates": 1500,
+    "rl_coef": 0.5,
+    "entropy_coef": 0.01,
+    "baseline_init": 0.25,
+    "baseline_ema": 0.9,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "workers": 5,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 2279,
+    "expected_cumulative_after": 2291,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h11_relqa_cot_rl_v1"
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 2279,
+  "cumulative_learning_attempts": 2291,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "summary": {
+    "SUP_FINAL": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "mid_val_pass_count": null,
+      "median_final_val_acc": 0.783203125,
+      "median_final_val_ce": 0.8943914175033569,
+      "median_mid_val_acc": null,
+      "median_mid_val_ce": null,
+      "median_test_final_accuracy": {
+        "4": 0.77734375,
+        "6": 0.6484375,
+        "8": 0.5888671875
+      },
+      "median_test_mid_accuracy": null,
+      "median_test_final_ce": {
+        "4": 0.9360271692276001,
+        "6": 1.595229983329773,
+        "8": 2.0742220878601074
+      },
+      "median_test_mid_ce": null,
+      "params": 4724,
+      "median_cpu_seconds": 56.875
+    },
+    "SUP_COT_TEACHER": {
+      "n": 3,
+      "final_val_pass_count": 3,
+      "mid_val_pass_count": 3,
+      "median_final_val_acc": 0.984375,
+      "median_final_val_ce": 0.11110784858465195,
+      "median_mid_val_acc": 0.9921875,
+      "median_mid_val_ce": 0.03797383978962898,
+      "median_test_final_accuracy": {
+        "4": 0.984375,
+        "6": 0.95703125,
+        "8": 0.8984375
+      },
+      "median_test_mid_accuracy": {
+        "4": 0.9951171875,
+        "6": 0.9765625,
+        "8": 0.94140625
+      },
+      "median_test_final_ce": {
+        "4": 0.11600472778081894,
+        "6": 0.34119343757629395,
+        "8": 0.8566429018974304
+      },
+      "median_test_mid_ce": {
+        "4": 0.024314019829034805,
+        "6": 0.13349878787994385,
+        "8": 0.35613980889320374
+      },
+      "params": 4792,
+      "median_cpu_seconds": 103.75
+    },
+    "RL_COT_PROCESS": {
+      "n": 3,
+      "final_val_pass_count": 0,
+      "mid_val_pass_count": 0,
+      "median_final_val_acc": 0.83203125,
+      "median_final_val_ce": 0.6394644379615784,
+      "median_mid_val_acc": 0.7265625,
+      "median_mid_val_ce": 2.078070640563965,
+      "median_test_final_accuracy": {
+        "4": 0.81640625,
+        "6": 0.69140625,
+        "8": 0.626953125
+      },
+      "median_test_mid_accuracy": {
+        "4": 0.71484375,
+        "6": 0.599609375,
+        "8": 0.5185546875
+      },
+      "median_test_final_ce": {
+        "4": 0.7925012111663818,
+        "6": 1.4699618816375732,
+        "8": 1.7463747262954712
+      },
+      "median_test_mid_ce": {
+        "4": 2.2665278911590576,
+        "6": 3.652353525161743,
+        "8": 4.753159523010254
+      },
+      "params": 4792,
+      "median_cpu_seconds": 109.234375
+    },
+    "HYBRID_COT_RL": {
+      "n": 3,
+      "final_val_pass_count": 2,
+      "mid_val_pass_count": 2,
+      "median_final_val_acc": 0.98046875,
+      "median_final_val_ce": 0.09175562113523483,
+      "median_mid_val_acc": 0.984375,
+      "median_mid_val_ce": 0.08608980476856232,
+      "median_test_final_accuracy": {
+        "4": 0.9755859375,
+        "6": 0.9482421875,
+        "8": 0.8779296875
+      },
+      "median_test_mid_accuracy": {
+        "4": 0.9794921875,
+        "6": 0.953125,
+        "8": 0.8779296875
+      },
+      "median_test_final_ce": {
+        "4": 0.09149057418107986,
+        "6": 0.25162819027900696,
+        "8": 0.6817689538002014
+      },
+      "median_test_mid_ce": {
+        "4": 0.11755386739969254,
+        "6": 0.2565237879753113,
+        "8": 0.9065982103347778
+      },
+      "params": 4792,
+      "median_cpu_seconds": 98.109375
+    }
+  },
+  "model_verdicts": {
+    "SUP_FINAL": "NOT_LEARNED",
+    "SUP_COT_TEACHER": "SUPPORTED",
+    "RL_COT_PROCESS": "NOT_LEARNED",
+    "HYBRID_COT_RL": "NOT_LEARNED"
+  },
+  "verdicts": {
+    "SUP_FINAL": "H11_COT_SUP_FINAL_NOT_LEARNED",
+    "SUP_COT_TEACHER": "H11_COT_SUP_COT_TEACHER_SUPPORTED",
+    "RL_COT_PROCESS": "H11_COT_RL_COT_PROCESS_NOT_LEARNED",
+    "HYBRID_COT_RL": "H11_COT_HYBRID_COT_RL_NOT_LEARNED",
+    "overall": "H11_RELQA_COT_RL_NOT_SUPPORTED"
+  },
+  "limits": "Synthetic10-token two-hop relational QA toy,4 entities/3 relations,k4 facts train/val/test k4/6/8, one minimal2-layer Transformer d16/out8 wrapper,4 armsx3 fresh seeds,6000 updates,batch64,lr0.003,CPU single-thread per run (parallel workers; per-run CPU timing); two-pass CoT inference and single-sample mid-token REINFORCE with process+final reward; verifier replays full training trajectories from seeds/minibatch RNG/policy RNG; no KV-cache efficiency measurement, natural language/open-domain semantics/reasoning scalability/scaled LLM/wall-clock efficiency or broad H11/R14/R15/final-target claim."
+}
