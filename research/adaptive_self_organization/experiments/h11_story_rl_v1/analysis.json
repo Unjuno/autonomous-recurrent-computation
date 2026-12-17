@@ -1,0 +1,169 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_story_rl_v1",
+  "kind": "new_preregistered_story_qa_rl_policy_optimization",
+  "generated_utc": "2026-12-17T01:44:27.119224+00:00",
+  "config": {
+    "version": "h11_story_rl_v1",
+    "data_seed": 2026127100,
+    "model_seeds": [
+      2026127101,
+      2026127102,
+      2026127103
+    ],
+    "vocab": 13,
+    "train_k": 4,
+    "test_ks": [
+      4,
+      6,
+      8
+    ],
+    "updates": 6000,
+    "batch": 64,
+    "learning_rate": 0.003,
+    "clip": 1.0,
+    "eval_interval": 500,
+    "gate": 0.9,
+    "train_rows": 2048,
+    "val_rows": 512,
+    "test_rows": 1024,
+    "thresholds": {
+      "6": 0.75,
+      "8": 0.7
+    },
+    "d_model": 16,
+    "nhead": 2,
+    "ff": 32,
+    "nlayers": 2,
+    "max_rel": 8,
+    "entropy_coef": 0.01,
+    "ppo_epochs": 2,
+    "ppo_clip": 0.2,
+    "hybrid_ce_updates": 1500,
+    "baseline_ema": 0.95,
+    "arms": [
+      "SUPERVISED_CE",
+      "REINFORCE",
+      "A2C",
+      "PPO",
+      "CE_A2C_HYBRID"
+    ],
+    "new_learning_attempts": 15,
+    "prior_learning_attempts": 2015,
+    "expected_cumulative_after": 2030,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h11_story_rl_v1"
+  },
+  "new_learning_attempts": 15,
+  "prior_learning_attempts": 2015,
+  "cumulative_learning_attempts": 2030,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 15,
+    "status_ok": 15
+  },
+  "summary": {
+    "SUPERVISED_CE": {
+      "n": 3,
+      "val_pass_count": 2,
+      "median_final_val_acc": 1.0,
+      "median_final_val_ce": 0.0005882515106350183,
+      "median_test_accuracy": {
+        "4": 0.9990234375,
+        "6": 0.9638671875,
+        "8": 0.9052734375
+      },
+      "median_test_ce": {
+        "4": 0.0011726472293958068,
+        "6": 0.263642281293869,
+        "8": 0.7086402177810669
+      },
+      "params": 4789,
+      "median_cpu_seconds": 45.71875
+    },
+    "REINFORCE": {
+      "n": 3,
+      "val_pass_count": 0,
+      "median_final_val_acc": 0.533203125,
+      "median_final_val_ce": 5.749967575073242,
+      "median_test_accuracy": {
+        "4": 0.5400390625,
+        "6": 0.4873046875,
+        "8": 0.431640625
+      },
+      "median_test_ce": {
+        "4": 5.679337501525879,
+        "6": 6.211348533630371,
+        "8": 6.805933475494385
+      },
+      "params": 4789,
+      "median_cpu_seconds": 48.109375
+    },
+    "A2C": {
+      "n": 3,
+      "val_pass_count": 0,
+      "median_final_val_acc": 0.515625,
+      "median_final_val_ce": 5.284586429595947,
+      "median_test_accuracy": {
+        "4": 0.548828125,
+        "6": 0.501953125,
+        "8": 0.44140625
+      },
+      "median_test_ce": {
+        "4": 4.985291957855225,
+        "6": 5.523123741149902,
+        "8": 6.3578619956970215
+      },
+      "params": 4789,
+      "median_cpu_seconds": 49.09375
+    },
+    "PPO": {
+      "n": 3,
+      "val_pass_count": 0,
+      "median_final_val_acc": 0.544921875,
+      "median_final_val_ce": 4.846582889556885,
+      "median_test_accuracy": {
+        "4": 0.5400390625,
+        "6": 0.482421875,
+        "8": 0.4296875
+      },
+      "median_test_ce": {
+        "4": 5.020382404327393,
+        "6": 5.403946399688721,
+        "8": 6.126251220703125
+      },
+      "params": 4789,
+      "median_cpu_seconds": 114.609375
+    },
+    "CE_A2C_HYBRID": {
+      "n": 3,
+      "val_pass_count": 2,
+      "median_final_val_acc": 1.0,
+      "median_final_val_ce": 4.755932604894042e-05,
+      "median_test_accuracy": {
+        "4": 1.0,
+        "6": 0.9736328125,
+        "8": 0.841796875
+      },
+      "median_test_ce": {
+        "4": 4.633957360056229e-05,
+        "6": 0.15231651067733765,
+        "8": 1.3061461448669434
+      },
+      "params": 4789,
+      "median_cpu_seconds": 48.03125
+    }
+  },
+  "model_verdicts": {
+    "SUPERVISED_CE": "NOT_LEARNED",
+    "REINFORCE": "NOT_LEARNED",
+    "A2C": "NOT_LEARNED",
+    "PPO": "NOT_LEARNED",
+    "CE_A2C_HYBRID": "NOT_LEARNED"
+  },
+  "verdicts": {
+    "H11_STORY_RL_SCRATCH": "H11_STORY_RL_SCRATCH_NOT_SUPPORTED",
+    "overall": "H11_STORY_RL_NOT_SUPPORTED"
+  },
+  "limits": "Synthetic13-token latest-location story-QA toy,4 persons/places, trainL20/testL20/28/36, one minimal2-layer Transformer d16,3 fresh seeds,6000 updates, single lr0.003,batch64, one-sample-per-example policy-gradient algorithms, CPU only; not full PPO/GAE/RLHF, natural language, open-domain semantics/reasoning, scaled LLM, wall-clock efficiency or broad H11/R14/R15/final-target claim."
+}

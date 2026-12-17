@@ -1,0 +1,45 @@
+{
+  "study": "ARC-AOS",
+  "version": "h11_story_rl_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=31 bytes=545176 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=15 bad=[]"
+    },
+    {
+      "name": "checkpoint_quality_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'H11_STORY_RL_SCRATCH': 'H11_STORY_RL_SCRATCH_NOT_SUPPORTED', 'overall': 'H11_STORY_RL_NOT_SUPPORTED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "H11_STORY_RL_SCRATCH": "H11_STORY_RL_SCRATCH_NOT_SUPPORTED",
+    "overall": "H11_STORY_RL_NOT_SUPPORTED"
+  },
+  "new_learning_attempts": 15
+}

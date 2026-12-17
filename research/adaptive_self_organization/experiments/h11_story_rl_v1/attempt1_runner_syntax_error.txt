@@ -1,0 +1,1 @@
+Frozen h11srl_runner.py had a SyntaxError in PPO branch introduced during pre-freeze edit (consecutive else clauses before training). Freeze completed and dataset/manifest were written, but runner did not execute any training. Frozen v1 runner/manifest unchanged; h11srl_runner_v2.py fixes only PPO branch control flow. Planned unique runs remain15 on same frozen dataset/config.
