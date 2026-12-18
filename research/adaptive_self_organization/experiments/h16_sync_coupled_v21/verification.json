@@ -1,0 +1,75 @@
+{
+  "study": "ARC-AOS",
+  "version": "h16_sync_coupled_v21",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=11 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=31 bytes=417766 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=15 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'STATE_INJ_R4': 'H16V21_STATE_INJ_R4_NOT_SUPPORTED', 'READOUT_INJ_R4': 'H16V21_READOUT_INJ_R4_SUPPORTED', 'PHASE_BROKEN_R4': 'H16V21_PHASE_BROKEN_R4_NOT_SUPPORTED', 'FIXED_INJ_R4': 'H16V21_FIXED_INJ_R4_NOT_SUPPORTED', 'location': 'H16_INJECTION_LOCATION_SPECIFIC', 'overall': 'H16_INJECTION_LOCATION_V1_SUPPORTED'} criteria={'STATE_INJ_R4': {'retention_improved': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}, 'READOUT_INJ_R4': {'retention_improved': True, 'acquisition_preserved': True, 'composite_improved': True, 'arm_supported': True}, 'PHASE_BROKEN_R4': {'retention_improved': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}, 'FIXED_INJ_R4': {'retention_improved': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "STATE_INJ_R4": "H16V21_STATE_INJ_R4_NOT_SUPPORTED",
+    "READOUT_INJ_R4": "H16V21_READOUT_INJ_R4_SUPPORTED",
+    "PHASE_BROKEN_R4": "H16V21_PHASE_BROKEN_R4_NOT_SUPPORTED",
+    "FIXED_INJ_R4": "H16V21_FIXED_INJ_R4_NOT_SUPPORTED",
+    "location": "H16_INJECTION_LOCATION_SPECIFIC",
+    "overall": "H16_INJECTION_LOCATION_V1_SUPPORTED"
+  },
+  "criteria": {
+    "STATE_INJ_R4": {
+      "retention_improved": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "READOUT_INJ_R4": {
+      "retention_improved": true,
+      "acquisition_preserved": true,
+      "composite_improved": true,
+      "arm_supported": true
+    },
+    "PHASE_BROKEN_R4": {
+      "retention_improved": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "FIXED_INJ_R4": {
+      "retention_improved": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    }
+  },
+  "new_learning_attempts": 15
+}
