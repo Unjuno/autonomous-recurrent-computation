@@ -1,0 +1,1 @@
+h16v18_runner_v2.py (and the frozen h16v18_verify.py, built the same way) lost phase_flags: the text span replaced from 'ARM_MODULE = {' up to 'def nmse_out(' contained create_model AND phase_flags, and the replacement redefined only create_model. h16v18_runner_v3.py and h16v18_verify_v2.py restore phase_flags verbatim; nothing else changes. Planned unique runs remain 15.

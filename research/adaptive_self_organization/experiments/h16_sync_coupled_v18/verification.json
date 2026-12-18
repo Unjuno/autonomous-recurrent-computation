@@ -1,0 +1,75 @@
+{
+  "study": "ARC-AOS",
+  "version": "h16_sync_coupled_v18",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=31 bytes=418778 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=15 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'OSCILLATOR': 'H16V18_OSCILLATOR_NOT_SUPPORTED', 'FROZEN_PHASE_OSC': 'H16V18_FROZEN_PHASE_OSC_NOT_SUPPORTED', 'RANDOM_PHASE': 'H16V18_RANDOM_PHASE_NOT_SUPPORTED', 'PHASE_BROKEN': 'H16V18_PHASE_BROKEN_NOT_SUPPORTED', 'any_rank4_injection': 'H16_INJECTION_ANY_RANK4_NOT_SUPPORTED', 'overall': 'H16_INJECTION_SHAPE_V1_NOT_SUPPORTED'} criteria={'OSCILLATOR': {'retention_improved': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}, 'FROZEN_PHASE_OSC': {'retention_improved': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}, 'RANDOM_PHASE': {'retention_improved': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}, 'PHASE_BROKEN': {'retention_improved': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "OSCILLATOR": "H16V18_OSCILLATOR_NOT_SUPPORTED",
+    "FROZEN_PHASE_OSC": "H16V18_FROZEN_PHASE_OSC_NOT_SUPPORTED",
+    "RANDOM_PHASE": "H16V18_RANDOM_PHASE_NOT_SUPPORTED",
+    "PHASE_BROKEN": "H16V18_PHASE_BROKEN_NOT_SUPPORTED",
+    "any_rank4_injection": "H16_INJECTION_ANY_RANK4_NOT_SUPPORTED",
+    "overall": "H16_INJECTION_SHAPE_V1_NOT_SUPPORTED"
+  },
+  "criteria": {
+    "OSCILLATOR": {
+      "retention_improved": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "FROZEN_PHASE_OSC": {
+      "retention_improved": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "RANDOM_PHASE": {
+      "retention_improved": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "PHASE_BROKEN": {
+      "retention_improved": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    }
+  },
+  "new_learning_attempts": 15
+}
