@@ -1,0 +1,1 @@
+h06jl_verify_v3.py failed only archive_manifest_full_hash (kept v10 threshold len(arch)>=28; complete v13 archive is 25 files) and run_grid_and_records (kept len(runs)==15; v13 has 12 runs; run-id set matched exactly). h06jl_verify_v4.py fixes only those two literals to 25 and 12; replay and analysis checks already passed with max diff 0.

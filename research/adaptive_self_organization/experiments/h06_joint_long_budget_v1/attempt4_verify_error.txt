@@ -1,0 +1,1 @@
+h06jl_verify_v2.py crashed with NameError 'gstep' at the final `if gstep != rec["updates_total"]` check (v13 already compares updates_run earlier). h06jl_verify_v3.py removes only those two lines.

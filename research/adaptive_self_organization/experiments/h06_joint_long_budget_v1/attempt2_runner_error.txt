@@ -1,0 +1,1 @@
+h06jl_runner_v2.py completed all 12 runs, wrote all records, then crashed writing runs.csv with KeyError 'task_updates' (removed v13 field). h06jl_runner_v3.py removes only those two CSV references and reuses the 12 valid records. Planned unique runs remain 12.

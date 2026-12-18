@@ -1,0 +1,1 @@
+Frozen h06jl_verify.py crashed with NameError 'task_updates': the v10-derived comparison `if task_updates != rec["task_updates"]` survived although v13 has no task_updates. h06jl_verify_v2.py removes only those two lines.

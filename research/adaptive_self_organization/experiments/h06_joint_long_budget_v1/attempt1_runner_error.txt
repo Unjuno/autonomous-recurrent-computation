@@ -1,0 +1,1 @@
+Frozen h06jl_runner.py completed training for the first finished run(s) but crashed in the progress print with KeyError 'phase1_A_test_pass' (field removed in v13) before writing records/runs.csv/analysis. Frozen runner unchanged; h06jl_runner_v2.py fixes only the print line and reruns the 12 planned runs (no records existed to reuse).
