@@ -1,0 +1,1 @@
+h16v23_runner_v2.py completed all 15 runs, wrote records, runs.csv and analysis.json, then crashed only in the final print with KeyError 'k8_vs_k4_combined_medians' (the print line kept the old key while analysis now stores readout_vs_state_combined_medians). No artifact is missing; the print is not part of the recorded evidence.
