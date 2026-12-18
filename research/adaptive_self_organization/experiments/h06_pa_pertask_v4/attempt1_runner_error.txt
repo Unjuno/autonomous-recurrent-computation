@@ -1,0 +1,1 @@
+Frozen h06g7_runner.py crashed on the first run with KeyError 'REPLAY_FIXED_W28': the block-decision branch still tested arm == 'REPLAY_FIXED'. h06g7_runner_v2.py and h06g7_verify_v2.py rename only that branch to the v4 arm name; planned unique runs remain 30.

@@ -1,0 +1,1 @@
+h06g7_verify_v3.py failed only run_grid_and_records: len(runs)==12 literal from the template while this study has 30 runs (run-id set matched exactly; full replay max diff 0). h06g7_verify_v4.py fixes only that literal to 30.

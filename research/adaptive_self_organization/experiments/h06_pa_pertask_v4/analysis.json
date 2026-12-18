@@ -1,0 +1,265 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_pa_pertask_v4",
+  "kind": "new_preregistered_gate_triggered_replay_three_task",
+  "generated_utc": "2026-12-18T16:59:50.096388+00:00",
+  "config": {
+    "version": "h06_pa_pertask_v4",
+    "data_seed": 2026132700,
+    "model_seeds": [
+      2026132701,
+      2026132702,
+      2026132703,
+      2026132704,
+      2026132705
+    ],
+    "arms": [
+      "REPLAY_FIXED_W28",
+      "RATIO_2_1_W28",
+      "RATIO_4_1_W28",
+      "RATIO_1_0_W28",
+      "RATIO_2_1_W56",
+      "JOINT_BALANCED_W28"
+    ],
+    "width": 28,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "arm_updates": {
+      "JOINT_10K": 10000
+    },
+    "arm_learning_rates": {
+      "JOINT_10K": 0.001
+    },
+    "gate_check_interval": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "loss_norm_ema": 0.9,
+    "loss_norm_init": 1.0,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 6,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 2999,
+    "expected_cumulative_after": 3029,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_pa_pertask_v4",
+    "trajectory_probe_interval": 500,
+    "loss_window": 1000,
+    "multivariate_subset": [
+      "loss_autocorr_1000",
+      "loss_final_slope",
+      "cos_mean_early"
+    ],
+    "blocks_per_stage": 10,
+    "updates_per_block": 200,
+    "stage_updates": 2000,
+    "gate_thresholds": {
+      "GATE_T001": 0.01
+    },
+    "tasks": [
+      "taskA",
+      "taskB",
+      "taskC"
+    ],
+    "floor_upper_multiplier": 2.0,
+    "arm_width": {
+      "REPLAY_FIXED_W28": 28,
+      "RATIO_2_1_W28": 28,
+      "RATIO_4_1_W28": 28,
+      "RATIO_1_0_W28": 28,
+      "RATIO_2_1_W56": 56,
+      "JOINT_BALANCED_W28": 28
+    },
+    "ratio_vectors": {
+      "RATIO_2_1_W28": [
+        2,
+        1
+      ],
+      "RATIO_4_1_W28": [
+        4,
+        1
+      ],
+      "RATIO_1_0_W28": [
+        1,
+        0
+      ],
+      "RATIO_2_1_W56": [
+        2,
+        1
+      ],
+      "JOINT_BALANCED_W28": [
+        1,
+        1
+      ]
+    }
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 2963,
+  "cumulative_learning_attempts": 2975,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 30,
+    "status_ok": 30
+  },
+  "summary": {
+    "REPLAY_FIXED_W28": {
+      "n": 5,
+      "A_test_pass_count": 5,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 5,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.0005220120796087546,
+      "median_B_test_mean": 0.5154081073561333,
+      "median_C_test_mean": 0.0006810137887689323,
+      "median_combined_test_mean": 0.17211379341622834,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.05410741694024283,
+      "median_cos_AC": 0.24262386319128987,
+      "median_w_l1_mass": 0.16305730511448602,
+      "median_effective_rank_w": 23.37969616566934,
+      "median_cpu_seconds": 32.359375
+    },
+    "RATIO_2_1_W28": {
+      "n": 5,
+      "A_test_pass_count": 5,
+      "B_test_pass_count": 5,
+      "C_test_pass_count": 5,
+      "all_three_pass_count": 5,
+      "median_A_test_mean": 0.0004126746497960185,
+      "median_B_test_mean": 0.0014893239676457412,
+      "median_C_test_mean": 0.0012275480356157278,
+      "median_combined_test_mean": 0.0010250209387548694,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.1201762609976393,
+      "median_cos_AC": 0.19662837765981586,
+      "median_w_l1_mass": 0.1631221708105076,
+      "median_effective_rank_w": 23.20553028195386,
+      "median_cpu_seconds": 54.125
+    },
+    "RATIO_4_1_W28": {
+      "n": 5,
+      "A_test_pass_count": 5,
+      "B_test_pass_count": 5,
+      "C_test_pass_count": 5,
+      "all_three_pass_count": 5,
+      "median_A_test_mean": 0.0003383334468078348,
+      "median_B_test_mean": 0.001576803781232085,
+      "median_C_test_mean": 0.0017125379403131757,
+      "median_combined_test_mean": 0.0011922357746451534,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.14279321653640073,
+      "median_cos_AC": 0.2424365210361731,
+      "median_w_l1_mass": 0.1630544171112419,
+      "median_effective_rank_w": 23.35934388267756,
+      "median_cpu_seconds": 79.40625
+    },
+    "RATIO_1_0_W28": {
+      "n": 5,
+      "A_test_pass_count": 5,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 5,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.0005220120796087546,
+      "median_B_test_mean": 0.5154081073561333,
+      "median_C_test_mean": 0.0006810137887689323,
+      "median_combined_test_mean": 0.17211379341622834,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.05410741694024283,
+      "median_cos_AC": 0.24262386319128987,
+      "median_w_l1_mass": 0.16305730511448602,
+      "median_effective_rank_w": 23.37969616566934,
+      "median_cpu_seconds": 34.21875
+    },
+    "RATIO_2_1_W56": {
+      "n": 5,
+      "A_test_pass_count": 5,
+      "B_test_pass_count": 5,
+      "C_test_pass_count": 5,
+      "all_three_pass_count": 5,
+      "median_A_test_mean": 0.0004126746497960185,
+      "median_B_test_mean": 0.0014893239676457412,
+      "median_C_test_mean": 0.0012275480356157278,
+      "median_combined_test_mean": 0.0010250209387548694,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.1201762609976393,
+      "median_cos_AC": 0.19662837765981586,
+      "median_w_l1_mass": 0.1631221708105076,
+      "median_effective_rank_w": 23.20553028195386,
+      "median_cpu_seconds": 53.46875
+    },
+    "JOINT_BALANCED_W28": {
+      "n": 5,
+      "A_test_pass_count": 5,
+      "B_test_pass_count": 5,
+      "C_test_pass_count": 5,
+      "all_three_pass_count": 5,
+      "median_A_test_mean": 0.000616528967989704,
+      "median_B_test_mean": 0.0009825611425458376,
+      "median_C_test_mean": 0.0008531346662319408,
+      "median_combined_test_mean": 0.0008454777464511834,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.12731526498781592,
+      "median_cos_AC": 0.184497271492051,
+      "median_w_l1_mass": 0.1630248887923191,
+      "median_effective_rank_w": 23.14749483235251,
+      "median_cpu_seconds": 39.296875
+    }
+  },
+  "criteria": {
+    "REPLAY_FIXED_W28": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "RATIO_2_1_W28": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": false,
+      "composite_improved": true,
+      "arm_supported": false
+    },
+    "RATIO_4_1_W28": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": false,
+      "composite_improved": true,
+      "arm_supported": false
+    },
+    "RATIO_1_0_W28": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "RATIO_2_1_W56": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": false,
+      "composite_improved": true,
+      "arm_supported": false
+    },
+    "JOINT_BALANCED_W28": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": false,
+      "composite_improved": true,
+      "arm_supported": false
+    }
+  },
+  "verdicts": {
+    "REPLAY_FIXED_W28": "H06G7_REPLAY_FIXED_W28_NOT_SUPPORTED",
+    "RATIO_2_1_W28": "H06G7_RATIO_2_1_W28_NOT_SUPPORTED",
+    "RATIO_4_1_W28": "H06G7_RATIO_4_1_W28_NOT_SUPPORTED",
+    "RATIO_1_0_W28": "H06G7_RATIO_1_0_W28_NOT_SUPPORTED",
+    "RATIO_2_1_W56": "H06G7_RATIO_2_1_W56_NOT_SUPPORTED",
+    "JOINT_BALANCED_W28": "H06G7_JOINT_BALANCED_W28_NOT_SUPPORTED",
+    "any_supported": "H06_PA4_NONE_SUPPORTED",
+    "overall": "H06_PA_PERTASK_V4_NOT_SUPPORTED"
+  },
+  "limits": "Synthetic shared-basis three-task quadratic proxy, plain torch core width14 horizon6 196-param W (kernel metrics with c=0), Phase1 2000 + 2x10 blocksx200 =6000 updates, 4 armsx3 fresh seeds, 9 parallel CPU workers, probe-state MDP; gate evaluated at block starts only; verifier replays evaluation episodes and closed-loop block decisions; stored-data replay assumed free; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}

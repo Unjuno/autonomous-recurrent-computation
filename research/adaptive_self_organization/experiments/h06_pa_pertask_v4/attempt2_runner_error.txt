@@ -1,0 +1,1 @@
+h06g7_runner_v2.py completed all 30 runs and wrote records, then crashed with KeyError 'REPLAY_FIXED' in the criteria block (reference renamed to REPLAY_FIXED_W28). h06g7_runner_v3.py fixes only that name and reuses the 30 valid records; h06g7_verify_v3.py mirrors the rename. Planned unique runs remain 30.
