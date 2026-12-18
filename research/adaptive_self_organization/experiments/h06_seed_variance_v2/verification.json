@@ -1,0 +1,81 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_seed_variance_v2",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=41 bytes=5936321 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=20 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'univariate': 'H06_UNIVARIATE_PREDICTOR_NOT_FOUND_EXPLORATORY', 'multivariate_3feat': 'H06_MULTIVARIATE_3FEAT_NOT_SUPPORTED_EXPLORATORY', 'overall': 'H06_MULTIVARIATE_3FEAT_NOT_SUPPORTED_EXPLORATORY'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "univariate": "H06_UNIVARIATE_PREDICTOR_NOT_FOUND_EXPLORATORY",
+    "multivariate_3feat": "H06_MULTIVARIATE_3FEAT_NOT_SUPPORTED_EXPLORATORY",
+    "overall": "H06_MULTIVARIATE_3FEAT_NOT_SUPPORTED_EXPLORATORY"
+  },
+  "criteria": {
+    "eps02_both_val_count": 19,
+    "strict01_both_val_count": 14,
+    "spearman_feature_vs_combined": {
+      "cos_500": -0.0030075187969924814,
+      "cos_1000": 0.1518796992481203,
+      "cos_mean_early": 0.16390977443609023,
+      "valA_1000": 0.20902255639097744,
+      "valB_1000": 0.5789473684210527,
+      "val_ratio_1000": 0.1593984962406015,
+      "loss_max_1000": 0.6195488721804512,
+      "loss_var_1000": 0.31278195488721805,
+      "loss_spike_timing_1000": -0.29424494316824984,
+      "loss_autocorr_1000": -0.10225563909774436,
+      "loss_final_slope": -0.5157894736842106,
+      "min_angle_500": -0.35037593984962406,
+      "min_angle_1000": -0.3924812030075188,
+      "proj_500": 0.2556390977443609,
+      "proj_1000": -0.006015037593984963,
+      "sharp_500": 0.06616541353383458,
+      "sharp_1000": 0.039097744360902256
+    },
+    "best_feature": "loss_max_1000",
+    "best_abs_rho_uni": 0.6195488721804512,
+    "multivariate_subset": [
+      "loss_autocorr_1000",
+      "loss_final_slope",
+      "cos_mean_early"
+    ],
+    "loo_spearman": 0.22406015037593985,
+    "loo_r2": -0.03273428989891536,
+    "pass_seed_combined_mean": 0.0019685449480057325,
+    "fail_seed_combined_mean": 0.003748326638931286,
+    "pass_seed_count": 14
+  },
+  "new_learning_attempts": 10
+}

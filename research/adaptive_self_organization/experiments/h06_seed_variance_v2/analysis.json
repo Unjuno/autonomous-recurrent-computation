@@ -1,0 +1,157 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_seed_variance_v2",
+  "kind": "new_preregistered_joint_long_budget",
+  "generated_utc": "2026-12-18T11:48:03.979791+00:00",
+  "config": {
+    "version": "h06_seed_variance_v2",
+    "data_seed": 2026131400,
+    "model_seeds": [
+      2026131401,
+      2026131402,
+      2026131403,
+      2026131404,
+      2026131405,
+      2026131406,
+      2026131407,
+      2026131408,
+      2026131409,
+      2026131410,
+      2026131411,
+      2026131412,
+      2026131413,
+      2026131414,
+      2026131415,
+      2026131416,
+      2026131417,
+      2026131418,
+      2026131419,
+      2026131420
+    ],
+    "arms": [
+      "JOINT_10K"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "arm_updates": {
+      "JOINT_10K": 10000
+    },
+    "arm_learning_rates": {
+      "JOINT_10K": 0.001
+    },
+    "gate_check_interval": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "loss_norm_ema": 0.9,
+    "loss_norm_init": 1.0,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 6,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 2798,
+    "expected_cumulative_after": 2818,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_seed_variance_v2",
+    "trajectory_probe_interval": 500,
+    "loss_window": 1000,
+    "multivariate_subset": [
+      "loss_autocorr_1000",
+      "loss_final_slope",
+      "cos_mean_early"
+    ]
+  },
+  "new_learning_attempts": 20,
+  "prior_learning_attempts": 2798,
+  "cumulative_learning_attempts": 2818,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 20,
+    "status_ok": 20
+  },
+  "summary": {
+    "JOINT_10K": {
+      "n": 20,
+      "both_val_pass_count": 14,
+      "first_both_gate_median": 9000.0,
+      "median_updates_run": 10000.0,
+      "A_test_pass_count": 15,
+      "B_test_pass_count": 20,
+      "task_test_pass_count": 35,
+      "both_tasks_pass_count": 15,
+      "median_A_test_mean": 0.0030515501631704365,
+      "median_B_test_mean": 0.0016550313055819898,
+      "median_combined_test_mean": 0.002254958659376617,
+      "median_cos_AB": 0.2347437784327507,
+      "median_min_principal_angle_deg": 75.42161012222581,
+      "median_proj_B_on_UA4": 0.7946658148617148,
+      "median_profile_overlap_A_vs_B": 0.7086449257102923,
+      "median_top4_jaccard_A_vs_B": 0.3333333333333333,
+      "median_effective_neurons_A": 9.362991039138375,
+      "median_effective_neurons_B": 9.75134063285611,
+      "median_effective_temporal_paths_A": 4.329989421588473,
+      "median_effective_temporal_paths_B": 3.9331910982247553,
+      "median_w_l1_mass": 0.293487659170695,
+      "median_effective_rank_w": 7.820760277092058,
+      "params": 196,
+      "median_cpu_seconds": 194.5390625
+    }
+  },
+  "criteria": {
+    "eps02_both_val_count": 19,
+    "strict01_both_val_count": 14,
+    "spearman_feature_vs_combined": {
+      "cos_500": -0.0030075187969924814,
+      "cos_1000": 0.1518796992481203,
+      "cos_mean_early": 0.16390977443609023,
+      "valA_1000": 0.20902255639097744,
+      "valB_1000": 0.5789473684210527,
+      "val_ratio_1000": 0.1593984962406015,
+      "loss_max_1000": 0.6195488721804512,
+      "loss_var_1000": 0.31278195488721805,
+      "loss_spike_timing_1000": -0.29424494316824984,
+      "loss_autocorr_1000": -0.10225563909774436,
+      "loss_final_slope": -0.5157894736842106,
+      "min_angle_500": -0.35037593984962406,
+      "min_angle_1000": -0.3924812030075188,
+      "proj_500": 0.2556390977443609,
+      "proj_1000": -0.006015037593984963,
+      "sharp_500": 0.06616541353383458,
+      "sharp_1000": 0.039097744360902256
+    },
+    "best_feature": "loss_max_1000",
+    "best_abs_rho_uni": 0.6195488721804512,
+    "multivariate_subset": [
+      "loss_autocorr_1000",
+      "loss_final_slope",
+      "cos_mean_early"
+    ],
+    "loo_spearman": 0.22406015037593985,
+    "loo_r2": -0.03273428989891536,
+    "pass_seed_combined_mean": 0.0019685449480057325,
+    "fail_seed_combined_mean": 0.003748326638931286,
+    "pass_seed_count": 14
+  },
+  "verdicts": {
+    "univariate": "H06_UNIVARIATE_PREDICTOR_NOT_FOUND_EXPLORATORY",
+    "multivariate_3feat": "H06_MULTIVARIATE_3FEAT_NOT_SUPPORTED_EXPLORATORY",
+    "overall": "H06_MULTIVARIATE_3FEAT_NOT_SUPPORTED_EXPLORATORY"
+  },
+  "epsilon_gate_both_val_counts": {
+    "0.02": {
+      "JOINT_10K": 19
+    },
+    "0.05": {
+      "JOINT_10K": 20
+    }
+  },
+  "limits": "Synthetic shared-basis order_easy/static two-task quadratic proxy, plain torch ARC-style core width14 horizon6 196 params, per-arm budgets JOINT_5K=5000 / JOINT_10K=10000 / JOINT_GATE_STOP=10000 with gate checks every250 and early stop at first both-gate / JOINT_10K_LR_HALF=10000 at lr0.0005, 4 armsx3 fresh seeds,6 parallel CPU workers; single-neuron ablation/boundary and one-point gradient diagnostics only; verifier replays full training trajectories including gate checks; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}

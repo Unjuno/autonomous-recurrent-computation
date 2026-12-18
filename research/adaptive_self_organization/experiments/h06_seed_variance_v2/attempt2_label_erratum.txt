@@ -1,0 +1,1 @@
+h06sv_verify_v2.py summary field new_learning_attempts still reports the v17 template literal 10 although 20 runs were replayed and verified (20-run grid, full replay max diff 0). Documented erratum; frozen files unchanged; verify_all_work checks the verified fields (6/6 checks, verdict, LOO rho/R2) rather than the misreported summary literal.

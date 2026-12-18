@@ -1,0 +1,1 @@
+Frozen h06sv_verify.py failed only run_grid_and_records: it kept len(runs)==10 from the v17 template while this study has 20 runs (run-id set matched exactly; full replay max diff 0). h06sv_verify_v2.py fixes only that literal to 20.
