@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_rl_plasticity_gating_v1",
+  "stage": "explore_rl_rehearsal",
+  "frozen_utc": "2026-12-18T05:21:20.536768+00:00",
+  "purpose": "Freeze H03/R09/H06/R05/R12 RL-adaptive plasticity gating for three-task cumulative acquisition before training",
+  "prior_learning_attempts": 2630,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 18,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H06_RL_PLASTICITY_GATING_V1.md": {
+      "sha256": "293643baf363c45649279c2498f3e4e7167e82cc001f02ec67fdc4afc63a1851",
+      "bytes": 5298
+    },
+    "research/adaptive_self_organization/configs/h06_rl_plasticity_gating_v1.json": {
+      "sha256": "5b897e0043f24654e20d5856ec2c0a85b4c470a19de23207fc155714f62101a8",
+      "bytes": 864
+    },
+    "research/adaptive_self_organization/src/h06pg_freeze.py": {
+      "sha256": "6dd04ebddd42b02e5e1835a414d0ec53672ed8928e1f6172c8b7213025a3769d",
+      "bytes": 4382
+    },
+    "research/adaptive_self_organization/src/h06pg_runner.py": {
+      "sha256": "eb540da9f834fb03376488164dc60c5b229d7753c66bf31bfab7897b38946d8b",
+      "bytes": 26657
+    },
+    "research/adaptive_self_organization/src/h06pg_archive_manifest.py": {
+      "sha256": "ae5aa6812e9931025a9d6a9ff074844516c30d57b0ab91182db527864a19aaad",
+      "bytes": 1134
+    },
+    "research/adaptive_self_organization/src/h06pg_verify.py": {
+      "sha256": "66d22d1c3d9222938cd286a091ab4bb11a16c0e3518dfb44a68b23e7fa7037ce",
+      "bytes": 20368
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h06pg_dataset.npz",
+    "sha256_raw": "b7384b181eb272dee538bdcf79d16f6002f2842a497224ad47128c90d054d09c",
+    "bytes": 433886,
+    "data_seed": 2026130200
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

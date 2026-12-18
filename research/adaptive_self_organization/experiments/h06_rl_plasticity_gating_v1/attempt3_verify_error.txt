@@ -1,0 +1,1 @@
+h06pg_verify_v3.py failed only run_grid_and_records: it kept the v9-derived literal len(runs)==18 while this study has 21 runs (expected run-id set matched exactly, no missing/extra/duplicates; full replay max diff 0). h06pg_verify_v4.py fixes only that literal to 21.
