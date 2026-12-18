@@ -1,0 +1,80 @@
+{
+  "study": "ARC-AOS",
+  "version": "h16_sync_coupled_v24",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=31 bytes=544976 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=15 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'STATE_R4': 'H16V24_STATE_R4_NOT_SUPPORTED', 'STATE_R4_BROKEN': 'H16V24_STATE_R4_BROKEN_NOT_SUPPORTED', 'STATE_R4_FIXED': 'H16V24_STATE_R4_FIXED_NOT_SUPPORTED', 'SCALAR_READOUT_R4': 'H16V24_SCALAR_READOUT_R4_NOT_SUPPORTED', 'state_specific': 'H16_STATE_NOT_SPECIFIC', 'scalar_effect': 'H16_SCALAR_NOT_BETTER_THAN_STATE', 'overall': 'H16_STATE_INJECTION_V1_NOT_SUPPORTED'} criteria={'STATE_R4': {'old_tasks_retained': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}, 'STATE_R4_BROKEN': {'old_tasks_retained': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}, 'STATE_R4_FIXED': {'old_tasks_retained': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}, 'SCALAR_READOUT_R4': {'old_tasks_retained': False, 'acquisition_preserved': True, 'composite_improved': False, 'arm_supported': False}} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "STATE_R4": "H16V24_STATE_R4_NOT_SUPPORTED",
+    "STATE_R4_BROKEN": "H16V24_STATE_R4_BROKEN_NOT_SUPPORTED",
+    "STATE_R4_FIXED": "H16V24_STATE_R4_FIXED_NOT_SUPPORTED",
+    "SCALAR_READOUT_R4": "H16V24_SCALAR_READOUT_R4_NOT_SUPPORTED",
+    "state_specific": "H16_STATE_NOT_SPECIFIC",
+    "scalar_effect": "H16_SCALAR_NOT_BETTER_THAN_STATE",
+    "overall": "H16_STATE_INJECTION_V1_NOT_SUPPORTED"
+  },
+  "criteria": {
+    "STATE_R4": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "STATE_R4_BROKEN": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "STATE_R4_FIXED": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "SCALAR_READOUT_R4": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    }
+  },
+  "scalar_vs_state_combined_medians": {
+    "SCALAR_READOUT_R4": 2.85849105840139,
+    "STATE_R4": 5.9983015918803675
+  },
+  "new_learning_attempts": 15
+}

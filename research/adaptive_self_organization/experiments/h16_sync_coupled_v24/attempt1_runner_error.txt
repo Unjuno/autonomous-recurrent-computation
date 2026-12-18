@@ -1,0 +1,1 @@
+Frozen h16v24_runner.py crashed on the first run with AttributeError forward_diag (template inherited from v23 v1; CoupledSyncARCV24 has no forward_diag). h16v24_runner_v2.py and h16v24_verify_v2.py replace only that call with the inline phase order/lock-error computation with a local phi import. Planned unique runs remain 15.

@@ -1,0 +1,24 @@
+# H16/R18 synchronization mechanism v24: three-task state injection with state-side controls and scalar-readout injection
+
+Status: **COMPLETE — overall `H16_STATE_INJECTION_V1_NOT_SUPPORTED` (`H16_STATE_NOT_SPECIFIC`, `H16_SCALAR_NOT_BETTER_THAN_STATE`). The v23 STATE_R4 support did NOT replicate on fresh seeds: no module arm met the frozen criteria (all fail old-task retention; TaskB medians 3.62–11.87 vs BASELINE 3.28). Medians A/B/C/combined: BASELINE 4.5708/3.2756/0.0028529/2.6164 (C 2/3); STATE_R4 4.2798/11.873/0.0015029/5.9983 (C 3/3); STATE_R4_BROKEN 3.2470/9.2872/0.0019167/5.0474; STATE_R4_FIXED 5.7327/3.6238/0.0014348/2.7377; SCALAR_READOUT_R4 3.0643/5.5101/0.0014450/2.8585. A never passed (0/3 all arms). This is consistent with the emerging picture that small injection effects are protocol- and seed-dependent generic perturbations, not a stable synchronization mechanism. Independent verifier v3 PASS 6/6 full training replay max diff 0.** New learning attempts **15** (5 arms ×3 fresh seeds); cumulative ledger **2,902** under user-authorized no-fixed-cap phase.
+
+Fresh data seed `2026131900`, model seeds `2026131901–1903`. Three quadratic tasks A→B→C at 2,000 updates each, modules active Phase2+eval, torch core width14/horizon6, rank4 (130 params). Arms: BASELINE; STATE_R4; STATE_R4_BROKEN; STATE_R4_FIXED; SCALAR_READOUT_R4 (injection only added to the output scalar as `(inj[12]−inj[13])/√2`, state unchanged). `ARM_SPEC` mapping with construction asserts. 15 runs all `ok`.
+
+## Results (medians over 3 seeds)
+
+| Arm (sync params) | A pass | B pass | C pass | A mean | B mean | C mean | All-3 pass | Combined | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BASELINE (0) | 0/3 | 0/3 | 2/3 | 4.5708 | **3.2756** | 0.0028529 | 0 | **2.6164** | 66.4 |
+| STATE_R4 (130) | 0/3 | 0/3 | 3/3 | 4.2798 | 11.873 | 0.0015029 | 0 | 5.9983 | 92.4 |
+| STATE_R4_BROKEN (130) | 0/3 | 0/3 | 3/3 | 3.2470 | 9.2872 | 0.0019167 | 0 | 5.0474 | 95.0 |
+| STATE_R4_FIXED (130) | 0/3 | 0/3 | 3/3 | 5.7327 | 3.6238 | 0.0014348 | 0 | 2.7377 | 89.0 |
+| SCALAR_READOUT_R4 (130) | 0/3 | 0/3 | 3/3 | 3.0643 | 5.5101 | 0.0014450 | 0 | 2.8585 | 84.3 |
+
+- **Frozen criteria vs BASELINE** (old tasks: A and B medians< with pass≥; acquisition: C median≤ with pass≥; composite: all-3 pass≥ and combined<): no module arm meets retention (TaskB median worse in every module arm); all `H16V24_*_NOT_SUPPORTED`.
+- **Specificity:** `STATE_R4` is not supported, so `state_specific` is false → `H16_STATE_NOT_SPECIFIC`; `SCALAR_READOUT_R4` is not supported → `H16_SCALAR_NOT_BETTER_THAN_STATE`; overall `H16_STATE_INJECTION_V1_NOT_SUPPORTED`.
+- **Interpretation:** v23's state-injection support was not robust to fresh seeds - TaskB is much worse under all injections here. Combined with v9/v20/v22/v23, the small injection effects (positive or negative) are protocol- and seed-dependent generic perturbations of the shared circuit; none of the capacity, phase-coherence, learned-projection or location variants yields a stable synchronization mechanism. TaskA remains unlearnable-and-unretained in every arm. Toy proxy only; broad H16/R18/final targets NOT_VERIFIED.
+- **Next hypotheses:** state injection with longer per-task budgets on more seeds; scalar injection at higher rank; replay plus injection; and a principled reconsideration of whether the oscillator should act on the update step rather than the state.
+
+## Verification and limits
+
+Independent verifier `h16v24_verify_v3.py`: **PASS 6/6**. Pre-run manifest11 text hashes+dataset SHA256 `9f75234763a8c71f99ac9c6f8727c04adc9a2f044786c1dc490bf67d77f8f330`; archive31 files / 544,976 bytes full hashes (data1, records15, checkpoints15); 15-run grid all `ok`; full replay all15 with the same state/scalar/phase/freeze wiring matches state dicts, metrics and diagnostics max diff0; asserts, summary, criteria, specificity, verdicts and ledger(15 new, prior2887, cumulative2902) recomputed. Preserved failures: `attempt1_runner_error.txt` (`forward_diag` absent; v2 inline diagnostics), `attempt2_runner_error.txt` (analysis build referenced v23 arm READOUT_R4; v3 reused records and fixed that block), `attempt3_runner_error.txt` (final print old key after analysis.json was written; no artifact missing). Limits: synthetic shared-basis three-task quadratic proxy, torch core width14 horizon6, state vs scalar-readout injection at rank4 (130 active) with state-side phase-broken and fixed-`P_inj` controls, 5 arms×3 fresh seeds, 6,000 sequential updates (2,000 per task), 6 parallel CPU workers; single-neuron ablation, boundary knockout and phase order/coupling proxies only; verifier replays full training trajectories; no spectral proof, full circuit equivalence, biological validation or economic movement cost; broad H16/R18/final-target claim NOT_VERIFIED.

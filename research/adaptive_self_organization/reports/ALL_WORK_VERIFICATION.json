@@ -2,10 +2,10 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-18T13:52:19.045801+00:00",
+  "generated_utc": "2026-12-18T14:20:53.885143+00:00",
   "pass": true,
-  "checks_passed": 520,
-  "checks_total": 520,
+  "checks_passed": 525,
+  "checks_total": 525,
   "archives": {
     "phase1": {
       "files": 5042,
@@ -382,6 +382,10 @@
     "h16_sync_coupled_v23": {
       "files": 31,
       "bytes": 544824
+    },
+    "h16_sync_coupled_v24": {
+      "files": 31,
+      "bytes": 544976
     }
   },
   "ledger": {
@@ -479,9 +483,10 @@
     "h16_sync_coupled_v21_records": 15,
     "h16_sync_coupled_v22_records": 18,
     "h16_sync_coupled_v23_records": 15,
+    "h16_sync_coupled_v24_records": 15,
     "diagnostic_new_attempts": 0,
     "h01_new_attempts": 0,
-    "total": 2887,
+    "total": 2902,
     "cap": "none_user_authorized_2026_12_17"
   },
   "new_learning_attempts": 0,
@@ -1482,6 +1487,21 @@
       "detail": "pass=True checks=6/6"
     },
     {
+      "name": "h16_sync_coupled_v24_prerun_manifest_and_dataset",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "h16_sync_coupled_v24_archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=31 bytes=544976 bad_count=0 bad_sample=[]"
+    },
+    {
+      "name": "verification_h16_sync_coupled_v24",
+      "pass": true,
+      "detail": "pass=True checks=6/6"
+    },
+    {
       "name": "verification_h06_seed_variance_v2",
       "pass": true,
       "detail": "pass=True checks=6/6"
@@ -2044,12 +2064,12 @@
     {
       "name": "ledger_record_counts",
       "pass": true,
-      "detail": "mismatch=[] total=2887 phase1=180 kernel=320 phase2=744 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9 total=2887 diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0"
+      "detail": "mismatch=[] total=2902 phase1=180 kernel=320 phase2=744 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9 total=2902 diagnostic=0 h01=0 h13=0 h12=0 h05=0 h14=0"
     },
     {
       "name": "status_ledger_matches",
       "pass": true,
-      "detail": "STATUS=2887/none_user_authorized_2026_12_17 kernel=320/500 phase2=744/1244 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9"
+      "detail": "STATUS=2902/none_user_authorized_2026_12_17 kernel=320/500 phase2=744/1244 h03=36 h04=48 h08=9 h15=6 h15s=9 h11=3 h15t=9"
     },
     {
       "name": "status_verdict_fields",
@@ -2059,7 +2079,7 @@
     {
       "name": "all_repository_json_parse",
       "pass": true,
-      "detail": "files=443 bad=[]"
+      "detail": "files=447 bad=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
@@ -2863,6 +2883,16 @@
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/reports/H16_SYNC_COUPLED_V23.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/experiments/h16_sync_coupled_v24/README.md",
+      "pass": true,
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "name": "markdown_links::research/adaptive_self_organization/reports/H16_SYNC_COUPLED_V24.md",
       "pass": true,
       "detail": "links=0 broken=[]"
     },

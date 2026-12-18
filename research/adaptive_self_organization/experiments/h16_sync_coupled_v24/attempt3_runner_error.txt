@@ -1,0 +1,1 @@
+h16v24_runner_v3.py wrote all records, runs.csv and analysis.json, then crashed only in the final print with KeyError 'k8_vs_k4_combined_medians' (print line kept the old key while analysis stores scalar_vs_state_combined_medians). No artifact is missing.
