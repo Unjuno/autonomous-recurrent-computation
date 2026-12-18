@@ -1,0 +1,1 @@
+h06rt_verify_v2.py crashed in replay with KeyError 'x_probe': build_arrays() did not aggregate the per-task probe tensors used by probe_losses3. h06rt_verify_v3.py adds only those two aggregation lines (x_probe list and y_probe dict); no other change.

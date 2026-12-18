@@ -1,0 +1,58 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_replay_ratio_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=34 bytes=443614 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=15 bad=[]"
+    },
+    {
+      "name": "checkpoint_policy_trace_metrics_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'p2_prediction': 'H06_P2_PREDICTION_NOT_SUPPORTED', 'REINFORCE': 'H06_RL_REINFORCE_REPLAY_RATIO_NOT_SUPPORTED', 'overall': 'H06_REPLAY_RATIO_V1_NOT_SUPPORTED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "p2_prediction": "H06_P2_PREDICTION_NOT_SUPPORTED",
+    "REINFORCE": "H06_RL_REINFORCE_REPLAY_RATIO_NOT_SUPPORTED",
+    "overall": "H06_REPLAY_RATIO_V1_NOT_SUPPORTED"
+  },
+  "criteria": {
+    "retention_monotone": true,
+    "acquisition_dilution_monotone": true,
+    "interior_optimum": false,
+    "p2_prediction": false,
+    "REINFORCE_beats": {
+      "beats_no_replay": true,
+      "beats_replay_r1": false,
+      "beats_replay_r2": false,
+      "beats_replay_r4": true
+    }
+  },
+  "new_learning_attempts": 15
+}
