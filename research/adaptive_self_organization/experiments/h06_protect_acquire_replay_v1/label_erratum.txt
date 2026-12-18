@@ -1,0 +1,1 @@
+h06g4_runner.py/verify.py emit the inherited overall/any_supported labels 'H06_GATE_TRIGGERED_REPLAY_V2_...'/'H06_GATE2_...' because the literal did not contain the renamed study token. Per-arm verdicts are correctly H06G4_*. Semantics is NOT_SUPPORTED; frozen files unchanged; documentation only.

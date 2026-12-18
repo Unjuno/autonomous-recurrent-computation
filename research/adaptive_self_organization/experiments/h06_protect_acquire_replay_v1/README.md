@@ -1,0 +1,22 @@
+# H06/R05/R12 protect/acquire alternating replay with a loss floor v1 (three-task retention)
+
+Status: **COMPLETE — overall NOT_SUPPORTED (`H06_PROTECT_ACQUIRE_NONE_SUPPORTED`; overall label inherited as `H06_GATE_TRIGGERED_REPLAY_V2_NOT_SUPPORTED`, see `label_erratum.txt`). No closed-loop schedule met all frozen criteria vs fixed replay: all three improved combined error (FLOOR .32224, GATE_T001 .31319, ALT .40118 vs .63587) and TaskB median, but none retained TaskA (FLOOR_REPLAY best at .0039679 with 2/3 passes vs reference .0026735 with 3/3; ALT .0054907/1/3; GATE .0067801/1/3). TaskB was never retained by any arm (0/3, medians .93–1.90) and all-three pass was 0 everywhere. The floor controller was the most balanced variant but still traded away TaskA. Independent verifier PASS 6/6 full training replay including closed-loop decisions max diff 0.** New learning attempts **12** (4 arms ×3 fresh seeds); cumulative ledger **2,975** under user-authorized no-fixed-cap phase.
+
+Fresh data seed `2026132400`, model seeds `2026132401–2403`. Three quadratic tasks A→B→C, Phase1 A 2,000 plain then B and C at 10 blocks ×200 each. Block replay decision (0/1) over old tasks round-robin: fixed always; gate .01; strict alternation; protect-with-floor (enter protect at ≤ .01, leave above .02). Plain torch core width14/horizon6 (196-param W; kernel metrics with c=0), lr.001, batch32, clip1, gate .01, CPU single thread/run9 workers. 12 runs all `ok`.
+
+## Results (medians over 3 seeds)
+
+| Arm | A pass | A mean | B pass | B mean | C pass | C mean | All-3 | Combined | Replay-on fraction | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| REPLAY_FIXED (reference) | 3/3 | **0.0026735** | 0/3 | 1.9004 | 3/3 | **0.0023476** | 0 | 0.63587 | 1.00 | 26.3 |
+| GATE_T001 | 1/3 | 0.0067801 | 0/3 | 0.92686 | 2/3 | 0.0031038 | 0 | **0.31319** | 0.50 | 21.3 |
+| ALT_REPLAY | 1/3 | 0.0054907 | 0/3 | 1.1919 | 1/3 | 0.0061763 | 0 | 0.40118 | 0.50 | 21.5 |
+| FLOOR_REPLAY | 2/3 | 0.0039679 | 0/3 | **0.95844** | 2/3 | 0.0043186 | 0 | 0.32224 | 0.53 | 20.8 |
+
+- **Frozen criteria vs REPLAY_FIXED** (old tasks: A and B medians< with pass≥; acquisition: C median≤ with pass≥; composite: all-three pass≥ and combined<): every closed-loop arm fails old-task retention (A worse, fewer passes); gates also lose C passes (2/3, 1/3, 2/3 vs 3/3). All `H06G4_*_NOT_SUPPORTED`; `any_supported` false → NOT_SUPPORTED.
+- **Interpretation:** deferring replay shifts the solution toward B/C and lowers combined error, but A quality drops and the intermediate task B is never retained. Neither alternation nor a floor-based hysteresis recovers the retention criterion on three tasks. Together with v26/v27 this says the gate-triggered mechanism helps only in the specific two-task setting. TaskA/B absolute gates are not met. Toy proxy only; broad H06/R05/R12/H16/final targets NOT_VERIFIED.
+- **Next hypotheses:** longer per-task budgets so B can gate; protect/acquire with explicit A-replay floor; per-task replay ratio vectors; replay buffer + gate combination; and a principled re-derivation from the subspace-competition picture (tasks share the top subspace).
+
+## Verification and limits
+
+Independent verifier `h06g4_verify.py`: **PASS 6/6**. Pre-run manifest10 text hashes+dataset SHA256 `5d4607dc733c175ba663447b460ea57f016a62168b6e22e963a5c999c536c4df`; archive25 files / 537,854 bytes full hashes (data1, records12, checkpoints12); 12-run grid all `ok`; verifier replays Phase1 plus both block stages with the closed-loop replay decisions from the same RNG, matches replay counts, probe traces, checkpoints, final metrics, combined error, all-three flag and diagnostics max diff0; summary, criteria, verdicts and ledger(12 new, prior2963, cumulative2975) recomputed. Limits: synthetic shared-basis three-task quadratic proxy, plain torch core width14 horizon6 196-param W (kernel metrics with c=0), Phase1 2,000 + 2×10 blocks×200 =6,000 updates, 4 arms×3 fresh seeds, 9 parallel CPU workers, probe-state MDP; gate/floor evaluated at block starts only; verifier replays evaluation episodes and closed-loop decisions; stored-data replay assumed free; single-neuron ablation/boundary and one-point gradient diagnostics only; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED.
