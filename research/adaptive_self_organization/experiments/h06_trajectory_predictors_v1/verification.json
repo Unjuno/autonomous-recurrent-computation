@@ -1,0 +1,64 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_trajectory_predictors_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=21 bytes=393831 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=10 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'trajectory_predictor_exploratory': 'H06_TRAJECTORY_PREDICTOR_NOT_FOUND_EXPLORATORY', 'overall': 'H06_TRAJECTORY_PREDICTOR_NOT_FOUND_EXPLORATORY'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "trajectory_predictor_exploratory": "H06_TRAJECTORY_PREDICTOR_NOT_FOUND_EXPLORATORY",
+    "overall": "H06_TRAJECTORY_PREDICTOR_NOT_FOUND_EXPLORATORY"
+  },
+  "criteria": {
+    "eps02_both_val_count": 10,
+    "strict01_both_val_count": 7,
+    "spearman_feature_vs_combined": {
+      "cos_500": 0.09090909090909091,
+      "cos_1000": -0.2606060606060606,
+      "cos_mean_early": -0.3696969696969697,
+      "valA_1000": 0.24848484848484848,
+      "valB_1000": 0.45454545454545453,
+      "val_ratio_1000": -0.10303030303030303,
+      "loss_spike_count_1000": -0.1284457725980754,
+      "loss_var_1000": -0.5151515151515151
+    },
+    "best_feature": "loss_var_1000",
+    "best_abs_rho": 0.5151515151515151,
+    "pass_seed_combined_mean": 0.001799198491957986,
+    "fail_seed_combined_mean": 0.00376076685952116,
+    "pass_seed_count": 7
+  },
+  "new_learning_attempts": 10
+}

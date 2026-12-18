@@ -1,0 +1,1 @@
+Frozen h06tp_runner.py crashed in diagnostics (first run, no records written) with NameError 'losses': the losses.append insertion matched both the training-loop and the diagnostics loss.backward() calls. Frozen runner unchanged; h06tp_runner_v2.py removes only the erroneous diagnostics-side append line and reruns the 10 planned runs.
