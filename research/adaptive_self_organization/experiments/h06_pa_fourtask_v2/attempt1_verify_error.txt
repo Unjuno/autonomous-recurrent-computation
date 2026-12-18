@@ -1,0 +1,1 @@
+Frozen h06g12_verify.py imported the frozen (broken) h06g12_runner.py and expected H06G11_ run ids. h06g12_verify_v2.py changes only the replay import to h06g12_runner_v2.py and the expected run-id prefix to H06G12_ (analysis verdict labels remain the inherited H06G11_ strings; documented erratum).
