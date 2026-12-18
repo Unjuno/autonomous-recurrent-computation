@@ -751,6 +751,11 @@ def main() -> int:
     h16v18_ok = h16v18_ds.is_file() and raw_hash(h16v18_ds) == h16v18m["dataset"]["sha256_raw"]
     add("h16_sync_coupled_v18_prerun_manifest_and_dataset", len(h16v18_bad) == 0 and h16v18_ok, f"text_files={len(h16v18m['text_files'])} bad={h16v18_bad} dataset_ok={h16v18_ok}")
     h16v18_arch = check_archive("h16_sync_coupled_v18", exp / "h16_sync_coupled_v18" / "archive_manifest.csv", h16v18_root)
+    h06mv_man = json.loads((exp / "h06_mv_predictor_v1" / "h06mv_manifest.json").read_text(encoding="utf-8"))
+    h06mv_bad = [rel for rel, info in h06mv_man["repository_text_files"].items() if not (REPO / rel).is_file() or text_hash(REPO / rel) != info["sha256"]]
+    add("h06_mv_predictor_manifest_hashes", len(h06mv_bad) == 0, f"files={len(h06mv_man['repository_text_files'])} bad={h06mv_bad}")
+    vh06mv = json.loads((exp / "h06_mv_predictor_v1" / "verification.json").read_text(encoding="utf-8"))
+    add("verification_h06_mv_predictor", vh06mv.get("pass") is True and vh06mv.get("checks_passed") == 5 and vh06mv.get("checks_total") == 5 and vh06mv.get("verdict") == "H06_MV_PREDICTOR_NOT_SUPPORTED_EXPLORATORY" and vh06mv.get("new_learning_attempts") == 0, f"pass={vh06mv.get('pass')} checks={vh06mv.get('checks_passed')}/{vh06mv.get('checks_total')}")
     h08cm = json.loads((exp / "h08_autonomous_basis_v3" / "h08c_manifest.json").read_text(encoding="utf-8"))
     h08c_bad = [r for r, i in h08cm["text_files"].items() if not (REPO / r).is_file() or text_hash(REPO / r) != i["sha256"]]
     h08c_root = LIB / "ARC_AOS_h08_autonomous_basis_v3"; h08c_ds = h08c_root / h08cm["dataset"]["path"]

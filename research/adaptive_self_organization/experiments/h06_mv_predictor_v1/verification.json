@@ -1,0 +1,39 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_mv_predictor_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 5,
+  "checks_total": 5,
+  "checks": [
+    {
+      "name": "repository_text_manifest_hashes",
+      "pass": true,
+      "detail": "files=3 bad=[]"
+    },
+    {
+      "name": "source_record_hashes",
+      "pass": true,
+      "detail": "records=10 bad=[]"
+    },
+    {
+      "name": "analysis_recomputed",
+      "pass": true,
+      "detail": "verdict=H06_MV_PREDICTOR_NOT_SUPPORTED_EXPLORATORY rho=-0.1394 r2=-1.1004 bad=[]"
+    },
+    {
+      "name": "ledger_zero_new_learning",
+      "pass": true,
+      "detail": "new=0 cumulative=2780"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=4/4"
+    }
+  ],
+  "verdict": "H06_MV_PREDICTOR_NOT_SUPPORTED_EXPLORATORY",
+  "loo_spearman": -0.1393939393939394,
+  "loo_r2": -1.1004087669217508,
+  "new_learning_attempts": 0
+}

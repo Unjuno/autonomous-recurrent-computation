@@ -1,0 +1,35 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_mv_predictor_v1",
+  "stage": "zero_learning_reanalysis",
+  "purpose": "Multivariate LOO predictor over v17 recorded diagnostics",
+  "new_learning_attempts": 0,
+  "prior_learning_attempts": 2780,
+  "cumulative_learning_attempts": 2780,
+  "repository_text_files": {
+    "research/adaptive_self_organization/preregistration/H06_MULTIVARIATE_PREDICTOR_V1.md": {
+      "sha256": "8231153731eaee97a61e13b92f538df3cfa830ae27e5ee1215679127b2951a2d",
+      "bytes": 2320
+    },
+    "research/adaptive_self_organization/src/h06mv_runner.py": {
+      "sha256": "b7fe01a971fb70e29eba2546c692b82c796d8f437033d789d4b11c610bd5e6d7",
+      "bytes": 6626
+    },
+    "research/adaptive_self_organization/src/h06mv_verify.py": {
+      "sha256": "69ca085d67340d616e3f7f6041104cfa7613eab5971200d824cfe561f69ad91e",
+      "bytes": 6762
+    }
+  },
+  "source_records": {
+    "H06FD_JOINT_10K_s2026131101.json": "a7999508e1ad69cb24e91e471be6c60e2387cfff234ffabc7c39fe7b00a5fadf",
+    "H06FD_JOINT_10K_s2026131102.json": "512b296fa9a545a30ab0851c4938cf0046609502efa89a3aaac18fdcdc1daffc",
+    "H06FD_JOINT_10K_s2026131103.json": "19a947a1e4e76e9318653d59c4304297f10adac5b5e05a7a1f1bc0ea6086feaa",
+    "H06FD_JOINT_10K_s2026131104.json": "9509c29ea91d10c7e80b0b8db5924e414a937b31ddef4dcc34081dbda2a2be64",
+    "H06FD_JOINT_10K_s2026131105.json": "6b00ee644f656cb5df7ba8e4a1c94cf7963a3b9e1b869b65806706fdd92c7a7c",
+    "H06FD_JOINT_10K_s2026131106.json": "ac2fb57e78cf87367517a8740af2de3a99329fcdcb9a6f782dedc76613981cbe",
+    "H06FD_JOINT_10K_s2026131107.json": "6d3e69282ea7e2e4bc5381aadc5b8b665a4cd75cb987ddae6799fff5797742be",
+    "H06FD_JOINT_10K_s2026131108.json": "de3656bca6654cd29bb3caa46a010916c5c5a90c33766d184ac09408945d3bb2",
+    "H06FD_JOINT_10K_s2026131109.json": "4dfe854e43b9ba754263cd6710225d195b11a84220ff091ba6a215c413ffff1e",
+    "H06FD_JOINT_10K_s2026131110.json": "26e9c9979d4e958639edc2e5ebf7df2d054df5390833b1be69b6cb6ff4397bbc"
+  }
+}
