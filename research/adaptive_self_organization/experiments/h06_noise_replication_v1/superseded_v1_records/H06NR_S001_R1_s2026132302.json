@@ -1,0 +1,89 @@
+{
+  "run_id": "H06NR_S001_R1_s2026132302",
+  "version": "h06_noise_replication_v1",
+  "arm": "S001_R1",
+  "seed": 2026132302,
+  "status": "ok",
+  "width": 14,
+  "horizon": 6,
+  "updates_total": 10000,
+  "first_both_gate_update": null,
+  "both_val_pass_final": false,
+  "eps_gate": {
+    "0.02": {
+      "val_A": true,
+      "val_B": true,
+      "test_A": true,
+      "test_B": true
+    },
+    "0.05": {
+      "val_A": true,
+      "val_B": true,
+      "test_A": true,
+      "test_B": true
+    }
+  },
+  "initial_w_spectrum": {
+    "fro_norm": 3.741657382809853,
+    "spectral_norm": 1.0000000381387688,
+    "condition_number": 1.000000072310234,
+    "stable_rank": 13.999998902450013,
+    "max_abs_eigenvalue": 1.0000000038773622
+  },
+  "params": 196,
+  "final_by_task": {
+    "taskA": {
+      "val_nmse": [
+        0.015438374512116182,
+        0.0011630890461226903,
+        0.001356869108927921
+      ],
+      "val_mean": 0.0059861108890555985,
+      "val_pass": false,
+      "test_nmse": [
+        0.014484753367420482,
+        0.0011979885314344408,
+        0.0012021539419499118
+      ],
+      "test_mean": 0.005628298613601612,
+      "test_pass": false
+    },
+    "taskB": {
+      "val_nmse": [
+        0.002775668804660287,
+        0.0004886824486353664,
+        0.0003897793353813365
+      ],
+      "val_mean": 0.0012180435295589967,
+      "val_pass": true,
+      "test_nmse": [
+        0.002919214988739472,
+        0.00047840970201378115,
+        0.00040081303176446527
+      ],
+      "test_mean": 0.0012661459075059061,
+      "test_pass": true
+    }
+  },
+  "final_combined_test_mean": 0.003447222260553759,
+  "both_tasks_test_pass": false,
+  "task_test_pass_count": 1,
+  "diagnostics": {
+    "cos_AB": -0.13532417728253568,
+    "min_principal_angle_deg": 65.78286952041894,
+    "proj_B_on_UA4": 0.7341916982652134,
+    "profile_overlap_A_vs_B": 0.6315049360667473,
+    "top4_jaccard_A_vs_B": 0.3333333333333333,
+    "effective_neurons_A": 8.13637781306983,
+    "effective_neurons_B": 9.803789625608724,
+    "effective_temporal_paths_A": 4.269587588150127,
+    "effective_temporal_paths_B": 3.595267069420544,
+    "w_l1_mass": 0.2766687322131178,
+    "effective_rank_w": 7.69128237670185
+  },
+  "cpu_seconds": 200.59375,
+  "wall_seconds": 204.14433039998403,
+  "checkpoint": "checkpoints/H06NR_S001_R1_s2026132302.pt",
+  "checkpoint_sha256": "40105462110b3d7f6ea8264c108f7327e41107efba02102f06c72d76030b0cea",
+  "generated_utc": "2026-12-18T15:16:32.409427+00:00"
+}

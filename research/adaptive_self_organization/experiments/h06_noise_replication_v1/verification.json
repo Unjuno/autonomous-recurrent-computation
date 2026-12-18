@@ -1,0 +1,58 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_noise_replication_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=33 bytes=392431 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=16 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'noise_replication_exploratory': 'H06_NOISE_NOT_EXPLAINED_EXPLORATORY', 'overall': 'H06_NOISE_NOT_EXPLAINED_EXPLORATORY'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "noise_replication_exploratory": "H06_NOISE_NOT_EXPLAINED_EXPLORATORY",
+    "overall": "H06_NOISE_NOT_EXPLAINED_EXPLORATORY"
+  },
+  "criteria": {
+    "within_std_by_sigma": {
+      "0.0": 0.0,
+      "0.01": 7.476726053928806e-06,
+      "0.03": 2.2229158414069155e-05,
+      "0.1": 7.038678551313964e-05
+    },
+    "across_seed_std_sigma0": 0.0008217215966188594,
+    "max_within_std": 7.038678551313964e-05,
+    "noise_explains_seed_variance": false,
+    "both_val_pass_count": 8,
+    "eps02_both_val_count": 16
+  },
+  "new_learning_attempts": 16
+}

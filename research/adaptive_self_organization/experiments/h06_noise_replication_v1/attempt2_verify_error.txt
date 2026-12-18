@@ -1,0 +1,1 @@
+h06nr_verify_v2.py crashed with NameError 'records' in the noise criteria block (the verifier holds recs). h06nr_verify_v3.py inserts only `records = list(recs.values())` before the block.
