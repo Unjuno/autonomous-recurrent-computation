@@ -1,0 +1,1 @@
+h06gm_verify_v2.py failed only archive_manifest_full_hash (kept len(arch)>=25; complete archive is 21 files) and run_grid_and_records (kept len(runs)==12; this study has 10 runs; run-id set matched exactly). h06gm_verify_v3.py fixes only those two literals to 21 and 10; replay and analysis checks already passed with max diff 0.

@@ -1,0 +1,1 @@
+Frozen h06gm_verify.py crashed with NameError 'records' in the criteria block: the runner has a records list but the verifier holds recs (dict). h06gm_verify_v2.py changes only `records_eps = records` to `records_eps = list(recs.values())`.

@@ -1,0 +1,117 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_gate_margin_seed_factors_v1",
+  "kind": "new_preregistered_joint_long_budget",
+  "generated_utc": "2026-12-18T09:20:39.266501+00:00",
+  "config": {
+    "version": "h06_gate_margin_seed_factors_v1",
+    "data_seed": 2026130900,
+    "model_seeds": [
+      2026130901,
+      2026130902,
+      2026130903,
+      2026130904,
+      2026130905,
+      2026130906,
+      2026130907,
+      2026130908,
+      2026130909,
+      2026130910
+    ],
+    "arms": [
+      "JOINT_10K"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "arm_updates": {
+      "JOINT_10K": 10000
+    },
+    "arm_learning_rates": {
+      "JOINT_10K": 0.001
+    },
+    "gate_check_interval": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "loss_norm_ema": 0.9,
+    "loss_norm_init": 1.0,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 6,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 2735,
+    "expected_cumulative_after": 2745,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_gate_margin_seed_factors_v1"
+  },
+  "new_learning_attempts": 10,
+  "prior_learning_attempts": 2735,
+  "cumulative_learning_attempts": 2745,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 10,
+    "status_ok": 10
+  },
+  "summary": {
+    "JOINT_10K": {
+      "n": 10,
+      "both_val_pass_count": 8,
+      "first_both_gate_median": 7750.0,
+      "median_updates_run": 10000.0,
+      "A_test_pass_count": 8,
+      "B_test_pass_count": 10,
+      "task_test_pass_count": 18,
+      "both_tasks_pass_count": 8,
+      "median_A_test_mean": 0.002618672725767586,
+      "median_B_test_mean": 0.0013370798449777355,
+      "median_combined_test_mean": 0.002009842049912343,
+      "median_cos_AB": 0.22436019388985112,
+      "median_min_principal_angle_deg": 74.48294008049407,
+      "median_proj_B_on_UA4": 0.786914188513006,
+      "median_profile_overlap_A_vs_B": 0.6447467427632676,
+      "median_top4_jaccard_A_vs_B": 0.3333333333333333,
+      "median_effective_neurons_A": 9.226536840864057,
+      "median_effective_neurons_B": 9.788700443144844,
+      "median_effective_temporal_paths_A": 4.322963724951881,
+      "median_effective_temporal_paths_B": 4.127834497238913,
+      "median_w_l1_mass": 0.3002763784729444,
+      "median_effective_rank_w": 7.783425491409007,
+      "params": 196,
+      "median_cpu_seconds": 203.4609375
+    }
+  },
+  "criteria": {
+    "eps02_both_val_count": 10,
+    "strict01_both_val_count": 8,
+    "spearman_feature_vs_combined": {
+      "fro_norm": 0.23636363636363636,
+      "spectral_norm": 0.23636363636363636,
+      "condition_number": -0.12727272727272726,
+      "stable_rank": 0.06666666666666667,
+      "max_abs_eigenvalue": 0.16363636363636364
+    },
+    "best_abs_rho": 0.23636363636363636
+  },
+  "verdicts": {
+    "eps02": "H06_EPS02_ROBUSTNESS_V1_SUPPORTED",
+    "seed_factor_exploratory": "H06_SEED_FACTOR_NOT_PREDICTIVE_EXPLORATORY",
+    "overall": "H06_EPS02_ROBUSTNESS_V1_SUPPORTED"
+  },
+  "epsilon_gate_both_val_counts": {
+    "0.02": {
+      "JOINT_10K": 10
+    },
+    "0.05": {
+      "JOINT_10K": 10
+    }
+  },
+  "limits": "Synthetic shared-basis order_easy/static two-task quadratic proxy, plain torch ARC-style core width14 horizon6 196 params, per-arm budgets JOINT_5K=5000 / JOINT_10K=10000 / JOINT_GATE_STOP=10000 with gate checks every250 and early stop at first both-gate / JOINT_10K_LR_HALF=10000 at lr0.0005, 4 armsx3 fresh seeds,6 parallel CPU workers; single-neuron ablation/boundary and one-point gradient diagnostics only; verifier replays full training trajectories including gate checks; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}

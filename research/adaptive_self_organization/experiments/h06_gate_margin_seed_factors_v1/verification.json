@@ -1,0 +1,58 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_gate_margin_seed_factors_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=21 bytes=363141 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=10 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'eps02': 'H06_EPS02_ROBUSTNESS_V1_SUPPORTED', 'seed_factor_exploratory': 'H06_SEED_FACTOR_NOT_PREDICTIVE_EXPLORATORY', 'overall': 'H06_EPS02_ROBUSTNESS_V1_SUPPORTED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "eps02": "H06_EPS02_ROBUSTNESS_V1_SUPPORTED",
+    "seed_factor_exploratory": "H06_SEED_FACTOR_NOT_PREDICTIVE_EXPLORATORY",
+    "overall": "H06_EPS02_ROBUSTNESS_V1_SUPPORTED"
+  },
+  "criteria": {
+    "eps02_both_val_count": 10,
+    "strict01_both_val_count": 8,
+    "spearman_feature_vs_combined": {
+      "fro_norm": 0.23636363636363636,
+      "spectral_norm": 0.23636363636363636,
+      "condition_number": -0.12727272727272726,
+      "stable_rank": 0.06666666666666667,
+      "max_abs_eigenvalue": 0.16363636363636364
+    },
+    "best_abs_rho": 0.23636363636363636
+  },
+  "new_learning_attempts": 10
+}
