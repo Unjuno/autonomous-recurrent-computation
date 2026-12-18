@@ -1,0 +1,128 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_perstep_v1",
+  "kind": "new_preregistered_joint_long_budget",
+  "generated_utc": "2026-12-18T21:24:13.263948+00:00",
+  "config": {
+    "version": "h06_perstep_v1",
+    "data_seed": 2026133500,
+    "model_seeds": [
+      2026133501,
+      2026133502,
+      2026133503,
+      2026133504,
+      2026133505,
+      2026133506,
+      2026133507,
+      2026133508,
+      2026133509,
+      2026133510
+    ],
+    "arms": [
+      "JOINT_10K"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "arm_updates": {
+      "JOINT_10K": 10000
+    },
+    "arm_learning_rates": {
+      "JOINT_10K": 0.001
+    },
+    "gate_check_interval": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "loss_norm_ema": 0.9,
+    "loss_norm_init": 1.0,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 6,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 3161,
+    "expected_cumulative_after": 3171,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_perstep_v1",
+    "trajectory_probe_interval": 500,
+    "loss_window": 1000,
+    "multivariate_subset": [
+      "sv1_1000",
+      "sv4_1000",
+      "trace_1000",
+      "probe_h_norm_1000",
+      "loss_1000"
+    ],
+    "fingerprint_interval": 100
+  },
+  "new_learning_attempts": 10,
+  "prior_learning_attempts": 3161,
+  "cumulative_learning_attempts": 3171,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 10,
+    "status_ok": 10
+  },
+  "summary": {
+    "JOINT_10K": {
+      "n": 10,
+      "both_val_pass_count": 7,
+      "first_both_gate_median": 9500.0,
+      "median_updates_run": 10000.0,
+      "A_test_pass_count": 7,
+      "B_test_pass_count": 10,
+      "task_test_pass_count": 17,
+      "both_tasks_pass_count": 7,
+      "median_A_test_mean": 0.003501863972528265,
+      "median_B_test_mean": 0.0013933682759076063,
+      "median_combined_test_mean": 0.0024567388353406838,
+      "median_cos_AB": 0.21243697729896271,
+      "median_min_principal_angle_deg": 78.74841892344634,
+      "median_proj_B_on_UA4": 0.7580247774768427,
+      "median_profile_overlap_A_vs_B": 0.7438875850523226,
+      "median_top4_jaccard_A_vs_B": 0.3333333333333333,
+      "median_effective_neurons_A": 9.235984643574284,
+      "median_effective_neurons_B": 9.855415498739415,
+      "median_effective_temporal_paths_A": 4.234073714970126,
+      "median_effective_temporal_paths_B": 3.765784338529151,
+      "median_w_l1_mass": 0.29425494197538665,
+      "median_effective_rank_w": 7.992476422527647,
+      "params": 196,
+      "median_cpu_seconds": 187.3515625
+    }
+  },
+  "criteria": {
+    "multivariate_subset": [
+      "sv1_1000",
+      "sv4_1000",
+      "trace_1000",
+      "probe_h_norm_1000",
+      "loss_1000"
+    ],
+    "loo_spearman": 0.44242424242424244,
+    "loo_r2": 0.27094296631959736,
+    "supported": false,
+    "both_val_pass_count": 7,
+    "eps02_both_val_count": 9
+  },
+  "verdicts": {
+    "perstep_predictor_exploratory": "H06_PERSTEP_PREDICTOR_NOT_FOUND_EXPLORATORY",
+    "overall": "H06_PERSTEP_PREDICTOR_NOT_FOUND_EXPLORATORY"
+  },
+  "epsilon_gate_both_val_counts": {
+    "0.02": {
+      "JOINT_10K": 9
+    },
+    "0.05": {
+      "JOINT_10K": 10
+    }
+  },
+  "limits": "Synthetic shared-basis order_easy/static two-task quadratic proxy, plain torch ARC-style core width14 horizon6 196 params, per-arm budgets JOINT_5K=5000 / JOINT_10K=10000 / JOINT_GATE_STOP=10000 with gate checks every250 and early stop at first both-gate / JOINT_10K_LR_HALF=10000 at lr0.0005, 4 armsx3 fresh seeds,6 parallel CPU workers; single-neuron ablation/boundary and one-point gradient diagnostics only; verifier replays full training trajectories including gate checks; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}

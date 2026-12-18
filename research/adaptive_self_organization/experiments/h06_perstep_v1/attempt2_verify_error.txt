@@ -1,0 +1,1 @@
+h06xs_verify_v4.py replay crashed comparing checkpoints as npz (KeyError 'w'): this lineage stores torch state_dict .pt files (key W). h06xs_verify_v5.py loads both checkpoints with torch.load and compares every state_dict tensor instead.

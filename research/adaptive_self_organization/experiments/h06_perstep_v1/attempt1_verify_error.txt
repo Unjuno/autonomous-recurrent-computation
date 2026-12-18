@@ -1,0 +1,1 @@
+h06xs_verify_v3.py replay crashed because the temporary archive redirect lacked checkpoints/records directories (run_one assumes main() created them). h06xs_verify_v4.py creates only those two directories in the temp dir before replay.
