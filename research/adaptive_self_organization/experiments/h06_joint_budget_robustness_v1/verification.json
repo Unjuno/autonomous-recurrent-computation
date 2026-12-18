@@ -1,0 +1,60 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_joint_budget_robustness_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=25 bytes=370281 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=12 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'JOINT_20K': 'H06RB_JOINT_20K_SUPPORTED', 'JOINT_10K_LOSS_NORM': 'H06RB_JOINT_10K_LOSS_NORM_NOT_SUPPORTED', '10K_robust': 'H06_JOINT_10K_BUDGET_ROBUST', 'overall': 'H06_JOINT_BUDGET_ROBUSTNESS_V1_SUPPORTED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "JOINT_20K": "H06RB_JOINT_20K_SUPPORTED",
+    "JOINT_10K_LOSS_NORM": "H06RB_JOINT_10K_LOSS_NORM_NOT_SUPPORTED",
+    "10K_robust": "H06_JOINT_10K_BUDGET_ROBUST",
+    "overall": "H06_JOINT_BUDGET_ROBUSTNESS_V1_SUPPORTED"
+  },
+  "criteria": {
+    "JOINT_20K": {
+      "both_pass_superior": true,
+      "combined_lower": true,
+      "budget_supported": true
+    },
+    "JOINT_10K_LOSS_NORM": {
+      "both_pass_superior": false,
+      "combined_lower": false,
+      "budget_supported": false
+    },
+    "10K_robust": true
+  },
+  "new_learning_attempts": 12
+}
