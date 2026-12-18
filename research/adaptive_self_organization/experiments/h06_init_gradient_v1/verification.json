@@ -1,0 +1,44 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_init_gradient_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "repository_text_manifest_hashes",
+      "pass": true,
+      "detail": "files=3 bad=[]"
+    },
+    {
+      "name": "source_record_hashes",
+      "pass": true,
+      "detail": "records=20 bad=[]"
+    },
+    {
+      "name": "spearman_recomputed",
+      "pass": true,
+      "detail": "max_diff=0.000e+00 best=cos_AB"
+    },
+    {
+      "name": "verdict_consistent",
+      "pass": true,
+      "detail": "verdict=H06_INIT_GRADIENT_NOT_PREDICTIVE_EXPLORATORY"
+    },
+    {
+      "name": "ledger_zero_new_learning",
+      "pass": true,
+      "detail": "new=0 cumulative=3203"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdict": "H06_INIT_GRADIENT_NOT_PREDICTIVE_EXPLORATORY",
+  "best_feature": "cos_AB",
+  "best_abs_rho": 0.6150375939849624,
+  "new_learning_attempts": 0
+}
