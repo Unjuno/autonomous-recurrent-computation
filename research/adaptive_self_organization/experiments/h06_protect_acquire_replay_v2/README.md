@@ -1,0 +1,23 @@
+# H06/R05/R12 protect/acquire replay v2 (longer per-task budgets, A-replay floor, three tasks)
+
+Status: **COMPLETE — overall `H06_PROTECT_ACQUIRE_REPLAY_V2_NOT_SUPPORTED` (`H06_PA2_NONE_SUPPORTED`). Longer budgets did not fix the premise: the intermediate task B still never reaches its gate (0/3 pass in every arm; medians .77–1.81), so gate logic still rarely sees a pass. Closed loops again improved TaskB and combined medians substantially (GATE_T001 .25596, FLOOR_REPLAY .2598, FLOOR_A_REPLAY .34688 vs fixed .60322) but none retained TaskA by the frozen criterion (GATE A .00078904 and FLOOR .00075197 vs reference .00055771, all 3/3 passes; FLOOR_A .0079972 with only 1/3), so all `H06G5_*_NOT_SUPPORTED`. All-three pass was 0 everywhere. The explicit A-replay floor was the worst variant for A despite the best C. Independent verifier PASS 6/6 full training replay including closed-loop decisions max diff 0.** New learning attempts **12** (4 arms ×3 fresh seeds); cumulative ledger **2,987** under user-authorized no-fixed-cap phase.
+
+Fresh data seed `2026132500`, model seeds `2026132501–2503`. Three quadratic tasks A→B→C, Phase1 A 4,000 plain then B and C at 20 blocks ×200 each (12,000 updates total). Block replay 0/1 over old tasks round-robin: fixed always; gate .01 on current task; protect-with-floor (enter ≤ .01, leave > .02); A-replay floor (replay A whenever TaskA validation > .01). Plain torch core width14/horizon6 (196-param W; kernel metrics with c=0), lr.001, batch32, clip1, gate .01, CPU single thread/run9 workers. 12 runs all `ok`.
+
+## Results (medians over 3 seeds)
+
+| Arm | A pass | A mean | B pass | B mean | C pass | C mean | All-3 | Combined | Replay-on fraction | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| REPLAY_FIXED (reference) | 3/3 | **0.00055771** | 0/3 | 1.8086 | 3/3 | **0.00053829** | 0 | 0.60322 | 1.00 | 53.9 |
+| GATE_T001 | 3/3 | 0.00078904 | 0/3 | 0.76722 | 3/3 | 0.00076455 | 0 | **0.25596** | 0.82 | 49.9 |
+| FLOOR_REPLAY | 3/3 | 0.00075197 | 0/3 | 0.77871 | 3/3 | 0.00070026 | 0 | 0.2598 | 0.86 | 49.5 |
+| FLOOR_A_REPLAY | 1/3 | 0.0079972 | 0/3 | 1.0189 | 3/3 | 0.00025328 | 0 | 0.34688 | 0.53 | 43.6 |
+
+- **Frozen criteria vs REPLAY_FIXED** (old tasks: A and B medians< with pass≥; acquisition: C median≤ with pass≥; composite: all-three pass≥ and combined<): no arm meets old-task retention (TaskA medians are higher than the reference in all three closed loops); all `H06G5_*_NOT_SUPPORTED`; `any_supported` false → overall NOT_SUPPORTED.
+- **Intermediate task premise not achieved:** TaskB never passes in any arm even at 4,000 updates (0/3, medians .77–1.81), so the gate-driven logic still almost never triggers on a "pass" for B. This is a core limitation of the circuit on the B task, not of the schedule.
+- **Interpretation:** longer budgets and an explicit A floor do not rescue the retention criterion; closed loops still trade A for B/C and lower combined error. The gate-triggered mechanism remains specific to the two-task setting (v26/v27/v29). Toy proxy only; broad H06/R05/R12/H16/final targets NOT_VERIFIED.
+- **Next hypotheses:** make the intermediate task learnable (simpler B or wider core) before further schedule tests; per-task replay ratio vectors; replay buffer + gate; subspace-competition-based re-derivation.
+
+## Verification and limits
+
+Independent verifier `h06g5_verify.py`: **PASS 6/6**. Pre-run manifest10 text hashes+dataset SHA256 `14a12666cc9fd4b4fa50c6f67d7c50e2fcd417ad9f2985d8178a9ebec17954c4`; archive25 files / 582,600 bytes full hashes (data1, records12, checkpoints12); 12-run grid all `ok`; verifier replays Phase1 plus both block stages with the closed-loop decisions from the same RNG, matches first TaskB-gate block, replay counts, probe traces, checkpoints, metrics, combined, all-three and diagnostics max diff0; summary, criteria, verdicts and ledger(12 new, prior2975, cumulative2987) recomputed. Preserved failure: `attempt1_runner_error.txt` (record field `first_B_gate_block` missing in frozen v1; runner_v2 added it and reran). Limits: synthetic shared-basis three-task quadratic proxy, plain torch core width14 horizon6 196-param W, Phase1 4,000 + 2×20 blocks×200 =12,000 updates, 4 arms×3 fresh seeds, 9 parallel CPU workers, probe-state MDP; gate/floor evaluated at block starts only; verifier replays evaluation episodes and closed-loop decisions; stored-data replay assumed free; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED.

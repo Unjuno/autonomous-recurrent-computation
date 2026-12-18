@@ -1,0 +1,176 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_protect_acquire_replay_v2",
+  "kind": "new_preregistered_gate_triggered_replay_three_task",
+  "generated_utc": "2026-12-18T16:29:37.858188+00:00",
+  "config": {
+    "version": "h06_protect_acquire_replay_v2",
+    "data_seed": 2026132500,
+    "model_seeds": [
+      2026132501,
+      2026132502,
+      2026132503
+    ],
+    "arms": [
+      "REPLAY_FIXED",
+      "GATE_T001",
+      "FLOOR_REPLAY",
+      "FLOOR_A_REPLAY"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "arm_updates": {
+      "JOINT_10K": 10000
+    },
+    "arm_learning_rates": {
+      "JOINT_10K": 0.001
+    },
+    "gate_check_interval": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "loss_norm_ema": 0.9,
+    "loss_norm_init": 1.0,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 6,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 2975,
+    "expected_cumulative_after": 2987,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_protect_acquire_replay_v2",
+    "trajectory_probe_interval": 500,
+    "loss_window": 1000,
+    "multivariate_subset": [
+      "loss_autocorr_1000",
+      "loss_final_slope",
+      "cos_mean_early"
+    ],
+    "blocks_per_stage": 20,
+    "updates_per_block": 200,
+    "stage_updates": 4000,
+    "gate_thresholds": {
+      "GATE_T001": 0.01
+    },
+    "tasks": [
+      "taskA",
+      "taskB",
+      "taskC"
+    ],
+    "floor_upper_multiplier": 2.0
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 2963,
+  "cumulative_learning_attempts": 2975,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "summary": {
+    "REPLAY_FIXED": {
+      "n": 3,
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.0005577074404280033,
+      "median_B_test_mean": 1.808551442154621,
+      "median_C_test_mean": 0.0005382892553957415,
+      "median_combined_test_mean": 0.6032158129501483,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.23603280333524793,
+      "median_cos_AC": 0.20554268856971858,
+      "median_w_l1_mass": 0.22331828438260798,
+      "median_effective_rank_w": 9.48830289447575,
+      "median_cpu_seconds": 53.90625
+    },
+    "GATE_T001": {
+      "n": 3,
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.0007890449430586936,
+      "median_B_test_mean": 0.7672212192041061,
+      "median_C_test_mean": 0.0007645511689922148,
+      "median_combined_test_mean": 0.2559552298342914,
+      "mean_replay_on_fraction": 0.8166666666666668,
+      "median_cos_AB": 0.52401884386421,
+      "median_cos_AC": 0.06459582149129194,
+      "median_w_l1_mass": 0.22646428214369824,
+      "median_effective_rank_w": 9.939729257785437,
+      "median_cpu_seconds": 49.9375
+    },
+    "FLOOR_REPLAY": {
+      "n": 3,
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.0007519747117952816,
+      "median_B_test_mean": 0.7787069352328388,
+      "median_C_test_mean": 0.0007002582485362724,
+      "median_combined_test_mean": 0.2597957076652309,
+      "mean_replay_on_fraction": 0.8583333333333334,
+      "median_cos_AB": 0.4527977146556754,
+      "median_cos_AC": 0.1493081304802638,
+      "median_w_l1_mass": 0.2258000224533127,
+      "median_effective_rank_w": 9.899780287142518,
+      "median_cpu_seconds": 49.5
+    },
+    "FLOOR_A_REPLAY": {
+      "n": 3,
+      "A_test_pass_count": 1,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.007997181739431978,
+      "median_B_test_mean": 1.0188531334783544,
+      "median_C_test_mean": 0.0002532787452421566,
+      "median_combined_test_mean": 0.34687525759654964,
+      "mean_replay_on_fraction": 0.525,
+      "median_cos_AB": 0.5717632489681763,
+      "median_cos_AC": 0.22862793544062085,
+      "median_w_l1_mass": 0.22371671487405378,
+      "median_effective_rank_w": 9.76904531805813,
+      "median_cpu_seconds": 43.625
+    }
+  },
+  "criteria": {
+    "GATE_T001": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": false,
+      "composite_improved": true,
+      "arm_supported": false
+    },
+    "FLOOR_REPLAY": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": false,
+      "composite_improved": true,
+      "arm_supported": false
+    },
+    "FLOOR_A_REPLAY": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": true,
+      "arm_supported": false
+    }
+  },
+  "verdicts": {
+    "GATE_T001": "H06G5_GATE_T001_NOT_SUPPORTED",
+    "FLOOR_REPLAY": "H06G5_FLOOR_REPLAY_NOT_SUPPORTED",
+    "FLOOR_A_REPLAY": "H06G5_FLOOR_A_REPLAY_NOT_SUPPORTED",
+    "any_supported": "H06_PA2_NONE_SUPPORTED",
+    "overall": "H06_PROTECT_ACQUIRE_REPLAY_V2_NOT_SUPPORTED"
+  },
+  "limits": "Synthetic shared-basis three-task quadratic proxy, plain torch core width14 horizon6 196-param W (kernel metrics with c=0), Phase1 2000 + 2x10 blocksx200 =6000 updates, 4 armsx3 fresh seeds, 9 parallel CPU workers, probe-state MDP; gate evaluated at block starts only; verifier replays evaluation episodes and closed-loop block decisions; stored-data replay assumed free; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}

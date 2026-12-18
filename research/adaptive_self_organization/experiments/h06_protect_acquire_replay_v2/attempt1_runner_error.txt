@@ -1,0 +1,1 @@
+Frozen h06g5_runner.py omitted the record field first_B_gate_block (a preceding transform failed before applying it), so the verifier hit KeyError. h06g5_runner_v2.py adds only that record field; the runner has no record-reuse block so all 12 runs rerun. The frozen verifier works unchanged once records contain the field.
