@@ -1,0 +1,134 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_finer_diagnostics_v1",
+  "kind": "new_preregistered_joint_long_budget",
+  "generated_utc": "2026-12-18T10:33:22.896832+00:00",
+  "config": {
+    "version": "h06_finer_diagnostics_v1",
+    "data_seed": 2026131100,
+    "model_seeds": [
+      2026131101,
+      2026131102,
+      2026131103,
+      2026131104,
+      2026131105,
+      2026131106,
+      2026131107,
+      2026131108,
+      2026131109,
+      2026131110
+    ],
+    "arms": [
+      "JOINT_10K"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "arm_updates": {
+      "JOINT_10K": 10000
+    },
+    "arm_learning_rates": {
+      "JOINT_10K": 0.001
+    },
+    "gate_check_interval": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "loss_norm_ema": 0.9,
+    "loss_norm_init": 1.0,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 6,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 2755,
+    "expected_cumulative_after": 2765,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_finer_diagnostics_v1",
+    "trajectory_probe_interval": 500,
+    "loss_window": 1000
+  },
+  "new_learning_attempts": 10,
+  "prior_learning_attempts": 2755,
+  "cumulative_learning_attempts": 2765,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 10,
+    "status_ok": 10
+  },
+  "summary": {
+    "JOINT_10K": {
+      "n": 10,
+      "both_val_pass_count": 7,
+      "first_both_gate_median": 7375.0,
+      "median_updates_run": 10000.0,
+      "A_test_pass_count": 8,
+      "B_test_pass_count": 9,
+      "task_test_pass_count": 17,
+      "both_tasks_pass_count": 7,
+      "median_A_test_mean": 0.00272815443952053,
+      "median_B_test_mean": 0.0015086987667630686,
+      "median_combined_test_mean": 0.00245254084524714,
+      "median_cos_AB": 0.2317197844982104,
+      "median_min_principal_angle_deg": 77.90105141379226,
+      "median_proj_B_on_UA4": 0.6984069767498411,
+      "median_profile_overlap_A_vs_B": 0.659727983210441,
+      "median_top4_jaccard_A_vs_B": 0.3333333333333333,
+      "median_effective_neurons_A": 8.205573094649258,
+      "median_effective_neurons_B": 10.231830746375023,
+      "median_effective_temporal_paths_A": 4.045147480623034,
+      "median_effective_temporal_paths_B": 3.757026931062745,
+      "median_w_l1_mass": 0.2948040395909184,
+      "median_effective_rank_w": 7.898181231739864,
+      "params": 196,
+      "median_cpu_seconds": 200.6953125
+    }
+  },
+  "criteria": {
+    "eps02_both_val_count": 10,
+    "strict01_both_val_count": 7,
+    "spearman_feature_vs_combined": {
+      "cos_500": 0.01818181818181818,
+      "cos_1000": -0.21212121212121213,
+      "cos_mean_early": -0.34545454545454546,
+      "valA_1000": 0.296969696969697,
+      "valB_1000": 0.40606060606060607,
+      "val_ratio_1000": -0.3090909090909091,
+      "loss_max_1000": -0.09090909090909091,
+      "loss_var_1000": -0.38181818181818183,
+      "loss_spike_timing_1000": 0.05701801103317627,
+      "loss_autocorr_1000": -0.6727272727272727,
+      "loss_final_slope": -0.5393939393939394,
+      "min_angle_500": -0.4303030303030303,
+      "min_angle_1000": -0.22424242424242424,
+      "proj_500": 0.4909090909090909,
+      "proj_1000": -0.04242424242424243,
+      "sharp_500": 0.44242424242424244,
+      "sharp_1000": 0.3212121212121212
+    },
+    "best_feature": "loss_autocorr_1000",
+    "best_abs_rho": 0.6727272727272727,
+    "pass_seed_combined_mean": 0.002037972046350881,
+    "fail_seed_combined_mean": 0.0041700987035114875,
+    "pass_seed_count": 7
+  },
+  "verdicts": {
+    "trajectory_predictor_exploratory": "H06_FINE_DIAGNOSTIC_PREDICTOR_NOT_FOUND_EXPLORATORY",
+    "overall": "H06_FINE_DIAGNOSTIC_PREDICTOR_NOT_FOUND_EXPLORATORY"
+  },
+  "epsilon_gate_both_val_counts": {
+    "0.02": {
+      "JOINT_10K": 10
+    },
+    "0.05": {
+      "JOINT_10K": 10
+    }
+  },
+  "limits": "Synthetic shared-basis order_easy/static two-task quadratic proxy, plain torch ARC-style core width14 horizon6 196 params, per-arm budgets JOINT_5K=5000 / JOINT_10K=10000 / JOINT_GATE_STOP=10000 with gate checks every250 and early stop at first both-gate / JOINT_10K_LR_HALF=10000 at lr0.0005, 4 armsx3 fresh seeds,6 parallel CPU workers; single-neuron ablation/boundary and one-point gradient diagnostics only; verifier replays full training trajectories including gate checks; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}

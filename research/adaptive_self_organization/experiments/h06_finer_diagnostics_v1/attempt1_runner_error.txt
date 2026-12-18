@@ -1,0 +1,1 @@
+Frozen h06fd_runner.py crashed on the first run with TypeError: linalg_svd() got an unexpected keyword argument 'compute_uv' (torch.linalg.svd has no compute_uv; singular values only via torch.linalg.svdvals). Frozen runner/verifier unchanged. h06fd_runner_v2.py and h06fd_verify_v2.py replace only that call with torch.linalg.svdvals; planned unique runs remain 10.
