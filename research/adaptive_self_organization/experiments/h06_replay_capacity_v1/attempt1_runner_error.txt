@@ -1,0 +1,1 @@
+Frozen h06rp_runner.py stopped before any record with KeyError 'active_times' (config has no such key; kernel uses active output times (1,3,5) by convention). h06rp_runner_v2.py and h06rp_verify_v2.py replace only that reference with the constant (1,3,5). Planned unique runs remain 18.

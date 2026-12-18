@@ -1,0 +1,1 @@
+h06rp_verify_v3.py summary field new_learning_attempts still reports the template literal 15 although 18 runs were replayed and verified (18-run grid, full replay max diff 0). Documented erratum; frozen files unchanged; verify_all_work checks the verified fields (6/6 checks and verdicts) rather than the misreported summary literal.
