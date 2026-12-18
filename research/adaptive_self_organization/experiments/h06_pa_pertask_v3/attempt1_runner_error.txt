@@ -1,0 +1,1 @@
+Frozen h06g6_runner.py was derived from h06g5_runner.py (v1) and omitted the record field first_B_gate_block, so h06g6_verify.py hit KeyError. h06g6_runner_v2.py adds only that record field and reruns the 12 runs; the frozen verifier then works.
