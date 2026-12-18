@@ -1,0 +1,71 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_gradient_balancing_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=31 bytes=383906 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=15 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'PCGRAD': 'H06GB_PCGRAD_NOT_SUPPORTED', 'GRAD_BALANCE': 'H06GB_GRAD_BALANCE_NOT_SUPPORTED', 'LOSS_NORM': 'H06GB_LOSS_NORM_NOT_SUPPORTED', 'A_DOMINANT': 'H06GB_A_DOMINANT_NOT_SUPPORTED', 'p4_prediction': 'H06_P4_PREDICTION_NOT_SUPPORTED', 'overall': 'H06_GRADIENT_BALANCING_V1_NOT_SUPPORTED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "PCGRAD": "H06GB_PCGRAD_NOT_SUPPORTED",
+    "GRAD_BALANCE": "H06GB_GRAD_BALANCE_NOT_SUPPORTED",
+    "LOSS_NORM": "H06GB_LOSS_NORM_NOT_SUPPORTED",
+    "A_DOMINANT": "H06GB_A_DOMINANT_NOT_SUPPORTED",
+    "p4_prediction": "H06_P4_PREDICTION_NOT_SUPPORTED",
+    "overall": "H06_GRADIENT_BALANCING_V1_NOT_SUPPORTED"
+  },
+  "criteria": {
+    "PCGRAD": {
+      "both_pass_superior": false,
+      "combined_lower": true,
+      "arm_supported": false
+    },
+    "GRAD_BALANCE": {
+      "both_pass_superior": false,
+      "combined_lower": true,
+      "arm_supported": false
+    },
+    "LOSS_NORM": {
+      "both_pass_superior": false,
+      "combined_lower": false,
+      "arm_supported": false
+    },
+    "A_DOMINANT": {
+      "both_pass_superior": false,
+      "combined_lower": false,
+      "arm_supported": false
+    }
+  },
+  "new_learning_attempts": 15
+}
