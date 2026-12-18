@@ -1,0 +1,1 @@
+Frozen h06o_runner.py crashed with KeyError ORD_1: the frozen config arm_updates only lists the prior arm. h06o_runner_v2.py changes only the lookup to cfg['arm_updates'].get(arm, 10000); h06o_verify_v2.py imports the v2 runner.

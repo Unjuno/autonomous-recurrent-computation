@@ -1,0 +1,204 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_order_replication_v1",
+  "kind": "new_preregistered_joint_long_budget",
+  "generated_utc": "2026-12-18T21:46:33.642124+00:00",
+  "config": {
+    "version": "h06_order_replication_v1",
+    "data_seed": 2026133600,
+    "model_seeds": [
+      2026133601,
+      2026133602
+    ],
+    "arms": [
+      "ORD_1",
+      "ORD_2",
+      "ORD_3",
+      "ORD_4"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "arm_updates": {
+      "JOINT_10K": 10000
+    },
+    "arm_learning_rates": {
+      "JOINT_10K": 0.001
+    },
+    "gate_check_interval": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "loss_norm_ema": 0.9,
+    "loss_norm_init": 1.0,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 6,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 3171,
+    "expected_cumulative_after": 3179,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_order_replication_v1",
+    "trajectory_probe_interval": 500,
+    "loss_window": 1000,
+    "multivariate_subset": [
+      "sv1_1000",
+      "sv4_1000",
+      "trace_1000",
+      "probe_h_norm_1000",
+      "loss_1000"
+    ],
+    "fingerprint_interval": 100
+  },
+  "new_learning_attempts": 10,
+  "prior_learning_attempts": 3161,
+  "cumulative_learning_attempts": 3171,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 8,
+    "status_ok": 8
+  },
+  "summary": {
+    "ORD_1": {
+      "n": 2,
+      "both_val_pass_count": 2,
+      "first_both_gate_median": 7000.0,
+      "median_updates_run": 10000.0,
+      "A_test_pass_count": 2,
+      "B_test_pass_count": 2,
+      "task_test_pass_count": 4,
+      "both_tasks_pass_count": 2,
+      "median_A_test_mean": 0.0028415375927064654,
+      "median_B_test_mean": 0.00123545684357364,
+      "median_combined_test_mean": 0.0020384972181400527,
+      "median_cos_AB": 0.07153139289653827,
+      "median_min_principal_angle_deg": 76.82316246064897,
+      "median_proj_B_on_UA4": 0.7234971602298395,
+      "median_profile_overlap_A_vs_B": 0.6939612068476986,
+      "median_top4_jaccard_A_vs_B": 0.4666666666666667,
+      "median_effective_neurons_A": 8.531106729318296,
+      "median_effective_neurons_B": 10.15917721244736,
+      "median_effective_temporal_paths_A": 4.475993783941281,
+      "median_effective_temporal_paths_B": 3.868284813642253,
+      "median_w_l1_mass": 0.2881681600437685,
+      "median_effective_rank_w": 7.869827240129226,
+      "params": 196,
+      "median_cpu_seconds": 190.1484375
+    },
+    "ORD_2": {
+      "n": 2,
+      "both_val_pass_count": 2,
+      "first_both_gate_median": 7000.0,
+      "median_updates_run": 10000.0,
+      "A_test_pass_count": 2,
+      "B_test_pass_count": 2,
+      "task_test_pass_count": 4,
+      "both_tasks_pass_count": 2,
+      "median_A_test_mean": 0.0028237743243532598,
+      "median_B_test_mean": 0.0011435712159684813,
+      "median_combined_test_mean": 0.0019836727701608705,
+      "median_cos_AB": 0.2878279403782153,
+      "median_min_principal_angle_deg": 43.93387313065659,
+      "median_proj_B_on_UA4": 0.8871731156321412,
+      "median_profile_overlap_A_vs_B": 0.6981403415287559,
+      "median_top4_jaccard_A_vs_B": 0.23809523809523808,
+      "median_effective_neurons_A": 8.81534072394158,
+      "median_effective_neurons_B": 9.930276095204245,
+      "median_effective_temporal_paths_A": 4.39701458184175,
+      "median_effective_temporal_paths_B": 4.012412946988812,
+      "median_w_l1_mass": 0.28517437732792744,
+      "median_effective_rank_w": 7.732320468067249,
+      "params": 196,
+      "median_cpu_seconds": 189.125
+    },
+    "ORD_3": {
+      "n": 2,
+      "both_val_pass_count": 2,
+      "first_both_gate_median": 7375.0,
+      "median_updates_run": 10000.0,
+      "A_test_pass_count": 2,
+      "B_test_pass_count": 2,
+      "task_test_pass_count": 4,
+      "both_tasks_pass_count": 2,
+      "median_A_test_mean": 0.0029110424154131774,
+      "median_B_test_mean": 0.0010886875979374982,
+      "median_combined_test_mean": 0.0019998650066753378,
+      "median_cos_AB": 0.05900097367782706,
+      "median_min_principal_angle_deg": 60.217677401516454,
+      "median_proj_B_on_UA4": 0.8240972621463034,
+      "median_profile_overlap_A_vs_B": 0.7152099803413335,
+      "median_top4_jaccard_A_vs_B": 0.37142857142857144,
+      "median_effective_neurons_A": 8.646734907748542,
+      "median_effective_neurons_B": 10.03415680662628,
+      "median_effective_temporal_paths_A": 4.456633843460721,
+      "median_effective_temporal_paths_B": 4.105539948343099,
+      "median_w_l1_mass": 0.2872059541557008,
+      "median_effective_rank_w": 7.805387347618691,
+      "params": 196,
+      "median_cpu_seconds": 190.5390625
+    },
+    "ORD_4": {
+      "n": 2,
+      "both_val_pass_count": 2,
+      "first_both_gate_median": 7125.0,
+      "median_updates_run": 10000.0,
+      "A_test_pass_count": 2,
+      "B_test_pass_count": 2,
+      "task_test_pass_count": 4,
+      "both_tasks_pass_count": 2,
+      "median_A_test_mean": 0.0029251998109248185,
+      "median_B_test_mean": 0.0009189416896458292,
+      "median_combined_test_mean": 0.001922070750285324,
+      "median_cos_AB": 0.10305251639020872,
+      "median_min_principal_angle_deg": 76.32343738375738,
+      "median_proj_B_on_UA4": 0.8268501435160334,
+      "median_profile_overlap_A_vs_B": 0.6765973098828613,
+      "median_top4_jaccard_A_vs_B": 0.3333333333333333,
+      "median_effective_neurons_A": 8.717185153960955,
+      "median_effective_neurons_B": 10.109464087929268,
+      "median_effective_temporal_paths_A": 4.439181748447828,
+      "median_effective_temporal_paths_B": 4.032978657410662,
+      "median_w_l1_mass": 0.286161296368456,
+      "median_effective_rank_w": 7.762970296320681,
+      "params": 196,
+      "median_cpu_seconds": 150.2421875
+    }
+  },
+  "criteria": {
+    "within_w_std": {
+      "2026133601": 6.75250782668285e-05,
+      "2026133602": 0.0001330880533276022
+    },
+    "within_w_std_mean": 0.00010030656579721535,
+    "across_w_std_ord1": 0.0004276448814196699,
+    "order_driven": false,
+    "both_val_pass_count": 8,
+    "eps02_both_val_count": 8
+  },
+  "verdicts": {
+    "order_replication_exploratory": "H06_ORDER_NOT_DRIVEN_EXPLORATORY",
+    "overall": "H06_ORDER_NOT_DRIVEN_EXPLORATORY"
+  },
+  "epsilon_gate_both_val_counts": {
+    "0.02": {
+      "ORD_1": 2,
+      "ORD_2": 2,
+      "ORD_3": 2,
+      "ORD_4": 2
+    },
+    "0.05": {
+      "ORD_1": 2,
+      "ORD_2": 2,
+      "ORD_3": 2,
+      "ORD_4": 2
+    }
+  },
+  "limits": "Synthetic shared-basis order_easy/static two-task quadratic proxy, plain torch ARC-style core width14 horizon6 196 params, per-arm budgets JOINT_5K=5000 / JOINT_10K=10000 / JOINT_GATE_STOP=10000 with gate checks every250 and early stop at first both-gate / JOINT_10K_LR_HALF=10000 at lr0.0005, 4 armsx3 fresh seeds,6 parallel CPU workers; single-neuron ablation/boundary and one-point gradient diagnostics only; verifier replays full training trajectories including gate checks; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}

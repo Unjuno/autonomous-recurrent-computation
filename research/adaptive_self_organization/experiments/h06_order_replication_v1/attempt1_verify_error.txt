@@ -1,0 +1,1 @@
+h06o_verify_v2.py failed only run_grid: len(runs)==10 literal from the template while this study has 8 runs (run-id set matched exactly; replay max diff 0). h06o_verify_v3.py fixes only that literal to 8.
