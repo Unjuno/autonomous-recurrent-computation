@@ -1,0 +1,23 @@
+# H16/R18 synchronization mechanism v5: easier periodic task with target-phase (clock) locking
+
+Status: **COMPLETE — overall `H16_SYNC_COUPLING_V5_NOT_SUPPORTED` and `H16_SYNC_SPECIFIC_EFFECT_V5_NOT_SUPPORTED`; all four non-baseline arms NOT_SUPPORTED. Even the easier time-dependent periodic task A was not learned by any arm (A test pass 0/3 everywhere; normalized A medians 1.42–7.39, i.e. worse than zero prediction), though it is much lower error than v4's 2.99–8.56. Target-phase locking reduced the measured ideal-clock phase error (.2808 vs .575–.618 for other sync arms) but lowered the order parameter (.3926 vs .91–.95) and hurt TaskB acquisition (1/3 pass); no behavioral gain. Independent verifier PASS 6/6 full training replay max diff 0.** New learning attempts **15** (5 arms ×3 fresh seeds); cumulative ledger **2,567** under user-authorized no-fixed-cap phase.
+
+Fresh data seed `2026129700`, model seeds `2026129701–9703`. Raw uniform[-1,1]^2 split train2048/probe512/validation512/test2048. TaskA `periodic_easy`: target column k at read step s_k=2/4/6 is `g_s(u,v)=0.5u·cos(πs/6)+0.5v·sin(πs/6)` (time-dependent, linear in inputs). TaskB `static`: quadratic basis mixer. A→B sequential Phase1 2,500 + Phase2 2,500 updates (10 blocks×250), ARC-style torch core width14/horizon6/fixed readout, sync oscillator θ∈R⁴ 130 params, arms BASELINE/SYNC_ALWAYS/SYNC_TARGET_LOCK/AUX_SAME_CAPACITY/SYNC_PHASE_BROKEN, batch32 lr.001 clip1 CPU single thread/run6 workers. 15 runs all `ok`, no failures.
+
+## Results (medians over 3 seeds)
+
+| Arm (params) | A pass | B pass | A test mean | B test mean | Combined | Overlap | Jaccard | Phase order | Target phase error | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BASELINE (196) | 0/3 | 3/3 | **1.71225** | **0.00222400** | **0.85758** | 0.3946 | 0.333 | — | — | 56.03 |
+| SYNC_ALWAYS (326) | 0/3 | 2/3 | 3.54458 | 0.00068406 | 1.77530 | 0.4477 | 0.143 | 0.9115 | 0.5846 | 90.56 |
+| SYNC_TARGET_LOCK (326) | 0/3 | 1/3 | 4.35108 | 0.00669018 | 2.17725 | 0.5012 | 0.333 | 0.3926 | **0.2808** | 97.84 |
+| AUX_SAME_CAPACITY (326) | 0/3 | 2/3 | 2.65692 | 0.00216479 | 1.32920 | 0.5161 | 0.143 | — | — | 71.34 |
+| SYNC_PHASE_BROKEN (326) | 0/3 | 2/3 | 3.80572 | 0.00071592 | 1.90684 | 0.4819 | 0.333 | 0.9068 | 0.5789 | 91.77 |
+
+- **Frozen criteria vs BASELINE** (retention A median< AND pass≥; acquisition B median≤ AND pass≥; composite both-pass≥ AND combined<): all arms retention false (A worse; A pass equal 0), acquisition false (B pass 1–2 < baseline 3), composite false. All `H16V5_*_NOT_SUPPORTED`; sync-specific (TARGET_LOCK supported and both controls not) → `H16_SYNC_SPECIFIC_EFFECT_V5_NOT_SUPPORTED`; overall `H16_SYNC_COUPLING_V5_NOT_SUPPORTED`.
+- **Target-phase locking:** median target phase error .2808 vs .5846/.5789 (always/broken) shows the penalty does pull θ toward the ideal clock, but phase order drops to .3926 and TaskB pass falls to 1/3; no task benefit. (A is unlearned for all arms, so A comparisons are dominated by an unlearned task.)
+- **Interpretation:** even a simpler time-dependent periodic target is beyond this bounded width14/horizon6/5,000-update setup, and clock locking does not rescue it; sync continues to show no behavioral benefit in these proxies. Next hypotheses: much easier periodic target or longer training, per-step clock input, target locking combined with event-triggered engagement, multi-timescale bank, and separating sync parameters via alternating optimization. Toy proxy only; broad H16/R18 NOT_VERIFIED.
+
+## Verification and limits
+
+Independent verifier `h16v5_verify.py`: **PASS 6/6**. Pre-run manifest10 text hashes+dataset SHA256 `25b0eae1f3867863ddea15a88cce613bebd8ec361cb34a50d0a282cc87e16c29`; archive31 files / 413,628 bytes full hashes (data1, records15, checkpoints15); 15-run grid all `ok`; verifier replays both phases for all15 runs, matches eval flags, final state dicts max diff0, all task val/test NMSE/pass/means max diff0, neuron/boundary/phase/target diagnostics max diff0, params (196/326; sync130, aux130), summary, criteria, verdicts and ledger(15 new, prior2552, cumulative2567) recomputed. Limits: synthetic shared-basis periodic-easy/static two-task proxy, torch core width14 horizon6, one 4-phase 130-param oscillator, one 130-param aux MLP, 5 arms×3 fresh seeds, 5,000 sequential updates, 6 parallel CPU workers; single-neuron ablation, boundary knockout and phase proxies only; verifier replays full training trajectories; no spectral proof, full circuit equivalence, biological validation or economic movement cost; broad H16/R18/final-target claim NOT_VERIFIED.
