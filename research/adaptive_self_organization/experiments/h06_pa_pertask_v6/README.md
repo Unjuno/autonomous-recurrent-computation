@@ -1,0 +1,26 @@
+# H06/R05/R12 per-task replay ratio v6: symmetric ratio grid, two widths, per-seed TaskB analysis
+
+Status: **COMPLETE — overall `H06_PA_PERTASK_V6_SUPPORTED` (`H06_PA6_ANY_SUPPORTED`), best arm `RATIO_2_1_W56`, width effect `H06_WIDTH_BENEFIT_CAPACITY_CONSISTENT`. On six fresh seeds, 2:1 and 4:1 at width28 and 2:1 at width56 were SUPPORTED (old tasks retained with TaskB 6/6 vs reference 0/6, TaskC pass count preserved, all-three 6/6 vs 0/6, combined .00077876/.0010853/.00047033 vs .17215) while 1:0 equals the reference by construction and 1:1 was NOT_SUPPORTED (TaskA median .00074552 above reference .00052508 despite all gates 6/6 and combined .00076891). So replay must overweight the older task; equal weighting fails the retention median. Width56 beats width28 at 2:1 (.00047033 vs .00077876), consistent with a capacity effect (also ~4x parameters) rather than a representation-specific test. Multivariate final-feature LOO remains NOT_SUPPORTED (rho .193, R² +.0079). Independent verifier v3 PASS 6/6 full training replay max diff 0.** New learning attempts **36** (6 arms ×6 fresh seeds); cumulative ledger **3,089** under user-authorized no-fixed-cap phase.
+
+Fresh data seed `2026132900`, model seeds `2026132901–2906`. Three quadratic tasks A→B→C at 2,000 updates each (10 blocks×200); per-arm width 28/56 applied from run start; ratio A:B draws A×a in Phase2 and A×a,B×b in Phase3, averaged. lr0.001, batch32, clip1, gate .01, CPU single thread/run9 workers. 36 runs all `ok`.
+
+## Results (medians over 6 seeds)
+
+| Arm | A pass | A mean | B pass | B mean | C pass | C mean | All-3 pass | Combined | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| REPLAY_FIXED_W28 (reference) | 6/6 | 0.00052508 | 0/6 | 0.51497 | 6/6 | 0.00067993 | 0/6 | 0.17215 | 33.2 |
+| RATIO_1_0_W28 | 6/6 | 0.00052508 | 0/6 | 0.51497 | 6/6 | 0.00067993 | 0/6 | 0.17215 | 32.3 |
+| RATIO_1_1_W28 | 6/6 | 0.00074552 | 6/6 | 0.0009273 | 6/6 | 0.0008049 | 6/6 | 0.00076891 | 37.3 |
+| RATIO_2_1_W28 | 6/6 | 0.00044933 | 6/6 | 0.0011012 | 6/6 | 0.0008078 | 6/6 | 0.00077876 | 49.9 |
+| RATIO_4_1_W28 | 6/6 | 0.00027693 | 6/6 | 0.0016069 | 6/6 | 0.0014249 | 6/6 | 0.0010853 | 75.1 |
+| RATIO_2_1_W56 | 6/6 | 0.00029184 | 6/6 | 0.0005717 | 6/6 | 0.00036794 | 6/6 | **0.00047033** | 71.0 |
+
+- **Frozen criteria vs REPLAY_FIXED_W28** (old tasks: A and B pass ≥ reference and both medians <; acquisition: TaskC pass count ≥ reference; primary: all-three pass ≥ reference and combined <): `RATIO_2_1_W28`, `RATIO_4_1_W28`, `RATIO_2_1_W56` SUPPORTED; `RATIO_1_1_W28` fails only the TaskA-median part of retention; `RATIO_1_0_W28` equals the reference.
+- **Per-seed TaskB gates** are recorded in the analysis (`taskB_gate_by_seed`): reference 0/6 in every seed; 1:1 and 2:1/4:1 arms 6/6; width56 6/6.
+- **Width effect** (descriptive): W56 combined .00047033 < W28 .00077876 → `H06_WIDTH_BENEFIT_CAPACITY_CONSISTENT`; W56 also has ~4× the parameters, so this is consistent with a capacity effect and is not a representation-specific test.
+- **Multivariate diagnostics** over final features (LOO ridge): rho .193, R² +.0079 → `H06_MV_DIAGNOSTICS_NOT_SUPPORTED_EXPLORATORY` (R² positive now but ranking correlation far below .7).
+- **Interpretation:** the symmetric grid shows a clear ordering: replay must overweight the older task (2:1, 4:1 work; 1:1 fails the A-median; 1:0 is just fixed replay). All ratio arms keep all three tasks at gate on all six seeds while the reference never learns the intermediate task. Width56 is best. This is the most complete cumulative-acquisition evidence in the series, still a three-task synthetic proxy with one core family. Broad H06/R05/R12/H16/final targets NOT_VERIFIED.
+
+## Verification and limits
+
+Independent verifier `h06g9_verify_v3.py`: **PASS 6/6**. Pre-run manifest10 text hashes+dataset SHA256 `dd5b6074cf2aeb6bbb678fe2c30f9d0155d4dea99283ed5804c5f26265defb0e`; archive73 files / 1,045,735 bytes full hashes (data1, records36, checkpoints36); 36-run grid all `ok`; full replay all36 with per-arm width applied matches first B-gate block, replay counts, traces, checkpoints, metrics, combined, all-3, diagnostics, per-seed TaskB table and multivariate max diff0; summary, criteria, width/best-ratio verdicts and ledger(36 new, prior3053, cumulative3089) recomputed. Preserved failures: `attempt1_verify_error.txt` (records name in the per-seed line; v2), `attempt2_verify_error.txt` (run-count literal 24; v3). Note: the v5 analysis.json ledger fields (12/2963/2975) were stale template values; the authoritative counts are in HYPOTHESIS_LEDGER/STATUS (3,053). Limits: synthetic shared-basis three-task quadratic proxy, plain torch core width28/56 horizon6, Phase1 2,000 + 2×10 blocks×200 =6,000 updates, 6 arms×6 fresh seeds, 9 parallel CPU workers, probe-state MDP; gate evaluated at block starts only; verifier replays evaluation episodes and closed-loop decisions; stored-data replay assumed free; width effect confounds capacity with representation; multivariate analysis is exploratory; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED.

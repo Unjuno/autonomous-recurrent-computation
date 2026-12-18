@@ -1,0 +1,1 @@
+Frozen h06g9_verify.py crashed with NameError records: the inserted taskB_gate_by_seed line referenced records, which is defined later in the multivariate block. h06g9_verify_v2.py replaces only that reference with recs.values().

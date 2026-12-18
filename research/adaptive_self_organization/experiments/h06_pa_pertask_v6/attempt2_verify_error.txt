@@ -1,0 +1,1 @@
+h06g9_verify_v2.py failed only run_grid_and_records: len(runs)==24 literal from the v5 template while this study has 36 runs (run-id set matched exactly; full replay max diff 0). h06g9_verify_v3.py fixes only that literal to 36.

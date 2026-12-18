@@ -1,0 +1,92 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_pa_pertask_v6",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=73 bytes=1045735 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=36 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_trace_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'REPLAY_FIXED_W28': 'H06G9_REPLAY_FIXED_W28_NOT_SUPPORTED', 'RATIO_1_0_W28': 'H06G9_RATIO_1_0_W28_NOT_SUPPORTED', 'RATIO_1_1_W28': 'H06G9_RATIO_1_1_W28_NOT_SUPPORTED', 'RATIO_2_1_W28': 'H06G9_RATIO_2_1_W28_SUPPORTED', 'RATIO_4_1_W28': 'H06G9_RATIO_4_1_W28_SUPPORTED', 'RATIO_2_1_W56': 'H06G9_RATIO_2_1_W56_SUPPORTED', 'any_supported': 'H06_PA6_ANY_SUPPORTED', 'overall': 'H06_PA_PERTASK_V6_SUPPORTED', 'best_ratio_arm': 'RATIO_2_1_W56', 'width_benefit': 'H06_WIDTH_BENEFIT_CAPACITY_CONSISTENT', 'multivariate_diagnostics': 'H06_MV_DIAGNOSTICS_NOT_SUPPORTED_EXPLORATORY'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "REPLAY_FIXED_W28": "H06G9_REPLAY_FIXED_W28_NOT_SUPPORTED",
+    "RATIO_1_0_W28": "H06G9_RATIO_1_0_W28_NOT_SUPPORTED",
+    "RATIO_1_1_W28": "H06G9_RATIO_1_1_W28_NOT_SUPPORTED",
+    "RATIO_2_1_W28": "H06G9_RATIO_2_1_W28_SUPPORTED",
+    "RATIO_4_1_W28": "H06G9_RATIO_4_1_W28_SUPPORTED",
+    "RATIO_2_1_W56": "H06G9_RATIO_2_1_W56_SUPPORTED",
+    "any_supported": "H06_PA6_ANY_SUPPORTED",
+    "overall": "H06_PA_PERTASK_V6_SUPPORTED",
+    "best_ratio_arm": "RATIO_2_1_W56",
+    "width_benefit": "H06_WIDTH_BENEFIT_CAPACITY_CONSISTENT",
+    "multivariate_diagnostics": "H06_MV_DIAGNOSTICS_NOT_SUPPORTED_EXPLORATORY"
+  },
+  "criteria": {
+    "REPLAY_FIXED_W28": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "RATIO_1_0_W28": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "RATIO_1_1_W28": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": true,
+      "arm_supported": false
+    },
+    "RATIO_2_1_W28": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": true,
+      "composite_improved": true,
+      "arm_supported": true
+    },
+    "RATIO_4_1_W28": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": true,
+      "composite_improved": true,
+      "arm_supported": true
+    },
+    "RATIO_2_1_W56": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": true,
+      "composite_improved": true,
+      "arm_supported": true
+    }
+  },
+  "new_learning_attempts": 12
+}
