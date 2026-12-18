@@ -1,0 +1,1 @@
+h16v9_runner_v2.py output analysis.json still carried v8 verdict labels ('H16_SYNC_REPLAY_SPECIFIC_EFFECT_V8_...', 'H16_SYNC_REPLAY_V8_...') because only arm-name patterns were renamed in the v8->v9 derivation. h16v9_runner_v3.py and h16v9_verify_v3.py fix only these two label suffixes to V9 (semantics NOT_SUPPORTED unchanged; records reused).
