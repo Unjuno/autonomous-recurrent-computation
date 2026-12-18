@@ -1,0 +1,1 @@
+Run IDs and per-arm verdict labels carry the inherited H06G12_/H06G11_ prefixes from the four-task lineage because the prefix rename was not applied. The records belong to h06_fivetask_v1 (five tasks, data seed 2026133300). Frozen records unchanged; h06g13_verify_v3.py checks the actual H06G12_ run-id prefix.

@@ -1,0 +1,62 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_fivetask_v1",
+  "kind": "independent_verification_replay_based",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=37 bytes=1165150 bad=[]"
+    },
+    {
+      "name": "run_grid",
+      "pass": true,
+      "detail": "runs=18"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_trace_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_ledger_recomputed",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "RATIO_2_1_W28": "H06G13_RATIO_2_1_W28_SUPPORTED",
+    "RATIO_2_1_W56": "H06G13_RATIO_2_1_W56_SUPPORTED",
+    "any_supported": "H06_PA13_ANY_SUPPORTED",
+    "overall": "H06_FIVETASK_V1_SUPPORTED",
+    "multivariate_diagnostics": "H06_MV_DIAGNOSTICS_NOT_SUPPORTED_EXPLORATORY"
+  },
+  "criteria": {
+    "RATIO_2_1_W28": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": true,
+      "primary_improved": true,
+      "arm_supported": true
+    },
+    "RATIO_2_1_W56": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": true,
+      "primary_improved": true,
+      "arm_supported": true
+    }
+  },
+  "new_learning_attempts": 18
+}

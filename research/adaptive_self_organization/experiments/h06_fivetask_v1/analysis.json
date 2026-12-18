@@ -1,0 +1,325 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_fivetask_v1",
+  "kind": "new_preregistered_gate_triggered_replay_three_task",
+  "generated_utc": "2026-12-18T20:06:29.658481+00:00",
+  "config": {
+    "version": "h06_fivetask_v1",
+    "data_seed": 2026133300,
+    "model_seeds": [
+      2026133301,
+      2026133302,
+      2026133303,
+      2026133304,
+      2026133305,
+      2026133306
+    ],
+    "arms": [
+      "REPLAY_FIXED_W28",
+      "RATIO_2_1_W28",
+      "RATIO_2_1_W56"
+    ],
+    "width": 28,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "arm_updates": {
+      "JOINT_10K": 10000
+    },
+    "arm_learning_rates": {
+      "JOINT_10K": 0.001
+    },
+    "gate_check_interval": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "loss_norm_ema": 0.9,
+    "loss_norm_init": 1.0,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 6,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 3125,
+    "expected_cumulative_after": 3143,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_fivetask_v1",
+    "trajectory_probe_interval": 500,
+    "loss_window": 1000,
+    "multivariate_subset": [
+      "loss_autocorr_1000",
+      "loss_final_slope",
+      "cos_mean_early"
+    ],
+    "blocks_per_stage": 10,
+    "updates_per_block": 200,
+    "stage_updates": 2000,
+    "gate_thresholds": {
+      "GATE_T001": 0.01
+    },
+    "tasks": [
+      "taskA",
+      "taskB",
+      "taskC",
+      "taskD",
+      "taskE"
+    ],
+    "floor_upper_multiplier": 2.0,
+    "arm_width": {
+      "REPLAY_FIXED_W28": 28,
+      "RATIO_2_1_W28": 28,
+      "RATIO_2_1_W56": 56
+    },
+    "ratio_vectors": {
+      "RATIO_2_1_W28": [
+        2,
+        1
+      ],
+      "RATIO_2_1_W56": [
+        2,
+        1
+      ]
+    },
+    "subset_width": 28
+  },
+  "new_learning_attempts": 18,
+  "prior_learning_attempts": 3125,
+  "cumulative_learning_attempts": 3143,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 18,
+    "status_ok": 18
+  },
+  "summary": {
+    "REPLAY_FIXED_W28": {
+      "n": 6,
+      "A_test_pass_count": 6,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 0,
+      "all_tasks_pass_count": 0,
+      "median_A_test_mean": 0.0001597520877518573,
+      "median_B_test_mean": 0.8118864311422416,
+      "median_C_test_mean": 0.532686900241285,
+      "D_test_pass_count": 0,
+      "median_D_test_mean": 0.34917656112236684,
+      "E_test_pass_count": 6,
+      "median_E_test_mean": 0.00021877146769754325,
+      "median_combined_test_mean": 0.36374734144242415,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.17410882922370474,
+      "median_cos_AC": 0.3291663097212227,
+      "median_w_l1_mass": 0.16091230334254253,
+      "median_effective_rank_w": 22.484378354758427,
+      "median_cpu_seconds": 58.84375
+    },
+    "RATIO_2_1_W28": {
+      "n": 6,
+      "A_test_pass_count": 6,
+      "B_test_pass_count": 6,
+      "C_test_pass_count": 6,
+      "all_tasks_pass_count": 6,
+      "median_A_test_mean": 0.00022786596345831167,
+      "median_B_test_mean": 0.0007052006444483113,
+      "median_C_test_mean": 0.0003013811832863236,
+      "D_test_pass_count": 6,
+      "median_D_test_mean": 0.00038437314592692606,
+      "E_test_pass_count": 6,
+      "median_E_test_mean": 0.00044300613754302614,
+      "median_combined_test_mean": 0.0003965508610720655,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.2499717445298415,
+      "median_cos_AC": 0.22548570877966784,
+      "median_w_l1_mass": 0.16415170047903682,
+      "median_effective_rank_w": 21.782231293897155,
+      "median_cpu_seconds": 120.71875
+    },
+    "RATIO_2_1_W56": {
+      "n": 6,
+      "A_test_pass_count": 6,
+      "B_test_pass_count": 6,
+      "C_test_pass_count": 6,
+      "all_tasks_pass_count": 6,
+      "median_A_test_mean": 0.0001251727766780781,
+      "median_B_test_mean": 0.00023090436340694016,
+      "median_C_test_mean": 0.00017562587731247131,
+      "D_test_pass_count": 6,
+      "median_D_test_mean": 0.0001209017621551123,
+      "E_test_pass_count": 6,
+      "median_E_test_mean": 0.00016544829388075903,
+      "median_combined_test_mean": 0.00015986823778339548,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.11208119090709764,
+      "median_cos_AC": 0.1294487800685468,
+      "median_w_l1_mass": 0.11298983579807345,
+      "median_effective_rank_w": 47.745755480885855,
+      "median_cpu_seconds": 166.359375
+    }
+  },
+  "criteria": {
+    "RATIO_2_1_W28": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": true,
+      "primary_improved": true,
+      "arm_supported": true
+    },
+    "RATIO_2_1_W56": {
+      "old_tasks_retained": true,
+      "acquisition_preserved": true,
+      "primary_improved": true,
+      "arm_supported": true
+    }
+  },
+  "verdicts": {
+    "RATIO_2_1_W28": "H06G13_RATIO_2_1_W28_SUPPORTED",
+    "RATIO_2_1_W56": "H06G13_RATIO_2_1_W56_SUPPORTED",
+    "any_supported": "H06_PA13_ANY_SUPPORTED",
+    "overall": "H06_FIVETASK_V1_SUPPORTED",
+    "multivariate_diagnostics": "H06_MV_DIAGNOSTICS_NOT_SUPPORTED_EXPLORATORY"
+  },
+  "bd_gate_by_seed": {
+    "REPLAY_FIXED_W28": {
+      "2026133301": {
+        "B": false,
+        "D": false,
+        "E": true
+      },
+      "2026133302": {
+        "B": false,
+        "D": false,
+        "E": true
+      },
+      "2026133303": {
+        "B": false,
+        "D": false,
+        "E": true
+      },
+      "2026133304": {
+        "B": false,
+        "D": false,
+        "E": true
+      },
+      "2026133305": {
+        "B": false,
+        "D": false,
+        "E": true
+      },
+      "2026133306": {
+        "B": false,
+        "D": false,
+        "E": true
+      }
+    },
+    "RATIO_2_1_W28": {
+      "2026133301": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133302": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133303": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133304": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133305": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133306": {
+        "B": true,
+        "D": true,
+        "E": true
+      }
+    },
+    "RATIO_2_1_W56": {
+      "2026133301": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133302": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133303": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133304": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133305": {
+        "B": true,
+        "D": true,
+        "E": true
+      },
+      "2026133306": {
+        "B": true,
+        "D": true,
+        "E": true
+      }
+    }
+  },
+  "factor_corr": {
+    "taskB_pass_vs_combined": -0.8177595307636584,
+    "taskD_pass_vs_combined": -0.8177595307636584
+  },
+  "multivariate": {
+    "features": [
+      "cos_AB",
+      "cos_AC",
+      "w_l1_mass",
+      "effective_rank_w",
+      "replay_on_fraction"
+    ],
+    "loo_spearman": 0.5108359133126935,
+    "loo_r2": -0.1040411975386677,
+    "supported": false
+  },
+  "taskB_gate_by_seed": {
+    "REPLAY_FIXED_W28": {
+      "2026133301": false,
+      "2026133302": false,
+      "2026133303": false,
+      "2026133304": false,
+      "2026133305": false,
+      "2026133306": false
+    },
+    "RATIO_2_1_W28": {
+      "2026133301": true,
+      "2026133302": true,
+      "2026133303": true,
+      "2026133304": true,
+      "2026133305": true,
+      "2026133306": true
+    },
+    "RATIO_2_1_W56": {
+      "2026133301": true,
+      "2026133302": true,
+      "2026133303": true,
+      "2026133304": true,
+      "2026133305": true,
+      "2026133306": true
+    }
+  },
+  "limits": "Synthetic shared-basis three-task quadratic proxy, plain torch core width14 horizon6 196-param W (kernel metrics with c=0), Phase1 2000 + 2x10 blocksx200 =6000 updates, 4 armsx3 fresh seeds, 9 parallel CPU workers, probe-state MDP; gate evaluated at block starts only; verifier replays evaluation episodes and closed-loop block decisions; stored-data replay assumed free; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}
