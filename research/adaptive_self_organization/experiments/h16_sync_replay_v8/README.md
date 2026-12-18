@@ -1,0 +1,28 @@
+# H16/R18 synchronization on top of experience replay v8
+
+Status: **COMPLETE — overall `H16_SYNC_REPLAY_V8_NOT_SUPPORTED` and `H16_SYNC_REPLAY_SPECIFIC_EFFECT_V8_NOT_SUPPORTED`. Replay dramatically mitigated the catastrophic forgetting seen in v7: TaskA median fell from 2.99552 (BASELINE) to 0.0143373 (REPLAY_ONLY), and with sync/target-lock to 0.0124208/0.00579071 (target lock best; one seed actually passes TaskA). But replay costs TaskB quality (REPLAY_ONLY B .0183504 0/3 vs BASELINE .00285385 3/3); SYNC_TARGET_LOCK_REPLAY restored B 3/3 with best A and was SUPPORTED vs replay-only. Two control arms were miswired by arm-name rename: AUX_REPLAY is exactly REPLAY_ONLY (aux never connected) and SYNC_BROKEN_REPLAY is exactly SYNC_REPLAY (broken phase never applied), so the specificity question remains OPEN even though the frozen rule returns NOT_SUPPORTED (broken "control" supported). Independent verifier v2 PASS 6/6 full training replay max diff 0.** New learning attempts **18** (6 arms ×3 fresh seeds); cumulative ledger **2,615** under user-authorized no-fixed-cap phase.
+
+Fresh data seed `2026130000`, model seeds `2026130001–0003`. TaskA order-easy `[0.5u, 0.5v, 0.25(u+v)]` at steps2/4/6; TaskB static quadratic mixer. Phase1 A 3,000 updates (plain), evaluate A, Phase2 B 2,500 updates with TaskA replay (loss = 0.5·current + 0.5·TaskA minibatch) for replay arms. Torch core width14/horizon6, sync θ∈R⁴ 130 params, aux MLP 130, batch32 lr.001 clip1, CPU single thread/run6 workers. 18 runs all `ok`.
+
+## Results (medians over 3 seeds)
+
+| Arm | Phase1 A pass | Final A pass | A test mean | Final B pass | B test mean | Combined | Forgetting factor | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| BASELINE | 3/3 | 0/3 | 2.99552 | 3/3 | 0.00285385 | 1.49866 | 34,036 | 61.95 |
+| REPLAY_ONLY (reference) | 3/3 | 0/3 | 0.0143373 | 0/3 | 0.0183504 | 0.0167720 | 322 | 85.61 |
+| SYNC_REPLAY | 3/3 | 0/3 | 0.0124208 | 1/3 | 0.00574881 | 0.0090848 | 159 | 112.30 |
+| SYNC_TARGET_LOCK_REPLAY | 3/3 | **1/3** | **0.00579071** | 3/3 | 0.00453080 | **0.00516075** | **98** | 116.97 |
+| AUX_REPLAY (miswired = replay-only) | 3/3 | 0/3 | 0.0143373 | 0/3 | 0.0183504 | 0.0167720 | 322 | 80.98 |
+| SYNC_BROKEN_REPLAY (miswired = sync) | 3/3 | 0/3 | 0.0124208 | 1/3 | 0.00574881 | 0.0090848 | 159 | 109.97 |
+
+- **Frozen criteria vs REPLAY_ONLY** (phase1_A_learned true all; retention A median< and pass≥; acquisition B median≤ and pass≥; composite both-pass≥ and combined<): `SYNC_REPLAY` all true → SUPPORTED; `SYNC_TARGET_LOCK_REPLAY` all true → SUPPORTED; `AUX_REPLAY` retention false → NOT_SUPPORTED; `SYNC_BROKEN_REPLAY` all true → SUPPORTED.
+- **Sync-specific** requires SYNC_REPLAY supported AND AUX_REPLAY and SYNC_BROKEN_REPLAY both NOT supported → `H16_SYNC_REPLAY_SPECIFIC_EFFECT_V8_NOT_SUPPORTED`; overall `H16_SYNC_REPLAY_V8_NOT_SUPPORTED` under the frozen rule.
+- **Preserved control-wiring failures** (`attempt1_control_wiring_error.txt`): the v8 scripts retained two v7 checks `arm=="AUX_SAME_CAPACITY"` and `arm=="SYNC_PHASE_BROKEN"`, so AUX_REPLAY never received the aux injection and SYNC_BROKEN_REPLAY kept `phase_mode="real"`. Their per-seed metrics are exactly identical to REPLAY_ONLY and SYNC_REPLAY respectively. Verdicts are per the frozen rule, but capacity/phase specificity is NOT resolved; a corrected-control rerun is a separate preregistered follow-up.
+- **Preserved verifier failure** (`attempt2_verify_error.txt`): frozen v1 verifier kept the v7 literal `len(runs)==15`; the expected run-id set matched exactly. v2 fixed only that literal and passed 6/6.
+- **Behavior:** replay trades TaskB for TaskA (A improves ~200×, B degrades ~6×); target-locked sync on top of replay gives the best joint profile (A .00579 with 1/3 gate pass, B 3/3, forgetting factor 98 vs 34,036). Even so no arm retains A on all seeds or passes both tasks on all seeds.
+- **Interpretation:** replay is confirmed as the dominant retention mechanism, and a target-clock sync can further improve the joint tradeoff, but the experiment cannot establish specificity due to the miswired controls; phase-broken metrics equal sync metrics by construction. Toy proxy only; broad H16/R18 NOT_VERIFIED.
+- **Next hypotheses:** corrected-control rerun (true aux of 130 params, true broken phase) with same frozen criteria; per-task replay ratio; replay buffer capacity; sync+replay+EWC; measure whether phase-lock metrics predict the A/B tradeoff.
+
+## Verification and limits
+
+Independent verifier `h16v8_verify_v3.py`: **PASS 6/6**. Pre-run manifest10 text hashes+dataset SHA256 `38993ce02cb55597222279a253cc05036bf2b5e1aefbf35b4082d73352a468b3`; archive37 files / 447,057 bytes full hashes (data1, records18, checkpoints18); 18-run grid all `ok`; verifier replays both phases for all18 runs including replay minibatches and post-Phase1 evaluation, matches final state dicts max diff0, all task val/test NMSE/pass/means max diff0, neuron/boundary/phase/target diagnostics max diff0, params, summary, criteria, verdicts and ledger(18 new, prior2597, cumulative2615) recomputed. Note the verifier mirrors the same arm-wiring as the runner, so it validates consistency, not the intended control semantics (documented). Limits: synthetic shared-basis order-easy/static two-task proxy, torch core width14 horizon6, one 4-phase 130-param oscillator, one 130-param aux MLP, fixed replay count1 in Phase2, 6 arms×3 fresh seeds, 5,500 sequential updates, 6 parallel CPU workers; single-neuron ablation, boundary knockout and phase proxies only; verifier replays full training trajectories; no spectral proof, full circuit equivalence, biological validation or economic movement cost; broad H16/R18/final-target claim NOT_VERIFIED.

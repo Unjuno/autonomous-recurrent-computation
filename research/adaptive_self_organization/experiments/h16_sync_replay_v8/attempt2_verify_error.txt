@@ -1,0 +1,1 @@
+Frozen h16v8_verify.py failed only run_grid_and_records: it kept the v7 literal len(runs)==15 while v8 has 18 runs (expected run-id set matched exactly, no missing/extra/duplicates). Frozen verifier unchanged; h16v8_verify_v2.py fixes only that literal to 18.

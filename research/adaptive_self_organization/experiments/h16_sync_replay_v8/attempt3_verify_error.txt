@@ -1,0 +1,1 @@
+h16v8_verify_v2.py's summary field new_learning_attempts still reported the v7 template literal 15 although 18 runs were replayed and 18 records/checkpoints verified (run grid fixed in v2). h16v8_verify_v3.py fixes only that reported literal to 18; all checks and verdicts are unchanged (PASS 6/6).
