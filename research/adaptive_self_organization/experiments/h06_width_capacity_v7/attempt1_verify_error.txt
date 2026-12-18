@@ -1,0 +1,1 @@
+h06g10_verify_v2.py crashed with NameError records in the taskB_gate_by_seed line (verifier holds recs; the fix existed only in h06g9_verify_v3). h06g10_verify_v3.py replaces only that reference with recs.values().

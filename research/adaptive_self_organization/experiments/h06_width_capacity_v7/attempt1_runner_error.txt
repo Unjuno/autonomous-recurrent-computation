@@ -1,0 +1,1 @@
+Frozen h06g10_runner.py completed all 18 runs and wrote records, then crashed at ref = summary['REPLAY_FIXED_W28'] (v7 reference is RATIO_2_1_W28). h06g10_runner_v2.py fixes only that reference/skip name, adds the preregistered width tests to the criteria tail, and reuses the 18 valid records; h06g10_verify_v2.py mirrors the reference fix and ledger numbers.

@@ -1,0 +1,75 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_width_capacity_v7",
+  "kind": "independent_verification_replay_based",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=37 bytes=905357 bad=[]"
+    },
+    {
+      "name": "run_grid",
+      "pass": true,
+      "detail": "runs=18"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_trace_replay",
+      "pass": true,
+      "detail": "max_abs_diff=8.882e-16 bad=[]"
+    },
+    {
+      "name": "analysis_ledger_recomputed",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "RATIO_2_1_W28": "H06G10_RATIO_2_1_W28_NOT_SUPPORTED",
+    "RATIO_2_1_W56": "H06G10_RATIO_2_1_W56_NOT_SUPPORTED",
+    "RATIO_2_1_W56_SUBSET28": "H06G10_RATIO_2_1_W56_SUBSET28_NOT_SUPPORTED",
+    "any_supported": "H06_PA6_NONE_SUPPORTED",
+    "overall": "H06_PA_PERTASK_V6_NOT_SUPPORTED",
+    "best_ratio_arm": null,
+    "width_benefit": "H06_WIDTH_BENEFIT_CAPACITY_CONSISTENT",
+    "w56_better": "H06_WIDTH56_BETTER",
+    "capacity_effect": "H06_WIDTH_CAPACITY_EFFECT",
+    "representation_effect": "H06_WIDTH_NO_REPRESENTATION_EFFECT",
+    "overall_width": "H06_WIDTH_EFFECT_V1_NOT_SUPPORTED",
+    "multivariate_diagnostics": "H06_MV_DIAGNOSTICS_NOT_SUPPORTED_EXPLORATORY"
+  },
+  "criteria": {
+    "RATIO_2_1_W28": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "RATIO_2_1_W56": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": true,
+      "arm_supported": false
+    },
+    "RATIO_2_1_W56_SUBSET28": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": true,
+      "composite_improved": false,
+      "arm_supported": false
+    }
+  },
+  "new_learning_attempts": 18
+}
