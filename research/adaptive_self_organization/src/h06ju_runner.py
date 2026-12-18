@@ -1,0 +1,346 @@
+"""H06/R05/R12 joint multi-task upper bound vs sequential v1 runner (15 fresh runs)."""
+from __future__ import annotations
+import csv, hashlib, json, math, os, statistics, sys, time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+import numpy as np
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
+import torch  # noqa: E402
+torch.set_num_threads(1)
+ROOT = Path(__file__).resolve().parent.parent
+REPO = ROOT.parent.parent
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.h16_sync_model import CoupledSyncARC, N_HIDDEN  # noqa: E402
+EXP_OUT = ROOT / "experiments" / "h06_joint_upper_bound_v1"
+CONFIG_PATH = ROOT / "configs" / "h06_joint_upper_bound_v1.json"
+MANIFEST_PATH = EXP_OUT / "h06ju_manifest.json"
+ARCHIVE = Path(os.path.expanduser("~/ARC_Library/ARC_AOS_h06_joint_upper_bound_v1"))
+DATASET_PATH = ARCHIVE / "data" / "h06ju_dataset.npz"
+VERSION = "h06_joint_upper_bound_v1"
+NO_MODULE_ARMS = ("SEQUENTIAL", "SEQUENTIAL_REPLAY", "JOINT_BALANCED", "JOINT_A_WEIGHTED", "JOINT_ALTERNATE")
+
+
+def raw_hash(p):
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for ch in iter(lambda: f.read(1 << 20), b""):
+            h.update(ch)
+    return h.hexdigest()
+
+
+def text_hash(p):
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def create_model(cfg, seed):
+    torch.manual_seed(int(seed))
+    return CoupledSyncARC(
+        int(cfg["width"]), int(cfg["horizon"]), int(seed),
+        sync=False, aux=False, read_steps=tuple(int(v) for v in cfg["read_steps"]), n_phase=4,
+    )
+
+
+def nmse_out(pred, target, inv):
+    return np.mean((pred - target) ** 2, axis=0) * inv
+
+
+def forward_np(model, x_np):
+    with torch.no_grad():
+        pred, _ = model(torch.tensor(x_np, dtype=torch.float32))
+    return pred.numpy().astype(np.float64)
+
+
+def forward_intervene(model, x_np, neuron_ablate=None, temporal_boundary=None):
+    from src.h10_arc_jepa_v2_model import phi as _phi
+    x = torch.tensor(x_np, dtype=torch.float32)
+    h = x
+    outs = []
+    with torch.no_grad():
+        for step in range(1, model.horizon + 1):
+            h = _phi(h @ model.W.T)
+            if neuron_ablate is not None:
+                h[:, neuron_ablate] = 0.0
+            if temporal_boundary is not None and step == temporal_boundary:
+                h[:, :N_HIDDEN] = 0.0
+            if step in model.read_steps:
+                outs.append((h[:, 12] - h[:, 13]) / math.sqrt(2.0))
+    return torch.stack(outs, dim=1).numpy().astype(np.float64)
+
+
+def entropy_eff(pos):
+    s = float(pos.sum())
+    if s <= 0:
+        return 0.0, 0.0
+    q = pos / s
+    nz = q[q > 0]
+    return float(np.exp(-np.sum(nz * np.log(nz)))), float(q.max())
+
+
+def diagnostics(model, arrays, inv):
+    profs, tops, effs, paths = [], [], [], []
+    for task in ("taskA", "taskB"):
+        x_val = arrays[f"x_validation_{task}"]
+        y_val = arrays[f"y_{task}_validation"]
+        base = nmse_out(forward_intervene(model, x_val), y_val, inv[task])
+        I = np.empty((N_HIDDEN, 3))
+        for j in range(N_HIDDEN):
+            I[j] = nmse_out(forward_intervene(model, x_val, neuron_ablate=j), y_val, inv[task]) - base
+        pos = np.maximum(I.mean(axis=1), 0.0)
+        s = float(pos.sum())
+        prof = pos / s if s > 0 else np.zeros(N_HIDDEN)
+        eff, _ = entropy_eff(pos)
+        profs.append(prof)
+        tops.append(set(int(j) for j in np.argsort(-prof)[:4]))
+        effs.append(float(eff))
+        T = np.empty(5)
+        for b in range(1, 6):
+            T[b - 1] = float(np.mean(nmse_out(forward_intervene(model, x_val, temporal_boundary=b), y_val, inv[task]) - base))
+        eff_paths, _ = entropy_eff(np.maximum(T, 0.0))
+        paths.append(float(eff_paths))
+
+    def jaccard(a, b):
+        u = len(a | b)
+        return float(len(a & b) / u) if u > 0 else 0.0
+
+    g = {}
+    for task in ("taskA", "taskB"):
+        model.zero_grad(set_to_none=True)
+        pred, _ = model(torch.tensor(arrays[f"x_train_{task}"], dtype=torch.float32))
+        loss = (((pred - torch.tensor(arrays[f"y_{task}_train"], dtype=torch.float32)) ** 2) * torch.tensor(inv[task], dtype=torch.float32)).mean()
+        loss.backward()
+        g[task] = model.W.grad.detach().numpy().astype(np.float64).copy()
+    model.zero_grad(set_to_none=True)
+    cos_ab = float(np.dot(g["taskA"].ravel(), g["taskB"].ravel()) / (np.linalg.norm(g["taskA"]) * np.linalg.norm(g["taskB"])))
+    ua = np.linalg.svd(g["taskA"], full_matrices=False)[0][:, :4]
+    ub = np.linalg.svd(g["taskB"], full_matrices=False)[0][:, :4]
+    sv = np.linalg.svd(ua.T @ ub, compute_uv=False)
+    min_angle = float(math.degrees(math.acos(max(min(float(sv.min()), 1.0), -1.0))))
+    proj_b = float(np.linalg.norm(ua.T @ g["taskB"]) / np.linalg.norm(g["taskB"]))
+    w = model.W.detach().numpy().astype(np.float64)
+    p = np.linalg.svd(w, compute_uv=False)
+    pp = p * p / max(float(np.sum(p * p)), 1e-300)
+    nz = pp[pp > 0]
+    return {
+        "cos_AB": cos_ab, "min_principal_angle_deg": min_angle, "proj_B_on_UA4": proj_b,
+        "profile_overlap_A_vs_B": float(np.sum(np.minimum(profs[0], profs[1]))),
+        "top4_jaccard_A_vs_B": jaccard(tops[0], tops[1]),
+        "effective_neurons_A": effs[0], "effective_neurons_B": effs[1],
+        "effective_temporal_paths_A": paths[0], "effective_temporal_paths_B": paths[1],
+        "w_l1_mass": float(np.mean(np.abs(w))),
+        "effective_rank_w": float(np.exp(-np.sum(nz * np.log(nz)))) if len(nz) else 0.0,
+    }
+
+
+def run_one(task):
+    arm, seed0 = task
+    seed = int(seed0)
+    cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    data = dict(np.load(DATASET_PATH, allow_pickle=False))
+    width = int(cfg["width"])
+    arrays = {}
+    for task_name, tid in (("taskA", 0), ("taskB", 1)):
+        for split in ("train", "probe", "validation", "test"):
+            arrays[f"y_{task_name}_{split}"] = data[f"{task_name}_{split}"]
+            arrays[f"x_{split}_{task_name}"] = np.column_stack([
+                np.zeros((len(data[f"raw_{split}"]), width)),
+            ]).astype(np.float64)
+            x = arrays[f"x_{split}_{task_name}"]
+            x[:, 0] = 0.5 * data[f"raw_{split}"][:, 0]
+            x[:, 1] = 0.5 * data[f"raw_{split}"][:, 1]
+            x[:, 2 + tid] = 0.5
+    inv = {t: 1.0 / arrays[f"y_{t}_train"].var(axis=0, ddof=0) for t in ("taskA", "taskB")}
+    rid = f"H06JU_{arm}_s{seed}"
+    wall0, cpu0 = time.perf_counter(), time.process_time()
+    model = create_model(cfg, seed)
+    opt = torch.optim.Adam(model.parameters(), lr=float(cfg["learning_rate"]))
+    rng = np.random.default_rng(seed + 900000)
+    batch, clip = int(cfg["batch"]), float(cfg["clip"])
+    inv_t = {t: torch.tensor(inv[t], dtype=torch.float32) for t in ("taskA", "taskB")}
+    xtrA = torch.tensor(arrays["x_train_taskA"], dtype=torch.float32)
+    ytrA = torch.tensor(arrays["y_taskA_train"], dtype=torch.float32)
+    xtrB = torch.tensor(arrays["x_train_taskB"], dtype=torch.float32)
+    ytrB = torch.tensor(arrays["y_taskB_train"], dtype=torch.float32)
+    alt_block = int(cfg["alternate_block"])
+    wA, wB = 0.5, 0.5
+    if arm == "JOINT_A_WEIGHTED":
+        wA, wB = 2.0 / 3.0, 1.0 / 3.0
+    task_updates = {"taskA": 0, "taskB": 0}
+    gstep = 0
+    phase1_eval = {}
+    for phase, n_upd in ((1, int(cfg["phase1_updates"])), (2, int(cfg["phase2_updates"]))):
+        for _ in range(n_upd):
+            gstep += 1
+            idxA = rng.integers(0, len(xtrA), batch)
+            idxB = rng.integers(0, len(xtrB), batch)
+            xbA, ybA = xtrA[torch.from_numpy(idxA)], ytrA[torch.from_numpy(idxA)]
+            xbB, ybB = xtrB[torch.from_numpy(idxB)], ytrB[torch.from_numpy(idxB)]
+            opt.zero_grad()
+            def loss_a():
+                pred, _ = model(xbA)
+                task_updates["taskA"] += 1
+                return (((pred - ybA) ** 2) * inv_t["taskA"]).mean()
+            def loss_b():
+                pred, _ = model(xbB)
+                task_updates["taskB"] += 1
+                return (((pred - ybB) ** 2) * inv_t["taskB"]).mean()
+            if arm == "SEQUENTIAL":
+                loss = loss_a() if phase == 1 else loss_b()
+            elif arm == "SEQUENTIAL_REPLAY":
+                loss = loss_a() if phase == 1 else 0.5 * loss_b() + 0.5 * loss_a()
+            elif arm == "JOINT_BALANCED":
+                loss = 0.5 * loss_a() + 0.5 * loss_b()
+            elif arm == "JOINT_A_WEIGHTED":
+                loss = wA * loss_a() + wB * loss_b()
+            else:  # JOINT_ALTERNATE
+                use_a = ((gstep - 1) // alt_block) % 2 == 0
+                loss = loss_a() if use_a else loss_b()
+            if not torch.isfinite(loss):
+                raise FloatingPointError("non-finite loss")
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), clip)
+            opt.step()
+        if phase == 1:
+            for split in ("validation", "test"):
+                nm = nmse_out(forward_np(model, arrays[f"x_{split}_taskA"]), arrays[f"y_taskA_{split}"], inv["taskA"])
+                tag = "val" if split == "validation" else "test"
+                phase1_eval[f"phase1_A_{tag}_nmse"] = [float(v) for v in nm]
+                phase1_eval[f"phase1_A_{tag}_mean"] = float(np.mean(nm))
+                phase1_eval[f"phase1_A_{tag}_pass"] = bool(np.all(nm <= float(cfg["gate"])))
+    final_by_task = {}
+    for task_name in ("taskA", "taskB"):
+        for split in ("validation", "test"):
+            nm = nmse_out(forward_np(model, arrays[f"x_{split}_{task_name}"]), arrays[f"y_{task_name}_{split}"], inv[task_name])
+            tag = "val" if split == "validation" else "test"
+            final_by_task.setdefault(task_name, {})
+            final_by_task[task_name][f"{tag}_nmse"] = [float(v) for v in nm]
+            final_by_task[task_name][f"{tag}_mean"] = float(np.mean(nm))
+            final_by_task[task_name][f"{tag}_pass"] = bool(np.all(nm <= float(cfg["gate"])))
+    combined = 0.5 * (final_by_task["taskA"]["test_mean"] + final_by_task["taskB"]["test_mean"])
+    both_pass = bool(final_by_task["taskA"]["test_pass"] and final_by_task["taskB"]["test_pass"])
+    diag = diagnostics(model, arrays, inv)
+    ck = ARCHIVE / "checkpoints" / f"{rid}.pt"
+    torch.save(model.state_dict(), ck)
+    cpu, wall = time.process_time() - cpu0, time.perf_counter() - wall0
+    return {
+        "run_id": rid, "version": VERSION, "arm": arm, "seed": seed, "status": "ok",
+        "width": width, "horizon": int(cfg["horizon"]), "updates_total": gstep,
+        "task_updates": task_updates, "params": int(sum(p.numel() for p in model.parameters())),
+        "final_by_task": final_by_task, "final_combined_test_mean": float(combined), "both_tasks_test_pass": both_pass,
+        "task_test_pass_count": int(final_by_task["taskA"]["test_pass"]) + int(final_by_task["taskB"]["test_pass"]),
+        **phase1_eval, "diagnostics": diag,
+        "cpu_seconds": cpu, "wall_seconds": wall,
+        "checkpoint": f"checkpoints/{ck.name}", "checkpoint_sha256": raw_hash(ck),
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def main():
+    cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    man = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    for rel, info in man["text_files"].items():
+        if text_hash(REPO / rel) != info["sha256"]:
+            raise SystemExit(f"text hash mismatch {rel}")
+    ds = ARCHIVE / man["dataset"]["path"]
+    if raw_hash(ds) != man["dataset"]["sha256_raw"]:
+        raise SystemExit("dataset hash mismatch")
+    (ARCHIVE / "checkpoints").mkdir(parents=True, exist_ok=True)
+    (ARCHIVE / "records").mkdir(parents=True, exist_ok=True)
+    tasks = [(arm, int(seed)) for arm in cfg["arms"] for seed in cfg["model_seeds"]]
+    results = {}
+    with ProcessPoolExecutor(max_workers=int(cfg["workers"])) as ex:
+        futs = {ex.submit(run_one, t): t for t in tasks}
+        for fut in as_completed(futs):
+            rec = fut.result()
+            results[rec["run_id"]] = rec
+            fb = rec["final_by_task"]
+            print(f"[{len(results)}/{len(tasks)}] {rec['run_id']} passA={fb['taskA']['test_pass']} passB={fb['taskB']['test_pass']} A={fb['taskA']['test_mean']:.4e} B={fb['taskB']['test_mean']:.4e} combined={rec['final_combined_test_mean']:.4e} cosAB={rec['diagnostics']['cos_AB']:+.3f} p1A={rec['phase1_A_test_pass']} cpu={rec['cpu_seconds']:.2f}s", flush=True)
+    records = [results[f"H06JU_{arm}_s{int(seed)}"] for arm, seed in tasks]
+    for rec in records:
+        (ARCHIVE / "records" / f"{rec['run_id']}.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+    fields = ["run_id", "arm", "seed", "task_test_pass_count", "both_tasks_test_pass", "A_val_mean", "A_test_mean", "B_val_mean", "B_test_mean", "combined_test_mean", "phase1_A_test_pass", "phase1_A_test_mean", "cos_AB", "min_principal_angle_deg", "proj_B_on_UA4", "profile_overlap_A_vs_B", "top4_jaccard_A_vs_B", "effective_neurons_A", "effective_neurons_B", "effective_temporal_paths_A", "effective_temporal_paths_B", "w_l1_mass", "effective_rank_w", "taskA_updates", "taskB_updates", "params", "cpu_seconds", "checkpoint", "checkpoint_sha256"]
+    with (EXP_OUT / "runs.csv").open("w", newline="", encoding="utf-8") as f:
+        wr = csv.DictWriter(f, fieldnames=fields)
+        wr.writeheader()
+        for r in records:
+            fb, dg = r["final_by_task"], r["diagnostics"]
+            wr.writerow({
+                "run_id": r["run_id"], "arm": r["arm"], "seed": r["seed"],
+                "task_test_pass_count": r["task_test_pass_count"], "both_tasks_test_pass": r["both_tasks_test_pass"],
+                "A_val_mean": fb["taskA"]["val_mean"], "A_test_mean": fb["taskA"]["test_mean"],
+                "B_val_mean": fb["taskB"]["val_mean"], "B_test_mean": fb["taskB"]["test_mean"],
+                "combined_test_mean": r["final_combined_test_mean"],
+                "phase1_A_test_pass": r["phase1_A_test_pass"], "phase1_A_test_mean": r["phase1_A_test_mean"],
+                "cos_AB": dg["cos_AB"], "min_principal_angle_deg": dg["min_principal_angle_deg"], "proj_B_on_UA4": dg["proj_B_on_UA4"],
+                "profile_overlap_A_vs_B": dg["profile_overlap_A_vs_B"], "top4_jaccard_A_vs_B": dg["top4_jaccard_A_vs_B"],
+                "effective_neurons_A": dg["effective_neurons_A"], "effective_neurons_B": dg["effective_neurons_B"],
+                "effective_temporal_paths_A": dg["effective_temporal_paths_A"], "effective_temporal_paths_B": dg["effective_temporal_paths_B"],
+                "w_l1_mass": dg["w_l1_mass"], "effective_rank_w": dg["effective_rank_w"],
+                "taskA_updates": r["task_updates"]["taskA"], "taskB_updates": r["task_updates"]["taskB"],
+                "params": r["params"], "cpu_seconds": r["cpu_seconds"],
+                "checkpoint": r["checkpoint"], "checkpoint_sha256": r["checkpoint_sha256"],
+            })
+    summary = {}
+    for arm in cfg["arms"]:
+        rs = [r for r in records if r["arm"] == arm]
+        def med(fn):
+            return float(statistics.median([fn(r) for r in rs]))
+        summary[arm] = {
+            "n": len(rs),
+            "phase1_A_test_pass_count": int(sum(r["phase1_A_test_pass"] for r in rs)),
+            "A_test_pass_count": int(sum(r["final_by_task"]["taskA"]["test_pass"] for r in rs)),
+            "B_test_pass_count": int(sum(r["final_by_task"]["taskB"]["test_pass"] for r in rs)),
+            "task_test_pass_count": int(sum(r["task_test_pass_count"] for r in rs)),
+            "both_tasks_pass_count": int(sum(r["both_tasks_test_pass"] for r in rs)),
+            "median_A_test_mean": med(lambda r: r["final_by_task"]["taskA"]["test_mean"]),
+            "median_B_test_mean": med(lambda r: r["final_by_task"]["taskB"]["test_mean"]),
+            "median_combined_test_mean": med(lambda r: r["final_combined_test_mean"]),
+            "median_cos_AB": med(lambda r: r["diagnostics"]["cos_AB"]),
+            "median_min_principal_angle_deg": med(lambda r: r["diagnostics"]["min_principal_angle_deg"]),
+            "median_proj_B_on_UA4": med(lambda r: r["diagnostics"]["proj_B_on_UA4"]),
+            "median_profile_overlap_A_vs_B": med(lambda r: r["diagnostics"]["profile_overlap_A_vs_B"]),
+            "median_top4_jaccard_A_vs_B": med(lambda r: r["diagnostics"]["top4_jaccard_A_vs_B"]),
+            "median_effective_neurons_A": med(lambda r: r["diagnostics"]["effective_neurons_A"]),
+            "median_effective_neurons_B": med(lambda r: r["diagnostics"]["effective_neurons_B"]),
+            "median_effective_temporal_paths_A": med(lambda r: r["diagnostics"]["effective_temporal_paths_A"]),
+            "median_effective_temporal_paths_B": med(lambda r: r["diagnostics"]["effective_temporal_paths_B"]),
+            "median_w_l1_mass": med(lambda r: r["diagnostics"]["w_l1_mass"]),
+            "median_effective_rank_w": med(lambda r: r["diagnostics"]["effective_rank_w"]),
+            "median_taskA_updates": med(lambda r: r["task_updates"]["taskA"]),
+            "median_taskB_updates": med(lambda r: r["task_updates"]["taskB"]),
+            "params": int(rs[0]["params"]), "median_cpu_seconds": med(lambda r: r["cpu_seconds"]),
+        }
+    seq = summary["SEQUENTIAL"]
+    criteria = {}
+    for arm in cfg["arms"]:
+        if arm == "SEQUENTIAL":
+            continue
+        a = summary[arm]
+        bps = bool(a["both_tasks_pass_count"] > seq["both_tasks_pass_count"])
+        cl = bool(a["median_combined_test_mean"] < seq["median_combined_test_mean"])
+        criteria[arm] = {"both_pass_superior": bps, "combined_lower": cl, "upper_bound_supported": bool(bps and cl)}
+    verdicts = {arm: ("H06_JOINT_" + arm + ("_UPPER_BOUND_SUPPORTED" if criteria[arm]["upper_bound_supported"] else "_UPPER_BOUND_NOT_SUPPORTED")) for arm in criteria}
+    verdicts["alignment_increased"] = "H06_JOINT_ALIGNMENT_INCREASED" if summary["JOINT_BALANCED"]["median_cos_AB"] > seq["median_cos_AB"] else "H06_JOINT_ALIGNMENT_NOT_INCREASED"
+    verdicts["overall"] = "H06_JOINT_UPPER_BOUND_V1_SUPPORTED" if criteria["JOINT_BALANCED"]["upper_bound_supported"] else "H06_JOINT_UPPER_BOUND_V1_NOT_SUPPORTED"
+    analysis = {
+        "study": "ARC-AOS", "version": VERSION, "kind": "new_preregistered_joint_upper_bound",
+        "generated_utc": datetime.now(timezone.utc).isoformat(), "config": cfg,
+        "new_learning_attempts": 15, "prior_learning_attempts": 2651,
+        "cumulative_learning_attempts": 2666, "learning_budget_authorization": cfg["learning_budget_authorization"],
+        "counts": {"runs": len(records), "status_ok": sum(1 for r in records if r["status"] == "ok")},
+        "summary": summary, "criteria": criteria, "verdicts": verdicts,
+        "limits": "Synthetic shared-basis order_easy/static two-task quadratic proxy, plain torch ARC-style core width14 horizon6 196 params,5000 optimizer updates,5 armsx3 fresh seeds,6 parallel CPU workers; joint arms use both-task updates per step (per-task sample counts recorded, not equalized); single-neuron ablation/boundary and one-point gradient diagnostics only; verifier replays full training trajectories; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED.",
+    }
+    (EXP_OUT / "analysis.json").write_text(json.dumps(analysis, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"summary": summary, "criteria": criteria, "verdicts": verdicts}, indent=2), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
