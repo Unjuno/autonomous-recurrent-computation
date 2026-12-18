@@ -1,0 +1,1 @@
+h06g8_verify_v4.py replayed everything then crashed in the multivariate block with NameError records (verifier holds recs). h06g8_verify_v5.py inserts only records = list(recs.values()) before that block.

@@ -1,0 +1,1 @@
+h06g8_runner_v3.py completed all 24 runs and wrote records/runs.csv, then crashed in the multivariate block with NameError spearman (no module-level spearman in this lineage). h06g8_runner_v4.py adds only a local _sp rank-correlation helper (reusing the 24 records); h06g8_verify_v3.py mirrors it.

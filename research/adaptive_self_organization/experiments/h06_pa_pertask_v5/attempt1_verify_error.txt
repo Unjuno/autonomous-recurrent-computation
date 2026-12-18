@@ -1,0 +1,1 @@
+h06g8_verify_v3.py crashed with kernel ValueError expected dense w[N,N]: build_arrays() reloaded the config from disk and ignored the per-arm width override applied in verify_one. h06g8_verify_v4.py changes build_arrays to take cfg as an argument (two-line fix).
