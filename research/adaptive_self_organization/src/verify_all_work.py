@@ -956,6 +956,11 @@ def main() -> int:
     h06is_arch = check_archive("h06_init_structure_v1", exp / "h06_init_structure_v1" / "archive_manifest.csv", h06is_root)
     vh06is = json.loads((exp / "h06_init_structure_v1" / "verification.json").read_text(encoding="utf-8"))
     add("verification_h06_init_structure_v1", vh06is.get("pass") is True and vh06is.get("checks_passed") == 6 and vh06is.get("checks_total") == 6 and vh06is.get("verdict") == "H06_VARIANCE_UNEXPLAINED_EXPLORATORY", f"pass={vh06is.get('pass')} checks={vh06is.get('checks_passed')}/{vh06is.get('checks_total')}")
+    h06ia_man = json.loads((exp / "h06_init_alignment_v1" / "h06ia_manifest.json").read_text(encoding="utf-8"))
+    h06ia_bad = [rel for rel, info in h06ia_man["repository_text_files"].items() if not (REPO / rel).is_file() or text_hash(REPO / rel) != info["sha256"]]
+    add("h06_init_alignment_manifest_hashes", len(h06ia_bad) == 0, f"files={len(h06ia_man['repository_text_files'])} bad={h06ia_bad}")
+    vh06ia = json.loads((exp / "h06_init_alignment_v1" / "verification.json").read_text(encoding="utf-8"))
+    add("verification_h06_init_alignment_v1", vh06ia.get("pass") is True and vh06ia.get("checks_passed") == 6 and vh06ia.get("checks_total") == 6 and vh06ia.get("verdict") == "H06_INIT_ALIGNMENT_NOT_PREDICTIVE_EXPLORATORY" and vh06ia.get("new_learning_attempts") == 0, f"pass={vh06ia.get('pass')} checks={vh06ia.get('checks_passed')}/{vh06ia.get('checks_total')}")
     add("verification_h06_seed_variance_v2", vh06sv.get("pass") is True and vh06sv.get("checks_passed") == 6 and vh06sv.get("checks_total") == 6 and h06sv_ana.get("verdicts", {}).get("overall") == "H06_MULTIVARIATE_3FEAT_NOT_SUPPORTED_EXPLORATORY" and abs(float(h06sv_ana.get("criteria", {}).get("loo_spearman", 0.0)) - 0.22406015037593985) < 1e-9 and abs(float(h06sv_ana.get("criteria", {}).get("loo_r2", 0.0)) + 0.03273428989891536) < 1e-9, f"pass={vh06sv.get('pass')} checks={vh06sv.get('checks_passed')}/{vh06sv.get('checks_total')}")
     h08cm = json.loads((exp / "h08_autonomous_basis_v3" / "h08c_manifest.json").read_text(encoding="utf-8"))
     h08c_bad = [r for r, i in h08cm["text_files"].items() if not (REPO / r).is_file() or text_hash(REPO / r) != i["sha256"]]

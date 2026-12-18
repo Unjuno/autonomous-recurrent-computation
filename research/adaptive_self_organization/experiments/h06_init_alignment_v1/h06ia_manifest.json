@@ -1,0 +1,45 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_init_alignment_v1",
+  "stage": "zero_learning_reanalysis",
+  "purpose": "W0 alignment with task input/readout directions vs recorded outcome",
+  "new_learning_attempts": 0,
+  "prior_learning_attempts": 3203,
+  "cumulative_learning_attempts": 3203,
+  "repository_text_files": {
+    "research/adaptive_self_organization/preregistration/H06_INIT_ALIGNMENT_V1.md": {
+      "sha256": "b2370dce225e52d924266822ea773c58a5396af030ae19a697442301b2a421b4",
+      "bytes": 2418
+    },
+    "research/adaptive_self_organization/src/h06ia_runner.py": {
+      "sha256": "953528d943e4ce8e39ef93b9f2940b521cb8e771e499a1da44194329af469d1d",
+      "bytes": 5748
+    },
+    "research/adaptive_self_organization/src/h06ia_verify.py": {
+      "sha256": "9e3916dfffe3495fc9b9ac9225e465b409b12d05834c2d2484813f2e7aff6cc4",
+      "bytes": 5266
+    }
+  },
+  "source_records": {
+    "H06SV_JOINT_10K_s2026131401.json": "2b1fbff6c2ba53718b28bbaf79457dc7b7383e87886444a378d06abc87322a49",
+    "H06SV_JOINT_10K_s2026131402.json": "6d3cc84406ef8af76c9d42ef798a06c218c8d4390865377ca7c12c3f30679fe5",
+    "H06SV_JOINT_10K_s2026131403.json": "ab4a755abe9dcba4473fe9ee79e1861ab83096873ced9f6b42cbdd248189a725",
+    "H06SV_JOINT_10K_s2026131404.json": "d120772e6c28832f04332392901ddd47067e5694757cc9f833ff883f4f6d9489",
+    "H06SV_JOINT_10K_s2026131405.json": "3859d388e983a65cea3bc1d8f88ad954b193747e62f17ce1ac2f9af5a523bf6f",
+    "H06SV_JOINT_10K_s2026131406.json": "d2b9296c24b348f447bf2a6dcebb7fa390be79137f52711375bc67c08bbf4945",
+    "H06SV_JOINT_10K_s2026131407.json": "6c989ad8c529b1e0c64cf55c26bb956c6c41501c41aaa47ef530944345cf8412",
+    "H06SV_JOINT_10K_s2026131408.json": "4b4bfa3bebaa166294217f0e94d512cc248793a372079864faefda08d829f81c",
+    "H06SV_JOINT_10K_s2026131409.json": "30bff105300b1848e22fb9863b5b2793605d9d0ece658c3a9acc775e505585a7",
+    "H06SV_JOINT_10K_s2026131410.json": "02753cf44cee2ec557579215481e5916bf9b828c0de49421741ea2fa5caac98f",
+    "H06SV_JOINT_10K_s2026131411.json": "ad758049ef26c3e8936e44473a8ec30fa25a2440929c2c2d6e739c8e81d81b52",
+    "H06SV_JOINT_10K_s2026131412.json": "523f537796b6a1cf48d6568588a16e15b4bda1b3514ebe38a2a8a7c1e8b83565",
+    "H06SV_JOINT_10K_s2026131413.json": "1ca074677dff3f0e58a9bd729198fc062d8b275ab83d5ced6f56c87c6398f749",
+    "H06SV_JOINT_10K_s2026131414.json": "0551233971186ddd376e1f7abbfe4e1bfdec31130bb52613b89c8da0c1fdec8d",
+    "H06SV_JOINT_10K_s2026131415.json": "8911ab16552e5792d7114f508a1f3910c40f66641541758442603dd67a10e02b",
+    "H06SV_JOINT_10K_s2026131416.json": "a3588634522cac361708f650231225cbc02413f4598daa2eebdf312d58e19bd1",
+    "H06SV_JOINT_10K_s2026131417.json": "d1a730ad6a9e57858b3cc4d783dcff752faa665a5eefb9915d2361edaa648ddd",
+    "H06SV_JOINT_10K_s2026131418.json": "e75bb9aef081acc2621d45f0d51ec104e6e5d02eea0014d6f8e7a2a113611b9d",
+    "H06SV_JOINT_10K_s2026131419.json": "ac88716c9dacc46b8ca1a77766d51355d9f9df2a023a41d60a5267653d27b9ee",
+    "H06SV_JOINT_10K_s2026131420.json": "5fecfe292cc3e1de8cad3a06774fa70563026c59066fdf005291928f9a61ca08"
+  }
+}

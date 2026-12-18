@@ -2,10 +2,10 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-18T23:17:20.723398+00:00",
+  "generated_utc": "2026-12-18T23:21:29.959093+00:00",
   "pass": true,
-  "checks_passed": 615,
-  "checks_total": 615,
+  "checks_passed": 617,
+  "checks_total": 617,
   "archives": {
     "phase1": {
       "files": 5042,
@@ -1862,6 +1862,16 @@
       "detail": "pass=True checks=6/6"
     },
     {
+      "name": "h06_init_alignment_manifest_hashes",
+      "pass": true,
+      "detail": "files=3 bad=[]"
+    },
+    {
+      "name": "verification_h06_init_alignment_v1",
+      "pass": true,
+      "detail": "pass=True checks=6/6"
+    },
+    {
       "name": "verification_h06_seed_variance_v2",
       "pass": true,
       "detail": "pass=True checks=6/6"
@@ -2439,7 +2449,7 @@
     {
       "name": "all_repository_json_parse",
       "pass": true,
-      "detail": "files=537 bad=[]"
+      "detail": "files=541 bad=[]"
     },
     {
       "name": "markdown_links::research/adaptive_self_organization/experiments/h01_one_step_square_v1/README.md",
