@@ -1,0 +1,1 @@
+h06rg_verify_v4.py failed only run_grid_and_records (kept len(runs)==18; actual 15, run-id set exact) and the ledger conjunct of the analysis check (kept 18/2902/2920 from v25; actual 15/2920/2935). h06rg_verify_v5.py fixes only those literals.

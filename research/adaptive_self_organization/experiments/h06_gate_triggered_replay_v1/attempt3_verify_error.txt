@@ -1,0 +1,1 @@
+h06rg_verify_v3.py crashed at the criteria block: the v25 buffer-test block was inherited (KeyError BUFFER_64). h06rg_verify_v4.py replaces only that block with the v26 gate-triggered criteria (identical to the runner).

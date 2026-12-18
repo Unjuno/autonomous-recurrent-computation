@@ -1,0 +1,1 @@
+Frozen h06rg_verify.py kept OUT/CFG/MAN/ARCH pointing at experiments|configs|ARC_Library h06_replay_capacity_v1 (the directory name was not renamed in the derivation). h06rg_verify_v2.py replaces only those path strings with h06_gate_triggered_replay_v1.

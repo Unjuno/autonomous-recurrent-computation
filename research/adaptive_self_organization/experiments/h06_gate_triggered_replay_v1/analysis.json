@@ -1,0 +1,399 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_gate_triggered_replay_v1",
+  "kind": "new_preregistered_replay_ratio_test",
+  "generated_utc": "2026-12-18T14:42:58.327279+00:00",
+  "config": {
+    "version": "h06_gate_triggered_replay_v1",
+    "data_seed": 2026132100,
+    "model_seeds": [
+      2026132101,
+      2026132102,
+      2026132103
+    ],
+    "arms": [
+      "NO_REPLAY",
+      "REPLAY_R1",
+      "GATE_R1",
+      "GATE_R4",
+      "GATE_R8"
+    ],
+    "width": 14,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "phase1_updates": 3000,
+    "phase2_updates": 2500,
+    "blocks_per_stage": 10,
+    "updates_per_block": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "ratios": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "gamma": 0.95,
+    "policy_hidden": 32,
+    "policy_lr": 0.003,
+    "entropy_coef": 0.01,
+    "episodes": 50,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 9,
+    "new_learning_attempts": 15,
+    "prior_learning_attempts": 2920,
+    "expected_cumulative_after": 2935,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_gate_triggered_replay_v1",
+    "buffer_sizes": [
+      64,
+      256,
+      1024,
+      2048
+    ],
+    "b_weighted_task_a": 0.3333333333333333,
+    "b_weighted_task_b": 0.6666666666666666,
+    "gate_replay_high": {
+      "GATE_R1": 1,
+      "GATE_R4": 4,
+      "GATE_R8": 8
+    }
+  },
+  "new_learning_attempts": 15,
+  "prior_learning_attempts": 2920,
+  "cumulative_learning_attempts": 2935,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 15,
+    "status_ok": 15
+  },
+  "summary": {
+    "NO_REPLAY": {
+      "n": 3,
+      "A_test_pass_count": 0,
+      "B_test_pass_count": 3,
+      "task_test_pass_count": 3,
+      "both_tasks_pass_count": 0,
+      "median_A_test_mean": 2.040520496203968,
+      "median_B_test_mean": 0.0008262618456658304,
+      "median_combined_test_mean": 1.020673379024817,
+      "mean_replay_on_fraction": 0.0,
+      "median_cos_AB": 0.2793843164823142,
+      "median_min_principal_angle_deg": 70.76546041929167,
+      "median_profile_overlap_A_vs_B": 0.6129088259565713,
+      "median_effective_neurons_A": 4.800348468137896,
+      "median_effective_neurons_B": 6.230889652742613,
+      "median_w_l1_mass": 0.23715515447809,
+      "median_effective_rank_w": 10.633858433439807,
+      "action_sequences_by_seed": {
+        "2026132101": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026132102": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026132103": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "params": 308,
+      "median_cpu_seconds": 14.890625
+    },
+    "REPLAY_R1": {
+      "n": 3,
+      "A_test_pass_count": 1,
+      "B_test_pass_count": 3,
+      "task_test_pass_count": 4,
+      "both_tasks_pass_count": 1,
+      "median_A_test_mean": 0.00456903480425131,
+      "median_B_test_mean": 0.0020367669485742887,
+      "median_combined_test_mean": 0.003302900876412799,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": -0.001995007941507411,
+      "median_min_principal_angle_deg": 61.96947646682038,
+      "median_profile_overlap_A_vs_B": 0.41758468305277774,
+      "median_effective_neurons_A": 4.573079894745458,
+      "median_effective_neurons_B": 7.146549686581786,
+      "median_w_l1_mass": 0.24203062317469537,
+      "median_effective_rank_w": 10.522427439002284,
+      "action_sequences_by_seed": {
+        "2026132101": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026132102": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "2026132103": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "params": 308,
+      "median_cpu_seconds": 22.703125
+    },
+    "GATE_R1": {
+      "n": 3,
+      "A_test_pass_count": 2,
+      "B_test_pass_count": 3,
+      "task_test_pass_count": 5,
+      "both_tasks_pass_count": 2,
+      "median_A_test_mean": 0.004343772702448959,
+      "median_B_test_mean": 0.0018532861839528376,
+      "median_combined_test_mean": 0.0030985294432008983,
+      "mean_replay_on_fraction": 0.6333333333333334,
+      "median_cos_AB": 0.13530817977188178,
+      "median_min_principal_angle_deg": 62.02642222936968,
+      "median_profile_overlap_A_vs_B": 0.5717031270735989,
+      "median_effective_neurons_A": 7.089465172137263,
+      "median_effective_neurons_B": 7.970031579755576,
+      "median_w_l1_mass": 0.23991037370953044,
+      "median_effective_rank_w": 10.55226630730589,
+      "action_sequences_by_seed": {
+        "2026132101": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026132102": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026132103": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "params": 308,
+      "median_cpu_seconds": 19.9375
+    },
+    "GATE_R4": {
+      "n": 3,
+      "A_test_pass_count": 2,
+      "B_test_pass_count": 3,
+      "task_test_pass_count": 5,
+      "both_tasks_pass_count": 2,
+      "median_A_test_mean": 0.003981286088282327,
+      "median_B_test_mean": 0.004581971580153863,
+      "median_combined_test_mean": 0.004158132295077279,
+      "mean_replay_on_fraction": 0.5333333333333333,
+      "median_cos_AB": 0.15267855434121663,
+      "median_min_principal_angle_deg": 63.774223149959816,
+      "median_profile_overlap_A_vs_B": 0.5722680593068307,
+      "median_effective_neurons_A": 6.488222878590717,
+      "median_effective_neurons_B": 5.277693654746302,
+      "median_w_l1_mass": 0.23947342442907216,
+      "median_effective_rank_w": 10.62103807311633,
+      "action_sequences_by_seed": {
+        "2026132101": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026132102": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026132103": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "params": 308,
+      "median_cpu_seconds": 32.234375
+    },
+    "GATE_R8": {
+      "n": 3,
+      "A_test_pass_count": 1,
+      "B_test_pass_count": 2,
+      "task_test_pass_count": 3,
+      "both_tasks_pass_count": 0,
+      "median_A_test_mean": 0.029656119116025188,
+      "median_B_test_mean": 0.0029570065384566884,
+      "median_combined_test_mean": 0.01630656282724094,
+      "mean_replay_on_fraction": 0.4333333333333333,
+      "median_cos_AB": 0.17088073125454573,
+      "median_min_principal_angle_deg": 52.16854916039617,
+      "median_profile_overlap_A_vs_B": 0.5206803229274781,
+      "median_effective_neurons_A": 5.53085450797224,
+      "median_effective_neurons_B": 4.2472169235257375,
+      "median_w_l1_mass": 0.23882520470259788,
+      "median_effective_rank_w": 10.643434371071239,
+      "action_sequences_by_seed": {
+        "2026132101": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026132102": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2026132103": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "params": 308,
+      "median_cpu_seconds": 36.546875
+    }
+  },
+  "criteria": {
+    "GATE_R1": {
+      "retention_improved": true,
+      "acquisition_preserved": true,
+      "composite_improved": true,
+      "arm_supported": true
+    },
+    "GATE_R4": {
+      "retention_improved": true,
+      "acquisition_preserved": false,
+      "composite_improved": false,
+      "arm_supported": false
+    },
+    "GATE_R8": {
+      "retention_improved": false,
+      "acquisition_preserved": false,
+      "composite_improved": false,
+      "arm_supported": false
+    }
+  },
+  "verdicts": {
+    "GATE_R1": "H06RG_GATE_R1_SUPPORTED",
+    "GATE_R4": "H06RG_GATE_R4_NOT_SUPPORTED",
+    "GATE_R8": "H06RG_GATE_R8_NOT_SUPPORTED",
+    "any_supported": "H06_GATE_ANY_SUPPORTED",
+    "overall": "H06_GATE_TRIGGERED_REPLAY_V1_SUPPORTED"
+  },
+  "limits": "Synthetic shared-basis order_easy/static two-task quadratic proxy, plain torch core width14 horizon6 196-param W, Phase1 3000 + Phase2 10 blocksx250 =5500 updates, ratio sweep {0,1,2,4},50 meta-episodes for one RL seed set,5 armsx3 fresh seeds,6 parallel CPU workers, probe-state MDP; verifier replays evaluation episodes and diagnostics from checkpoints but not meta-training trajectories; stored-data replay assumed free; single-neuron ablation/boundary and one-point gradient diagnostics only; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}

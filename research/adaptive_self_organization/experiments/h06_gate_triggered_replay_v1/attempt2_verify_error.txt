@@ -1,0 +1,1 @@
+h06rg_verify_v2.py still had DATASET_PATH ending in h06rp_dataset.npz (the dataset filename replacement was missed). h06rg_verify_v3.py changes only that filename to h06rg_dataset.npz.
