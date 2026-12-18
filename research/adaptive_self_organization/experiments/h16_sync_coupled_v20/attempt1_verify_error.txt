@@ -1,0 +1,1 @@
+Frozen h16v20_verify.py failed only run_grid_and_records: it kept len(runs)==15 from the template while v20 has 21 runs (run-id set matched exactly; full replay max diff 0). h16v20_verify_v2.py fixes only that literal to 21.
