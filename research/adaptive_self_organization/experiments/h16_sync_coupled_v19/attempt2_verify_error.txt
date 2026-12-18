@@ -1,0 +1,1 @@
+h16v19_verify_v2.py summary field new_learning_attempts still reported the v10 template literal 15 although 18 runs were replayed and verified (run grid fixed in v2). h16v19_verify_v3.py fixes only that reported literal to 18; checks and verdicts unchanged (PASS 6/6).
