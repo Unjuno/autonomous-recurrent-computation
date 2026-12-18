@@ -1,0 +1,1 @@
+Frozen h06g14_runner.py still pointed at the five-task archive/dataset (ARC_AOS_h06_fivetask_v1/h06g13_dataset.npz) because the directory-name replacement was missed, so it crashed with KeyError taskF_train. h06g14_runner_v2.py fixes only those path constants to the six-task names; h06g14_verify_v2.py imports the v2 runner.
