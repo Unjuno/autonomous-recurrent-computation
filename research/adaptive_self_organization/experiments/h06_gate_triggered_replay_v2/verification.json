@@ -1,0 +1,68 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_gate_triggered_replay_v2",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=25 bytes=538261 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=12 bad=[]"
+    },
+    {
+      "name": "full_training_checkpoint_metrics_and_trace_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts={'GATE_T001': 'H06G3_GATE_T001_NOT_SUPPORTED', 'GATE_T002': 'H06G3_GATE_T002_NOT_SUPPORTED', 'GATE_HYST': 'H06G3_GATE_HYST_NOT_SUPPORTED', 'any_supported': 'H06_GATE2_NONE_SUPPORTED', 'overall': 'H06_GATE_TRIGGERED_REPLAY_V2_NOT_SUPPORTED'} bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "GATE_T001": "H06G3_GATE_T001_NOT_SUPPORTED",
+    "GATE_T002": "H06G3_GATE_T002_NOT_SUPPORTED",
+    "GATE_HYST": "H06G3_GATE_HYST_NOT_SUPPORTED",
+    "any_supported": "H06_GATE2_NONE_SUPPORTED",
+    "overall": "H06_GATE_TRIGGERED_REPLAY_V2_NOT_SUPPORTED"
+  },
+  "criteria": {
+    "GATE_T001": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": false,
+      "composite_improved": true,
+      "arm_supported": false
+    },
+    "GATE_T002": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": false,
+      "composite_improved": true,
+      "arm_supported": false
+    },
+    "GATE_HYST": {
+      "old_tasks_retained": false,
+      "acquisition_preserved": false,
+      "composite_improved": true,
+      "arm_supported": false
+    }
+  },
+  "new_learning_attempts": 12
+}
