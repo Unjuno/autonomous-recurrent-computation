@@ -1,0 +1,1 @@
+h06of_runner.py completed all 12 runs and wrote records/runs.csv, then crashed in the summary with KeyError ORD_2 (first_both_gate_median used cfg['arm_updates'][arm]). h06of_runner_v2.py changes only that lookup to .get(arm, 10000) and reuses the 12 valid records. The verifier replays run_one and is unaffected.

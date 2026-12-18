@@ -1,0 +1,1 @@
+h06of_verify.py kept MAN and RUNNER pointing at the previous order-replication names (h06o_manifest.json, h06o_runner_v2.py). h06of_verify_v2.py fixes only those two path constants.

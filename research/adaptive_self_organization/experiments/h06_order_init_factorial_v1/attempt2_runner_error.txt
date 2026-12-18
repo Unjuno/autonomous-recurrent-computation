@@ -1,0 +1,1 @@
+h06of_runner_v2.py analysis kept the per-step ledger literals (10/3161/3171). h06of_runner_v3.py changes only those to 12/3179/3191 and reuses the 12 records; the verifier v2 already expects 12/3179/3191.
