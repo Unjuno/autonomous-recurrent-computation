@@ -1,0 +1,1 @@
+Frozen h16v6_runner.py stopped immediately (no records written) with FileNotFoundError for data/h16v5_dataset.npz: the dataset filename replacement was missed when deriving v6 from v5. Frozen runner/verifier/manifest unchanged. h16v6_runner_v2.py and h16v6_verify_v2.py fix only the dataset filename to h16v6_dataset.npz; planned unique runs remain 15.

@@ -1,0 +1,64 @@
+{
+  "study": "ARC-AOS",
+  "version": "h16_sync_coupled_v6",
+  "stage": "explore_sync_target_lock",
+  "frozen_utc": "2026-12-18T03:46:27.424379+00:00",
+  "purpose": "Freeze H16/R18 sync mechanism v6 (learnable order-easy time-dependent task, target-phase locking) before training",
+  "prior_learning_attempts": 2567,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 15,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H16_SYNC_COUPLED_V6.md": {
+      "sha256": "fda91229f9d16fa204fade7c4e6a480b8667d56391369928c29f2c0a5904ec96",
+      "bytes": 3985
+    },
+    "research/adaptive_self_organization/configs/h16_sync_coupled_v6.json": {
+      "sha256": "08efd2cb9ca185ead82ec48fe4fb4a77fae854c6901364498a5d64cbf1967d84",
+      "bytes": 757
+    },
+    "research/adaptive_self_organization/src/h16_sync_model.py": {
+      "sha256": "7ec154e3dd97b07313c098c23299931117289598bd0239f0478c5ac0fc90ccf6",
+      "bytes": 3894
+    },
+    "research/adaptive_self_organization/src/h16_sync_model_v5.py": {
+      "sha256": "594effc14fb48101cf730d24439ae41e5b31af7dfeb729cbe872c0d71b2c36a0",
+      "bytes": 1667
+    },
+    "research/adaptive_self_organization/src/h16v6_freeze.py": {
+      "sha256": "64220eb99228d1a1ebcfbeaa4bb6b45475ba9160770322a7a43f0de046f7b2d7",
+      "bytes": 4498
+    },
+    "research/adaptive_self_organization/src/h16v6_runner.py": {
+      "sha256": "c026c5b9f99cb782abfe50b969c41528503567f6be0ef8213692e1dc031f87d8",
+      "bytes": 21413
+    },
+    "research/adaptive_self_organization/src/h16v6_archive_manifest.py": {
+      "sha256": "e7491d163be690646de91837121ce9a2aacccafd6fe0f608e9a33a97ecd1552d",
+      "bytes": 1110
+    },
+    "research/adaptive_self_organization/src/h16v6_verify.py": {
+      "sha256": "428c20310ebb5a51d085c427f6dedd9ec48e12ef05d79efba113ea2dd14c4725",
+      "bytes": 19270
+    },
+    "research/adaptive_self_organization/src/h10_arc_jepa_v2_model.py": {
+      "sha256": "64a290229ff9d31c0cf8442a1244be31d71d4f1cc1d6df4431c724cb5cde0cfc",
+      "bytes": 1767
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h16v6_dataset.npz",
+    "sha256_raw": "fdad25856a80c8a6c6314d1a7984d4d84205f2f3f2b019b019f9d66d92b72ab8",
+    "bytes": 315517,
+    "data_seed": 2026129800
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}
