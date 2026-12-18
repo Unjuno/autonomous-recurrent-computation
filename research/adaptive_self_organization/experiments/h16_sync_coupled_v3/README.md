@@ -1,0 +1,33 @@
+# H16/R18 synchronization mechanism v3: explicit phase-locking loss and event-triggered engagement
+
+Status: **COMPLETE — overall `H16_SYNC_COUPLING_V3_NOT_SUPPORTED` and `H16_SYNC_SPECIFIC_EFFECT_V3_NOT_SUPPORTED`; all five non-baseline arms NOT_SUPPORTED. Key mechanistic finding: the explicit phase-locking loss `0.1·mean(sin²(obs−θ))` actually locked oscillator phases to the ARC observation (phase-locking error median .00757 and order .99965 vs .47–.56 error for every other arm including the phase-broken control), demonstrating that the synchronization mechanism CAN track ARC temporal/phase structure when trained to. However this locking did not improve task behavior: SYNC_LOCK_LOSS was worse than baseline on A (4.5392 vs 3.9021), B (.0023628 vs .0016918) and combined (2.2704 vs 1.9518). Event-triggered engagement and the same-capacity aux both improved TaskA median (3.6210/3.5019 vs 3.9021) and combined (1.8111/1.7520 vs 1.9518) but slightly worsened TaskB median (acquisition criterion false). TaskA never passed the gate in any arm. Independent verifier PASS 6/6 full training replay max diff 0.** New learning attempts **18** (6 arms ×3 fresh seeds); cumulative ledger **2,534** under user-authorized no-fixed-cap phase.
+
+Fresh data seed `2026129500`, model seeds `2026129501–9503`. Raw uniform[-1,1]^2 split train2048/probe512/validation512/test2048; shared basis `b=[.5u²,.5v²,.5uv]`; fresh TaskA/B mixers; targets at readout steps2/4/6 of the ARC-style torch core width14/horizon6/fixed readout, task-channel input. Sequential Phase1 TaskA 2,500 updates then Phase2 TaskB 2,500 updates (Phase2 as 10 blocks ×250), Adam lr0.001 over core+sync/aux, batch32, clip1, CPU single thread per run (6 parallel workers).
+
+Sync module (frozen v1 oscillator): θ∈R⁴, `obs=tanh(P_obs h)`, `θ←θ+dt(ω+κ⊙sin(obs−θ))`, `h←h+gate·(α⊙cosθ)P_injᵀ`, 130 params. Arms: `BASELINE`; `SYNC_WHEN_NEEDED_K4` (sync Phase2+eval); `SYNC_LOCK_LOSS` (same + lock penalty in Phase2 loss, no new params); `SYNC_EVENT_TRIGGERED` (sync per block iff block0 or probe J >1.05× best-so-far J, probe measured sync-off; eval follows last decision); `AUX_SAME_CAPACITY` (130-param MLP); `SYNC_PHASE_BROKEN` (permuted observation). 18 runs all `ok`, no failures.
+
+## Results (medians over 3 seeds)
+
+| Arm (params) | A pass | B pass | A test mean | B test mean | Combined | Overlap A-B | top4 Jaccard | Phase order | Lock error | Event active fraction | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BASELINE (196) | 0/3 | 3/3 | 3.90213 | 0.00169184 | 1.95178 | 0.4872 | 0.333 | — | — | — | 54.33 |
+| SYNC_WHEN_NEEDED_K4 (326) | 0/3 | 3/3 | 4.18259 | 0.00250237 | 2.09202 | 0.7118 | 0.333 | 0.9440 | 0.4815 | — | 72.58 |
+| SYNC_LOCK_LOSS (326) | 0/3 | 3/3 | 4.53925 | 0.00236275 | 2.27038 | 0.6777 | 0.333 | **0.99965** | **0.00757** | — | 78.20 |
+| SYNC_EVENT_TRIGGERED (326) | 0/3 | 3/3 | **3.62104** | 0.00169384 | **1.81114** | 0.5885 | 0.333 | 0.9459 | 0.4986 | 0.8/0.7/0.9 | 66.59 |
+| AUX_SAME_CAPACITY (326) | 0/3 | 3/3 | **3.50193** | 0.00266173 | **1.75198** | 0.6347 | 0.600 | — | — | — | 71.58 |
+| SYNC_PHASE_BROKEN (326) | 0/3 | 3/3 | 4.22777 | 0.00254926 | 2.11460 | 0.7111 | 0.333 | 0.9546 | 0.4735 | — | 73.30 |
+
+- **Frozen criteria vs BASELINE** (retention: A median< AND A pass≥; acquisition: B median≤ AND B pass≥; composite: both-pass≥ AND combined<; all three required):
+  - SYNC_LOCK_LOSS: retention false (4.5392>3.9021), acquisition false (.0023628>.0016918), composite false → `H16V3_SYNC_LOCK_LOSS_NOT_SUPPORTED`.
+  - SYNC_EVENT_TRIGGERED: retention true, acquisition false (.00169384>.00169184, marginal), composite true → NOT_SUPPORTED.
+  - AUX_SAME_CAPACITY: retention true, acquisition false, composite true → NOT_SUPPORTED.
+  - SYNC_WHEN_NEEDED_K4 and SYNC_PHASE_BROKEN: retention false, acquisition false, composite false → NOT_SUPPORTED.
+  - Sync-specific (LOCK_LOSS supported and controls not) → `H16_SYNC_SPECIFIC_EFFECT_V3_NOT_SUPPORTED`; overall `H16_SYNC_COUPLING_V3_NOT_SUPPORTED`.
+- **Mechanistic positive, behavioral negative:** the lock penalty reduced measured locking error ~64× (.00757 vs .4815 same-architecture when-needed) and raised the order parameter to ~1, so phases genuinely track the observed hidden-state phases. This did not translate into better retention/acquisition in this proxy; task metrics were slightly worse than baseline.
+- **Event-triggered engagement:** sync was active 70–90% of Phase2 blocks (decisions mostly re-engaged after the initial probe rise), giving the best real-sync combined median (1.8111) and TaskA median (3.6210) but a marginal TaskB regression that fails the frozen acquisition criterion; the aux control shows a similar A/combined improvement, so capacity remains a plausible partial explanation.
+- **Interpretation:** explicit locking can make the sync mechanism actually synchronize, resolving v2's non-discriminative diagnostic, but synchronization per se does not improve this task's retention/acquisition beyond capacity/event effects. TaskA is never retained absolutely (0/3 in all arms). Toy proxy only; broad H16/R18 NOT_VERIFIED.
+- **Next hypotheses:** test locking on genuinely periodic temporal tasks (where phase may carry useful information); use lock loss with event-triggered engagement; separate sync parameters from ARC via alternating optimization; replay-buffer + sync combination; multi-timescale oscillator bank; measure injection magnitudes per phase; test whether locking to a *target* phase (not observation) helps.
+
+## Verification and limits
+
+Independent verifier `h16v3_verify.py`: **PASS 6/6**. Pre-run manifest10 text hashes+dataset SHA256 `0d5707c031448c6d50d21dbf8cf2a27658f23deb5319730b8649dbe9761946b7`; archive37 files / 437,021 bytes full hashes (data1, records18, checkpoints18); 18-run grid all `ok`; verifier replays both phases for all18 runs including event-triggered decisions and lock-loss updates, matches event decision lists, eval flags, final state dicts max diff0, all task val/test NMSE/pass/means max diff0, neuron-ablation/boundary/phase diagnostics max diff0, params (196/326; sync130, aux130), summary, criteria, verdicts and ledger(18 new, prior2516, cumulative2534) recomputed. Limits: synthetic shared-basis two-task quadratic proxy, ARC-style torch core width14 horizon6, one 4-phase 130-param oscillator, one 130-param aux MLP, 6 arms×3 fresh seeds, 5,000 sequential updates, 6 parallel CPU workers; single-neuron ablation, boundary knockout and phase order/coupling proxies only; verifier replays full training trajectories; no spectral proof, full circuit equivalence, biological validation or economic movement cost; broad H16/R18/final-target claim NOT_VERIFIED.
