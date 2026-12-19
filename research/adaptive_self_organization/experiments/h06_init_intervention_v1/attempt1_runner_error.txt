@@ -1,0 +1,1 @@
+Frozen h06ii_runner.py crashed with KeyError 'inv': the intervention block read arrays['inv'] but inv is a local variable in run_one. h06ii_runner_v2.py changes only that reference to inv[_task]; h06ii_verify_v2.py imports the v2 runner.

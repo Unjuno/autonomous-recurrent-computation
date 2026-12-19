@@ -1,0 +1,1 @@
+h06ii_runner_v2.py analysis kept the previous ledger literals (12/3191/3203). h06ii_runner_v3.py changes only those to 12/3203/3215 and reuses the 12 records; the verifier v2 already expects 3203/3215.
