@@ -1,0 +1,1 @@
+h06jb_verify.py failed run_grid only because the inherited run-count literal was 12 (actual 24); the replay matched at max diff 5.55e-17. h06jb_verify_v2.py fixes only that literal.

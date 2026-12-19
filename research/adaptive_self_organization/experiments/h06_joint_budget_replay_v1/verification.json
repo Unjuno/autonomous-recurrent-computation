@@ -1,0 +1,45 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_joint_budget_replay_v1",
+  "kind": "independent_verification_replay_based",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=49 bytes=766529 bad=[]"
+    },
+    {
+      "name": "run_grid",
+      "pass": true,
+      "detail": "runs=24"
+    },
+    {
+      "name": "full_training_replay_movement_metrics_checkpoint",
+      "pass": true,
+      "detail": "max_abs_diff=5.551e-17 bad=[]"
+    },
+    {
+      "name": "analysis_ledger_recomputed",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "joint_adds": "H06_JOINT_ADDS_NOT_SUPPORTED",
+    "overall": "H06_JOINT_BUDGET_REPLAY_V1_NOT_SUPPORTED"
+  },
+  "new_learning_attempts": 12
+}

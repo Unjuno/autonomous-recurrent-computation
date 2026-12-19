@@ -1,0 +1,1 @@
+h06jb_runner.py analysis kept new_learning_attempts 12 while 24 runs were executed. h06jb_runner_v2.py changes only that literal to 24 and reuses the 24 records.
