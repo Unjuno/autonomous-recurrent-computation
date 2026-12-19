@@ -1,0 +1,182 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_activation_tuning_v1",
+  "kind": "new_preregistered_activation_tuning_gpu",
+  "generated_utc": "2026-12-19T13:49:11.662950+00:00",
+  "config": {
+    "version": "h06_activation_tuning_v1",
+    "data_seed": 2026134800,
+    "model_seeds": [
+      2026134801,
+      2026134802,
+      2026134803
+    ],
+    "arms": [
+      "PHI_LR001",
+      "PHI_LR003",
+      "TANH_LR001",
+      "TANH_LR003",
+      "GELU_LR001",
+      "GELU_LR003"
+    ],
+    "width": 56,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "tasks": [
+      "taskA",
+      "taskB",
+      "taskC"
+    ],
+    "stage_updates": 2000,
+    "blocks_per_stage": 10,
+    "updates_per_block": 200,
+    "batch": 32,
+    "clip": 1.0,
+    "gate": 0.01,
+    "ratio_vectors": {
+      "RATIO_2_1": [
+        2,
+        1
+      ]
+    },
+    "workers": 3,
+    "use_gpu": true,
+    "prior_learning_attempts": 3373,
+    "expected_cumulative_after": 3391,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap (GPU authorized 2026-12-19)",
+    "archive": "~/ARC_Library/ARC_AOS_h06_activation_tuning_v1",
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "new_learning_attempts": 18
+  },
+  "device": "cuda",
+  "new_learning_attempts": 18,
+  "prior_learning_attempts": 3373,
+  "cumulative_learning_attempts": 3391,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap (GPU authorized 2026-12-19)",
+  "counts": {
+    "runs": 18,
+    "status_ok": 18
+  },
+  "summary": {
+    "PHI_LR001": {
+      "n": 3,
+      "activation": "phi",
+      "learning_rate": 0.001,
+      "device": "cuda",
+      "A_test_pass_count": 1,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 0,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.00620293999135606,
+      "median_B_test_mean": 0.056222427164198154,
+      "median_C_test_mean": 0.027712884074457364,
+      "median_combined_test_mean": 0.02778102679448949,
+      "params": 3136,
+      "median_cpu_seconds": 539.453125,
+      "median_wall_seconds": 567.3439190000063
+    },
+    "PHI_LR003": {
+      "n": 3,
+      "activation": "phi",
+      "learning_rate": 0.003,
+      "device": "cuda",
+      "A_test_pass_count": 2,
+      "B_test_pass_count": 1,
+      "C_test_pass_count": 0,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.0024527974050207804,
+      "median_B_test_mean": 0.017605945424517936,
+      "median_C_test_mean": 0.010554924987093242,
+      "median_combined_test_mean": 0.014355619348654702,
+      "params": 3136,
+      "median_cpu_seconds": 514.171875,
+      "median_wall_seconds": 542.4843759000069
+    },
+    "TANH_LR001": {
+      "n": 3,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "device": "cuda",
+      "A_test_pass_count": 1,
+      "B_test_pass_count": 1,
+      "C_test_pass_count": 0,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.005688694124625891,
+      "median_B_test_mean": 0.006647408291615485,
+      "median_C_test_mean": 0.018596132291772746,
+      "median_combined_test_mean": 0.01014239424787309,
+      "params": 3136,
+      "median_cpu_seconds": 140.1875,
+      "median_wall_seconds": 149.24696200003382
+    },
+    "TANH_LR003": {
+      "n": 3,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "device": "cuda",
+      "A_test_pass_count": 1,
+      "B_test_pass_count": 1,
+      "C_test_pass_count": 0,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.016913818398525664,
+      "median_B_test_mean": 0.051766652996688846,
+      "median_C_test_mean": 0.05458793698975293,
+      "median_combined_test_mean": 0.041089469461655814,
+      "params": 3136,
+      "median_cpu_seconds": 133.78125,
+      "median_wall_seconds": 144.2512534999987
+    },
+    "GELU_LR001": {
+      "n": 3,
+      "activation": "gelu",
+      "learning_rate": 0.001,
+      "device": "cuda",
+      "A_test_pass_count": 0,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 0,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.008577457266834515,
+      "median_B_test_mean": 0.039648686515048916,
+      "median_C_test_mean": 0.01808435996597888,
+      "median_combined_test_mean": 0.02236308009899769,
+      "params": 3136,
+      "median_cpu_seconds": 127.328125,
+      "median_wall_seconds": 137.34410799999023
+    },
+    "GELU_LR003": {
+      "n": 3,
+      "activation": "gelu",
+      "learning_rate": 0.003,
+      "device": "cuda",
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 3,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 3,
+      "median_A_test_mean": 0.002063937612199695,
+      "median_B_test_mean": 0.002666353988162949,
+      "median_C_test_mean": 0.0027555414461153302,
+      "median_combined_test_mean": 0.0023437266726169,
+      "params": 3136,
+      "median_cpu_seconds": 129.21875,
+      "median_wall_seconds": 139.5724685000023
+    }
+  },
+  "criteria": {
+    "reference": "PHI_LR001",
+    "reference_combined": 0.02778102679448949,
+    "best_arm": "GELU_LR003",
+    "best_combined": 0.0023437266726169,
+    "tuning_improves": true
+  },
+  "verdicts": {
+    "overall": "H06_ACTIVATION_TUNING_V1_SUPPORTED"
+  },
+  "limits": "Synthetic three-task quadratic proxy, width56, 6 arms x 3 seeds, 6,000 updates per run, GPU authorized; activation variants replace only the nonlinearity; replay-based verifier with deterministic settings; single width; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}
