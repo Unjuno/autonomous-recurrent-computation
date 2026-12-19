@@ -1,0 +1,1 @@
+Frozen h06or_runner.py crashed with IndexError: arm.split('_')[3] for 'ORD_1_R1' (only 3 parts; replicate is index 2). h06or_runner_v2.py fixes only that index; h06or_verify_v2.py imports the v2 runner.
