@@ -1,0 +1,1 @@
+h06rm_runner.py analysis kept the inherited ledger literals (12/2999/3029) instead of 12/3227/3239. h06rm_runner_v2.py fixes only those literals and adds a record-reuse block so the 12 existing records are reused; the verifier v2 then matches.

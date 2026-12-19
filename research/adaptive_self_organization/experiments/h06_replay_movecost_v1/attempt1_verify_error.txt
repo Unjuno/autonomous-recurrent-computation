@@ -1,0 +1,1 @@
+h06rm_verify.py used torch.load on the checkpoint, but this lineage stores npz checkpoints (w,c) -> RuntimeError. h06rm_verify_v2.py loads them with np.load and compares w,c.

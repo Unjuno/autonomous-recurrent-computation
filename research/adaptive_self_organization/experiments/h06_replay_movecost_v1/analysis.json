@@ -1,0 +1,189 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_replay_movecost_v1",
+  "kind": "new_preregistered_gate_triggered_replay_three_task",
+  "generated_utc": "2026-12-19T00:35:50.537121+00:00",
+  "config": {
+    "version": "h06_replay_movecost_v1",
+    "data_seed": 2026134100,
+    "model_seeds": [
+      2026134101,
+      2026134102,
+      2026134103
+    ],
+    "arms": [
+      "REPLAY_FIXED",
+      "RATIO_2_1",
+      "MOVE_COST",
+      "RATIO_2_1_MOVE"
+    ],
+    "width": 28,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "arm_updates": {
+      "JOINT_10K": 10000
+    },
+    "arm_learning_rates": {
+      "JOINT_10K": 0.001
+    },
+    "gate_check_interval": 250,
+    "batch": 32,
+    "learning_rate": 0.001,
+    "clip": 1.0,
+    "gate": 0.01,
+    "loss_norm_ema": 0.9,
+    "loss_norm_init": 1.0,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "workers": 6,
+    "new_learning_attempts": 12,
+    "prior_learning_attempts": 3227,
+    "expected_cumulative_after": 3239,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+    "archive": "~/ARC_Library/ARC_AOS_h06_replay_movecost_v1",
+    "trajectory_probe_interval": 500,
+    "loss_window": 1000,
+    "multivariate_subset": [
+      "loss_autocorr_1000",
+      "loss_final_slope",
+      "cos_mean_early"
+    ],
+    "blocks_per_stage": 10,
+    "updates_per_block": 200,
+    "stage_updates": 2000,
+    "gate_thresholds": {
+      "GATE_T001": 0.01
+    },
+    "tasks": [
+      "taskA",
+      "taskB",
+      "taskC"
+    ],
+    "floor_upper_multiplier": 2.0,
+    "ratio_vectors": {
+      "RATIO_2_1": [
+        2,
+        1
+      ],
+      "RATIO_2_1_MOVE": [
+        2,
+        1
+      ]
+    },
+    "movement_mu": 0.5
+  },
+  "new_learning_attempts": 12,
+  "prior_learning_attempts": 3227,
+  "cumulative_learning_attempts": 3239,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "counts": {
+    "runs": 12,
+    "status_ok": 12
+  },
+  "summary": {
+    "REPLAY_FIXED": {
+      "n": 3,
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.0005706377851513675,
+      "median_B_test_mean": 0.48216488982845557,
+      "median_C_test_mean": 0.000392094824922041,
+      "median_combined_test_mean": 0.161042540812843,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.0920297890656265,
+      "median_movement_w_l1": 0.042289161947535535,
+      "median_cos_AC": 0.24934182075335026,
+      "median_w_l1_mass": 0.1587357132491781,
+      "median_effective_rank_w": 23.615678244010276,
+      "median_cpu_seconds": 31.5625
+    },
+    "RATIO_2_1": {
+      "n": 3,
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 3,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 3,
+      "median_A_test_mean": 0.0005815347066441989,
+      "median_B_test_mean": 0.0008635563492993332,
+      "median_C_test_mean": 0.0008358418172138485,
+      "median_combined_test_mean": 0.0007175461047423518,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.047902997364122644,
+      "median_movement_w_l1": 0.045428960465894785,
+      "median_cos_AC": 0.21667820490585948,
+      "median_w_l1_mass": 0.16073075352661786,
+      "median_effective_rank_w": 23.21219650092896,
+      "median_cpu_seconds": 50.0625
+    },
+    "MOVE_COST": {
+      "n": 3,
+      "A_test_pass_count": 0,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 1.0284005721873233,
+      "median_B_test_mean": 1.0143708591690521,
+      "median_C_test_mean": 0.0006818170825043346,
+      "median_combined_test_mean": 0.5868057732246048,
+      "mean_replay_on_fraction": 0.0,
+      "median_cos_AB": 0.24847796562423333,
+      "median_movement_w_l1": 0.005417407168989145,
+      "median_cos_AC": 0.3534203726656362,
+      "median_w_l1_mass": 0.1577612921081011,
+      "median_effective_rank_w": 25.076462139139778,
+      "median_cpu_seconds": 20.0625
+    },
+    "RATIO_2_1_MOVE": {
+      "n": 3,
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 3,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 3,
+      "median_A_test_mean": 0.0014808329622350753,
+      "median_B_test_mean": 0.00281701943067411,
+      "median_C_test_mean": 0.0024993943459842485,
+      "median_combined_test_mean": 0.002635698623799985,
+      "mean_replay_on_fraction": 1.0,
+      "median_cos_AB": 0.08538082490975786,
+      "median_movement_w_l1": 0.014983565279562114,
+      "median_cos_AC": 0.2256244903512772,
+      "median_w_l1_mass": 0.16019574723643304,
+      "median_effective_rank_w": 24.215730390530833,
+      "median_cpu_seconds": 41.359375
+    }
+  },
+  "criteria": {
+    "ratio_2_1": {
+      "A_pass": 3,
+      "B_pass": 3,
+      "combined": 0.0007175461047423518
+    },
+    "ratio_2_1_move": {
+      "A_pass": 3,
+      "B_pass": 3,
+      "combined": 0.002635698623799985,
+      "movement_l1": 0.014983565279562114
+    },
+    "move_cost_only": {
+      "combined": 0.5868057732246048,
+      "movement_l1": 0.005417407168989145
+    },
+    "replay_fixed": {
+      "combined": 0.161042540812843
+    },
+    "movement_adds": false
+  },
+  "verdicts": {
+    "movement_adds": "H06_MOVEMENT_ADDS_NOT_SUPPORTED",
+    "overall": "H06_REPLAY_MOVECOST_V1_NOT_SUPPORTED"
+  },
+  "limits": "Synthetic shared-basis three-task quadratic proxy, plain torch core width14 horizon6 196-param W (kernel metrics with c=0), Phase1 2000 + 2x10 blocksx200 =6000 updates, 4 armsx3 fresh seeds, 9 parallel CPU workers, probe-state MDP; gate evaluated at block starts only; verifier replays evaluation episodes and closed-loop block decisions; stored-data replay assumed free; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}
