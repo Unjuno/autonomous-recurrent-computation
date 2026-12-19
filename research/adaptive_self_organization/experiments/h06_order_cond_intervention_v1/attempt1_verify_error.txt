@@ -1,0 +1,1 @@
+h06oi_verify.py kept RUNNER = h06oi_runner_v2.py (inherited); this study's runner is h06oi_runner.py. h06oi_verify_v2.py fixes only that path constant.
