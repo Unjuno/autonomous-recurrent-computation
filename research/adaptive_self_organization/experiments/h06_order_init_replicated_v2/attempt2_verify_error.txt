@@ -1,0 +1,1 @@
+h06os_verify_v2.py failed run_grid and the ledger conjunct only: len(runs)==12 and ana new_learning_attempts != 12 literals from the template while this study has 24 runs. h06os_verify_v3.py fixes only those two literals.

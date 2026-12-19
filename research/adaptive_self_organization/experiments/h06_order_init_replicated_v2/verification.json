@@ -1,0 +1,42 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_order_init_replicated_v2",
+  "kind": "independent_verification_replay_based",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=10 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=49 bytes=7779434 bad=[]"
+    },
+    {
+      "name": "run_grid",
+      "pass": true,
+      "detail": "runs=24"
+    },
+    {
+      "name": "full_training_fingerprint_metrics_checkpoint_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_ledger_recomputed",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdict": "H06_MIXED_EXPLORATORY",
+  "new_learning_attempts": 12
+}
