@@ -1,0 +1,110 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_wider_core_v1",
+  "kind": "new_preregistered_activation_tuning_gpu",
+  "generated_utc": "2026-12-19T15:20:34.308649+00:00",
+  "config": {
+    "version": "h06_wider_core_v1",
+    "data_seed": 2026135000,
+    "model_seeds": [
+      2026135001,
+      2026135002,
+      2026135003
+    ],
+    "arms": [
+      "PHI_LR001",
+      "GELU_LR003"
+    ],
+    "width": 112,
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "tasks": [
+      "taskA",
+      "taskB",
+      "taskC"
+    ],
+    "stage_updates": 2000,
+    "blocks_per_stage": 10,
+    "updates_per_block": 200,
+    "batch": 32,
+    "clip": 1.0,
+    "gate": 0.01,
+    "ratio_vectors": {
+      "RATIO_2_1": [
+        2,
+        1
+      ]
+    },
+    "workers": 3,
+    "use_gpu": true,
+    "prior_learning_attempts": 3391,
+    "expected_cumulative_after": 3397,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap (GPU authorized 2026-12-19)",
+    "archive": "~/ARC_Library/ARC_AOS_h06_wider_core_v1",
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "new_learning_attempts": 18
+  },
+  "device": "cuda",
+  "new_learning_attempts": 6,
+  "prior_learning_attempts": 3391,
+  "cumulative_learning_attempts": 3397,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap (GPU authorized 2026-12-19)",
+  "counts": {
+    "runs": 6,
+    "status_ok": 6
+  },
+  "summary": {
+    "PHI_LR001": {
+      "n": 3,
+      "activation": "phi",
+      "learning_rate": 0.001,
+      "device": "cuda",
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 0,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.004370969716075917,
+      "median_B_test_mean": 0.05116454996220963,
+      "median_C_test_mean": 0.030411373994250205,
+      "median_combined_test_mean": 0.02866309160216453,
+      "params": 12544,
+      "median_cpu_seconds": 574.0,
+      "median_wall_seconds": 593.314730699989
+    },
+    "GELU_LR003": {
+      "n": 3,
+      "activation": "gelu",
+      "learning_rate": 0.003,
+      "device": "cuda",
+      "A_test_pass_count": 1,
+      "B_test_pass_count": 1,
+      "C_test_pass_count": 0,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.011902986308764582,
+      "median_B_test_mean": 0.014269785982654498,
+      "median_C_test_mean": 0.005493757742014493,
+      "median_combined_test_mean": 0.010611953182675639,
+      "params": 12544,
+      "median_cpu_seconds": 135.0625,
+      "median_wall_seconds": 145.24632619996555
+    }
+  },
+  "criteria": {
+    "reference": "PHI_LR001",
+    "reference_combined": 0.02866309160216453,
+    "best_arm": "GELU_LR003",
+    "best_combined": 0.010611953182675639,
+    "tuning_improves": true
+  },
+  "verdicts": {
+    "overall": "H06_ACTIVATION_TUNING_V1_SUPPORTED"
+  },
+  "limits": "Synthetic three-task quadratic proxy, width56, 6 arms x 3 seeds, 6,000 updates per run, GPU authorized; activation variants replace only the nonlinearity; replay-based verifier with deterministic settings; single width; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/H16/final-target claim NOT_VERIFIED."
+}
