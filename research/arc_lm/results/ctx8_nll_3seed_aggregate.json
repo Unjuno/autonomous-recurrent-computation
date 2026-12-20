@@ -1,0 +1,38 @@
+{
+  "ctx8_nll": {
+    "tags": [
+      "arc_compliant_ctx8_maxmin10_nll_s0",
+      "arc_compliant_ctx8_maxmin10_nll_s1",
+      "arc_compliant_ctx8_maxmin10_nll_s2"
+    ],
+    "n": 3,
+    "token_acc_val": {
+      "per_seed": [
+        0.3217257208434945,
+        0.31611318318749104,
+        0.3198608521015636
+      ],
+      "mean": 0.31923325204418307,
+      "std": 0.0028584184628973127
+    },
+    "bit_mse_val": {
+      "per_seed": [
+        0.8557518639197195,
+        0.8547307830019065,
+        0.8537131840318233
+      ],
+      "mean": 0.8547319436511498,
+      "std": 0.0010193404395284745
+    },
+    "bpc_val": {
+      "per_seed": [
+        4.3403603584006,
+        4.399974376201378,
+        4.341217584414252
+      ],
+      "mean": 4.360517439672077,
+      "std": 0.03417339739208829
+    }
+  },
+  "limits": "3 seeds, context 8 + NLL, max-min 10-bit, 5,000 steps, constant lr; input 520 dims / 274,560 params."
+}
