@@ -69,6 +69,13 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
   with w512 / 1,000 steps: k=2 val 2.2246 / test 2.4412, k=3 val 2.2466 /
   test 2.4701 - more iterations help up to k=2 and then degrade, and the
   k=1 comparison is lr-confounded (k=1 was run at lr 3e-3).
+- Composing `k=2` with the best configuration (w2048, KD alpha .1, 3,000
+  steps) required lr 5e-4: at lr 1e-3 the run diverges (NaN preserved in
+  `results/probe_w2048_k2_kd_lr001.json`). Over seeds 1/2/3 it gives val
+  2.1699 +/- 0.0017 and test 2.3445 +/- 0.0077 bpc (`aggregate.py`) vs k=1's
+  2.1680 +/- 0.0028 / 2.3408 +/- 0.0058 - no improvement (within one std) at
+  ~20% more wall time. The extra ARC iteration does not compose into a
+  better best-configuration LM.
 - Seed replication of the best configuration (w2048, KD alpha .1,
   lr 1e-3, 3,000 steps; `aggregate.py`): seeds 1/2/3 give val bpc
   2.1708 / 2.1681 / 2.1651 (mean 2.1680, std 0.0028) and test bpc

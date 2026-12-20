@@ -1,0 +1,18 @@
+{
+  "mode": "distill",
+  "tag": "probe_w2048_k2_kd_lr001",
+  "width": 2048,
+  "k_steps": 2,
+  "params": 4460609,
+  "steps": 300,
+  "kd": {
+    "temperature": 2.0,
+    "alpha": 0.1
+  },
+  "val_ce": NaN,
+  "val_bpc": NaN,
+  "test_ce": NaN,
+  "test_bpc": NaN,
+  "wall_seconds": 107.66327500343323,
+  "device": "cuda"
+}
