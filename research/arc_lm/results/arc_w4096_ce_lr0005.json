@@ -1,0 +1,15 @@
+{
+  "mode": "student",
+  "tag": "arc_w4096_ce_lr0005",
+  "width": 4096,
+  "k_steps": 1,
+  "params": 17309761,
+  "steps": 200,
+  "kd": null,
+  "val_ce": 1.6267477981746197,
+  "val_bpc": 2.3469009812035644,
+  "test_ce": 1.7720037139952183,
+  "test_bpc": 2.5564609706177266,
+  "wall_seconds": 63.112372398376465,
+  "device": "cuda"
+}

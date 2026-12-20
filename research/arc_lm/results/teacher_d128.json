@@ -1,0 +1,12 @@
+{
+  "mode": "teacher",
+  "tag": "teacher_d128",
+  "params": 314689,
+  "steps": 3000,
+  "val_ce": 1.5484212338924408,
+  "val_bpc": 2.233899635343794,
+  "test_ce": 1.728088416159153,
+  "test_bpc": 2.4931045882104734,
+  "wall_seconds": 62.77879858016968,
+  "device": "cuda"
+}

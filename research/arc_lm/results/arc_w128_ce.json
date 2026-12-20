@@ -1,0 +1,15 @@
+{
+  "mode": "student",
+  "tag": "arc_w128_ce",
+  "width": 128,
+  "k_steps": 1,
+  "params": 33089,
+  "steps": 2000,
+  "kd": null,
+  "val_ce": 1.7104014717042446,
+  "val_bpc": 2.4675877211568986,
+  "test_ce": 1.8356705382466316,
+  "test_bpc": 2.64831278223439,
+  "wall_seconds": 425.8360261917114,
+  "device": "cuda"
+}

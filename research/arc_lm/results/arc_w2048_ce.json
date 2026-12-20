@@ -1,0 +1,15 @@
+{
+  "mode": "student",
+  "tag": "arc_w2048_ce",
+  "width": 2048,
+  "k_steps": 1,
+  "params": 4460609,
+  "steps": 500,
+  "kd": null,
+  "val_ce": NaN,
+  "val_bpc": NaN,
+  "test_ce": NaN,
+  "test_bpc": NaN,
+  "wall_seconds": 102.7260115146637,
+  "device": "cuda"
+}

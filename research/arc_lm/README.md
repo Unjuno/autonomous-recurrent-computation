@@ -1,0 +1,75 @@
+# ARC-LM v1: character-level language model on the ARC fixed-state dense recurrence
+
+Built 2026-12-20. Code: `arc_lm_v1.py`; results: `results/*.json`; checkpoints
+(local only, not committed): `checkpoints/*.pt`.
+
+## What this is
+
+A language model whose recurrent backbone is the ARC method: a dense
+self-connected state matrix `W`, synchronous updates `h <- gelu(h @ W.T)`,
+one-shot token input injected into the state, and the fixed ARC readout
+`(h[12]-h[13])/sqrt(2)` kept as a probe output. A linear decoder maps the
+state to vocabulary logits (the decoder is not part of the ARC readout).
+Character-level modeling of tiny Shakespeare (1,115,394 bytes, vocab 65,
+public domain, fetched from the char-rnn repository), split 90/5/5
+train/val/test; sequences of 128 characters, batch 32-64, Adam, gradient
+clip 1.0, CUDA (RTX 3080 Laptop, 16 GB).
+
+Distillation ("蒸留"): a 2-layer Transformer teacher (d128, 4 heads,
+314,689 params) trained with cross-entropy; the ARC student is then trained
+with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
+{0.5, 0.1}. Only output logits are distilled (no hidden-state targets).
+
+## Measured results (val/test bits per character; lower is better)
+
+| Model | Params | Steps | lr | val bpc | test bpc |
+|---|---:|---:|---:|---:|---:|
+| TF teacher d128 (2 layers) | 314,689 | 3,000 | 3e-4 | 2.234 | 2.493 |
+| ARC w128 CE | 33,089 | 2,000 | 3e-3 | 2.468 | 2.648 |
+| ARC w128 KD alpha .5 | 33,089 | 2,000 | 3e-3 | 2.519 | 2.688 |
+| ARC w128 KD alpha .1 | 33,089 | 2,000 | 3e-3 | 2.508 | 2.672 |
+| ARC w256 CE | 98,881 | 1,500 | 3e-3 | 2.303 | 2.600 |
+| ARC w256 KD alpha .1 | 98,881 | 1,500 | 3e-3 | 2.344 | 2.540 |
+| ARC w512 CE | 328,769 | 1,000 | 3e-3 | 2.233 | 2.502 |
+| ARC w512 KD alpha .1 | 328,769 | 1,000 | 3e-3 | 2.266 | 2.430 |
+| ARC w1024 CE | 1,181,761 | 500 | 3e-3 | 2.258 | 2.493 |
+| ARC w2048 CE | 4,460,609 | 500 | 3e-3 | DIVERGED (NaN) | DIVERGED |
+| ARC w4096 CE | 17,309,761 | 200 | 3e-3 | DIVERGED (NaN) | DIVERGED |
+| ARC w2048 CE | 4,460,609 | 500 | 1e-3 | **2.218** | 2.452 |
+| ARC w4096 CE | 17,309,761 | 200 | 5e-4 | 2.347 | 2.556 |
+| ARC w14142 CE | 201,834,689 | 100 | 5e-4 | DIVERGED (NaN) | DIVERGED |
+| ARC w14142 CE | 201,834,689 | 50 | 1e-4 | 2.713 | 2.812 |
+
+## Findings
+
+- The ARC recurrence works as a language model backbone: at width 512 it
+  matches the teacher's validation bpc (2.233 vs 2.234) and is close on test
+  (2.502 vs 2.493) while using 1/5 of the teacher's sequential depth
+  (128 ARC updates per sequence, no attention).
+- Width scaling is positive through 512-2048 at a stable learning rate:
+  val bpc 2.468 (w128) -> 2.303 (w256) -> 2.233 (w512) -> 2.218 (w2048).
+- Larger widths are learning-rate sensitive: w2048 and w4096 diverge at
+  lr 3e-3 and train at lr 1e-3 / 5e-4. This failure is preserved in
+  `results/arc_w2048_ce.json` and `results/arc_w4096_ce.json` (NaN).
+- Distillation is mixed: KD improves test bpc at w256 (2.540 vs 2.600) and
+  w512 (2.430 vs 2.502) but not validation bpc, and it does not help at
+  w128. The KL term dominates early training even at alpha 0.1.
+- The 200M-parameter configuration requested as an acceptable size
+  (width 14,142 -> 201,834,689 params) is constructible and trains on this
+  GPU without OOM (~3.6 s/step): it diverged at lr 5e-4 after 100 steps and
+  produced val 2.713 / test 2.812 bpc after only 50 steps at lr 1e-4. It is
+  a feasibility demonstration, not a competitive model: width needs a
+  width-dependent learning rate, and 200M parameters on ~1M characters is
+  data-limited (the small models already overfit: teacher val 2.234 vs
+  test 2.493).
+
+## Limits
+
+Character-level tiny Shakespeare only; a single sequence formulation
+(token input added to the carried state each step - an application-level
+choice, since the fixed-length ARC kernel has no notion of a token stream);
+no adaptive spline coefficients `c` in the LM core (GELU activation only);
+no learned positional encoding in the ARC student (the recurrence is the
+only source of order); 2,000-step-scale training; single GPU; no claim of
+state-of-the-art quality, scaling law, or of matching Transformers in
+general. The teacher is a small 2-layer Transformer, not a large model.

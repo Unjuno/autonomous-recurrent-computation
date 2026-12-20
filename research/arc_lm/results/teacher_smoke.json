@@ -1,0 +1,12 @@
+{
+  "mode": "teacher",
+  "tag": "teacher_smoke",
+  "params": 314689,
+  "steps": 100,
+  "val_ce": 2.414050966501236,
+  "val_bpc": 3.4827393578245425,
+  "test_ce": 2.42133966088295,
+  "test_bpc": 3.4932547210635962,
+  "wall_seconds": 6.5786261558532715,
+  "device": "cuda"
+}

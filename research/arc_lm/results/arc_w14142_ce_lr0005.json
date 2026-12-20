@@ -1,0 +1,15 @@
+{
+  "mode": "student",
+  "tag": "arc_w14142_ce_lr0005",
+  "width": 14142,
+  "k_steps": 1,
+  "params": 201834689,
+  "steps": 100,
+  "kd": null,
+  "val_ce": NaN,
+  "val_bpc": NaN,
+  "test_ce": NaN,
+  "test_bpc": NaN,
+  "wall_seconds": 357.881249666214,
+  "device": "cuda"
+}

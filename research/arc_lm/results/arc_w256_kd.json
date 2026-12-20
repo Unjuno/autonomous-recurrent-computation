@@ -1,0 +1,18 @@
+{
+  "mode": "distill",
+  "tag": "arc_w256_kd",
+  "width": 256,
+  "k_steps": 1,
+  "params": 98881,
+  "steps": 1500,
+  "kd": {
+    "temperature": 2.0,
+    "alpha": 0.1
+  },
+  "val_ce": 1.6247421838343143,
+  "val_bpc": 2.3440074913408697,
+  "test_ce": 1.7603670060634613,
+  "test_bpc": 2.5396727497923073,
+  "wall_seconds": 329.10856437683105,
+  "device": "cuda"
+}

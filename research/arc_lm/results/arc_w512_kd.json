@@ -1,0 +1,18 @@
+{
+  "mode": "distill",
+  "tag": "arc_w512_kd",
+  "width": 512,
+  "k_steps": 1,
+  "params": 328769,
+  "steps": 1000,
+  "kd": {
+    "temperature": 2.0,
+    "alpha": 0.1
+  },
+  "val_ce": 1.570928681641817,
+  "val_bpc": 2.266371018594887,
+  "test_ce": 1.6842843666672707,
+  "test_bpc": 2.42990870323768,
+  "wall_seconds": 203.23523712158203,
+  "device": "cuda"
+}
