@@ -145,6 +145,12 @@ regularization .307 / .807 / 5.747; c L2 0.01 .2940 / .809 / 5.789; c L1
 material effect - consistent with the interface, not the adaptive
 coefficients, being the limiting factor.
 
+Longer context window (`arc_lang_compliant_v5.py`, max-min 10-bit, 5,000
+steps): context 4 (input 260 dims, 69,680 params) gives token acc .3353 /
+.3303 and bit MSE .758, bpc proxy 5.418 - better than context 2 (.307 / .807
+/ 5.747) but still above the unigram 4.808 bpc reference. Context helps
+monotonically (ctx 1 .122 -> ctx 2 .227 binary -> ctx 4 .335).
+
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation
