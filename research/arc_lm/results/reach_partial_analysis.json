@@ -1,0 +1,12 @@
+{
+  "study": "reachability_partial_analysis_v1",
+  "n_pairs": 30,
+  "spearman_raw": 0.7294771968854282,
+  "spearman_partial_controlling_time": 0.32913591667487585,
+  "within_seed_across_bit_spearman": [
+    0.7818181818181819,
+    0.7818181818181819,
+    0.7818181818181819
+  ],
+  "limits": "3 seeds x 10 readout times; partial correlation on rank residuals; within-seed n=10 each; descriptive only."
+}

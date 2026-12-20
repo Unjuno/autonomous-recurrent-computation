@@ -174,7 +174,12 @@ reachability grows with readout time (mean 2.3 -> 125.9 at t=9) while
 effective rank collapses (93 -> 12), and across 30 (bit, seed) pairs readout
 reach correlates with per-bit accuracy at Spearman +.729 (max singular
 +.717, effective rank -.690; readout time is a confounder and the 30 pairs
-are not independent - descriptive only).
+are not independent - descriptive only). Partial analysis
+(`results/reach_partial_analysis.json`): controlling for readout time
+by rank residuals drops the reach-accuracy Spearman to **.329**, while the
+within-seed across-bit Spearman is .782 (identical ordering in all three
+seeds). Most of the raw .729 is the shared time trend; the residual
+reach-accuracy relation is weak.
 
 3-seed replication (seeds 0-2, mean +/- sample std; `results/compliant_3seed_aggregate.json`): context 4 max-min 10-bit - token acc 0.3396 +/- 0.0056, bit MSE 0.7616 +/- 0.0035, bpc proxy 5.525 +/- 0.208; context 2 token NLL - token acc 0.2990 +/- 0.0063, bit MSE 0.871 +/- 0.005, bpc proxy 4.579 +/- 0.015 (below the unigram 4.808 reference on all three seeds: [4.564, 4.578, 4.594]).
 ## Limits
