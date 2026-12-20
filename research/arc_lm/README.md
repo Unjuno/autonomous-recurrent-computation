@@ -62,6 +62,12 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
   The CE runs overfit with longer training (w2048: val 2.218 at 500 steps ->
   2.381 at 3,000), while the soft targets regularize the KD student.
   The KL term dominates early training even at alpha 0.1.
+- Seed replication of the best configuration (w2048, KD alpha .1,
+  lr 1e-3, 3,000 steps; `aggregate.py`): seeds 1/2/3 give val bpc
+  2.1708 / 2.1681 / 2.1651 (mean 2.1680, std 0.0028) and test bpc
+  2.3417 / 2.3461 / 2.3346 (mean 2.3408, std 0.0058). The earlier seed-0
+  run (val 2.1717 / test 2.3480) agrees within ~0.01 bpc. The best-config
+  result is stable across seeds, not a single-seed fluke.
 - The 200M-parameter configuration requested as an acceptable size
   (width 14,142 -> 201,834,689 params) is constructible and trains on this
   GPU without OOM (~3.6 s/step): it diverged at lr 5e-4 after 100 steps and

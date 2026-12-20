@@ -1,0 +1,18 @@
+{
+  "mode": "distill",
+  "tag": "arc_w2048_kd_lr001_3k_s3",
+  "width": 2048,
+  "k_steps": 1,
+  "params": 4460609,
+  "steps": 3000,
+  "kd": {
+    "temperature": 2.0,
+    "alpha": 0.1
+  },
+  "val_ce": 1.5007283389568329,
+  "val_bpc": 2.1650933323345543,
+  "test_ce": 1.6181928366422653,
+  "test_bpc": 2.3345587806258408,
+  "wall_seconds": 601.9881789684296,
+  "device": "cuda"
+}
