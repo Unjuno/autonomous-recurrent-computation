@@ -151,6 +151,15 @@ steps): context 4 (input 260 dims, 69,680 params) gives token acc .3353 /
 / 5.747) but still above the unigram 4.808 bpc reference. Context helps
 monotonically (ctx 1 .122 -> ctx 2 .227 binary -> ctx 4 .335).
 
+Learning principle (`arc_lang_compliant_v6.py`, ctx2, max-min 10-bit, 5,000
+steps): training on the token NLL under the fixed nearest-code softmax
+(sigma2 0.5) instead of bit MSE gives val bpc proxy 4.564 / test 4.603 -
+the first compliant result below the unigram 4.808 reference - but token
+acc .302 / .297 is unchanged and bit MSE is worse (.868 vs .807). The NLL
+objective optimizes the decoding likelihood it is scored on; it does not
+improve nearest-code accuracy. (The printed per-step loss is the kernel MSE
+on the equivalent target, not the NLL itself.)
+
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation
