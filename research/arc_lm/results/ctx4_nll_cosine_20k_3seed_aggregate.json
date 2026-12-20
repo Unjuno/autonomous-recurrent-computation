@@ -1,0 +1,38 @@
+{
+  "ctx4_nll_cosine_20k": {
+    "tags": [
+      "arc_compliant_ctx4_maxmin10_nll_cos20k_s0",
+      "arc_compliant_ctx4_maxmin10_nll_cos20k_s1",
+      "arc_compliant_ctx4_maxmin10_nll_cos20k_s2"
+    ],
+    "n": 3,
+    "token_acc_val": {
+      "per_seed": [
+        0.43266747955816953,
+        0.4348013197532635,
+        0.4327929995696457
+      ],
+      "mean": 0.4334205996270262,
+      "std": 0.0011973845950937253
+    },
+    "bit_mse_val": {
+      "per_seed": [
+        0.7935715134679107,
+        0.8023649411031438,
+        0.7874228316716575
+      ],
+      "mean": 0.7944530954142374,
+      "std": 0.007509963289636974
+    },
+    "bpc_val": {
+      "per_seed": [
+        3.674438499059402,
+        3.677742612273632,
+        3.6618136014620677
+      ],
+      "mean": 3.6713315709317005,
+      "std": 0.008406729337367823
+    }
+  },
+  "limits": "3 seeds, ctx4 + NLL + cosine, max-min 10-bit, 20,000 steps; compare 10k aggregate ctx4_nll_cosine_10k_3seed_aggregate.json."
+}
