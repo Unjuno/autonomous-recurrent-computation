@@ -1,5 +1,13 @@
 # ARC-LM v1: character-level language model on the ARC fixed-state dense recurrence
 
+> **AUDIT NOTICE (2026-12-20, user architecture-deviation instruction):** every
+> model and run in this directory is a **DERIVED architecture**, not Original
+> ARC. It adds a learnable token embedding, sequential token injection into
+> the carried state and a learnable vocabulary output head (v1 also uses GELU),
+> and uses the fixed scalar readout only as a probe. Results here must never be
+> cited as Original ARC capability. See `AUDIT_ORIGINAL_ARC_DEVIATIONS.md`.
+> Compliant Original-ARC language work lives in `arc_lang_compliant_v1.py`.
+
 Built 2026-12-20. Code: `arc_lm_v1.py`; results: `results/*.json`; checkpoints
 (local only, not committed): `checkpoints/*.pt`.
 
