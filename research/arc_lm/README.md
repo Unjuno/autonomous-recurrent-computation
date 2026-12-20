@@ -113,6 +113,25 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
   validation, at ~10x the wall time (4,246 s vs 426 s) - the learned `c` did
   not improve the LM at this scale. Preserved as a neutral/negative result.
 
+## Compliant Original-ARC language results (`arc_lang_compliant_v1.py` / `_v2.py`)
+
+Fixed one-hot input, 7-10-time fixed scalar readout carrying a fixed binary
+code of the next token, only W and c learned. Context 2, 5,000 steps, seed 0.
+(The `study` field of the v2 result files reads `arc_lang_compliant_v1` -
+an inherited label; the files are tagged `arc_compliant_ctx2_*`.)
+
+| Code scheme | Bits | Params | Token acc | Bit MSE | bpc proxy |
+|---|---:|---:|---:|---:|---:|
+| binary | 7 | 17,940 | 0.227 | 0.621 | 4.809 |
+| Gray | 7 | 17,940 | 0.239 | 0.630 | 4.913 |
+| max-min Hamming | 7 | 17,940 | 0.243 | 0.767 | 5.747 |
+| max-min Hamming | 10 | 17,940 | **0.307** | 0.807 | 5.747 |
+| unigram reference (val) | - | - | - | - | 4.808 |
+
+Code design raises token accuracy (binary .227 -> max-min 10-bit .307) but no
+scheme beats the unigram bpc reference; the bit-code interface remains the
+bottleneck. Single seed, one protocol.
+
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation

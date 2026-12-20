@@ -1,0 +1,41 @@
+{
+  "study": "arc_lang_compliant_v1",
+  "kind": "original_ARC_only",
+  "context": 2,
+  "code_scheme": "maxmin",
+  "n_bits": 10,
+  "vocab": 65,
+  "input_dim": 130,
+  "params": 17940,
+  "steps_budget": 5000,
+  "lr": 0.001,
+  "seed": 0,
+  "arc_steps": 10,
+  "active_times": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "val": {
+    "bit_mse": 0.8074184358460311,
+    "bit_acc": 0.677135633338115,
+    "token_acc": 0.30666331946636066,
+    "bpc_sigma2_0.5": 5.746722710407131
+  },
+  "test": {
+    "bit_mse": 0.8114785511101145,
+    "bit_acc": 0.677053148759145,
+    "token_acc": 0.3035073877492469,
+    "bpc_sigma2_0.5": 5.775549640835985
+  },
+  "unigram_val_bpc": 4.807988410727143,
+  "wall_seconds": 174.24864196777344,
+  "limits": "Original ARC only (no learnable input/output layer, no attention/gates/router, no injection); fixed one-hot input code, fixed 7-bit output code, nearest-code decoding is analysis-side; tiny Shakespeare char-level; single seed; small W."
+}
