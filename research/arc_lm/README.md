@@ -139,6 +139,12 @@ assignment changes results only marginally; natural order is best on token
 accuracy, reversed best on the bpc proxy. The frequency run first crashed
 pre-learning on a 2-D `p1` shape (fixed to 1-D before its run).
 
+c-regularization (max-min 10-bit, ctx2, natural order, 5,000 steps): no
+regularization .307 / .807 / 5.747; c L2 0.01 .2940 / .809 / 5.789; c L1
+1e-4 .3083 / .807 / 5.780 (`arc_lang_compliant_v4.py`). Regularizing c has no
+material effect - consistent with the interface, not the adaptive
+coefficients, being the limiting factor.
+
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation
