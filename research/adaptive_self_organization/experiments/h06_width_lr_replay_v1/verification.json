@@ -1,0 +1,70 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_width_lr_replay_v1",
+  "kind": "independent_verification_artifact_and_analysis",
+  "pass": true,
+  "checks_passed": 7,
+  "checks_total": 7,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=9 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=37 bytes=955143 bad=[]"
+    },
+    {
+      "name": "run_grid",
+      "pass": true,
+      "detail": "runs=18"
+    },
+    {
+      "name": "summary_recomputed_from_records",
+      "pass": true,
+      "detail": "summary identical to archived analysis"
+    },
+    {
+      "name": "criteria_recomputed",
+      "pass": true,
+      "detail": "best=W28_LR003 improves=True"
+    },
+    {
+      "name": "analysis_ledger_recomputed",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=6/6"
+    }
+  ],
+  "verdicts": {
+    "overall": "H06_WIDTH_LR_REPLAY_V1_SUPPORTED"
+  },
+  "criteria": {
+    "reference": "W56_LR003",
+    "reference_combined": 0.0023558654932662767,
+    "best_arm": "W28_LR003",
+    "best_combined": 0.0014238702853930588,
+    "best_width": 28,
+    "best_learning_rate": 0.003,
+    "best_width_is_56": false,
+    "best_lr_is_0003": true,
+    "median_combined_by_arm": {
+      "W28_LR003": 0.0014238702853930588,
+      "W28_LR010": 0.003619259653168268,
+      "W56_LR003": 0.0023558654932662767,
+      "W56_LR010": 0.03077676203816962,
+      "W112_LR003": 0.012255789975594374,
+      "W112_LR010": 0.6725908403828725
+    },
+    "tuning_improves": true
+  },
+  "new_learning_attempts": 18,
+  "replay_bitwise": false,
+  "replay_limitation": "GPU training is not bitwise reproducible (cuBLAS nondeterminism amplifies over 6,000 updates; observed max diff 1.157 even with CUBLAS_WORKSPACE_CONFIG=:4096:8). This verifier checks all artifacts, the run grid, the summary recomputed from records and the criteria/verdicts instead of re-running training."
+}

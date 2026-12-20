@@ -1,0 +1,217 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_width_lr_replay_v1",
+  "kind": "new_preregistered_width_lr_replay_gpu",
+  "generated_utc": "2026-12-20T05:45:58.490248+00:00",
+  "config": {
+    "version": "h06_width_lr_replay_v1",
+    "data_seed": 2026135200,
+    "model_seeds": [
+      2026135201,
+      2026135202,
+      2026135203
+    ],
+    "arms": [
+      "W28_LR003",
+      "W28_LR010",
+      "W56_LR003",
+      "W56_LR010",
+      "W112_LR003",
+      "W112_LR010"
+    ],
+    "arm_widths": {
+      "W28_LR003": 28,
+      "W28_LR010": 28,
+      "W56_LR003": 56,
+      "W56_LR010": 56,
+      "W112_LR003": 112,
+      "W112_LR010": 112
+    },
+    "arm_lrs": {
+      "W28_LR003": 0.003,
+      "W28_LR010": 0.01,
+      "W56_LR003": 0.003,
+      "W56_LR010": 0.01,
+      "W112_LR003": 0.003,
+      "W112_LR010": 0.01
+    },
+    "activation": "gelu",
+    "horizon": 6,
+    "read_steps": [
+      2,
+      4,
+      6
+    ],
+    "tasks": [
+      "taskA",
+      "taskB",
+      "taskC"
+    ],
+    "stage_updates": 2000,
+    "blocks_per_stage": 10,
+    "updates_per_block": 200,
+    "batch": 32,
+    "clip": 1.0,
+    "gate": 0.01,
+    "ratio_vectors": {
+      "RATIO_2_1": [
+        2,
+        1
+      ]
+    },
+    "reference_arm": "W56_LR003",
+    "workers": 3,
+    "use_gpu": true,
+    "train_rows": 2048,
+    "probe_rows": 512,
+    "validation_rows": 512,
+    "test_rows": 2048,
+    "new_learning_attempts": 18,
+    "prior_learning_attempts": 3433,
+    "expected_cumulative_after": 3451,
+    "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap (GPU authorized 2026-12-19)",
+    "archive": "~/ARC_Library/ARC_AOS_h06_width_lr_replay_v1"
+  },
+  "device": "cuda",
+  "new_learning_attempts": 18,
+  "prior_learning_attempts": 3433,
+  "cumulative_learning_attempts": 3451,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap (GPU authorized 2026-12-19)",
+  "counts": {
+    "runs": 18,
+    "status_ok": 18
+  },
+  "summary": {
+    "W28_LR003": {
+      "n": 3,
+      "activation": "gelu",
+      "learning_rate": 0.003,
+      "width": 28,
+      "device": "cuda",
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 3,
+      "C_test_pass_count": 3,
+      "all_three_pass_count": 3,
+      "median_A_test_mean": 0.0007371391891380081,
+      "median_B_test_mean": 0.0009862001493662485,
+      "median_C_test_mean": 0.002651650493530002,
+      "median_combined_test_mean": 0.0014238702853930588,
+      "params": 784,
+      "median_cpu_seconds": 143.765625,
+      "median_wall_seconds": 153.3296651999699
+    },
+    "W28_LR010": {
+      "n": 3,
+      "activation": "gelu",
+      "learning_rate": 0.01,
+      "width": 28,
+      "device": "cuda",
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 2,
+      "C_test_pass_count": 2,
+      "all_three_pass_count": 2,
+      "median_A_test_mean": 0.0024307334063956554,
+      "median_B_test_mean": 0.004070683656591724,
+      "median_C_test_mean": 0.004356361896517423,
+      "median_combined_test_mean": 0.003619259653168268,
+      "params": 784,
+      "median_cpu_seconds": 122.46875,
+      "median_wall_seconds": 134.2785603000084
+    },
+    "W56_LR003": {
+      "n": 3,
+      "activation": "gelu",
+      "learning_rate": 0.003,
+      "width": 56,
+      "device": "cuda",
+      "A_test_pass_count": 3,
+      "B_test_pass_count": 2,
+      "C_test_pass_count": 2,
+      "all_three_pass_count": 1,
+      "median_A_test_mean": 0.00113280359750818,
+      "median_B_test_mean": 0.0036571782047011667,
+      "median_C_test_mean": 0.002472637174626187,
+      "median_combined_test_mean": 0.0023558654932662767,
+      "params": 3136,
+      "median_cpu_seconds": 122.25,
+      "median_wall_seconds": 134.5399220000254
+    },
+    "W56_LR010": {
+      "n": 3,
+      "activation": "gelu",
+      "learning_rate": 0.01,
+      "width": 56,
+      "device": "cuda",
+      "A_test_pass_count": 1,
+      "B_test_pass_count": 1,
+      "C_test_pass_count": 1,
+      "all_three_pass_count": 1,
+      "median_A_test_mean": 0.016112259453407957,
+      "median_B_test_mean": 0.03673259195930316,
+      "median_C_test_mean": 0.03948543470179775,
+      "median_combined_test_mean": 0.03077676203816962,
+      "params": 3136,
+      "median_cpu_seconds": 123.359375,
+      "median_wall_seconds": 135.01966390002053
+    },
+    "W112_LR003": {
+      "n": 3,
+      "activation": "gelu",
+      "learning_rate": 0.003,
+      "width": 112,
+      "device": "cuda",
+      "A_test_pass_count": 0,
+      "B_test_pass_count": 0,
+      "C_test_pass_count": 0,
+      "all_three_pass_count": 0,
+      "median_A_test_mean": 0.012206178123831929,
+      "median_B_test_mean": 0.0215879057163136,
+      "median_C_test_mean": 0.004054672214484471,
+      "median_combined_test_mean": 0.012255789975594374,
+      "params": 12544,
+      "median_cpu_seconds": 127.171875,
+      "median_wall_seconds": 138.03239609999582
+    },
+    "W112_LR010": {
+      "n": 3,
+      "activation": "gelu",
+      "learning_rate": 0.01,
+      "width": 112,
+      "device": "cuda",
+      "A_test_pass_count": 1,
+      "B_test_pass_count": 1,
+      "C_test_pass_count": 1,
+      "all_three_pass_count": 1,
+      "median_A_test_mean": 0.571584340854559,
+      "median_B_test_mean": 0.41074798895505715,
+      "median_C_test_mean": 0.6737769490738663,
+      "median_combined_test_mean": 0.6725908403828725,
+      "params": 12544,
+      "median_cpu_seconds": 123.296875,
+      "median_wall_seconds": 135.6401285000029
+    }
+  },
+  "criteria": {
+    "reference": "W56_LR003",
+    "reference_combined": 0.0023558654932662767,
+    "best_arm": "W28_LR003",
+    "best_combined": 0.0014238702853930588,
+    "best_width": 28,
+    "best_learning_rate": 0.003,
+    "best_width_is_56": false,
+    "best_lr_is_0003": true,
+    "median_combined_by_arm": {
+      "W28_LR003": 0.0014238702853930588,
+      "W28_LR010": 0.003619259653168268,
+      "W56_LR003": 0.0023558654932662767,
+      "W56_LR010": 0.03077676203816962,
+      "W112_LR003": 0.012255789975594374,
+      "W112_LR010": 0.6725908403828725
+    },
+    "tuning_improves": true
+  },
+  "verdicts": {
+    "overall": "H06_WIDTH_LR_REPLAY_V1_SUPPORTED"
+  },
+  "limits": "Synthetic three-task quadratic proxy, GELU coupled ARC core, widths 28/56/112 x lr 0.003/0.01, 6 arms x 3 seeds, 6,000 updates per run, GPU authorized; GPU training not bitwise reproducible so verification is artifact/analysis only; no full circuit equivalence, cumulative-capability proof, language/KV-cache/scaled architecture, biological validation or economic movement cost; broad H06/R05/R12/final-target claim NOT_VERIFIED."
+}

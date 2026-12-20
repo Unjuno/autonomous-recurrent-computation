@@ -4,9 +4,9 @@
   "timezone": "Asia/Tokyo",
   "baseline_commit": "76e24fa83ebbb3945c69feec5f898c4780cba329",
   "current_phase": 2,
-  "status": "h06_rl_credit_v1_integrated_user_authorized_phase_open",
-  "learning_runs_started": 3433,
-  "learning_runs_completed": 3433,
+  "status": "h06_width_lr_replay_v1_integrated_user_authorized_phase_open",
+  "learning_runs_started": 3451,
+  "learning_runs_completed": 3451,
   "learning_run_cap": "none_user_authorized_2026_12_17",
   "phase_0": "PASS_NUMERICAL_VERIFICATION_49_CHECKS; reference_capacity negative abs(v) observation preserved",
   "phase_1": "V1_EXPLORATION_FAIL; KERNEL_V1_SEPARATE_IMPLEMENTATION_ALL_STAGES_PASS",
@@ -23347,5 +23347,36 @@
     "prior_learning_attempts": 3403,
     "cumulative_learning_attempts": 3433,
     "verifier": "PASS 6/6"
+  },
+  "h06_width_lr_replay_v1": {
+    "version": "h06_width_lr_replay_v1",
+    "kind": "new_preregistered_width_lr_replay_gpu",
+    "verdicts": {
+      "overall": "H06_WIDTH_LR_REPLAY_V1_SUPPORTED"
+    },
+    "criteria": {
+      "reference": "W56_LR003",
+      "reference_combined": 0.0023558654932662767,
+      "best_arm": "W28_LR003",
+      "best_combined": 0.0014238702853930588,
+      "best_width": 28,
+      "best_learning_rate": 0.003,
+      "best_width_is_56": false,
+      "best_lr_is_0003": true,
+      "tuning_improves": true
+    },
+    "summary_combined": {
+      "W28_LR003": 0.0014238702853930588,
+      "W28_LR010": 0.003619259653168268,
+      "W56_LR003": 0.0023558654932662767,
+      "W56_LR010": 0.03077676203816962,
+      "W112_LR003": 0.012255789975594374,
+      "W112_LR010": 0.6725908403828725
+    },
+    "note": "2:1 replay, GELU, 6,000 updates: W28 lr.003 best (.0014239, all-three 3/3) vs reference W56 lr.003 (.0023559); width non-monotone (W112 lr.003 .012256, no task gate); lr.01 worse everywhere; 3 seeds, one protocol - not a universal optimum claim",
+    "new_learning_attempts": 18,
+    "prior_learning_attempts": 3433,
+    "cumulative_learning_attempts": 3451,
+    "verifier": "PASS 7/7 (artifact/analysis; GPU bitwise replay infeasible)"
   }
 }

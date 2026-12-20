@@ -1,0 +1,60 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_width_lr_replay_v1",
+  "stage": "explore_width_lr_replay",
+  "frozen_utc": "2026-12-20T05:31:43.700475+00:00",
+  "purpose": "Freeze H06/R05/R12 width x learning-rate sweep under the 2:1 replay protocol v1 before training",
+  "prior_learning_attempts": 3433,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 18,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap (GPU authorized 2026-12-19)",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H06_WIDTH_LR_REPLAY_V1.md": {
+      "sha256": "f08e40c9fda876f8bb206014c38eda271507e4cce3708a0ccb209ac12016c8d0",
+      "bytes": 4519
+    },
+    "research/adaptive_self_organization/configs/h06_width_lr_replay_v1.json": {
+      "sha256": "4336ce404285677f2457ccf4471ff6bd10bd55651b1e4b662d3092914dab9a43",
+      "bytes": 1058
+    },
+    "research/adaptive_self_organization/src/h06wl_freeze.py": {
+      "sha256": "35224cd83c27ab168373bcfae3ed60c7392ff0b458dd12f277237e243473ce0f",
+      "bytes": 4586
+    },
+    "research/adaptive_self_organization/src/h06wl_runner.py": {
+      "sha256": "a56e9568b09aff831f12e9dc6eb002ece63fb41ace56fe6d9b01774d859790c7",
+      "bytes": 14415
+    },
+    "research/adaptive_self_organization/src/h06wl_archive_manifest.py": {
+      "sha256": "d297b9c18c5754603ce7f4e5d532ba6a4159c785654d368f475a7925774b7885",
+      "bytes": 1119
+    },
+    "research/adaptive_self_organization/src/h06wl_verify.py": {
+      "sha256": "431f258b2bc9bdf541e279116957f98edbb8efe05c247f73c95d356f1ae19e49",
+      "bytes": 5994
+    },
+    "research/adaptive_self_organization/src/h06_act_model.py": {
+      "sha256": "f6229c00b87968f16d227361fea17e84a4f5aba025755797be8e2076534dd80a",
+      "bytes": 1309
+    },
+    "research/adaptive_self_organization/src/h10_arc_jepa_v2_model.py": {
+      "sha256": "64a290229ff9d31c0cf8442a1244be31d71d4f1cc1d6df4431c724cb5cde0cfc",
+      "bytes": 1767
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h06wl_dataset.npz",
+    "sha256_raw": "6df0a246692c81c6ab97a0289c728dd38edb722154f70787be0999343d51a58a",
+    "bytes": 434030,
+    "data_seed": 2026135200
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

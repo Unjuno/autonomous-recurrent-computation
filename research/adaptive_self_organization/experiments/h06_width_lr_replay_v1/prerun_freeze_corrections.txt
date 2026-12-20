@@ -1,0 +1,5 @@
+prerun_freeze_corrections.txt
+Stage: before any learning run started (no run records, no checkpoints from this study).
+Correction 1: h06wl_freeze.py initially wrote its manifest as experiments/h06_width_lr_replay_v1/h06tune_manifest.json (inherited name) while the frozen runner reads h06wl_manifest.json. The just-written manifest and dataset were deleted and the freeze output name corrected; no training had occurred.
+Correction 2: the manifest's dataset path literal was still "data/h06tune_dataset.npz" while the generated dataset file is "data/h06wl_dataset.npz". The manifest and dataset were deleted again and the literal corrected; the regenerated dataset is byte-identical (raw SHA256 6df0a246692c81c6ab97a0289c728dd38edb722154f70787be0999343d51a58a each time, same data seed 2026135200).
+No frozen manifest was edited in place; no run was started before these corrections. Planned unique runs remain 18.

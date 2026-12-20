@@ -6,7 +6,7 @@ Zero-new-learning integrity verification of published ARC-AOS artifacts. Script:
 
 ## Result
 
-**PASS 655/655 checks**, cumulative learning ledger **3,433** under explicit user-authorized no-fixed-cap phase (2026-12-17; prior self-imposed 2,000 cap superseded), `failed_checks=[]`.
+**PASS 658/658 checks**, cumulative learning ledger **3,451** under explicit user-authorized no-fixed-cap phase (2026-12-17; prior self-imposed 2,000 cap superseded), `failed_checks=[]`.
 This includes all completed studies through:
 
 - `h08_autonomous_basis_v3` (15 runs, narrow transfer positive, broad H08/R07 NOT_VERIFIED)
@@ -94,6 +94,7 @@ This includes all completed studies through:
 - `h06_wider_core_v1` (6 GPU runs, width 112, GELU lr.003 vs phi lr.001; verifier v2 PASS 7/7 artifact/analysis; GELU .010612 vs phi .028663 -> tuning supported at 112 but worse than width 56 .0023437, non-monotone width scaling)
 - `h06_vs_transformer_v1` (6 GPU runs, ARC_GELU56 vs 2-layer Transformer d16 on the same three-task protocol; verifier v3 PASS 7/7 artifact/analysis; ARC .0033459 vs TF .237882 -> `H06_ARC_MATCHES_TF_EXPLORATORY`; single small TF baseline, not a general Transformer-level claim)
 - `h06_rl_credit_v1` (30 runs, 10 arms x 3 seeds: fixed replay r0/r1/r2/r4 + terminal/shaped REINFORCE, A2C+GAE95, PPO+GAE95, PPO+KL anchor, PPO best-of-3 on a three-task replay-allocation MDP; verifier v3 PASS 6/6 full evaluation replay max diff 0; no RL arm preserved TaskC acquisition vs no-replay -> all NOT_SUPPORTED, PPO_GAE95_KL only arm beating all four fixed controls on combined median; overall `H06_RL_CREDIT_V1_NOT_SUPPORTED`; toy proxy)
+- `h06_width_lr_replay_v1` (18 GPU runs, 6 arms x 3 seeds: widths 28/56/112 x lr .003/.01, GELU, three tasks, 2:1 replay; artifact/analysis verifier PASS 7/7, GPU bitwise replay documented infeasible; W28_LR003 best .00142387 with all-three 3/3 vs reference W56_LR003 .00235587 -> `H06_WIDTH_LR_REPLAY_V1_SUPPORTED`; width non-monotone and lr-dependent, one protocol - not a universal optimum; toy proxy)
 
 Prior independent verifier outputs were checked for recorded PASS states and re-checked against current frozen files and external archive manifests. No training or model replay is added by this verification script itself; recorded independent verification includes checkpoint replay for each study.
 
@@ -164,11 +165,12 @@ Every preregistered study's manifest text hashes are rechecked, and every extern
 - `h06_wider_core_v1`: 13 files / 777,324 bytes, dataset raw SHA256 `123fc137284eda7c456a4d0ad0f6fbcfb2d692ecf2b37c1868478fc702dfec86`, 8 pre-run text hashes, 6/6 `ok` records, artifact/analysis verification only
 - `h06_vs_transformer_v1`: 13 files / 593,445 bytes, dataset raw SHA256 `577e2cdcef3a88b36a4886b6a7dcbf835867bb5d892b5a129f36f28e1013b254`, 8 pre-run text hashes, 6/6 `ok` records, artifact/analysis verification only
 - `h06_rl_credit_v1`: 79 files / 943,206 bytes, dataset raw SHA256 `21a3a206fda7c2ea873ab49ad406e6378543cf0ebcc5b3908fe9b6c8057e5dd5`, 8 pre-run text hashes, 30/30 `ok` records, full evaluation replay max diff 0
+- `h06_width_lr_replay_v1`: 37 files / 955,143 bytes, dataset raw SHA256 `6df0a246692c81c6ab97a0289c728dd38edb722154f70787be0999343d51a58a`, 9 pre-run text hashes, 18/18 `ok` records, artifact/analysis verification only (GPU bitwise replay infeasible)
 
 ### 3. Independent verifier results, ledger arithmetic and links
 
 - All recorded verifications PASS; latest verifier results (`h06_init_structure_v1`, `h06_order_init_factorial_v1`, `h06_order_replication_v1`, `h06_perstep_v1`, `h06_sixtask_v1`, `h06_fivetask_v1`, `h06_pa_fourtask_v2`, `h06_width_capacity_v7`, `h06_pa_pertask_v6`, `h06_pa_pertask_v5`, `h06_pa_pertask_v4`, `h06_pa_pertask_v3`, `h06_protect_acquire_replay_v2`, `h06_protect_acquire_replay_v1`, `h06_noise_replication_v1`, `h06_gate_triggered_replay_v2`, `h06_gate_triggered_replay_v1`, `h06_replay_capacity_v1`, `h16_sync_coupled_v24`, `h16_sync_coupled_v23`, `h16_sync_coupled_v22`, `h16_sync_coupled_v21`, `h16_sync_coupled_v20`, `h06_seed_variance_v2`, `h16_sync_coupled_v19`, `h06_mv_predictor_v1`, `h16_sync_coupled_v18`, `h06_finer_diagnostics_v1`, `h06_trajectory_predictors_v1`, `h06_gate_margin_seed_factors_v1`, `h06_joint_budget_robustness_v1`, `h06_joint_long_budget_v1`, `h16_sync_coupled_v10`, `h06_replay_ratio_v1`, `h06_gradient_balancing_v1`, `h06_joint_upper_bound_v1`, `h06_rl_plasticity_gating_v1`, `h16_sync_replay_v9`, `h16_sync_replay_v8`, `h16_sync_coupled_v7`, `h16_sync_coupled_v6`, `h16_sync_coupled_v5`, `h16_sync_coupled_v4`, `h16_sync_coupled_v3`, `h06_rl_replay_scheduling_v1`, `h16_sync_coupled_v2`, `h16_sync_coupled_v1`, `h10_d4_jepa_rl_rule_v2`, `h11_relqa_anneal_cot_rl_v3`, `h08_rl_basis_selection_v6`, `h15_large_multiarch_scaling_v1`, `r12_cumulative_circuit_reuse_v3`, `h10_d4_rl_rule_scheduling_v1`, `h11_relqa_mixed_cot_rl_v2`, `h11_relqa_cot_rl_v1`, `h06_rl_rehearsal_scheduling_v1`, `h06_rl_movement_scheduling_v1`, `h10_rl_rotation_rule_v6`, `h11_twohop_relqa_curriculum_v2`, `r17_multiarch_function_scaling_v1`, `r17_function_count_scaling_v1`, `h11_twohop_relqa_v1`, `h15_tuned_gru_scaling_v1`, `h08_rl_basis_transfer_v5`, `h06_rl_task_scheduling_v1`, `rl_reward_provision_v2`, `h11_story_rl_v1`, `rl_reward_provision_v1`, `h10_reflection_rule_v5`, `h08_autonomous_basis_v4`, `h15_tuned_transformer_scaling_v2`, `r12_circuit_reuse_v2`, `h06_partial_sharing_v2`, `h10_rotation_rule_v4`, `h11_story_qa_v2`, `h11_story_qa_v1`, `h15_tuned_lstm_scaling_v1`, `h11_grammar_v1`) independently recomputed summaries, selections, verdicts and ledger increments.
-- Ledger counts re-derived from archive `records/` manifests plus zero-learning studies (multivariate predictor v1 = 0 new learning) = **3,433 cumulative** under explicit user-authorized no-fixed-cap phase (prior 2,000 cap superseded); STATUS counts, verdict fields, JSON parseability and Markdown relative links checked.
+- Ledger counts re-derived from archive `records/` manifests plus zero-learning studies (multivariate predictor v1 = 0 new learning) = **3,451 cumulative** under explicit user-authorized no-fixed-cap phase (prior 2,000 cap superseded); STATUS counts, verdict fields, JSON parseability and Markdown relative links checked.
 - `failed_checks` is empty; all study READMEs and result reports are linked.
 
 ## Honest boundary
@@ -188,6 +190,7 @@ python research\adaptive_self_organization\src\h16v4_verify.py
 python research\adaptive_self_organization\src\h16v3_verify.py
 python research\adaptive_self_organization\src\h06rpl_verify_v2.py
 python research\adaptive_self_organization\src\h06rlc_verify_v3.py
+python research\adaptive_self_organization\src\h06wl_verify.py
 python research\adaptive_self_organization\src\h16v2_verify.py
 python research\adaptive_self_organization\src\h16sc_verify_v2.py
 python research\adaptive_self_organization\src\h10d4j_verify.py
