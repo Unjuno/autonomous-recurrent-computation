@@ -1,0 +1,63 @@
+{
+  "study": "lyapunov_analysis_compliant_v1",
+  "n": 3,
+  "per_seed": {
+    "arc_compliant_ctx2_maxmin10_reach_s0": {
+      "lambda_t": [
+        0.8601822241372914,
+        0.6358461169724998,
+        0.5520958709079533,
+        0.5082012720753726,
+        0.4636091004029037,
+        0.4607529651394702,
+        0.44154668784040785,
+        0.4175402594211074,
+        0.3808277173086377,
+        0.3765637175452285
+      ],
+      "final_lambda": 0.3765637175452285,
+      "stretch_log_growth_total": 3.765637175452285,
+      "squeeze_log_decay_total": -16.348972807759623,
+      "final_max_min_ratio": 544081703.1799519
+    },
+    "arc_compliant_ctx2_maxmin10_reach_s1": {
+      "lambda_t": [
+        0.893705299894647,
+        0.6587169276853024,
+        0.5521776022647609,
+        0.48070997980394614,
+        0.4438578593400259,
+        0.4239796788713843,
+        0.40579040921785353,
+        0.38411299630461543,
+        0.3545555410716143,
+        0.3540623179577751
+      ],
+      "final_lambda": 0.3540623179577751,
+      "stretch_log_growth_total": 3.540623179577751,
+      "squeeze_log_decay_total": -18.9552858785962,
+      "final_max_min_ratio": 5886391852.3990345
+    },
+    "arc_compliant_ctx2_maxmin10_reach_s2": {
+      "lambda_t": [
+        0.8370683531633717,
+        0.6920645837118414,
+        0.6223420248057302,
+        0.5638442690663968,
+        0.5409258362764421,
+        0.5330261755459506,
+        0.49613302782073465,
+        0.43944667274296,
+        0.4241419798099989,
+        0.3955772498864809
+      ],
+      "final_lambda": 0.3955772498864809,
+      "stretch_log_growth_total": 3.955772498864809,
+      "squeeze_log_decay_total": -20.67716132740613,
+      "final_max_min_ratio": 49882387738.56126
+    }
+  },
+  "limits": "Finite-time largest Lyapunov exponent estimated from the stored cumulative Jacobian singular values (max_singular of P_t) of the linearized ARC recurrence: lambda_t = log(sigma_max(P_t)) / t. Positive values indicate exponential stretching; the simultaneous decay of the smallest singular value indicates squeezing - the stretching+folding signature of a chaotic attractor. 3 seeds x 10 steps, descriptive only.",
+  "mean_final_lambda": 0.37540109512982817,
+  "all_positive": true
+}
