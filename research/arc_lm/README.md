@@ -84,6 +84,12 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
   2.1680 +/- 0.0028 / 2.3408 +/- 0.0058 - no improvement (within one std) at
   ~20% more wall time. The extra ARC iteration does not compose into a
   better best-configuration LM.
+- Sequence length (DERIVED architecture, not Original ARC): repeating the
+  best configuration at seq 256 (same lr 1e-3, 3,000 steps, seeds 1/2/3)
+  is worse and unstable: s1 diverged (val bpc 8.2e26), s2 val 3.189 /
+  test 3.285, s3 val 2.522 / test 2.639, vs seq 128's val 2.1680 +/- 0.0028
+  / test 2.3408 +/- 0.0058. Longer sequences do not help at this learning
+  rate.
 - Seed replication of the best configuration (w2048, KD alpha .1,
   lr 1e-3, 3,000 steps; `aggregate.py`): seeds 1/2/3 give val bpc
   2.1708 / 2.1681 / 2.1651 (mean 2.1680, std 0.0028) and test bpc
