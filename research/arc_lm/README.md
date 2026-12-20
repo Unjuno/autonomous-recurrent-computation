@@ -160,6 +160,14 @@ objective optimizes the decoding likelihood it is scored on; it does not
 improve nearest-code accuracy. (The printed per-step loss is the kernel MSE
 on the equivalent target, not the NLL itself.)
 
+Spectral analysis (`arc_lang_compliant_v7.py` + `spectrum_analysis.py`,
+5 seeds, ctx2, max-min 10-bit, MSE): the learned W has spectral norm
+2.75-3.05, effective rank 92.8-95.0 (of 130), stable rank 24-30 and
+condition number 10.4-20.8, while token accuracy varies only .3009-.3067.
+No spectrum feature reaches |Spearman| > .6 with token accuracy or bpc
+proxy (n=5, descriptive only) - spectrum geometry does not predict the
+outcome in this sweep.
+
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation
