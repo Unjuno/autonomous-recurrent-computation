@@ -1,0 +1,15 @@
+{
+  "mode": "student",
+  "tag": "arc_w2048_ce_lr001_3k",
+  "width": 2048,
+  "k_steps": 1,
+  "params": 4460609,
+  "steps": 3000,
+  "kd": null,
+  "val_ce": 1.650156706571579,
+  "val_bpc": 2.3806728972604816,
+  "test_ce": 1.894474372267723,
+  "test_bpc": 2.733148781961876,
+  "wall_seconds": 585.5148241519928,
+  "device": "cuda"
+}

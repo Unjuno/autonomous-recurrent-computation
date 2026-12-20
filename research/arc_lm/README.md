@@ -36,6 +36,8 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
 | ARC w2048 CE | 4,460,609 | 500 | 3e-3 | DIVERGED (NaN) | DIVERGED |
 | ARC w4096 CE | 17,309,761 | 200 | 3e-3 | DIVERGED (NaN) | DIVERGED |
 | ARC w2048 CE | 4,460,609 | 500 | 1e-3 | **2.218** | 2.452 |
+| ARC w2048 CE | 4,460,609 | 3,000 | 1e-3 | 2.381 | 2.733 |
+| **ARC w2048 KD alpha .1** | 4,460,609 | 3,000 | 1e-3 | **2.172** | **2.348** |
 | ARC w4096 CE | 17,309,761 | 200 | 5e-4 | 2.347 | 2.556 |
 | ARC w14142 CE | 201,834,689 | 100 | 5e-4 | DIVERGED (NaN) | DIVERGED |
 | ARC w14142 CE | 201,834,689 | 50 | 1e-4 | 2.713 | 2.812 |
@@ -52,9 +54,14 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
 - Larger widths are learning-rate sensitive: w2048 and w4096 diverge at
   lr 3e-3 and train at lr 1e-3 / 5e-4. This failure is preserved in
   `results/arc_w2048_ce.json` and `results/arc_w4096_ce.json` (NaN).
-- Distillation is mixed: KD improves test bpc at w256 (2.540 vs 2.600) and
+- Distillation is mixed at small scale but wins at the largest scale with
+  longer training: KD improves test bpc at w256 (2.540 vs 2.600) and
   w512 (2.430 vs 2.502) but not validation bpc, and it does not help at
-  w128. The KL term dominates early training even at alpha 0.1.
+  w128. At w2048 with 3,000 steps KD is clearly best: val 2.172 / test 2.348
+  vs CE 2.381 / 2.733, beating the teacher itself (2.234 / 2.493) on both.
+  The CE runs overfit with longer training (w2048: val 2.218 at 500 steps ->
+  2.381 at 3,000), while the soft targets regularize the KD student.
+  The KL term dominates early training even at alpha 0.1.
 - The 200M-parameter configuration requested as an acceptable size
   (width 14,142 -> 201,834,689 params) is constructible and trains on this
   GPU without OOM (~3.6 s/step): it diverged at lr 5e-4 after 100 steps and
