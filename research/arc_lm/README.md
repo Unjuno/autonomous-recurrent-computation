@@ -39,6 +39,7 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
 | ARC w4096 CE | 17,309,761 | 200 | 5e-4 | 2.347 | 2.556 |
 | ARC w14142 CE | 201,834,689 | 100 | 5e-4 | DIVERGED (NaN) | DIVERGED |
 | ARC w14142 CE | 201,834,689 | 50 | 1e-4 | 2.713 | 2.812 |
+| ARC-A2 w128 CE (learned c) | 34,113 | 2,000 | 3e-3 | 2.526 | 2.648 |
 
 ## Findings
 
@@ -62,6 +63,14 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
   width-dependent learning rate, and 200M parameters on ~1M characters is
   data-limited (the small models already overfit: teacher val 2.234 vs
   test 2.493).
+
+- A2 adaptive core (`arc_lm_v2.py`): the full ARC A2 correction (learned
+  spline coefficients `c`) was ported to torch and verified against the
+  frozen NumPy kernel in FP64 (max abs diff 4.4e-16, tolerance 1e-12). At
+  width 128 / 2,000 steps it reached val 2.526 / test 2.648 bpc vs the GELU
+  core's val 2.468 / test 2.648: neutral on test, slightly worse on
+  validation, at ~10x the wall time (4,246 s vs 426 s) - the learned `c` did
+  not improve the LM at this scale. Preserved as a neutral/negative result.
 
 ## Limits
 

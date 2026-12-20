@@ -1,0 +1,17 @@
+{
+  "mode": "student",
+  "core": "A2",
+  "tag": "arcA2_w128_ce",
+  "width": 128,
+  "k_steps": 1,
+  "params": 34113,
+  "steps": 2000,
+  "lr": 0.003,
+  "kd": null,
+  "val_ce": 1.7510293610394,
+  "val_bpc": 2.526201375622513,
+  "test_ce": 1.8354368209838867,
+  "test_bpc": 2.6479755994984577,
+  "wall_seconds": 4246.446839570999,
+  "device": "cuda"
+}
