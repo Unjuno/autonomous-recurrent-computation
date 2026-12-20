@@ -1,0 +1,58 @@
+{
+  "study": "arc_lang_compliant_v1",
+  "kind": "original_ARC_only",
+  "context": 4,
+  "code_scheme": "maxmin",
+  "n_bits": 10,
+  "time_order": "natural",
+  "objective": "nll",
+  "sigma2": 0.5,
+  "c_l2": 0.0,
+  "c_l1": 0.0,
+  "bit_permutation": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "vocab": 65,
+  "input_dim": 260,
+  "params": 69680,
+  "steps_budget": 5000,
+  "lr": 0.001,
+  "seed": 1,
+  "arc_steps": 10,
+  "active_times": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "val": {
+    "bit_mse": 0.8298287382679047,
+    "bit_acc": 0.6722349734614833,
+    "token_acc": 0.3538947066418017,
+    "bpc_sigma2_0.5": 4.158501936423445
+  },
+  "test": {
+    "bit_mse": 0.8354412893777394,
+    "bit_acc": 0.669724573231961,
+    "token_acc": 0.34620212308133697,
+    "bpc_sigma2_0.5": 4.233091935772869
+  },
+  "unigram_val_bpc": 4.807988410727143,
+  "wall_seconds": 642.0410485267639,
+  "limits": "Original ARC only (no learnable input/output layer, no attention/gates/router, no injection); fixed one-hot input code, fixed 7-bit output code, nearest-code decoding is analysis-side; tiny Shakespeare char-level; single seed; small W."
+}

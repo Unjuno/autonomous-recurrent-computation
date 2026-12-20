@@ -182,6 +182,7 @@ seeds). Most of the raw .729 is the shared time trend; the residual
 reach-accuracy relation is weak.
 
 3-seed replication (seeds 0-2, mean +/- sample std; `results/compliant_3seed_aggregate.json`): context 4 max-min 10-bit - token acc 0.3396 +/- 0.0056, bit MSE 0.7616 +/- 0.0035, bpc proxy 5.525 +/- 0.208; context 2 token NLL - token acc 0.2990 +/- 0.0063, bit MSE 0.871 +/- 0.005, bpc proxy 4.579 +/- 0.015 (below the unigram 4.808 reference on all three seeds: [4.564, 4.578, 4.594]).
+Context 4 + token NLL combined (`arc_lang_compliant_v9.py`, 3 seeds, mean +/- sample std; `results/ctx4_nll_3seed_aggregate.json`): token acc 0.3490 +/- 0.0045, bit MSE 0.829 +/- 0.003, bpc proxy 4.170 +/- 0.018 - the best compliant configuration so far (below unigram 4.808; better than ctx4+MSE 5.525 and ctx2+NLL 4.579).
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation
