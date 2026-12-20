@@ -132,6 +132,13 @@ Code design raises token accuracy (binary .227 -> max-min 10-bit .307) but no
 scheme beats the unigram bpc reference; the bit-code interface remains the
 bottleneck. Single seed, one protocol.
 
+Readout-time assignment (max-min 10-bit, ctx2, 5,000 steps): natural order
+token acc .307 / bit MSE .807 / bpc 5.747; reversed .2995 / .806 / 5.672;
+frequency-ordered .2990 / .811 / 5.688 (`arc_lang_compliant_v3.py`). The
+assignment changes results only marginally; natural order is best on token
+accuracy, reversed best on the bpc proxy. The frequency run first crashed
+pre-learning on a 2-D `p1` shape (fixed to 1-D before its run).
+
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation
