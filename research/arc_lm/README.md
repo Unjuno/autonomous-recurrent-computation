@@ -168,6 +168,14 @@ No spectrum feature reaches |Spearman| > .6 with token accuracy or bpc
 proxy (n=5, descriptive only) - spectrum geometry does not predict the
 outcome in this sweep.
 
+Controllability/reachability (`arc_lang_compliant_v8.py`, 3 seeds, per-bit):
+linearized reachable-set metrics along the learned trajectory. Readout
+reachability grows with readout time (mean 2.3 -> 125.9 at t=9) while
+effective rank collapses (93 -> 12), and across 30 (bit, seed) pairs readout
+reach correlates with per-bit accuracy at Spearman +.729 (max singular
++.717, effective rank -.690; readout time is a confounder and the 30 pairs
+are not independent - descriptive only).
+
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation

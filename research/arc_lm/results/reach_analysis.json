@@ -1,0 +1,66 @@
+{
+  "study": "reachability_analysis_compliant_v1",
+  "n_pairs": 30,
+  "features": [
+    "readout_reach",
+    "max_singular",
+    "effective_rank"
+  ],
+  "targets": [
+    "bit_acc"
+  ],
+  "spearman": {
+    "readout_reach": {
+      "bit_acc": 0.7294771968854282
+    },
+    "max_singular": {
+      "bit_acc": 0.7170189098998888
+    },
+    "effective_rank": {
+      "bit_acc": -0.6898776418242492
+    }
+  },
+  "by_time": {
+    "0": {
+      "mean_bit_acc": 0.6306543776598289,
+      "mean_readout_reach": 2.314765320001372
+    },
+    "1": {
+      "mean_bit_acc": 0.6641921292975662,
+      "mean_readout_reach": 4.6103854970986555
+    },
+    "2": {
+      "mean_bit_acc": 0.6349579209104385,
+      "mean_readout_reach": 4.447060545521685
+    },
+    "3": {
+      "mean_bit_acc": 0.6665411466551906,
+      "mean_readout_reach": 7.793950760886896
+    },
+    "4": {
+      "mean_bit_acc": 0.6675572610338066,
+      "mean_readout_reach": 13.057625561693248
+    },
+    "5": {
+      "mean_bit_acc": 0.7306818725194856,
+      "mean_readout_reach": 22.45193069709229
+    },
+    "6": {
+      "mean_bit_acc": 0.7007363840673265,
+      "mean_readout_reach": 28.314559506282084
+    },
+    "7": {
+      "mean_bit_acc": 0.6900372973748387,
+      "mean_readout_reach": 48.82642027064683
+    },
+    "8": {
+      "mean_bit_acc": 0.6667862095347391,
+      "mean_readout_reach": 43.29974275111678
+    },
+    "9": {
+      "mean_bit_acc": 0.7231267632573041,
+      "mean_readout_reach": 125.87131065188207
+    }
+  },
+  "limits": "3 seeds x 10 readout times, single protocol; reachability is a linearization along the nominal trajectory; descriptive only."
+}
