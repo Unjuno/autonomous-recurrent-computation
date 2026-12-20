@@ -31,6 +31,8 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
 | ARC w256 CE | 98,881 | 1,500 | 3e-3 | 2.303 | 2.600 |
 | ARC w256 KD alpha .1 | 98,881 | 1,500 | 3e-3 | 2.344 | 2.540 |
 | ARC w512 CE | 328,769 | 1,000 | 3e-3 | 2.233 | 2.502 |
+| ARC w512 CE k=2 | 328,769 | 1,000 | 1e-3 | 2.2246 | 2.4412 |
+| ARC w512 CE k=3 | 328,769 | 1,000 | 1e-3 | 2.2466 | 2.4701 |
 | ARC w512 KD alpha .1 | 328,769 | 1,000 | 3e-3 | 2.266 | 2.430 |
 | ARC w1024 CE | 1,181,761 | 500 | 3e-3 | 2.258 | 2.493 |
 | ARC w2048 CE | 4,460,609 | 500 | 3e-3 | DIVERGED (NaN) | DIVERGED |
@@ -62,6 +64,11 @@ with `(1-alpha)*CE + alpha*KL(teacher_T || student_T)*T^2`, T=2, alpha in
   The CE runs overfit with longer training (w2048: val 2.218 at 500 steps ->
   2.381 at 3,000), while the soft targets regularize the KD student.
   The KL term dominates early training even at alpha 0.1.
+- ARC steps per token `k`: k=2 and k=3 diverge (NaN) at lr 3e-3 (preserved in
+  `results/arc_w512_ce_k2.json` / `_k3.json`), like larger widths. At lr 1e-3
+  with w512 / 1,000 steps: k=2 val 2.2246 / test 2.4412, k=3 val 2.2466 /
+  test 2.4701 - more iterations help up to k=2 and then degrade, and the
+  k=1 comparison is lr-confounded (k=1 was run at lr 3e-3).
 - Seed replication of the best configuration (w2048, KD alpha .1,
   lr 1e-3, 3,000 steps; `aggregate.py`): seeds 1/2/3 give val bpc
   2.1708 / 2.1681 / 2.1651 (mean 2.1680, std 0.0028) and test bpc

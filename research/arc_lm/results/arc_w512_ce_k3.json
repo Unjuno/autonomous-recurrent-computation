@@ -1,0 +1,15 @@
+{
+  "mode": "student",
+  "tag": "arc_w512_ce_k3",
+  "width": 512,
+  "k_steps": 3,
+  "params": 328769,
+  "steps": 1000,
+  "kd": null,
+  "val_ce": NaN,
+  "val_bpc": NaN,
+  "test_ce": NaN,
+  "test_bpc": NaN,
+  "wall_seconds": 356.49755001068115,
+  "device": "cuda"
+}

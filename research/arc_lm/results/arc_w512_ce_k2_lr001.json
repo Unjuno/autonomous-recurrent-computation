@@ -1,0 +1,15 @@
+{
+  "mode": "student",
+  "tag": "arc_w512_ce_k2_lr001",
+  "width": 512,
+  "k_steps": 2,
+  "params": 328769,
+  "steps": 1000,
+  "kd": null,
+  "val_ce": 1.5419897101819515,
+  "val_bpc": 2.2246209079813113,
+  "test_ce": 1.6921037025749683,
+  "test_bpc": 2.4411896203747605,
+  "wall_seconds": 284.7379105091095,
+  "device": "cuda"
+}
