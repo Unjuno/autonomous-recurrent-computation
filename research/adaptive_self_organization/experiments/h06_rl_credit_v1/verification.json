@@ -1,0 +1,178 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_rl_credit_v1",
+  "kind": "independent_verification",
+  "pass": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pre_run_manifest_and_dataset_hashes",
+      "pass": true,
+      "detail": "text_files=8 bad=[] dataset_ok=True"
+    },
+    {
+      "name": "archive_manifest_full_hash",
+      "pass": true,
+      "detail": "files=79 bytes=943206 bad=[]"
+    },
+    {
+      "name": "run_grid_and_records",
+      "pass": true,
+      "detail": "runs=30 bad=[]"
+    },
+    {
+      "name": "checkpoint_policy_trace_metrics_diagnostics_replay",
+      "pass": true,
+      "detail": "max_abs_diff=0.000e+00 bad=[]"
+    },
+    {
+      "name": "analysis_summary_criteria_verdicts_and_ledger_recomputed",
+      "pass": true,
+      "detail": "verdicts=H06_RL_CREDIT_V1_NOT_SUPPORTED bad=[]"
+    },
+    {
+      "name": "all_published_checks_final",
+      "pass": true,
+      "detail": "passed=5/5"
+    }
+  ],
+  "verdicts": {
+    "fixed": {
+      "FIXED_R0": "H06_FIXED_R0_REFERENCE",
+      "FIXED_R1": "H06_FIXED_R1_NOT_SUPPORTED",
+      "FIXED_R2": "H06_FIXED_R2_NOT_SUPPORTED",
+      "FIXED_R4": "H06_FIXED_R4_NOT_SUPPORTED"
+    },
+    "rl": {
+      "REINFORCE_TERMINAL": "H06_RL_REINFORCE_TERMINAL_CREDIT_NOT_SUPPORTED",
+      "REINFORCE_SHAPED": "H06_RL_REINFORCE_SHAPED_CREDIT_NOT_SUPPORTED",
+      "A2C_GAE95": "H06_RL_A2C_GAE95_CREDIT_NOT_SUPPORTED",
+      "PPO_GAE95": "H06_RL_PPO_GAE95_CREDIT_NOT_SUPPORTED",
+      "PPO_GAE95_KL": "H06_RL_PPO_GAE95_KL_CREDIT_NOT_SUPPORTED",
+      "PPO_GAE95_BEST3": "H06_RL_PPO_GAE95_BEST3_CREDIT_NOT_SUPPORTED"
+    },
+    "contrasts": {
+      "shaping_vs_terminal": "H06_CREDIT_SHAPING_VS_TERMINAL_NOT_SUPPORTED",
+      "gae_vs_shaping": "H06_CREDIT_GAE_VS_SHAPING_NOT_SUPPORTED",
+      "ppo_vs_a2c": "H06_CREDIT_PPO_VS_A2C_NOT_SUPPORTED",
+      "kl_vs_ppo": "H06_CREDIT_KL_VS_PPO_NOT_SUPPORTED",
+      "best3_vs_ppo": "H06_CREDIT_BEST3_VS_PPO_NOT_SUPPORTED"
+    },
+    "overall": "H06_RL_CREDIT_V1_NOT_SUPPORTED"
+  },
+  "criteria": {
+    "fixed": {
+      "FIXED_R0": {
+        "reference": true
+      },
+      "FIXED_R1": {
+        "retention_improved": false,
+        "acquisition_preserved": false,
+        "arm_supported": false
+      },
+      "FIXED_R2": {
+        "retention_improved": true,
+        "acquisition_preserved": false,
+        "arm_supported": false
+      },
+      "FIXED_R4": {
+        "retention_improved": true,
+        "acquisition_preserved": false,
+        "arm_supported": false
+      }
+    },
+    "rl": {
+      "REINFORCE_TERMINAL": {
+        "retention_improved": true,
+        "acquisition_preserved": false,
+        "beats_fixed_r0": true,
+        "beats_fixed_r1": true,
+        "beats_fixed_r2": false,
+        "beats_fixed_r4": false,
+        "beats_all_fixed": false,
+        "arm_supported": false
+      },
+      "REINFORCE_SHAPED": {
+        "retention_improved": true,
+        "acquisition_preserved": false,
+        "beats_fixed_r0": true,
+        "beats_fixed_r1": true,
+        "beats_fixed_r2": false,
+        "beats_fixed_r4": false,
+        "beats_all_fixed": false,
+        "arm_supported": false
+      },
+      "A2C_GAE95": {
+        "retention_improved": true,
+        "acquisition_preserved": false,
+        "beats_fixed_r0": true,
+        "beats_fixed_r1": true,
+        "beats_fixed_r2": true,
+        "beats_fixed_r4": false,
+        "beats_all_fixed": false,
+        "arm_supported": false
+      },
+      "PPO_GAE95": {
+        "retention_improved": true,
+        "acquisition_preserved": false,
+        "beats_fixed_r0": true,
+        "beats_fixed_r1": true,
+        "beats_fixed_r2": true,
+        "beats_fixed_r4": false,
+        "beats_all_fixed": false,
+        "arm_supported": false
+      },
+      "PPO_GAE95_KL": {
+        "retention_improved": true,
+        "acquisition_preserved": false,
+        "beats_fixed_r0": true,
+        "beats_fixed_r1": true,
+        "beats_fixed_r2": true,
+        "beats_fixed_r4": true,
+        "beats_all_fixed": true,
+        "arm_supported": false
+      },
+      "PPO_GAE95_BEST3": {
+        "retention_improved": true,
+        "acquisition_preserved": false,
+        "beats_fixed_r0": true,
+        "beats_fixed_r1": true,
+        "beats_fixed_r2": false,
+        "beats_fixed_r4": false,
+        "beats_all_fixed": false,
+        "arm_supported": false
+      }
+    },
+    "contrasts": {
+      "shaping_vs_terminal": {
+        "first": "REINFORCE_SHAPED",
+        "second": "REINFORCE_TERMINAL",
+        "supported": false
+      },
+      "gae_vs_shaping": {
+        "first": "A2C_GAE95",
+        "second": "REINFORCE_SHAPED",
+        "supported": false
+      },
+      "ppo_vs_a2c": {
+        "first": "PPO_GAE95",
+        "second": "A2C_GAE95",
+        "supported": false
+      },
+      "kl_vs_ppo": {
+        "first": "PPO_GAE95_KL",
+        "second": "PPO_GAE95",
+        "supported": false
+      },
+      "best3_vs_ppo": {
+        "first": "PPO_GAE95_BEST3",
+        "second": "PPO_GAE95",
+        "supported": false
+      }
+    }
+  },
+  "new_learning_attempts": 30,
+  "replay_meta_training": false,
+  "replay_limitation": "Meta-training trajectories are not replayed; the verifier replays every evaluation episode, greedy policy action, checkpoint state, trace, metrics and diagnostics from saved checkpoints/policy, then recomputes summary/criteria/verdicts and ledger counts."
+}

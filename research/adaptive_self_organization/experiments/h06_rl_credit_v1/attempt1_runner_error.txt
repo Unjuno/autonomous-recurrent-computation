@@ -1,0 +1,6 @@
+attempt1_runner_error.txt
+Stage: pre-run smoke test of frozen h06rlc_runner.py (no training runs started; 0 learning attempts consumed).
+Error: TypeError: int() argument must be a string, a bytes-like object or a real number, not 'generator'
+Location: h06rlc_runner.py final_metrics line `sum(int(out[f"{t}_test_pass"] for t in TASKS))` misplaced parenthesis.
+Resolution: frozen v1 files and manifest left unchanged; h06rlc_runner_v2.py and h06rlc_verify_v2.py fix only the parenthesis (sum(int(...))).
+Planned 30 unique runs; no failed learning run was counted.

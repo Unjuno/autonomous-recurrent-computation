@@ -1,0 +1,56 @@
+{
+  "study": "ARC-AOS",
+  "version": "h06_rl_credit_v1",
+  "stage": "explore_rl_credit",
+  "frozen_utc": "2026-12-20T01:53:10.505416+00:00",
+  "purpose": "Freeze H06/R05 RL credit-assignment and replay-allocation study v1 before training",
+  "prior_learning_attempts": 3403,
+  "new_learning_attempts_at_freeze": 0,
+  "maximum_new_learning_attempts": 30,
+  "learning_budget_authorization": "user_2026_12_17: no learning budget presented; local PC free; no fixed cap",
+  "hash_convention": "text files: SHA256 of CRLF-to-LF normalized bytes; dataset: raw bytes",
+  "text_files": {
+    "research/adaptive_self_organization/preregistration/H06_RL_CREDIT_V1.md": {
+      "sha256": "e4b390468ce6faf4bea571c2aeae6024d730709972ce24f5daed576dba1da248",
+      "bytes": 7738
+    },
+    "research/adaptive_self_organization/configs/h06_rl_credit_v1.json": {
+      "sha256": "1cb6a85de0551f148af5ec3ff39278827337a98679b3f661153491d239e3651d",
+      "bytes": 1264
+    },
+    "research/adaptive_self_organization/src/h06rlc_freeze.py": {
+      "sha256": "b9ccaf96de279c2e7dd5d93ca1b604927c572e24ff10d524e277ea22d6e85e82",
+      "bytes": 4159
+    },
+    "research/adaptive_self_organization/src/h06rlc_runner.py": {
+      "sha256": "adbc33966a6095f049403acaf7bf8af2f3bb28dfb9c6ebbfea609316c6f98a52",
+      "bytes": 37126
+    },
+    "research/adaptive_self_organization/src/h06rlc_archive_manifest.py": {
+      "sha256": "c1cd413ef560d826e7328d9c305b1aef42e82a3bc7b92e99211abe2efc3c7d45",
+      "bytes": 1070
+    },
+    "research/adaptive_self_organization/src/h06rlc_verify.py": {
+      "sha256": "7395fcd9d05fcf3ee1d87e1d8fc90b014f1d0b9d6362c1b83cf6a7a239c41fea",
+      "bytes": 24795
+    },
+    "research/adaptive_self_organization/src/model_kernel_v1.py": {
+      "sha256": "1dcb7dc09fdd1e262b08bbd077e5242b669b604e3b0b837145889c6a9899842b",
+      "bytes": 9268
+    },
+    "arc/core.py": {
+      "sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597",
+      "bytes": 3615
+    }
+  },
+  "dataset": {
+    "path": "data/h06rlc_dataset.npz",
+    "sha256_raw": "21a3a206fda7c2ea873ab49ad406e6378543cf0ebcc5b3908fe9b6c8057e5dd5",
+    "bytes": 434199,
+    "data_seed": 2026134900
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

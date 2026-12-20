@@ -1,0 +1,7 @@
+attempt2_runner_error.txt
+Stage: post-launch independent read-only consistency review of h06rlc_runner_v2.py vs the frozen preregistration H06_RL_CREDIT_V1.md, before any analysis was written. Partial run stopped by the operator; no records or analysis were produced and no outcome was observed or used.
+Findings:
+1. RL action space mismatch: the 4 policy logits were used directly as replay counts (0..3), so RL arms could select r=3 (not in the frozen set) and could never select r=4. Frozen plan: r in {0,1,2,4}.
+2. FIXED_R4 deterministic crash: prev_action=4 was written into a 4-wide one-hot (state_vec), raising IndexError at the next block; the verifier crashed identically.
+3. Minor: the frozen summary list includes episode returns, which build_summary omitted.
+Resolution: frozen v1 files and manifest left unchanged; h06rlc_runner_v3.py / h06rlc_verify_v3.py map action index a in {0..3} to ratio ratios[a] (documented in each record as action_to_ratio), record the previous ACTION INDEX in the 4-wide one-hot, store eval_ratio_sequence, and add episode_returns_by_seed to the summary. Planned unique runs remain 30.
