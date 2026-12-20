@@ -176,6 +176,7 @@ reach correlates with per-bit accuracy at Spearman +.729 (max singular
 +.717, effective rank -.690; readout time is a confounder and the 30 pairs
 are not independent - descriptive only).
 
+3-seed replication (seeds 0-2, mean +/- sample std; `results/compliant_3seed_aggregate.json`): context 4 max-min 10-bit - token acc 0.3396 +/- 0.0056, bit MSE 0.7616 +/- 0.0035, bpc proxy 5.525 +/- 0.208; context 2 token NLL - token acc 0.2990 +/- 0.0063, bit MSE 0.871 +/- 0.005, bpc proxy 4.579 +/- 0.015 (below the unigram 4.808 reference on all three seeds: [4.564, 4.578, 4.594]).
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation
