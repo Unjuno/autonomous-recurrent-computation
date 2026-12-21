@@ -1,0 +1,148 @@
+{
+  "study": "arc_world_v7",
+  "kind": "original_ARC_only_memory_capacity",
+  "widths": [
+    16,
+    32,
+    64
+  ],
+  "steps": 64,
+  "steps_budget": 2000,
+  "seed": 0,
+  "rows": [
+    {
+      "k": 8,
+      "width": 16,
+      "stored_bits": 512,
+      "learned_values": 384,
+      "mean_pixel_acc": 0.79296875,
+      "exact_pattern_rate": 0.0,
+      "per_pattern_pixel_acc": [
+        0.796875,
+        0.890625,
+        0.8125,
+        0.71875,
+        0.765625,
+        0.71875,
+        0.8125,
+        0.828125
+      ]
+    },
+    {
+      "k": 16,
+      "width": 16,
+      "stored_bits": 1024,
+      "learned_values": 384,
+      "mean_pixel_acc": 0.697265625,
+      "exact_pattern_rate": 0.0,
+      "per_pattern_pixel_acc": [
+        0.703125,
+        0.75,
+        0.703125,
+        0.75,
+        0.640625,
+        0.625,
+        0.765625,
+        0.734375,
+        0.71875,
+        0.6875,
+        0.640625,
+        0.671875,
+        0.65625,
+        0.65625,
+        0.71875,
+        0.734375
+      ]
+    },
+    {
+      "k": 8,
+      "width": 32,
+      "stored_bits": 512,
+      "learned_values": 1280,
+      "mean_pixel_acc": 0.958984375,
+      "exact_pattern_rate": 0.125,
+      "per_pattern_pixel_acc": [
+        1.0,
+        0.984375,
+        0.921875,
+        0.96875,
+        0.9375,
+        0.96875,
+        0.984375,
+        0.90625
+      ]
+    },
+    {
+      "k": 16,
+      "width": 32,
+      "stored_bits": 1024,
+      "learned_values": 1280,
+      "mean_pixel_acc": 0.8388671875,
+      "exact_pattern_rate": 0.0,
+      "per_pattern_pixel_acc": [
+        0.890625,
+        0.890625,
+        0.765625,
+        0.796875,
+        0.84375,
+        0.890625,
+        0.875,
+        0.890625,
+        0.796875,
+        0.828125,
+        0.765625,
+        0.828125,
+        0.890625,
+        0.8125,
+        0.828125,
+        0.828125
+      ]
+    },
+    {
+      "k": 8,
+      "width": 64,
+      "stored_bits": 512,
+      "learned_values": 4608,
+      "mean_pixel_acc": 0.94140625,
+      "exact_pattern_rate": 0.0,
+      "per_pattern_pixel_acc": [
+        0.9375,
+        0.96875,
+        0.984375,
+        0.984375,
+        0.921875,
+        0.890625,
+        0.9375,
+        0.90625
+      ]
+    },
+    {
+      "k": 16,
+      "width": 64,
+      "stored_bits": 1024,
+      "learned_values": 4608,
+      "mean_pixel_acc": 0.9814453125,
+      "exact_pattern_rate": 0.3125,
+      "per_pattern_pixel_acc": [
+        1.0,
+        0.953125,
+        0.984375,
+        0.96875,
+        0.984375,
+        0.96875,
+        1.0,
+        1.0,
+        0.96875,
+        0.96875,
+        0.984375,
+        0.984375,
+        0.953125,
+        1.0,
+        0.984375,
+        1.0
+      ]
+    }
+  ],
+  "wall_seconds": 424.60664200782776,
+  "limits": "Original ARC only; identical random 64-bit patterns across widths, K in {8,16}, widths {16,32,64}, 2,000 steps, single seed; memorization proxy for the 'more parameters = larger context window' view, not a general capacity law."
+}
