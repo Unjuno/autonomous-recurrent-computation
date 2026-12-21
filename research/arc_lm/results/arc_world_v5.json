@@ -1,0 +1,316 @@
+{
+  "study": "arc_world_v5",
+  "kind": "original_ARC_only_stochastic_generator",
+  "width": 16,
+  "steps": 64,
+  "steps_budget": 2000,
+  "lr": 0.001,
+  "seed": 0,
+  "params": 384,
+  "classes": [
+    "circle",
+    "square",
+    "triangle",
+    "cross"
+  ],
+  "training_noise": {
+    "deterministic": 0.0,
+    "noisy_0.10": 0.1
+  },
+  "sweep": {
+    "deterministic": {
+      "sample_sigma_0.0": {
+        "mean_pixel_acc": 0.99609375,
+        "mean_exact_rate": 0.75,
+        "mean_unique_frac": 0.015625,
+        "mean_pairwise_hamming": 0.0,
+        "per_class": {
+          "circle": {
+            "pixel_acc": 1.0,
+            "exact_image_rate": 1.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          },
+          "square": {
+            "pixel_acc": 0.984375,
+            "exact_image_rate": 0.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          },
+          "triangle": {
+            "pixel_acc": 1.0,
+            "exact_image_rate": 1.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          },
+          "cross": {
+            "pixel_acc": 1.0,
+            "exact_image_rate": 1.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          }
+        }
+      },
+      "sample_sigma_0.05": {
+        "mean_pixel_acc": 0.90228271484375,
+        "mean_exact_rate": 0.16796875,
+        "mean_unique_frac": 0.7265625,
+        "mean_pairwise_hamming": 0.13804214719742064,
+        "per_class": {
+          "circle": {
+            "pixel_acc": 0.894775390625,
+            "exact_image_rate": 0.09375,
+            "unique_images": 49,
+            "unique_frac": 0.765625,
+            "mean_pairwise_hamming": 0.14460100446428573
+          },
+          "square": {
+            "pixel_acc": 0.85693359375,
+            "exact_image_rate": 0.0,
+            "unique_images": 56,
+            "unique_frac": 0.875,
+            "mean_pairwise_hamming": 0.19391741071428573
+          },
+          "triangle": {
+            "pixel_acc": 0.9404296875,
+            "exact_image_rate": 0.4375,
+            "unique_images": 35,
+            "unique_frac": 0.546875,
+            "mean_pairwise_hamming": 0.0988498263888889
+          },
+          "cross": {
+            "pixel_acc": 0.9169921875,
+            "exact_image_rate": 0.140625,
+            "unique_images": 46,
+            "unique_frac": 0.71875,
+            "mean_pairwise_hamming": 0.11480034722222222
+          }
+        }
+      },
+      "sample_sigma_0.1": {
+        "mean_pixel_acc": 0.826416015625,
+        "mean_exact_rate": 0.0234375,
+        "mean_unique_frac": 0.953125,
+        "mean_pairwise_hamming": 0.2151653955853175,
+        "per_class": {
+          "circle": {
+            "pixel_acc": 0.787353515625,
+            "exact_image_rate": 0.015625,
+            "unique_images": 62,
+            "unique_frac": 0.96875,
+            "mean_pairwise_hamming": 0.24407087053571427
+          },
+          "square": {
+            "pixel_acc": 0.79248046875,
+            "exact_image_rate": 0.0,
+            "unique_images": 64,
+            "unique_frac": 1.0,
+            "mean_pairwise_hamming": 0.26557849702380953
+          },
+          "triangle": {
+            "pixel_acc": 0.86767578125,
+            "exact_image_rate": 0.078125,
+            "unique_images": 56,
+            "unique_frac": 0.875,
+            "mean_pairwise_hamming": 0.1779358878968254
+          },
+          "cross": {
+            "pixel_acc": 0.858154296875,
+            "exact_image_rate": 0.0,
+            "unique_images": 62,
+            "unique_frac": 0.96875,
+            "mean_pairwise_hamming": 0.17307632688492064
+          }
+        }
+      },
+      "sample_sigma_0.2": {
+        "mean_pixel_acc": 0.77471923828125,
+        "mean_exact_rate": 0.0078125,
+        "mean_unique_frac": 0.98828125,
+        "mean_pairwise_hamming": 0.2690642826140873,
+        "per_class": {
+          "circle": {
+            "pixel_acc": 0.742431640625,
+            "exact_image_rate": 0.0,
+            "unique_images": 63,
+            "unique_frac": 0.984375,
+            "mean_pairwise_hamming": 0.2696320064484127
+          },
+          "square": {
+            "pixel_acc": 0.746337890625,
+            "exact_image_rate": 0.0,
+            "unique_images": 64,
+            "unique_frac": 1.0,
+            "mean_pairwise_hamming": 0.3183981274801587
+          },
+          "triangle": {
+            "pixel_acc": 0.816650390625,
+            "exact_image_rate": 0.03125,
+            "unique_images": 62,
+            "unique_frac": 0.96875,
+            "mean_pairwise_hamming": 0.24791511656746032
+          },
+          "cross": {
+            "pixel_acc": 0.79345703125,
+            "exact_image_rate": 0.0,
+            "unique_images": 64,
+            "unique_frac": 1.0,
+            "mean_pairwise_hamming": 0.24031187996031747
+          }
+        }
+      }
+    },
+    "noisy_0.10": {
+      "sample_sigma_0.0": {
+        "mean_pixel_acc": 0.98828125,
+        "mean_exact_rate": 0.5,
+        "mean_unique_frac": 0.015625,
+        "mean_pairwise_hamming": 0.0,
+        "per_class": {
+          "circle": {
+            "pixel_acc": 0.984375,
+            "exact_image_rate": 0.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          },
+          "square": {
+            "pixel_acc": 1.0,
+            "exact_image_rate": 1.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          },
+          "triangle": {
+            "pixel_acc": 0.96875,
+            "exact_image_rate": 0.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          },
+          "cross": {
+            "pixel_acc": 1.0,
+            "exact_image_rate": 1.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          }
+        }
+      },
+      "sample_sigma_0.05": {
+        "mean_pixel_acc": 0.9869384765625,
+        "mean_exact_rate": 0.5234375,
+        "mean_unique_frac": 0.04296875,
+        "mean_pairwise_hamming": 0.00582062251984127,
+        "per_class": {
+          "circle": {
+            "pixel_acc": 0.98046875,
+            "exact_image_rate": 0.09375,
+            "unique_images": 5,
+            "unique_frac": 0.078125,
+            "mean_pairwise_hamming": 0.011331225198412698
+          },
+          "square": {
+            "pixel_acc": 1.0,
+            "exact_image_rate": 1.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          },
+          "triangle": {
+            "pixel_acc": 0.96728515625,
+            "exact_image_rate": 0.0,
+            "unique_images": 4,
+            "unique_frac": 0.0625,
+            "mean_pairwise_hamming": 0.01195126488095238
+          },
+          "cross": {
+            "pixel_acc": 1.0,
+            "exact_image_rate": 1.0,
+            "unique_images": 1,
+            "unique_frac": 0.015625,
+            "mean_pairwise_hamming": 0.0
+          }
+        }
+      },
+      "sample_sigma_0.1": {
+        "mean_pixel_acc": 0.9837646484375,
+        "mean_exact_rate": 0.421875,
+        "mean_unique_frac": 0.1640625,
+        "mean_pairwise_hamming": 0.01775638640873016,
+        "per_class": {
+          "circle": {
+            "pixel_acc": 0.97412109375,
+            "exact_image_rate": 0.109375,
+            "unique_images": 20,
+            "unique_frac": 0.3125,
+            "mean_pairwise_hamming": 0.033172123015873016
+          },
+          "square": {
+            "pixel_acc": 0.996337890625,
+            "exact_image_rate": 0.859375,
+            "unique_images": 5,
+            "unique_frac": 0.078125,
+            "mean_pairwise_hamming": 0.006983196924603175
+          },
+          "triangle": {
+            "pixel_acc": 0.970947265625,
+            "exact_image_rate": 0.0,
+            "unique_images": 9,
+            "unique_frac": 0.140625,
+            "mean_pairwise_hamming": 0.019926525297619048
+          },
+          "cross": {
+            "pixel_acc": 0.99365234375,
+            "exact_image_rate": 0.71875,
+            "unique_images": 8,
+            "unique_frac": 0.125,
+            "mean_pairwise_hamming": 0.010943700396825396
+          }
+        }
+      },
+      "sample_sigma_0.2": {
+        "mean_pixel_acc": 0.93280029296875,
+        "mean_exact_rate": 0.16015625,
+        "mean_unique_frac": 0.61328125,
+        "mean_pairwise_hamming": 0.09849136594742063,
+        "per_class": {
+          "circle": {
+            "pixel_acc": 0.916259765625,
+            "exact_image_rate": 0.015625,
+            "unique_images": 50,
+            "unique_frac": 0.78125,
+            "mean_pairwise_hamming": 0.11352151537698413
+          },
+          "square": {
+            "pixel_acc": 0.938720703125,
+            "exact_image_rate": 0.375,
+            "unique_images": 32,
+            "unique_frac": 0.5,
+            "mean_pairwise_hamming": 0.10310484871031746
+          },
+          "triangle": {
+            "pixel_acc": 0.934814453125,
+            "exact_image_rate": 0.0,
+            "unique_images": 36,
+            "unique_frac": 0.5625,
+            "mean_pairwise_hamming": 0.08134145585317461
+          },
+          "cross": {
+            "pixel_acc": 0.94140625,
+            "exact_image_rate": 0.25,
+            "unique_images": 39,
+            "unique_frac": 0.609375,
+            "mean_pairwise_hamming": 0.09599764384920635
+          }
+        }
+      }
+    }
+  },
+  "wall_seconds": 92.95599508285522,
+  "limits": "Original ARC only; tiny synthetic 8x8 binary shapes, 4 classes, 64 readout times, input-noise sampling (fixed input transform, no new parameters), W+c only; 64 samples per class; not a general image model, no language/circuit/final-target claim."
+}
