@@ -1,0 +1,257 @@
+"""Compliant Original-ARC language experiment v15 (width/capacity padding test).
+
+Uses the Original ARC exactly as frozen in ``src.model_kernel_v1``:
+one dense W shared over all steps, synchronous updates, one-shot fixed
+input, original activation (A2: phi0 + learned anchored spline c), fixed
+scalar readout (h[12]-h[13])/sqrt(2), no learnable input/output layer, no
+bias, no attention, no gates, no router, no injection into intermediate
+states.
+
+Language interface (analysis-side, not a learned layer):
+- fixed input code: one-hot of the current token (bigram) or the
+  concatenation of the one-hots of (previous, current) tokens (context 2);
+- fixed 7-bit binary code of each token as the target;
+- the fixed scalar readout is read at 7 distinct times; each scalar is
+  trained (MSE) toward one bit of the NEXT token's code;
+- decoding is nearest-code in bit space (Hamming/Euclidean), a fixed
+  analysis rule, not a learned head.
+
+Only W and c are learned (Adam, gradient clipping, minibatch).
+"""
+from __future__ import annotations
+import argparse, json, math, sys, time
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent.parent
+AOS = REPO / "research" / "adaptive_self_organization"
+sys.path.insert(0, str(AOS))
+from src.model_kernel_v1 import forward as kernel_forward, loss_grad as kernel_loss_grad  # noqa: E402
+
+DATA = ROOT / "data" / "tinyshakespeare.txt"
+RESULTS = ROOT / "results"
+N_BITS = 7
+
+
+def load_ids():
+    text = DATA.read_text(encoding="utf-8")
+    chars = sorted(set(text))
+    stoi = {ch: i for i, ch in enumerate(chars)}
+    ids = np.array([stoi[ch] for ch in text], dtype=np.int64)
+    n = len(ids)
+    n_te = int(n * 0.05)
+    n_va = int(n * 0.05)
+    return {"train": ids[: n - n_va - n_te], "val": ids[n - n_va - n_te : n - n_te], "test": ids[n - n_te :], "vocab": len(chars)}
+
+
+def gray_bits(v):
+    g = v ^ (v >> 1)
+    return ((g[:, None] >> np.arange(N_BITS)[None, :]) & 1).astype(np.float64)
+
+
+def maxmin_bits(vocab, freq):
+    """Greedy max-min-Hamming codebook over N_BITS bits, tokens ordered by frequency."""
+    order = np.argsort(-freq, kind="stable")
+    all_codes = np.array([[((v >> k) & 1) for k in range(N_BITS)] for v in range(2 ** N_BITS)], dtype=np.float64)
+    assigned = {}
+    taken = set()
+    for tok in order:
+        if not assigned:
+            pick = 0
+        else:
+            used = np.array([all_codes[i] for i in assigned.values()])
+            best, best_d = None, -1
+            for i in range(len(all_codes)):
+                if i in taken:
+                    continue
+                d = int(np.min(np.sum(np.abs(all_codes[i][None] - used), axis=1)))
+                if d > best_d:
+                    best, best_d = i, d
+            pick = best
+        assigned[int(tok)] = pick
+        taken.add(pick)
+    out = np.zeros((vocab, N_BITS), dtype=np.float64)
+    for tok, i in assigned.items():
+        out[tok] = all_codes[i]
+    return out
+
+
+def codes(vocab, scheme="binary", freq=None):
+    v = np.arange(vocab)
+    if scheme == "binary":
+        bits = ((v[:, None] >> np.arange(N_BITS)[None, :]) & 1).astype(np.float64)
+    elif scheme == "gray":
+        bits = gray_bits(v)
+    elif scheme == "maxmin":
+        assert freq is not None
+        bits = maxmin_bits(vocab, freq)
+    else:
+        raise ValueError(scheme)
+    return 2.0 * bits - 1.0  # {-1,+1}
+
+
+def make_pairs(ids, vocab, context, extra_width=0):
+    pos = np.arange(len(ids) - 1)
+    nxt = ids[1:]
+    width = vocab * context + int(extra_width)
+    x = np.zeros((len(pos), width), dtype=np.float64)
+    for j in range(context):
+        shift = context - 1 - j
+        tok = np.where(pos - shift >= 0, ids[np.maximum(pos - shift, 0)], 0)
+        x[pos, j * vocab + tok] = 1.0
+    if extra_width:
+        x[:, vocab * context:] = 0.5  # fixed constant channels: capacity without new task signal
+    return x, nxt
+
+
+def initial_w(n, seed):
+    rng = np.random.default_rng(seed)
+    q, r = np.linalg.qr(rng.normal(size=(n, n)))
+    return q * np.where(np.diag(r) >= 0, 1.0, -1.0)
+
+
+class Adam:
+    def __init__(self, lr=1e-3, b1=0.9, b2=0.999, eps=1e-8):
+        self.lr, self.b1, self.b2, self.eps, self.t = lr, b1, b2, eps, 0
+        self.m = {}
+        self.v = {}
+
+    def step(self, params, grads):
+        self.t += 1
+        for name, g in grads.items():
+            m = self.m.get(name, np.zeros_like(g))
+            v = self.v.get(name, np.zeros_like(g))
+            m = self.b1 * m + (1 - self.b1) * g
+            v = self.b2 * v + (1 - self.b2) * g * g
+            self.m[name], self.v[name] = m, v
+            params[name] -= self.lr * (m / (1 - self.b1 ** self.t)) / (np.sqrt(v / (1 - self.b2 ** self.t)) + self.eps)
+
+
+def predict_bits(x, w, c, steps):
+    """Forward the frozen kernel (readout only) by calling it once per active time."""
+    from src.model_kernel_v1 import forward as kernel_forward
+    out = kernel_forward(x, w, c, steps, "A2")
+    return out  # [batch, steps] fixed scalar readouts at each time
+
+
+def evaluate(x, nxt, w, c, code, steps, sigma2=0.5):
+    pred = predict_bits(x, w, c, steps)
+    target = code[nxt]
+    bit_mse = float(np.mean((pred - target) ** 2))
+    bit_acc = float(np.mean(np.sign(pred) == target))
+    d2 = ((pred[:, None, :] - code[None, :, :]) ** 2).sum(-1)
+    tok = np.argmin(d2, axis=1)
+    tok_acc = float(np.mean(tok == nxt))
+    logp = -d2 / (2 * sigma2)
+    logp = logp - logp.max(axis=1, keepdims=True)
+    logp = logp - np.log(np.exp(logp).sum(axis=1, keepdims=True))
+    bpc = float(-np.mean(logp[np.arange(len(nxt)), nxt]) / math.log(2.0))
+    return {"bit_mse": bit_mse, "bit_acc": bit_acc, "token_acc": tok_acc, "bpc_sigma2_0.5": bpc}
+
+
+def unigram_bpc(ids_train, ids_eval, vocab):
+    counts = np.bincount(ids_train, minlength=vocab).astype(np.float64)
+    p = (counts + 1.0) / (counts.sum() + vocab)
+    return float(-np.mean(np.log2(p[ids_eval])))
+
+
+def main():
+    global N_BITS
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--context", type=int, default=1, choices=[1, 2, 3, 4, 8])
+    ap.add_argument("--steps", type=int, default=2000)
+    ap.add_argument("--batch", type=int, default=64)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--horizon", type=int, default=N_BITS)
+    ap.add_argument("--code", type=str, default="binary", choices=["binary", "gray", "maxmin"])
+    ap.add_argument("--bits", type=int, default=N_BITS)
+    ap.add_argument("--time-order", type=str, default="natural", choices=["natural", "reversed", "freq"])
+    ap.add_argument("--objective", type=str, default="mse", choices=["mse", "nll"])
+    ap.add_argument("--sigma2", type=float, default=0.5)
+    ap.add_argument("--lr-final-frac", type=float, default=0.1)
+    ap.add_argument("--pad-width", type=int, default=0)
+    ap.add_argument("--c-l2", type=float, default=0.0)
+    ap.add_argument("--c-l1", type=float, default=0.0)
+    ap.add_argument("--tag", type=str, default="")
+    args = ap.parse_args()
+
+    N_BITS = int(args.bits)
+    d = load_ids()
+    vocab = d["vocab"]
+    freq = np.bincount(d["train"], minlength=vocab).astype(np.float64)
+    code = codes(vocab, args.code, freq)
+    if args.time_order == "reversed":
+        perm = np.arange(N_BITS)[::-1]
+    elif args.time_order == "freq":
+        p1 = np.asarray(freq[None, :] @ (code > 0).astype(np.float64)).ravel() / freq.sum()
+        p1 = np.clip(p1, 1e-12, 1.0 - 1e-12)
+        ent = -(p1 * np.log2(p1) + (1.0 - p1) * np.log2(1.0 - p1))
+        perm = np.argsort(-ent, kind="stable")
+    else:
+        perm = np.arange(N_BITS)
+    code = code[:, perm]
+    extra = max(0, int(args.pad_width) - vocab * args.context) if args.pad_width else 0
+    xtr, ytr = make_pairs(d["train"], vocab, args.context, extra)
+    xva, yva = make_pairs(d["val"], vocab, args.context, extra)
+    xte, yte = make_pairs(d["test"], vocab, args.context, extra)
+    n = xtr.shape[1]
+    steps = max(int(args.horizon), N_BITS)  # one distinct readout time per output bit
+    times = np.arange(steps)
+    invvar = np.ones(steps, dtype=np.float64)
+
+    w = initial_w(n, args.seed)
+    c = np.zeros((n, 8), dtype=np.float64)
+    params = {"w": w, "c": c}
+    opt = Adam(lr=args.lr)
+    cos_steps = max(1, int(args.steps))
+    rng = np.random.default_rng(args.seed + 1)
+    t0 = time.time()
+    for step in range(args.steps):
+        opt.lr = float(args.lr) * (float(args.lr_final_frac) + (1.0 - float(args.lr_final_frac)) * 0.5 * (1.0 + math.cos(math.pi * step / cos_steps)))
+        idx = rng.integers(0, len(xtr), args.batch)
+        y = code[ytr[idx]]
+        if args.objective == "nll":
+            pred = kernel_forward(xtr[idx], params["w"], params["c"], steps, "A2")
+            d2 = ((pred[:, None, :] - code[None, :, :]) ** 2).sum(-1)
+            logits = -d2 / (2.0 * args.sigma2)
+            logits = logits - logits.max(axis=1, keepdims=True)
+            logp = logits - np.log(np.exp(logits).sum(axis=1, keepdims=True))
+            onehot = np.zeros_like(logp)
+            onehot[np.arange(len(idx)), ytr[idx]] = 1.0
+            nll = float(-np.mean(logp[np.arange(len(idx)), ytr[idx]]))
+            dpred = ((onehot - np.exp(logp))[:, None, :] * (pred[:, :, None] - code.T[None, :, :])).sum(-1) / (len(idx) * args.sigma2)
+            y = pred - dpred * (len(idx) * steps) / 2.0
+        loss, gw, gc = kernel_loss_grad(xtr[idx], y, params["w"], params["c"], steps, times, invvar, "A2", compute_grad_c=True)
+        if not math.isfinite(float(loss)):
+            raise FloatingPointError("non-finite loss")
+        gnorm = math.sqrt(float((gw * gw).sum() + (gc * gc).sum()))
+        sc = min(1.0, 1.0 / max(gnorm, 1e-12))
+        opt.step(params, {"w": gw * sc, "c": gc * sc})
+        if args.c_l2:
+            params["c"] -= args.lr * args.c_l2 * params["c"]
+        if args.c_l1:
+            params["c"] -= args.lr * args.c_l1 * np.sign(params["c"])
+        if (step + 1) % 500 == 0 or step == 0:
+            print(f"ctx={args.context} step {step + 1}/{args.steps} mse {float(loss):.4f}", flush=True)
+
+    rec = {
+        "study": "arc_lang_compliant_v1", "kind": "original_ARC_only",
+        "context": args.context, "code_scheme": args.code, "n_bits": N_BITS, "time_order": args.time_order, "objective": args.objective, "sigma2": args.sigma2, "c_l2": args.c_l2, "c_l1": args.c_l1, "bit_permutation": [int(i) for i in perm], "vocab": vocab, "input_dim": n,
+        "params": int(n * n + n * 8), "steps_budget": args.steps, "lr": args.lr, "seed": args.seed,
+        "arc_steps": steps, "active_times": times.tolist(),
+        "val": evaluate(xva, yva, params["w"], params["c"], code, steps),
+        "test": evaluate(xte, yte, params["w"], params["c"], code, steps),
+        "unigram_val_bpc": unigram_bpc(d["train"], d["val"], vocab),
+        "wall_seconds": time.time() - t0,
+        "limits": "Original ARC only (no learnable input/output layer, no attention/gates/router, no injection); fixed one-hot input code, fixed 7-bit output code, nearest-code decoding is analysis-side; tiny Shakespeare char-level; single seed; small W.",
+    }
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    tag = args.tag or f"arc_compliant_ctx{args.context}"
+    (RESULTS / f"{tag}.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(rec, indent=2), flush=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
