@@ -1,0 +1,40 @@
+{
+  "study": "arc_world_v19_aggregate",
+  "width": 256,
+  "lr": 0.0003,
+  "steps": 5000,
+  "params": 67584,
+  "summary": {
+    "w256_K16": {
+      "exact_per_seed": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "exact_mean": 0.6666666666666666,
+      "exact_std": 0.5773502691896257,
+      "pixel_per_seed": [
+        1.0,
+        0.5927734375,
+        1.0
+      ],
+      "pixel_mean": 0.8642578125
+    },
+    "w256_K32": {
+      "exact_per_seed": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "exact_mean": 0.6666666666666666,
+      "exact_std": 0.5773502691896257,
+      "pixel_per_seed": [
+        1.0,
+        1.0,
+        0.56982421875
+      ],
+      "pixel_mean": 0.8566080729166666
+    }
+  },
+  "limits": "3 seeds per K; outcomes are bimodal (1.0 or 0 exact) at this width, so the mean is not representative of a typical run; descriptive only."
+}
