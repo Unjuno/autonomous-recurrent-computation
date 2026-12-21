@@ -1,0 +1,19 @@
+{
+  "study": "arc_world_v18",
+  "kind": "original_ARC_only_world_model_next_frame",
+  "seed": 0,
+  "width": 96,
+  "steps": 64,
+  "steps_budget": 2000,
+  "lr": 0.001,
+  "params": 9984,
+  "n_pairs": 7680,
+  "pixel_acc": 0.9867630004882812,
+  "exact_frame_rate": 0.15283203125,
+  "persistence_pixel_acc": 0.96875,
+  "persistence_exact_frame_rate": 0.0,
+  "beats_persistence_pixels": true,
+  "beats_persistence_exact": true,
+  "wall_seconds": 140.7944016456604,
+  "limits": "Original ARC only; synthetic 8x8 moving dot with reflection, 64x4 fixed input code, 64 readout times, W+c only, 2,000 steps; deterministic world, no stochastic sampling; tiny proxy only."
+}

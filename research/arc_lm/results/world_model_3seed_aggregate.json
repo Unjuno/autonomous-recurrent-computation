@@ -1,0 +1,26 @@
+{
+  "world_model_3seed": {
+    "n": 3,
+    "pixel_acc": {
+      "per_seed": [
+        0.9867630004882812,
+        0.9848556518554688,
+        0.98565673828125
+      ],
+      "mean": 0.9857584635416666,
+      "std": 0.0009577346831080397
+    },
+    "exact_frame_rate": {
+      "per_seed": [
+        0.15283203125,
+        0.03076171875,
+        0.08447265625
+      ],
+      "mean": 0.08935546875,
+      "std": 0.06118146526436361
+    },
+    "persistence_pixel_acc": 0.96875,
+    "persistence_exact_frame_rate": 0.0
+  },
+  "limits": "3 seeds (0-2), single-frame direction-given world model, width 96, 2,000 steps; mean +/- sample std."
+}
