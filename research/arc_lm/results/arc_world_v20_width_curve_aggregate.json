@@ -69,6 +69,12 @@
       "exact_mean": 0.0,
       "exact_std": 0.0,
       "pixel_mean": 0.9342447916666666
+    },
+    "w128_K8": {
+      "params": 17408,
+      "exact_mean": 0.7083333333333334,
+      "exact_std": 0.5051814855409226,
+      "pixel_mean": 0.9889322916666666
     }
   },
   "limits": "3 seeds per cell; w256 cells come from the same normalized-padding runs; unmeasured cells omitted; descriptive only."
