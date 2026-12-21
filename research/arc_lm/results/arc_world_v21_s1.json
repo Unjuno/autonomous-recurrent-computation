@@ -1,0 +1,43 @@
+{
+  "study": "arc_world_v21",
+  "kind": "original_ARC_only_image_generator",
+  "width": 16,
+  "steps": 64,
+  "steps_budget": 2000,
+  "lr": 0.001,
+  "seed": 1,
+  "params": 384,
+  "classes": [
+    "circle",
+    "square",
+    "triangle",
+    "cross"
+  ],
+  "mean_pixel_acc": 0.9375,
+  "per_class": {
+    "circle": {
+      "pixel_acc": 0.984375,
+      "exact_image_rate": 0.0
+    },
+    "square": {
+      "pixel_acc": 0.828125,
+      "exact_image_rate": 0.0
+    },
+    "triangle": {
+      "pixel_acc": 0.96875,
+      "exact_image_rate": 0.0
+    },
+    "cross": {
+      "pixel_acc": 0.96875,
+      "exact_image_rate": 0.0
+    }
+  },
+  "samples": {
+    "circle": "........\n....#...\n..####..\n.######.\n.######.\n..####..\n...##...\n........",
+    "square": "........\n........\n........\n........\n........\n....#...\n........\n........",
+    "triangle": "........\n........\n...##...\n..####..\n..####..\n..####..\n........\n........",
+    "cross": "........\n....#...\n...##...\n.######.\n..#####.\n...##...\n...##...\n........"
+  },
+  "wall_seconds": 45.21015024185181,
+  "limits": "Original ARC only; tiny synthetic 8x8 binary shapes, 4 classes, 64 readout times, deterministic class-to-image mapping (memorization of 4 images), W+c only; not a general image model, no stochastic sampling, no language/circuit/final-target claim."
+}
