@@ -1,0 +1,115 @@
+{
+  "study": "arc_world_v7",
+  "kind": "original_ARC_only_memory_capacity",
+  "width": 32,
+  "steps": 64,
+  "steps_budget": 2000,
+  "seed": 0,
+  "params": 1280,
+  "rows": [
+    {
+      "k": 4,
+      "init_mode": "orth",
+      "seed": 0,
+      "stored_bits": 256,
+      "learned_values": 1280,
+      "mean_pixel_acc": 0.9921875,
+      "exact_pattern_rate": 0.5,
+      "per_pattern_pixel_acc": [
+        1.0,
+        1.0,
+        0.984375,
+        0.984375
+      ]
+    },
+    {
+      "k": 4,
+      "init_mode": "orth",
+      "seed": 1,
+      "stored_bits": 256,
+      "learned_values": 1280,
+      "mean_pixel_acc": 0.98828125,
+      "exact_pattern_rate": 0.25,
+      "per_pattern_pixel_acc": [
+        0.984375,
+        0.984375,
+        0.984375,
+        1.0
+      ]
+    },
+    {
+      "k": 4,
+      "init_mode": "orth",
+      "seed": 2,
+      "stored_bits": 256,
+      "learned_values": 1280,
+      "mean_pixel_acc": 1.0,
+      "exact_pattern_rate": 1.0,
+      "per_pattern_pixel_acc": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "k": 4,
+      "init_mode": "hebb",
+      "seed": 0,
+      "stored_bits": 256,
+      "learned_values": 1280,
+      "mean_pixel_acc": 0.93359375,
+      "exact_pattern_rate": 0.25,
+      "per_pattern_pixel_acc": [
+        1.0,
+        0.96875,
+        0.78125,
+        0.984375
+      ]
+    },
+    {
+      "k": 4,
+      "init_mode": "hebb",
+      "seed": 1,
+      "stored_bits": 256,
+      "learned_values": 1280,
+      "mean_pixel_acc": 0.9921875,
+      "exact_pattern_rate": 0.5,
+      "per_pattern_pixel_acc": [
+        1.0,
+        1.0,
+        0.984375,
+        0.984375
+      ]
+    },
+    {
+      "k": 4,
+      "init_mode": "hebb",
+      "seed": 2,
+      "stored_bits": 256,
+      "learned_values": 1280,
+      "mean_pixel_acc": 0.8984375,
+      "exact_pattern_rate": 0.0,
+      "per_pattern_pixel_acc": [
+        0.6875,
+        0.984375,
+        0.953125,
+        0.96875
+      ]
+    }
+  ],
+  "summary_by_alpha": {
+    "orth": {
+      "exact_mean": 0.5833333333333334,
+      "exact_std": 0.38188130791298663,
+      "pixel_mean": 0.9934895833333334
+    },
+    "hebb": {
+      "exact_mean": 0.25,
+      "exact_std": 0.25,
+      "pixel_mean": 0.94140625
+    }
+  },
+  "wall_seconds": 369.07395029067993,
+  "limits": "Original ARC only; K=4 random 64-bit patterns, random orthogonal vs data-derived (polar of X^T Y) orthogonal W0, 3 seeds each, width 32, 2,000 steps; probe of the 'initial value = prompt' view, not a general law."
+}

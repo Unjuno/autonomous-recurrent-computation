@@ -1,0 +1,105 @@
+"""Compliant Original-ARC init-scale play: how much does the initial parameter state (the prompt) determine learning?""
+
+Original ARC only (dense shared W, synchronous updates, one-shot fixed input,
+A2 activation with learned c, fixed scalar readout, no learnable input/output
+layer, no attention/gates/router/injection).
+
+Interface: K random 8x8 binary patterns are stored; input = fixed one-hot of
+the pattern index (padded to width 32 with constants); the fixed scalar readout
+at 64 times must reproduce the 64 pattern bits. Parameters are the memory:
+W (32x32) + c (32x8) = 1,280 learned values for 64*K stored bits.
+"""
+from __future__ import annotations
+import json, math, sys, time
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent.parent
+AOS = REPO / "research" / "adaptive_self_organization"
+sys.path.insert(0, str(AOS))
+from src.model_kernel_v1 import loss_grad as kernel_loss_grad, forward as kernel_forward  # noqa: E402
+
+RESULTS = ROOT / "results"
+WIDTH, STEPS, BUDGET, BATCH, SEED = 32, 64, 2000, 32, 0
+
+
+class Adam:
+    def __init__(self, lr=1e-3):
+        self.lr, self.t, self.m, self.v = lr, 0, {}, {}
+
+    def step(self, params, grads):
+        self.t += 1
+        for name, g in grads.items():
+            m = self.m.get(name, np.zeros_like(g)); v = self.v.get(name, np.zeros_like(g))
+            m = 0.9 * m + 0.1 * g; v = 0.999 * v + 0.001 * g * g
+            self.m[name], self.v[name] = m, v
+            params[name] -= self.lr * (m / (1 - 0.9 ** self.t)) / (np.sqrt(v / (1 - 0.999 ** self.t)) + 1e-8)
+
+
+def initial_w(n, seed):
+    rng = np.random.default_rng(seed)
+    q, r = np.linalg.qr(rng.normal(size=(n, n)))
+    return q * np.where(np.diag(r) >= 0, 1.0, -1.0)
+
+
+def patterns(k, seed=11):
+    rng = np.random.default_rng(seed)
+    return 2.0 * rng.integers(0, 2, size=(k, STEPS)).astype(np.float64) - 1.0
+
+
+def run(k, init_mode="orth", seed=SEED):
+    pats = patterns(k)
+    x = np.zeros((k, WIDTH))
+    x[:, :k] = np.eye(k)
+    x[:, k:] = 0.5
+    y = pats.copy()
+    times, invvar = np.arange(STEPS), np.ones(STEPS)
+    if init_mode == "hebb":
+        assert WIDTH <= STEPS
+        u, _s, vt = np.linalg.svd(x.T @ y, full_matrices=False)
+        w0 = u @ vt[:, :WIDTH]
+    else:
+        w0 = initial_w(WIDTH, seed)
+    params = {"w": w0, "c": np.zeros((WIDTH, 8))}
+    opt = Adam(1e-3)
+    rng = np.random.default_rng(seed + 1)
+    for step in range(BUDGET):
+        idx = rng.integers(0, k, BATCH)
+        loss, gw, gc = kernel_loss_grad(x[idx], y[idx], params["w"], params["c"], STEPS, times, invvar, "A2", compute_grad_c=True)
+        if not math.isfinite(float(loss)):
+            raise FloatingPointError("non-finite loss")
+        gnorm = math.sqrt(float((gw * gw).sum() + (gc * gc).sum()))
+        sc = min(1.0, 1.0 / max(gnorm, 1e-12))
+        opt.step(params, {"w": gw * sc, "c": gc * sc})
+    pred = kernel_forward(x, params["w"], params["c"], STEPS, "A2")
+    bits = np.sign(pred)
+    per = [float(np.mean(bits[i] == y[i])) for i in range(k)]
+    exact = [float(np.all(bits[i] == y[i])) for i in range(k)]
+    return {"k": k, "init_mode": init_mode, "seed": seed, "stored_bits": int(k * STEPS), "learned_values": int(WIDTH * WIDTH + WIDTH * 8),
+            "mean_pixel_acc": float(np.mean(per)), "exact_pattern_rate": float(np.mean(exact)),
+            "per_pattern_pixel_acc": per}
+
+
+def main():
+    t0 = time.time()
+    rows = [run(4, mode, seed) for mode in ("orth", "hebb") for seed in (0, 1, 2)]
+    summary = {}
+    for mode in ("orth", "hebb"):
+        rs = [r for r in rows if r["init_mode"] == mode]
+        summary[mode] = {"exact_mean": float(np.mean([r["exact_pattern_rate"] for r in rs])),
+                         "exact_std": float(np.std([r["exact_pattern_rate"] for r in rs], ddof=1)),
+                         "pixel_mean": float(np.mean([r["mean_pixel_acc"] for r in rs]))}
+    rec = {"study": "arc_world_v7", "kind": "original_ARC_only_memory_capacity",
+           "width": WIDTH, "steps": STEPS, "steps_budget": BUDGET, "seed": SEED,
+           "params": int(WIDTH * WIDTH + WIDTH * 8), "rows": rows, "summary_by_alpha": summary,
+           "wall_seconds": time.time() - t0,
+           "limits": "Original ARC only; K=4 random 64-bit patterns, random orthogonal vs data-derived (polar of X^T Y) orthogonal W0, 3 seeds each, width 32, 2,000 steps; probe of the 'initial value = prompt' view, not a general law."}
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / "arc_world_v11.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+    for mode, s in summary.items():
+        print(f"init={mode:4s} exact_mean={s['exact_mean']:.3f} +/- {s['exact_std']:.3f} pixel_mean={s['pixel_mean']:.4f}", flush=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
