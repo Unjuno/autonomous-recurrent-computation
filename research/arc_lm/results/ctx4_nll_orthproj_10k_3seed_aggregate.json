@@ -1,0 +1,38 @@
+{
+  "ctx4_nll_cos_orthproj_10k": {
+    "tags": [
+      "arc_compliant_ctx4_maxmin10_nll_cos_orth10k_s0",
+      "arc_compliant_ctx4_maxmin10_nll_cos_orth10k_s1",
+      "arc_compliant_ctx4_maxmin10_nll_cos_orth10k_s2"
+    ],
+    "n": 3,
+    "token_acc_val": {
+      "per_seed": [
+        0.3390295509969875,
+        0.34412207717687565,
+        0.33533567637354755
+      ],
+      "mean": 0.33949576818247024,
+      "std": 0.004411714929277587
+    },
+    "bit_mse_val": {
+      "per_seed": [
+        0.8171807452997604,
+        0.8188169856257237,
+        0.8214993056323987
+      ],
+      "mean": 0.8191656788526276,
+      "std": 0.002180293801652845
+    },
+    "bpc_val": {
+      "per_seed": [
+        4.191740937648653,
+        4.211979482173961,
+        4.2168398014801625
+      ],
+      "mean": 4.206853407100925,
+      "std": 0.01331148848359777
+    }
+  },
+  "limits": "3 seeds, ctx4 + NLL + cosine + orthogonal projection of W after every step, max-min 10-bit, 10,000 steps; compare plain aggregate ctx4_nll_cosine_10k_3seed_aggregate.json."
+}
