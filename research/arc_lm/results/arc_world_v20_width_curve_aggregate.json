@@ -1,0 +1,69 @@
+{
+  "study": "arc_world_v20_width_curve",
+  "lr": 0.0003,
+  "steps": 5000,
+  "padding": "0.5/sqrt(width)",
+  "summary": {
+    "w16_K8": {
+      "params": 384,
+      "exact_mean": 0.0,
+      "exact_std": 0.0,
+      "pixel_mean": 0.7565104166666666
+    },
+    "w16_K16": {
+      "params": 384,
+      "exact_mean": 0.0,
+      "exact_std": 0.0,
+      "pixel_mean": 0.6946614583333334
+    },
+    "w32_K8": {
+      "params": 1280,
+      "exact_mean": 0.0,
+      "exact_std": 0.0,
+      "pixel_mean": 0.9036458333333334
+    },
+    "w32_K16": {
+      "params": 1280,
+      "exact_mean": 0.0,
+      "exact_std": 0.0,
+      "pixel_mean": 0.8447265625
+    },
+    "w64_K8": {
+      "params": 4608,
+      "exact_mean": 0.8333333333333334,
+      "exact_std": 0.07216878364870322,
+      "pixel_mean": 0.9973958333333334
+    },
+    "w64_K16": {
+      "params": 4608,
+      "exact_mean": 0.3333333333333333,
+      "exact_std": 0.2009093908540199,
+      "pixel_mean": 0.98046875
+    },
+    "w128_K16": {
+      "params": 17408,
+      "exact_mean": 0.8333333333333334,
+      "exact_std": 0.09547032697824667,
+      "pixel_mean": 0.9957682291666666
+    },
+    "w128_K32": {
+      "params": 17408,
+      "exact_mean": 0.6666666666666666,
+      "exact_std": 0.22606806681469485,
+      "pixel_mean": 0.99267578125
+    },
+    "w256_K16": {
+      "params": 67584,
+      "exact_mean": 0.875,
+      "exact_std": 0.21650635094610965,
+      "pixel_mean": 0.998046875
+    },
+    "w256_K32": {
+      "params": 67584,
+      "exact_mean": 0.9479166666666666,
+      "exact_std": 0.047735163489123336,
+      "pixel_mean": 0.9991861979166666
+    }
+  },
+  "limits": "3 seeds per cell; w256 cells come from the same normalized-padding runs; unmeasured cells omitted; descriptive only."
+}
