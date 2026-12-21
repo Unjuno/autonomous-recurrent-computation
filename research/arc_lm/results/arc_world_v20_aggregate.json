@@ -1,0 +1,51 @@
+{
+  "study": "arc_world_v20_aggregate",
+  "width": 256,
+  "lr": 0.0003,
+  "steps": 5000,
+  "params": 67584,
+  "padding": "0.5/sqrt(width)",
+  "summary": {
+    "w256_K16": {
+      "exact_per_seed": [
+        1.0,
+        1.0,
+        0.625
+      ],
+      "exact_mean": 0.875,
+      "exact_std": 0.21650635094610965,
+      "pixel_per_seed": [
+        1.0,
+        1.0,
+        0.994140625
+      ],
+      "pixel_mean": 0.998046875
+    },
+    "w256_K32": {
+      "exact_per_seed": [
+        0.9375,
+        0.90625,
+        1.0
+      ],
+      "exact_mean": 0.9479166666666666,
+      "exact_std": 0.047735163489123336,
+      "pixel_per_seed": [
+        0.9990234375,
+        0.99853515625,
+        1.0
+      ],
+      "pixel_mean": 0.9991861979166666
+    }
+  },
+  "comparison_unnormalized_K16": [
+    1.0,
+    0.0,
+    1.0
+  ],
+  "comparison_unnormalized_K32": [
+    1.0,
+    1.0,
+    0.0
+  ],
+  "limits": "3 seeds per K; compare arc_world_v19_aggregate.json (padding 0.5)."
+}
