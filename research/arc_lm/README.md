@@ -224,6 +224,7 @@ Context 2 with token NLL at 10,000 steps (`arc_lang_compliant_v10.py`, 3 seeds; 
 K=64 at width 128 (`arc_world_v20.py`, normalized padding, lr 3e-4, 5,000 steps, 3 seeds): exact-pattern rate .2396 +/- .0786 (per seed .3125/.15625/.25, pixel .9806) - far from full memorization, so width 256 remains the test of whether width is the binding constraint for K=64.
 K=64 at width 256 (`arc_world_v20.py`, normalized padding, lr 3e-4, 5,000 steps, 3 seeds): exact-pattern rate .6719 +/- .2253 (per seed .859/.734/.422, pixel .9892). The K=64 curve is now w128 .2396 -> w256 .6719, extending the threshold-type capacity scaling to the largest measured K.
 Lorenz context 8 (`arc_world_v23.py`, 3 seeds, 2,000 steps; `results/arc_world_v23_ctx8_aggregate.json`): val token acc .5778 +/- .0061, test .5521 +/- .0020, test bpc 2.3709, vs persistence .4075. Context 8 does not improve on context 4 (.5658 test) - consistent with the language result that context 8 is worse than context 4 - though it still clearly beats persistence.
+K=64 at width 64 (`arc_world_v20.py`, normalized padding, lr 3e-4, 5,000 steps, 3 seeds): exact 0.000 +/- 0.000 (pixel .8580). The K=64 curve is w64 0.000 -> w128 .2396 -> w256 .6719, so its 50% threshold lies above width 128.
 ## Limits
 
 Character-level tiny Shakespeare only; a single sequence formulation
