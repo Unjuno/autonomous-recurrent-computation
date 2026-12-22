@@ -1,0 +1,39 @@
+{
+  "stepLM_w64_lr003_fb1": {
+    "tags": [
+      "stepLM_fb1_w64_lr003",
+      "stepLM_fb1_w64_lr003_s1",
+      "stepLM_fb1_w64_lr003_s2"
+    ],
+    "n": 3,
+    "params": 12993,
+    "val_bpc": {
+      "per_seed": [
+        2.9736997118451307,
+        2.9633676821118966,
+        3.007275573054522
+      ],
+      "mean": 2.9814476556705163,
+      "std": 0.022956452184481172
+    },
+    "test_bpc": {
+      "per_seed": [
+        3.004321212082338,
+        3.0022454782266648,
+        3.0444370575560895
+      ],
+      "mean": 3.017001249288364,
+      "std": 0.02378276370057611
+    }
+  },
+  "width128_instability": {
+    "lrs_tested": [
+      0.0001,
+      0.001,
+      0.003
+    ],
+    "all_diverged": true,
+    "note": "width 128 diverges to NaN/huge at every tested learning rate (1e-4, 1e-3, 3e-3), so it is a width-specific instability, not an lr choice"
+  },
+  "limits": "3 seeds at width 64 lr 3e-3 feedback on, 1,000 steps; derived architecture (learnable embedding/decoder, step feedback); mean +/- sample std."
+}

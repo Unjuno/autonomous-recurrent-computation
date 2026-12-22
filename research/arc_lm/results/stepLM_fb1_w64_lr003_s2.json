@@ -1,0 +1,19 @@
+{
+  "study": "arc_step_lm_v1",
+  "tag": "stepLM_fb1_w64_lr003_s2",
+  "feedback": 1.0,
+  "width": 64,
+  "inner_steps": 10,
+  "steps": 1000,
+  "seq": 64,
+  "lr": 0.003,
+  "seed": 2,
+  "params": 12993,
+  "val_ce": 2.0844845846295357,
+  "val_bpc": 3.007275573054522,
+  "test_ce": 2.1102429628372192,
+  "test_bpc": 3.0444370575560895,
+  "wall_seconds": 1208.9526879787445,
+  "device": "cuda",
+  "limits": "Derived architecture (learnable embedding and decoder; output feedback into intermediate states); one width, 2,000-step scale, single seed per arm; not Original ARC, not a frontier-model claim."
+}
