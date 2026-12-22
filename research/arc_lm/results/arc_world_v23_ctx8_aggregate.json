@@ -1,0 +1,73 @@
+{
+  "study": "arc_world_v23",
+  "context": 8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "per_seed": [
+    {
+      "seed": 0,
+      "val_token_acc": 0.5813162632526505,
+      "val_bpc_sigma2_0.5": 2.3475923304403077,
+      "test_token_acc": 0.5542,
+      "test_bpc_sigma2_0.5": 2.413345537628198,
+      "persistence_test_acc": 0.40748149629925984
+    },
+    {
+      "seed": 1,
+      "val_token_acc": 0.5707141428285657,
+      "val_bpc_sigma2_0.5": 2.314173371581983,
+      "test_token_acc": 0.552,
+      "test_bpc_sigma2_0.5": 2.3385180795035945,
+      "persistence_test_acc": 0.40748149629925984
+    },
+    {
+      "seed": 2,
+      "val_token_acc": 0.5813162632526505,
+      "val_bpc_sigma2_0.5": 2.2558526835888477,
+      "test_token_acc": 0.5502,
+      "test_bpc_sigma2_0.5": 2.3609550967447315,
+      "persistence_test_acc": 0.40748149629925984
+    }
+  ],
+  "val_token_acc": {
+    "values": [
+      0.5813162632526505,
+      0.5707141428285657,
+      0.5813162632526505
+    ],
+    "mean": 0.5777822231112889,
+    "std": 0.006121137080826197
+  },
+  "test_token_acc": {
+    "values": [
+      0.5542,
+      0.552,
+      0.5502
+    ],
+    "mean": 0.5521333333333334,
+    "std": 0.0020033305601755637
+  },
+  "val_bpc_sigma2_0.5": {
+    "values": [
+      2.3475923304403077,
+      2.314173371581983,
+      2.2558526835888477
+    ],
+    "mean": 2.305872795203713,
+    "std": 0.046429682071561416
+  },
+  "test_bpc_sigma2_0.5": {
+    "values": [
+      2.413345537628198,
+      2.3385180795035945,
+      2.3609550967447315
+    ],
+    "mean": 2.370939571292175,
+    "std": 0.03839992736111268
+  },
+  "persistence_test_acc_mean": 0.40748149629925984,
+  "limits": "3 seeds, context 8, Lorenz binned series, 2,000 steps, single protocol, descriptive only."
+}
