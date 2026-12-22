@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "entrypoint": "research/parallel_superposition/smoke.py",
+  "dependencies_lock": "research/parallel_superposition/gpu.lock",
+  "outputs": [
+    "metrics.json",
+    "checkpoints/checkpoint.npz"
+  ],
+  "task": "train",
+  "python_version": "3.12",
+  "gpu_profiles": [
+    "T4"
+  ]
+}

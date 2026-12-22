@@ -59,13 +59,15 @@ def check(dtype,tol):
     return err
 
 if __name__=='__main__':
-    out=Path(sys.argv[1])
+    import os
+    managed=len(sys.argv)==1
+    out=Path(os.environ['GPU_CONTROL_OUTPUT_DIR'] if managed else sys.argv[1])
     out.mkdir(exist_ok=True,parents=True)
     start=time.perf_counter()
     xp=np
     host=np.asarray
     report={'device':'cpu'}
-    if '--cuda' in sys.argv:
+    if managed or '--cuda' in sys.argv:
         import cupy as xp
         host=xp.asnumpy
         report['device']=xp.cuda.runtime.getDeviceProperties(0)['name'].decode()
@@ -74,7 +76,8 @@ if __name__=='__main__':
     rng=np.random.default_rng(35)
     x=xp.asarray(rng.uniform(-.5,.5,(3,32,14)))
     y=x[:,:,:2]**2
-    path=out/'checkpoint.npz'
+    path=out/'checkpoints'/'checkpoint.npz'
+    path.parent.mkdir(exist_ok=True)
     w=xp.asarray(rng.normal(0,.12,(3,14,14)))
     begin=0
     if path.exists():
