@@ -86,5 +86,74 @@
   "limits": "3 seeds per cell; w256 cells come from the same normalized-padding runs; unmeasured cells omitted; descriptive only.",
   "notes": {
     "w16_K32": "infeasible: the fixed one-hot input code needs width >= K"
+  },
+  "threshold_summary": {
+    "K8": {
+      "cells": [
+        [
+          16,
+          0.0
+        ],
+        [
+          32,
+          0.0
+        ],
+        [
+          64,
+          0.8333333333333334
+        ],
+        [
+          128,
+          0.7083333333333334
+        ]
+      ],
+      "width_at_50pct": 51.2
+    },
+    "K16": {
+      "cells": [
+        [
+          16,
+          0.0
+        ],
+        [
+          32,
+          0.0
+        ],
+        [
+          64,
+          0.3333333333333333
+        ],
+        [
+          128,
+          0.8333333333333334
+        ],
+        [
+          256,
+          0.875
+        ]
+      ],
+      "width_at_50pct": 85.33333333333334
+    },
+    "K32": {
+      "cells": [
+        [
+          32,
+          0.0
+        ],
+        [
+          64,
+          0.0
+        ],
+        [
+          128,
+          0.6666666666666666
+        ],
+        [
+          256,
+          0.9479166666666666
+        ]
+      ],
+      "width_at_50pct": 112.0
+    }
   }
 }
