@@ -4,6 +4,10 @@
 
 [日本語](docs/README_JA.md) · [Architecture](docs/architecture.md) · [Theory](theory/expressivity.md) · [Reward optimization](docs/reward-optimization.md) · [Results](experiments/README.md) · [Roadmap](docs/roadmap.md)
 
+![One initialization, synchronous updates and a sequence of fixed readouts](docs/figures/arc-synchronous-update.svg)
+
+**Example with 14 states.** Green arrows trace one coordinate’s contribution to every next coordinate, including itself. All coordinates do this simultaneously using the same weight matrix at every step. The two orange coordinates (12 and 13) also participate in the recurrence. We read their normalized difference at each step without feeding the output back.
+
 > Research snapshot: 2026-12-15. The architecture is fixed as a research baseline. The reward optimizer and empirical scaling laws are not yet established.
 
 [Shared I/O folding and output-based training (2026-12-22)](research/shared_io_folding/README.md) · [Proofs](research/shared_io_folding/THEORY.md) · [Paired results](research/shared_io_folding/summary_paired.csv)
