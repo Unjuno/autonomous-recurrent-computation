@@ -1,0 +1,30 @@
+{
+  "study": "arc_world_v22",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "steps_budget": 5000,
+  "params": 384,
+  "per_seed_mean_pixel_acc": {
+    "0": 0.828125,
+    "1": 0.9375,
+    "2": 1.0
+  },
+  "mean_pixel_acc_mean": 0.921875,
+  "mean_pixel_acc_std_sample": 0.08699631816921909,
+  "per_class_mean_exact_image_rate": {
+    "circle": 0.6666666666666666,
+    "square": 0.3333333333333333,
+    "triangle": 0.3333333333333333,
+    "cross": 0.6666666666666666
+  },
+  "per_class_mean_pixel_acc": {
+    "circle": 0.9375,
+    "square": 0.9010416666666666,
+    "triangle": 0.9427083333333334,
+    "cross": 0.90625
+  },
+  "limits": "3 seeds, 384-param compliant generator, 5,000 steps, descriptive only."
+}
