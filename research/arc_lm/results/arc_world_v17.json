@@ -1,0 +1,38 @@
+{
+  "study": "arc_world_v17",
+  "kind": "original_ARC_only_world_model_next_frame",
+  "width": 96,
+  "steps": 64,
+  "steps_budget": 2000,
+  "lr": 0.001,
+  "seed": 0,
+  "params": 9984,
+  "n_pairs": 7680,
+  "pixel_acc": 0.98565673828125,
+  "exact_frame_rate": 0.08447265625,
+  "persistence_pixel_acc": 0.96875,
+  "persistence_exact_frame_rate": 0.0,
+  "beats_persistence_pixels": true,
+  "beats_persistence_exact": true,
+  "wall_seconds": 142.20228099822998,
+  "limits": "Original ARC only; synthetic 8x8 moving dot with reflection, 64x4 fixed input code, 64 readout times, W+c only, 2,000 steps; deterministic world, no stochastic sampling; tiny proxy only.",
+  "rows": [
+    {
+      "seed": 2,
+      "pixel_acc": 0.98565673828125,
+      "exact_frame_rate": 0.08447265625,
+      "persistence_pixel_acc": 0.96875,
+      "persistence_exact_frame_rate": 0.0
+    }
+  ],
+  "summary_3seed": {
+    "pixel_acc": {
+      "mean": 0.98565673828125,
+      "std": NaN
+    },
+    "exact_frame_rate": {
+      "mean": 0.08447265625,
+      "std": NaN
+    }
+  }
+}
