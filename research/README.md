@@ -14,6 +14,10 @@ These are exploratory studies. Negative results and incomplete comparisons are r
 
 The previous bundle is named `ARC_REWARD_CONTROL_20261214.zip`. Neither bundle is claimed to be downloadable from this repository.
 
+## Dense parallel superposition and circuit generalization (2026-12-23)
+
+[Research plan PS01–PS08](parallel_superposition/PLAN.md): Original ARC, all connections jointly active and trainable, simultaneous functional contributions, interference, causal reuse, adaptive IO and constrained adjustment. Proposed, not yet executed.
+
 ## Reward calibration and finite-time flow
 
 [Latest independent micro comparisons and matrix-free diagnostic](reward_calibration/README.md): 880 training runs, 320-state candidate audit, finite-time surrogate and Krylov checks. The optimizer has not yet established a dense scaling advantage.
