@@ -1,0 +1,37 @@
+{
+  "stepLM_width_scaling_inner2": {
+    "w512": {
+      "val_bpc": 2.3295,
+      "val_std": 0.0125,
+      "test_bpc": 2.4878,
+      "n_seeds": 3
+    },
+    "w1024": {
+      "val_bpc": {
+        "per_seed": [
+          2.253608556911949,
+          2.2731310062909054,
+          2.2639074477381445
+        ],
+        "mean": 2.2635490036469994,
+        "std": 0.009766159381422033
+      },
+      "test_bpc": {
+        "per_seed": [
+          2.4451346874072395,
+          2.4320895023696565,
+          2.4376147406238053
+        ],
+        "mean": 2.4382796434669003,
+        "std": 0.0065479603701658
+      },
+      "n_seeds": 3
+    },
+    "w2048_seed0": {
+      "val_bpc": 2.2567022614525363,
+      "test_bpc": 2.458422238995551,
+      "n_seeds": 1
+    }
+  },
+  "limits": "inner 2, feedback on, lr 1e-3, 1,000 steps; w512 from its committed aggregate; w2048 is a single seed. Descriptive only."
+}
