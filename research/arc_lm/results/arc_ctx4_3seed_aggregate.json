@@ -1,0 +1,43 @@
+{
+  "study": "arc_ctx4_3seed_aggregate",
+  "model_script": "research/arc_lm/arc_world_v23.py",
+  "source_records": [
+    "research/arc_lm/results/arc_world_v23_ctx4_s0.json",
+    "research/arc_lm/results/arc_world_v23_ctx4_s1.json",
+    "research/arc_lm/results/arc_world_v23_ctx4_s2.json"
+  ],
+  "context": 4,
+  "seeds": [0, 1, 2],
+  "n_seeds": 3,
+  "std_kind": "sample std (ddof=1)",
+  "val": {
+    "token_acc": {
+      "per_seed": [0.5835167033406682, 0.581116223244649, 0.5647129425885177],
+      "mean": 0.576448623057945,
+      "std": 0.010234022827472026
+    },
+    "bpc_sigma2_0.5": {
+      "per_seed": [2.2386242261897107, 2.2381331037937704, 2.3190193529799057],
+      "mean": 2.265258894321129,
+      "std": 0.04655857049677839
+    }
+  },
+  "test": {
+    "token_acc": {
+      "per_seed": [0.5658, 0.5628, 0.5418],
+      "mean": 0.5568,
+      "std": 0.013076696830622032
+    },
+    "bpc_sigma2_0.5": {
+      "per_seed": [2.3318718994237595, 2.3257010332833477, 2.4270789855404495],
+      "mean": 2.361550639415852,
+      "std": 0.05683302742771575
+    }
+  },
+  "persistence_test_acc": {
+    "per_seed": [0.40748149629925984, 0.40748149629925984, 0.40748149629925984],
+    "mean": 0.40748149629925984,
+    "std": 0.0
+  },
+  "limits": "3 seeds, context 4, Lorenz binned series, 2,000 steps, single protocol, descriptive only."
+}

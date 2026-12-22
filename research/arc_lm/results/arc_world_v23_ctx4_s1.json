@@ -1,0 +1,25 @@
+{
+  "study": "arc_world_v23",
+  "kind": "original_ARC_only_chaotic_series",
+  "series": "Lorenz x, 65 equal-frequency bins, dt .01, 60,000 steps",
+  "width": 260,
+  "context": 4,
+  "bits": 10,
+  "steps_budget": 2000,
+  "seed": 1,
+  "params": 69680,
+  "val": {
+    "token_acc": 0.581116223244649,
+    "bpc_sigma2_0.5": 2.2381331037937704
+  },
+  "test": {
+    "token_acc": 0.5628,
+    "bpc_sigma2_0.5": 2.3257010332833477
+  },
+  "persistence_test_acc": 0.40748149629925984,
+  "unigram_test_acc": 0.009201840368073614,
+  "beats_persistence": true,
+  "beats_unigram": true,
+  "wall_seconds": 135.72535634040833,
+  "limits": "Original ARC only; chaotic Lorenz series binned to 65 symbols, 4-symbol fixed context, 10-bit max-min code readout, NLL objective via equivalent target, W+c only, 2,000 steps, single seed; tiny proxy only."
+}
