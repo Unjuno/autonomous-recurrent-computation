@@ -1,7 +1,8 @@
-# ARC research record — through 2026-12-15
+# ARC research record
 
 The autonomous recurrence, bounded activation and fixed IO remain unchanged. The research objective is to optimize the training rewards, not to specify hidden computation.
 
+- [Shared I/O folding and output-based training (2026-12-22)](shared_io_folding/README.md) — [construction](shared_io_folding/THEORY.md), [weight adjustment](shared_io_folding/ADJUSTMENT.md), [identification](shared_io_folding/RECOVERY.md), and [paired tests](shared_io_folding/summary_paired.csv). Original ARC with fixed ports. The scalar polynomial tasks passed with damped Gauss–Newton, but port swaps did not reproduce the analytic circuit’s response.
 - [Finite-horizon exact and directional reward control](reward_control/README.md)
 - [Conflict-aware reward weights and shared-tangent time selection](reward_conflict/README.md)
 - [Micro summaries](reward_conflict/micro_summary.csv)

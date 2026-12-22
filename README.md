@@ -6,6 +6,8 @@
 
 > Research snapshot: 2026-12-15. The architecture is fixed as a research baseline. The reward optimizer and empirical scaling laws are not yet established.
 
+[Shared I/O folding and output-based training (2026-12-22)](research/shared_io_folding/README.md) · [Proofs](research/shared_io_folding/THEORY.md) · [Paired results](research/shared_io_folding/summary_paired.csv)
+
 ## Core idea
 
 Initialize the whole network with the input **once**, then let a single, potentially dense, asymmetric weight matrix drive its autonomous evolution. Read multiple results from the same fixed output port at different internal steps. Computation time and the internal division, reuse, and composition of functions are not prescribed in advance.
