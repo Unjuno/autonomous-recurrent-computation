@@ -13,3 +13,6 @@ for arm in ['scratch','replay','new','unrelated','project']:
 for name in ['fixed','input','output','both','delay','shift']:
     a=[max(float(r['nmse2']),float(r['nmse3'])) for r in read('io') if r['condition']==name]
     print(name,sum(v<=.01 for v in a),np.median(a))
+for arm in ['project','guard','replay']:
+    a=np.array([[float(r[k]) for k in ['linear','remainder','outside','initial_guard','calls','passed','old','new']] for r in read('curvature') if r['arm']==arm])
+    print(arm,np.median(a,0),sum(a[:,1]>a[:,0]),sum(a[:,3]>.01),sum(a[:,5]),sum(a[:,6]<=.01),sum(a[:,7]<=.01))

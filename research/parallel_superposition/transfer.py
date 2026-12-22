@@ -34,17 +34,18 @@ def train(w,cols,draw,project=False):
             mu=min(1e12,mu*4)
     return w,first,pred,score
 
-with open('transfer.csv','w') as f:
-    out=csv.writer(f,lineterminator='\n')
-    out.writerow('seed arm old_val first cumulative predictor old_test new_test sha256'.split())
-    for seed in range(1010,1030):
-        x,targets,w0,draw=data(seed)
-        for arm in ['new','replay','unrelated','scratch','project']:
-            y=targets[:,[int(arm=='unrelated'),3]]
-            sd=y[:2048].std(0)
-            pre=0 if arm=='scratch' else 40
-            w=w0 if not pre else train(w0,[0],draw[:40])[0]
-            old=np.mean(((forward(x[2048:2560],w)[0][:,0]-y[2048:2560,0])/sd[0])**2)
-            w,k,p,score=train(w,[1] if arm in ('new','project') else [0,1],draw[40:],arm=='project')
-            np.save(f'raw/b{seed}{arm}',w)
-            out.writerow([seed,arm,old,k,k+pre,p,*score(slice(2560,None)),hashlib.sha256(w.tobytes()).hexdigest()])
+if __name__=='__main__':
+    with open('transfer.csv','w') as f:
+        out=csv.writer(f,lineterminator='\n')
+        out.writerow('seed arm old_val first cumulative predictor old_test new_test sha256'.split())
+        for seed in range(1010,1030):
+            x,targets,w0,draw=data(seed)
+            for arm in ['new','replay','unrelated','scratch','project']:
+                y=targets[:,[int(arm=='unrelated'),3]]
+                sd=y[:2048].std(0)
+                pre=0 if arm=='scratch' else 40
+                w=w0 if not pre else train(w0,[0],draw[:40])[0]
+                old=np.mean(((forward(x[2048:2560],w)[0][:,0]-y[2048:2560,0])/sd[0])**2)
+                w,k,p,score=train(w,[1] if arm in ('new','project') else [0,1],draw[40:],arm=='project')
+                np.save(f'raw/b{seed}{arm}',w)
+                out.writerow([seed,arm,old,k,k+pre,p,*score(slice(2560,None)),hashlib.sha256(w.tobytes()).hexdigest()])
