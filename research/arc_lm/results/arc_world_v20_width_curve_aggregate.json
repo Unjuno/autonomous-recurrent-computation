@@ -75,7 +75,16 @@
       "exact_mean": 0.7083333333333334,
       "exact_std": 0.5051814855409226,
       "pixel_mean": 0.9889322916666666
+    },
+    "w32_K32": {
+      "params": 1280,
+      "exact_mean": 0.0,
+      "exact_std": 0.0,
+      "pixel_mean": 0.7779947916666666
     }
   },
-  "limits": "3 seeds per cell; w256 cells come from the same normalized-padding runs; unmeasured cells omitted; descriptive only."
+  "limits": "3 seeds per cell; w256 cells come from the same normalized-padding runs; unmeasured cells omitted; descriptive only.",
+  "notes": {
+    "w16_K32": "infeasible: the fixed one-hot input code needs width >= K"
+  }
 }
