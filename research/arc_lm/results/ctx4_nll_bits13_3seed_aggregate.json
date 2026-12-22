@@ -1,0 +1,85 @@
+{
+  "study": "arc_lang_compliant_v1",
+  "experiment": "ctx4_nll_bits13_3seed",
+  "context": 4,
+  "objective": "nll",
+  "code_scheme": "maxmin",
+  "n_bits": 13,
+  "sigma2": 0.5,
+  "steps_budget": 5000,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_tags": [
+    "arc_compliant_ctx4_maxmin13_nll_s0",
+    "arc_compliant_ctx4_maxmin13_nll_s1",
+    "arc_compliant_ctx4_maxmin13_nll_s2"
+  ],
+  "val": {
+    "token_acc": {
+      "per_seed": [
+        0.3803435662028403,
+        0.3784786974609095,
+        0.37742074307846796
+      ],
+      "mean": 0.3787476689140726,
+      "std": 0.001479859110204061
+    },
+    "bit_mse": {
+      "per_seed": [
+        0.8467606039990743,
+        0.852810028690766,
+        0.8479236141779497
+      ],
+      "mean": 0.84916474895593,
+      "std": 0.0032100150198942573
+    },
+    "bpc_sigma2_0.5": {
+      "per_seed": [
+        4.113122888499958,
+        4.13176485082273,
+        4.155057000911451
+      ],
+      "mean": 4.13331491341138,
+      "std": 0.021009984922804658
+    }
+  },
+  "test": {
+    "token_acc": {
+      "per_seed": [
+        0.373296514129967,
+        0.3735116912924975,
+        0.37123439965571653
+      ],
+      "mean": 0.3726808683593937,
+      "std": 0.001257290374518457
+    },
+    "bit_mse": {
+      "per_seed": [
+        0.850609042434079,
+        0.8576293599477967,
+        0.8524289300652541
+      ],
+      "mean": 0.8535557774823765,
+      "std": 0.003643288806073364
+    },
+    "bpc_sigma2_0.5": {
+      "per_seed": [
+        4.1674409992056916,
+        4.206847932361596,
+        4.230716825145814
+      ],
+      "mean": 4.201668585571034,
+      "std": 0.031954291761574806
+    }
+  },
+  "unigram_val_bpc": 4.807988410727143,
+  "reference_10bit": {
+    "val_token_acc": 0.349,
+    "val_token_acc_std": 0.0045,
+    "bpc_sigma2_0.5": 4.17
+  },
+  "limits": "3 seeds, context 4 + token NLL, max-min 13-bit, 5,000 steps, single protocol, descriptive only; 10-bit reference: val token acc 0.3490 +/- 0.0045, bpc 4.170."
+}
