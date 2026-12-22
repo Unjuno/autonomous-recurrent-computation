@@ -1,0 +1,83 @@
+{
+  "experiment": "context 1, maxmin 10-bit code, token NLL objective",
+  "script": "research/arc_lm/arc_lang_compliant_v10.py",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_files": [
+    "research/arc_lm/results/arc_compliant_ctx1_maxmin10_nll_s0.json",
+    "research/arc_lm/results/arc_compliant_ctx1_maxmin10_nll_s1.json",
+    "research/arc_lm/results/arc_compliant_ctx1_maxmin10_nll_s2.json"
+  ],
+  "config": {
+    "context": 1,
+    "code_scheme": "maxmin",
+    "n_bits": 10,
+    "objective": "nll",
+    "sigma2": 0.5,
+    "steps": 5000,
+    "batch": 64,
+    "lr": 0.001
+  },
+  "val": {
+    "token_acc": {
+      "per_seed": {
+        "0": 0.18544685124085497,
+        "1": 0.1899117773633625,
+        "2": 0.22550566633194663
+      },
+      "mean": 0.2002880983120547,
+      "stdev": 0.02195286300117298
+    },
+    "bit_mse": {
+      "per_seed": {
+        "0": 0.9402436676177912,
+        "1": 0.9366825397838855,
+        "2": 0.9405038832682894
+      },
+      "mean": 0.9391433635566554,
+      "stdev": 0.002135103809341138
+    },
+    "bpc_sigma2_0.5": {
+      "per_seed": {
+        "0": 5.160134433075505,
+        "1": 5.160215855258751,
+        "2": 5.162306042091703
+      },
+      "mean": 5.160885443475319,
+      "stdev": 0.001230947892737001
+    }
+  },
+  "test": {
+    "token_acc": {
+      "per_seed": {
+        "0": 0.18155573088509538,
+        "1": 0.1862358341701334,
+        "2": 0.22394563190360064
+      },
+      "mean": 0.19724573231960982,
+      "stdev": 0.02324089757380406
+    },
+    "bit_mse": {
+      "per_seed": {
+        "0": 0.9387147147396037,
+        "1": 0.9363575647385373,
+        "2": 0.9387499330598305
+      },
+      "mean": 0.9379407375126572,
+      "stdev": 0.001371180916967447
+    },
+    "bpc_sigma2_0.5": {
+      "per_seed": {
+        "0": 5.145881209661534,
+        "1": 5.161713380756395,
+        "2": 5.14839158814381
+      },
+      "mean": 5.151995392853913,
+      "stdev": 0.00850911080464114
+    }
+  },
+  "limits": "3 seeds, context 1 + token NLL, max-min 10-bit, 5,000 steps, single protocol, descriptive only"
+}
