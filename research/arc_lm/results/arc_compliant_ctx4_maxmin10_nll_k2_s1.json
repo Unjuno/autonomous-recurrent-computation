@@ -1,0 +1,61 @@
+{
+  "study": "arc_lang_compliant_v1",
+  "kind": "original_ARC_only",
+  "context": 4,
+  "code_scheme": "maxmin",
+  "n_bits": 10,
+  "time_order": "natural",
+  "objective": "nll",
+  "sigma2": 0.5,
+  "c_l2": 0.0,
+  "c_l1": 0.0,
+  "bit_permutation": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "vocab": 65,
+  "input_dim": 260,
+  "params": 69680,
+  "steps_budget": 5000,
+  "lr": 0.001,
+  "seed": 1,
+  "k_steps": 2,
+  "arc_steps": 20,
+  "readout_times": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+  ],
+  "val": {
+    "bit_mse": 0.8445665842593663,
+    "bit_acc": 0.6646786687706211,
+    "token_acc": 0.3496987519724573,
+    "bpc_sigma2_0.5": 4.195479645527701
+  },
+  "test": {
+    "bit_mse": 0.848616999026344,
+    "bit_acc": 0.6618472959403242,
+    "token_acc": 0.3410737340410271,
+    "bpc_sigma2_0.5": 4.250684748348471
+  },
+  "unigram_val_bpc": 4.807988410727143,
+  "wall_seconds": 1189.4521870613098,
+  "status": "ok",
+  "error": null,
+  "limits": "Original ARC only (no learnable input/output layer, no attention/gates/router, no injection); fixed one-hot input code, fixed 10-bit output code, nearest-code decoding is analysis-side; tiny Shakespeare char-level; single seed; small W. k_steps=2 realized as 20 synchronous kernel updates with the scalar readout at times 1,3,...,19 (two updates per readout, one bit per readout): arc_lang_compliant_v10.py as committed has no --k-steps flag."
+}
