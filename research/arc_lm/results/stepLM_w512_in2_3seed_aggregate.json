@@ -1,0 +1,30 @@
+{
+  "stepLM_w512_in2_3seed": {
+    "tags": [
+      "stepLM_fb1_w512_in2_lr001",
+      "stepLM_fb1_w512_in2_lr001_s1",
+      "stepLM_fb1_w512_in2_lr001_s2"
+    ],
+    "n": 3,
+    "params": 332865,
+    "val_bpc": {
+      "per_seed": [
+        2.344042602673935,
+        2.324715004263948,
+        2.3198734454170995
+      ],
+      "mean": 2.3295436841183275,
+      "std": 0.01278765625431339
+    },
+    "test_bpc": {
+      "per_seed": [
+        2.5015108959552497,
+        2.482629990234132,
+        2.4793776102002916
+      ],
+      "mean": 2.4878394987965575,
+      "std": 0.011950933820172769
+    }
+  },
+  "limits": "3 seeds, width 512, inner 2, feedback on, lr 1e-3, 1,000 steps; derived architecture; mean +/- sample std."
+}
