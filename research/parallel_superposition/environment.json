@@ -1,0 +1,17 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu": "INTEL XEON PLATINUM 8573C",
+  "clock": "uncontrolled",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "batch": 32,
+  "threads_requested": 1,
+  "blas": [
+    {
+      "internal_api": "openblas",
+      "version": "0.3.30",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "cuda_tested": false
+}
