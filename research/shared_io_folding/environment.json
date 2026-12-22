@@ -1,0 +1,24 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "backend": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "CPU": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "GPU": "unused",
+  "clock": "effective clock not measured",
+  "batch": 32,
+  "precision": "float64",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seconds": "training, validation and final test only, perf_counter equivalent",
+  "core_sha256": "888561099e8b837e62ab6a4dcbfb1f060e6eb640fbb8ca42e8e1ea1989c54597"
+}
