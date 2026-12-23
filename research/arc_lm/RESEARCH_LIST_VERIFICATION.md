@@ -1,0 +1,28 @@
+# ARC research list 01-10: verification against repository evidence
+
+Date 2026-12-24. Source: the user's pasted priority list (Original ARC
+architecture unchanged; inference efficiency over learning cost; evaluate
+total compute cost; never confuse accuracy with speed; reject changes that
+destroy existing functions). Broad claims remain NOT_VERIFIED.
+
+| # | Item | Evidence in repo | Status |
+|---|---|---|---|
+| 01 | Numerical-computation foundation | `research/parallel_superposition/RESIDUAL_PILOT.md` (commit 746b164): external residual correction cut numerical MSE ratio to ~4e-8 (fp32) at time ratio .28-.42, but the correction arms added ~200 ms fit and worsened task error on S -> **pilot verdict FAIL**. Phase-0 numerical verification (49 checks) and kernel checks PASS. | PARTIAL: correction helps numerically, total-cost verdict FAIL |
+| 02 | Initial-condition optimization | `h06_*` series: init x order factorial (eta^2 init .45, interaction .49), init-scale play (narrow optimum alpha=1, .583 +/- .382), orthogonal-init is best; W0 spectrum not predictive. | PARTIAL (exploratory) |
+| 03 | High-dimensional verification 14..896 | Width curves: capacity play w16-256 with normalized padding (K=8/16/32), step-loop width scaling w128-2,048 with saturation at 1,024. Width 448/896 not measured. | PARTIAL (up to 256 capacity / 2,048 step-loop) |
+| 04 | Learning-method optimization | `research/shared_io_folding`: damped Gauss-Newton vs Adam, paired seeds, GN 20/20 vs Adam 2/20 at matched MAC. Here: NLL objective, cosine, warmup (neutral), inner-step rule, orthogonal projection (harmful). | PARTIAL: GN strongly favored on its task |
+| 05 | Automatic function extraction | Neuron-ablation profiles and causal interventions (`h06_*`, `r12_circuit_reuse_v2`) - proxies only. | NOT_VERIFIED (proxy) |
+| 06 | Specialized-model generation | Partial sharing v2 narrowly supported; ARC-LM distillation (derived series) beats its teacher. | PARTIAL / proxy |
+| 07 | Self-correction mechanism | Residual correction (FAIL on cost); gate-triggered replay (two-task-specific). | NOT_VERIFIED |
+| 08 | Separation-threshold optimization | Low-rank sharing NOT_SUPPORTED; width-capacity effect supported. | PARTIAL (negative) |
+| 09 | Circuit reuse/generalization | `r12_cumulative_circuit_reuse_v3` NOT_SUPPORTED; replay retention series (2:1 replay pass-count supported to 6 tasks). | PARTIAL |
+| 10 | Physical-computing expansion | No hardware experiment in the repo. | NOT_VERIFIED |
+
+## Verified statement of the pilot handoff
+
+`RESIDUAL_PILOT.md` (only in commit 746b164, not in the current tree) records:
+verdict FAIL under the frozen criteria (median numerical MSE ratio <= .8,
+worst task NMSE not worse, median time ratio <= 1.05 for both tasks). fp32
+execution is both far more accurate and ~2.5-3.5x faster, while the
+correction mechanisms themselves do not reduce operations and add fitting
+time. Automatic extraction of computational functions is unverified.
