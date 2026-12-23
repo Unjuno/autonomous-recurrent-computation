@@ -1,0 +1,5 @@
+task,mode,control,pass_count,low_pass_count,paired_improvement_vs_low_median,paired_wins_vs_low,paired_wins_vs_control,median_time_reduction_vs_high,paired_time_reduction_vs_high_median,median_time_ratio_vs_low,full_primary_pass
+S,adapt_update,periodic_update,4,3,0.334260070821898,7,6,-0.38826574906900246,-0.36716478518899387,1.0219049442969117,0
+S,adapt_time,random_time,3,3,-0.0021179784653275746,4,3,-0.47798997306313185,-0.47179397982386617,1.0879511088617966,0
+I,adapt_update,periodic_update,3,3,0.049864510519045946,4,4,-0.3133802047220293,-0.33271401311166615,0.9825705826881662,0
+I,adapt_time,random_time,3,3,-0.5399267537886484,2,3,-0.43580119629507696,-0.45711939517781164,1.0741566021749231,0
