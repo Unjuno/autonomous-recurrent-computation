@@ -1,0 +1,15 @@
+{
+  "ring": {
+    "max_output_error": 1.3877787807814457e-16,
+    "max_reconstructed_signal_error": 0.0,
+    "max_inactive_ring_state": 0.0,
+    "max_independent_impl_error": 0,
+    "nonzero_weights": 24,
+    "steps": 120,
+    "batch": 2048,
+    "readouts_square": 40,
+    "readouts_quartic": 39
+  },
+  "sec": 6.566550987001392,
+  "numpy": "2.3.5"
+}
