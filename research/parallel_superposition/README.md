@@ -24,3 +24,11 @@ runs.csv task 1–5 in results table order. first_val −1 means never observed 
 [Failure index](failures.csv) covers terminal quality failures including IO diagnostics. The two CSVs with intervention and IO rows are diagnostics on trained weights, not extra training runs.
 
 Run python transplant.py after runner.py for [D](D.md). It imports verify.py and also regenerates effects.csv. [transplant.csv](transplant.csv) includes its own failures. The original failure index predates D.
+
+## Adaptive numerical precision — 2026-12-23 JST
+
+[Results and theory](ADAPTIVE_PRECISION_RESULTS.md) · [Registered plan](ADAPTIVE_PRECISION_PLAN.md) · [Independent audit plan](ADAPTIVE_AUDIT_PLAN.md) · [Summary](adaptive_summary.csv) · [All training runs](adaptive_runs.csv) · [Decisions](adaptive_decisions.csv)
+
+112 new trainings and six calibration replays. The error estimator and fixed-weight selective precision audit support targeted virtual numerical correction; the prespecified end-to-end training/cost gate failed. Original ARC and main are unchanged.
+
+Reproduce in this directory with `python adaptive_precision.py`, `python adaptive_cal_replay.py`, `python adaptive_audit.py`, `python adaptive_numeric.py`, `python adaptive_nontrivial_gradient.py`, and `python adaptive_stats.py`. For archived results without retraining, run `python adaptive_unpack.py` to verify and extract the full 141-array weight archive (27 initial, 112 final, 2 witnesses) and five raw CSVs including all events, validation history, calibration, slot audit and terminal verification. [Manifest](adaptive_archive_manifest.json) and [SHA256SUMS](ADAPTIVE_SHA256SUMS.txt). Input datasets regenerate from the exact seeds in the runners.
