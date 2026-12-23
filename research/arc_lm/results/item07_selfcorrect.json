@@ -1,0 +1,14 @@
+{
+  "study": "item07_selfcorrect",
+  "checkpoint": "checkpoints/compliant_w.npz",
+  "pass1": {
+    "bit_acc": 0.6776610242432937,
+    "token_acc": 0.3060715822694018
+  },
+  "pass2": {
+    "bit_acc": 0.5427019079041744,
+    "token_acc": 0.11815019365944628
+  },
+  "improved_bit_acc": false,
+  "limits": "Single saved checkpoint, 20 forward steps, no retraining; pass 2 starts from pass 1's state. Proxy for self-correction by continued computation only."
+}
