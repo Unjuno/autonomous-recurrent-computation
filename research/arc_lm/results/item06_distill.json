@@ -1,0 +1,19 @@
+{
+  "study": "item06_distill",
+  "rank": 16,
+  "teacher_steps": 3000,
+  "student_steps": 3000,
+  "teacher_params": 69680,
+  "student_params": 10400,
+  "compression": 6.7,
+  "teacher_val": {
+    "token_acc": 0.3046370678525319,
+    "bpc": 4.537621300020577
+  },
+  "student_val": {
+    "token_acc": 0.2695093960694305,
+    "bpc": 6.646422159589498
+  },
+  "teacher_acc_retention": 0.8846900935899699,
+  "limits": "Original ARC math for teacher and student per-step computation; rank-16 factorization is optimization-side compression; single seed, soft-bit MSE distillation only."
+}
