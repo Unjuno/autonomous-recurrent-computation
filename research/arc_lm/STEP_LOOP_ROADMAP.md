@@ -37,6 +37,19 @@ restore a spectral-radius crossing.
    (output multiplexing), which was the only effective lever in the
    Original-ARC interface study (13 bits .3788 vs 10 bits .3490).
 
+## Theory note: why decoder multiplexing of the readout bits is a no-op
+
+At every inner step the fixed readout is b = (h12 - h13)/sqrt2 = r^T h with r
+fixed, so each bit is a linear functional of the state h at that step. A
+decoder of the form head([h; b]) = A h + B b is therefore exactly equivalent
+to a linear head A' h with A' = A + B r^T: concatenating the bits adds no
+expressive power. This was confirmed empirically: a use-bits run produced
+results and a parameter count identical to the baseline, because the flag had
+not taken effect - and even when implemented, the model class cannot change.
+Genuine multiplexing would require either a nonlinear decoder on the bits or
+reading at times beyond the final state, neither of which is a safe lever at
+present. The measured lever remains width with a small inner-step count.
+
 ## Long-run aim
 
 Reach a frontier-scale method by scaling width with a stable update rule
