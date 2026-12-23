@@ -1,0 +1,9 @@
+{
+  "cpu": "AMD EPYC 9V74 (previous proc/cpuinfo)",
+  "numpy": "2.3.5",
+  "longdouble_sig_bits": 64,
+  "fp64_sig_bits": 53,
+  "threads": 1,
+  "seconds": 29.785548755997297,
+  "clock": "unmeasured"
+}
