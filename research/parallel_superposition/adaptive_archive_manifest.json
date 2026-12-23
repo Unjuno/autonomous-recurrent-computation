@@ -1,0 +1,22 @@
+{
+  "zip_sha256": "213919aa5b5506ef1b8c5ff25138ddb86da0a9d61067c97220749eeb12a754db",
+  "parts": [
+    "adaptive_archive.b64.01",
+    "adaptive_archive.b64.02",
+    "adaptive_archive.b64.03",
+    "adaptive_archive.b64.04",
+    "adaptive_archive.b64.05",
+    "adaptive_archive.b64.06",
+    "adaptive_archive.b64.07",
+    "adaptive_archive.b64.08",
+    "adaptive_archive.b64.09"
+  ],
+  "files": {
+    "adaptive_events.csv": "0861d19b9e3cb87ca819bf8dfa31d348d88110c5d53e511ffaca8171c79b42c5",
+    "adaptive_history.csv": "97d4ce1c6c9c9881bc94e36088d867b9315d9717274f9ba1754dab18bb723bc2",
+    "adaptive_calibration.csv": "820b8c20ad13c0bc62da8196e09b3f71bdf8f1088b265b38f3d22219290ad937",
+    "adaptive_slot_audit.csv": "6eebf4430c6c85852d5728f9f044f7519f595ab53aefd6de5d8bb589e4fdc373",
+    "adaptive_verification.csv": "e861b561881daa154e7ba4d3cbee9521497a6961cc79b0487f88b0e9d651db78",
+    "adaptive_weights.npz": "16187a420f748c523b9bf30b53e68ded5b7d444a53d24384a842d8fb07ba5327"
+  }
+}
