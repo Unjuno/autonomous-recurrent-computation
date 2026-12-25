@@ -7,7 +7,7 @@ from .core import rollout, loss_grad, adam_update
 
 def cost_matrix(pred, y, inverse_variance):
     """Batch-common teacher-by-time normalized squared error (K,T)."""
-    pred, y, iv = np.asarray(pred), np.asarray(y), np.asarray(inverse_variance)
+    pred, y, iv = np.asarray(pred, dtype=float), np.asarray(y, dtype=float), np.asarray(inverse_variance, dtype=float)
     return np.mean((pred[:, None, :] - y[:, :, None])**2, axis=0) * iv[:, None]
 
 
@@ -22,12 +22,6 @@ def assign(cost):
     return cols
 
 
-def score(cost, times=None):
-    times = assign(cost) if times is None else np.asarray(times, dtype=int)
-    err = cost[np.arange(len(times)), times]
-    return float(err.mean() + err.max()), times, err
-
-
 def v2_plans(cost, horizon):
     """Readable version of the three-candidate v2 policy.
 
@@ -37,7 +31,8 @@ def v2_plans(cost, horizon):
     """
     if horizon < 1:
         raise ValueError("positive horizon required")
-    _, a, err = score(cost)
+    a = assign(cost)
+    err = cost[np.arange(len(a)), a]
     k = int(np.argmax(err))
     plans = [[a.copy() for _ in range(horizon)]]
     alt = cost.copy()
@@ -60,8 +55,6 @@ class Selection:
     candidate: int
     scores: tuple
     attempted_updates: int
-    accepted_updates: int
-    probe_evaluations: int
 
 
 def select_plan(w, state, train_batches, probe, steps, inverse_variance, plans, lr=1e-3):
@@ -81,9 +74,12 @@ def select_plan(w, state, train_batches, probe, steps, inverse_variance, plans, 
         for (x, y), times in zip(train_batches, plan):
             _, g = loss_grad(x, y, ww, steps, times, inverse_variance)
             ww, ss = adam_update(ww, ss, g, lr=lr)
-        q, _, _ = score(cost_matrix(rollout(px, ww, steps), py, inverse_variance))
+        cm = cost_matrix(rollout(px, ww, steps), py, inverse_variance)
+        _assigned = assign(cm)
+        _err = cm[np.arange(len(_assigned)), _assigned]
+        q = float(_err.mean() + _err.max())
         candidates.append((ww, ss))
         scores.append(q)
     chosen = int(np.argmin(scores))
     ww, ss = candidates[chosen]
-    return Selection(ww, ss, chosen, tuple(scores), len(plans) * len(train_batches), len(train_batches), len(plans))
+    return Selection(ww, ss, chosen, tuple(scores), len(plans) * len(train_batches))

@@ -58,7 +58,6 @@ Historical experiment scripts and large checkpoints are being curated separately
 ```sh
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python -m arc.demo
 ```
 
 ## Research priorities

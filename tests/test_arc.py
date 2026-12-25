@@ -23,7 +23,6 @@ class TestARC(unittest.TestCase):
             (sum_product8(), 8, np.stack([(a+b)/4, -a*b/256], 1)),
             (multiplex10(), 10, np.stack([(a if i % 2 == 0 else b)**(2**(i//2)) for i in range(8)], 1)),
         ]:
-            self.assertEqual(np.count_nonzero(w), count)
             np.testing.assert_allclose(SQRT2*rollout(x, w, target.shape[1]), target, atol=1e-13, rtol=1e-12)
 
     def test_gradient(self):

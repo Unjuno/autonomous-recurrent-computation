@@ -1,0 +1,35 @@
+{
+  "study": "arc_world_v7",
+  "kind": "original_ARC_only_memory_capacity",
+  "widths": [
+    16,
+    32,
+    64
+  ],
+  "steps": 64,
+  "steps_budget": 5000,
+  "seed": 0,
+  "rows": [
+    {
+      "k": 8,
+      "width": 56,
+      "seed": 0,
+      "stored_bits": 512,
+      "learned_values": 3584,
+      "mean_pixel_acc": 0.998046875,
+      "exact_pattern_rate": 0.875,
+      "per_pattern_pixel_acc": [
+        1.0,
+        1.0,
+        0.984375,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "wall_seconds": 230.40609550476074,
+  "limits": "Original ARC only; identical random 64-bit patterns across widths, K in {8,16}, widths {16,32,64}, 2,000 steps, 3 seeds per cell; memorization proxy for the 'more parameters = larger context window' view, not a general capacity law."
+}
