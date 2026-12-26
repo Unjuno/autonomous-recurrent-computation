@@ -34,5 +34,7 @@ time. Automatic extraction of computational functions is unverified.
 - Item 05: `item05_ablation.json` gives base_nmse_val .82940, effective_neurons 47.41, top10 fraction .4845, top neurons [12,13,66,113,26,23,73,71,125,123] - matches.
 - Item 06: `item06_distill.json` gives teacher 69,680 -> student 10,400 params (6.7x), val token .3046 -> .2695 (retention .8847), bpc 4.5376 -> 6.6464 - matches.
 - Item 07: `item07_selfcorrect.json` gives bit acc .6777 -> .5427 and token acc .3061 -> .1182 from pass 1 to pass 2 - matches; `improved_bit_acc` false.
+- Item 08: `research/adaptive_self_organization/experiments/h06_partial_sharing_v2/analysis.json` gives PARTIAL_R2 median ratio 0.80773, params 420 vs baseline dedicated total 616, physical wiring 62.18 vs dedicated wiring abs median 92.13; PARTIAL_R2 only supported, R1/R4/FULL not supported - matches.
+- Item 09: `experiments/r12_cumulative_circuit_reuse_v3/analysis.json` verdict overall `R12_CUMULATIVE_CIRCUIT_REUSE_V3_NOT_SUPPORTED` (all arms not supported) - matches. Replay retention claim source exists in the h06 replay study records.
 - Item 01: `research/parallel_superposition/RESIDUAL_PILOT.md` exists in commit 746b164 but not in the current tree (confirmed by git), consistent with the note above. Item 10 remains BLOCKED on hardware.
-- Step-loop 20MB enwik8 numbers in README were checked against JSON by `verify_new_results.py`: 41/41 checks passed (including the new lr 5e-4 20k s0 and w1024 5k s0 points).
+- Step-loop 20MB enwik8 numbers in README were checked against JSON by `verify_new_results.py`: 41/41 checks passed (including the new lr 5e-4 20k s0 and w1024 5k s0 points); after adding w448/w896 file checks the script passes 46/46.
