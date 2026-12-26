@@ -129,6 +129,8 @@ cosine 成功は幅に強くゲートされる（28→56の間に閾値; 112で�
 - 読み出し遮断で全出力0。
 - 注意: 解析的疎構成（診断専用）であり、学習による自律形成や演算量削減の証拠ではない。全組合せ生成には15ステップ必要。
 
+so no clean provision of the shifted phase; direct timed readout multiplexing tests the fixed-readout hypothesis. PS03 20-seed intervention confirmation on the pre-registered cosine confirmation models ([PS03 confirm](parallel_superposition/PS03_CONFIRM_20SEED.md), seeds 8601–8620): base median prod1 .001045/prod2 .001485/recall .000442/.000470; topA/topB blocking separates recall only 15/20 and 14/20; product blocking median .814/.615 but exceeds random-size4 p95 median 1.537 on only 1/20 seeds each; phase-shift replacement predicts worse than baseline 0/20 for both A and B (medians shifted 1.671/1.452 vs base .411/.303). Mechanism identification remains negative/unsupported.
+
 ### 対照タスク（`phase_comm_controls.py`、幅56 cosine 12,000更新、seed 8501–8505）
 
 | 対照 | 内容 | 合格/5 | 積NMSE中央値 | 保持NMSE中央値 |
