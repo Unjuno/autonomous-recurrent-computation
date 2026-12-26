@@ -81,10 +81,10 @@ def main():
     width, k = int(sys.argv[1]), int(sys.argv[2])
     row = run(k, width, SEED)
     rec = {"study": "arc_world_v7", "kind": "original_ARC_only_memory_capacity",
-           "widths": [16, 32, 64], "steps": STEPS, "steps_budget": BUDGET, "seed": SEED,
+           "widths": [width], "steps": STEPS, "steps_budget": BUDGET, "seed": SEED,
            "rows": [row],
            "wall_seconds": time.time() - t0,
-           "limits": "Original ARC only; identical random 64-bit patterns across widths, K in {8,16}, widths {16,32,64}, 2,000 steps, 3 seeds per cell; memorization proxy for the 'more parameters = larger context window' view, not a general capacity law."}
+           "limits": f"Original ARC only; identical random 64-bit patterns; this run w{width} K{k} seed{SEED}; normalized padding 0.5/sqrt(width), lr 3e-4, 5,000 updates; single seed per cell in this script; memorization proxy, not a general capacity law."}
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / f"arc_world_v20_w{width}_K{k}_s{SEED}.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
     print(f"w{width} K{k} seed{SEED} exact={row['exact_pattern_rate']:.3f} pixel={row['mean_pixel_acc']:.4f}", flush=True)

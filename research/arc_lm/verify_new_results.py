@@ -1,5 +1,6 @@
 """Verify committed 20MB enwik8 step-loop numbers against their JSON artifacts and docs."""
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -69,9 +70,28 @@ for key in ("val_bpc", "test_bpc"):
     checks.append((f"lr5e-4 5k {key} mean", abs(agg5[key]["mean"] - statistics.mean(vals)) < 1e-12, agg5[key]["mean"], statistics.mean(vals)))
     checks.append((f"lr5e-4 5k {key} std", abs(agg5[key]["std"] - statistics.stdev(vals)) < 1e-12, agg5[key]["std"], statistics.stdev(vals)))
 
+# lr 5e-4 single-seed points already produced (seed replications may follow)
+new_points = {
+    "stepLM_enwik8_20m_w2048_in2_20k_lr0005_s0.json": (2.1957, 2.0134, 20000, 0.0005, 2048, 15534796),
+    "stepLM_enwik8_20m_w1024_in2_5k_lr0005_s0.json": (2.3203, 2.1467, 5000, 0.0005, 1024, 6720204),
+}
+for fn, (v, t, steps, lr, width, params) in new_points.items():
+    j = load(fn)
+    checks.append((f"{fn} finite val/test", bool(math.isfinite(j["val_bpc"]) and math.isfinite(j["test_bpc"])), (j["val_bpc"], j["test_bpc"]), "finite"))
+    checks.append((f"{fn} rounded val/test", (round(j["val_bpc"], 4), round(j["test_bpc"], 4)) == (v, t), (round(j["val_bpc"], 4), round(j["test_bpc"], 4)), (v, t)))
+    checks.append((f"{fn} config", (j["steps"], j["lr"], j["width"], j["params"]) == (steps, lr, width, params), (j["steps"], j["lr"], j["width"], j["params"]), (steps, lr, width, params)))
+
+# w448/w896 K=8 seed0 capacity files (single seed) and header discrepancy note
+for w, lv in ((448, 204288), (896, 809984)):
+    j = load(f"arc_world_v20_w{w}_K8_s0.json")
+    row = j["rows"][0]
+    checks.append((f"w{w} K8 row", (row["width"], row["k"], row["seed"], row["exact_pattern_rate"], row["mean_pixel_acc"], row["learned_values"]) == (w, 8, 0, 1.0, 1.0, lv),
+                   (row["width"], row["k"], row["seed"], row["exact_pattern_rate"], row["learned_values"]), (w, 8, 0, 1.0, lv)))
+
 # docs text references
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
-for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935"]:
+for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935",
+               "2.1957", "2.0134", "2.3203", "2.1467", "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
 bad = [c for c in checks if not c[1]]
