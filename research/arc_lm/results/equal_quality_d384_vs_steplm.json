@@ -1,10 +1,17 @@
 {
-  "tf_d384_20k": {
+  "tf_d384_20k_3seed": {
     "params": 4912332,
     "mac_per_token_ctx64": 3912192,
-    "val_bpc": 2.1693181130252883,
-    "test_bpc": 1.9953778750134916,
-    "wall_seconds": 680.4375643730164
+    "val_bpc_mean": 2.1662315135179644,
+    "val_std": 0.008617039524002704,
+    "test_bpc_mean": 1.987273421901783,
+    "test_std": 0.00973201136693571,
+    "wall_seconds_per_seed": [
+      680.4375643730164,
+      364.7214152812958,
+      366.3815407752991
+    ],
+    "wall_seconds_one_seed": 680.4375643730164
   },
   "step_lm_w2048_20k_lr5e-4": {
     "params": 15534796,
@@ -22,28 +29,28 @@
   "ratios_stepLM_over_TF": {
     "params": 3.1624075897150274,
     "mac_per_token": 3.5911529904462767,
-    "val_bpc_difference_stepLM_minus_TF": 0.02487753767236578,
-    "test_bpc_difference_stepLM_minus_TF": 0.017321798791206655,
-    "wall_ratio_minus_one_approx": 7.506395297325656
+    "val_bpc_difference_stepLM_minus_TF_3seed": 0.027964137179689708,
+    "test_bpc_difference_stepLM_minus_TF_3seed": 0.025426251902915364,
+    "wall_ratio_vs_tf_mean": 10.855444656548986
   },
   "targets": {
     "params_le_0.1x": false,
     "mac_le_0.1x": false,
     "speed_ge_3x": false
   },
-  "verdict": "Smaller TF d384 beats step-LM w2048 20k on bpc with 3.16x fewer params, 3.59x fewer MAC/token, and 6.8-8.1x shorter wall time (contention caveat); step-LM final targets are not met in any direction.",
+  "verdict": "TF d384 20k 3seed (val 2.1662 +/- .0086 / test 1.9873 +/- .0097) matches/beats step-LM w2048 20k lr5e-4 (2.1942/2.0127) with 3.16x fewer params, 3.59x fewer MAC/token, and ~9x shorter mean wall; step-LM 40k (2.1649/1.9827) is only ~.0013/.0046 better than TF 3seed mean but still 3.16x params/3.59x MAC/~24x slower wall; targets unmet.",
   "step_lm_w2048_40k_lr5e-4": {
     "params": 15534796,
     "mac_per_token": 14049280,
     "val_bpc": 2.1648964014504006,
     "test_bpc": 1.9826751396805233,
     "wall_seconds": 11487.111704826355,
-    "ratios_vs_tf_d384_20k": {
+    "ratios_vs_tf_d384_20k_3seed": {
       "params": 3.1624075897150274,
       "mac_per_token": 3.5911529904462767,
-      "val_bpc_difference": -0.004421711574887688,
-      "test_bpc_difference": -0.012702735332968285,
-      "wall_ratio": 16.881948184931648
+      "val_bpc_difference_vs_mean": -0.0013351120675637596,
+      "test_bpc_difference_vs_mean": -0.004598282221259575,
+      "wall_ratio_vs_mean": 24.413989266132113
     }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "study": "tf_baseline_v1",
+  "tag": "tf_d384_L2_ff1024_ctx64_20k_s1",
+  "data": "enwik8_20m.txt",
+  "params": 4912332,
+  "d": 384,
+  "heads": 6,
+  "layers": 2,
+  "ff": 1024,
+  "ctx": 64,
+  "batch": 32,
+  "seq": 64,
+  "steps": 20000,
+  "lr": 0.0003,
+  "seed": 1,
+  "val_ce": 1.5061257593333721,
+  "val_bpc": 2.1728801639453805,
+  "test_ce": 1.379337165504694,
+  "test_bpc": 1.9899628883874614,
+  "wall_seconds": 364.7214152812958,
+  "device": "cuda",
+  "limits": "Derived comparison Transformer baseline; not Original ARC. Same 20MB enwik8 split and token batch as the step-LM experiments; one seed; not equal-quality efficiency evidence alone."
+}

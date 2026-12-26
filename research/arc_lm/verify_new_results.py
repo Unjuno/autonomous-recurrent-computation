@@ -142,17 +142,20 @@ checks.append(("tf384 finite/rounded", (math.isfinite(tf384["val_bpc"]), round(t
 eq = load("equal_quality_d384_vs_steplm.json")
 checks.append(("equal_quality ratios", (round(eq["ratios_stepLM_over_TF"]["params"], 3), round(eq["ratios_stepLM_over_TF"]["mac_per_token"], 3)) == (3.162, 3.591),
                (round(eq["ratios_stepLM_over_TF"]["params"], 3), round(eq["ratios_stepLM_over_TF"]["mac_per_token"], 3)), (3.162, 3.591)))
-r40 = eq["step_lm_w2048_40k_lr5e-4"]["ratios_vs_tf_d384_20k"]
-checks.append(("equal_quality 40k ratios", (round(r40["params"], 3), round(r40["mac_per_token"], 3), round(r40["wall_ratio"], 2)) == (3.162, 3.591, 16.88),
-               (round(r40["params"], 3), round(r40["mac_per_token"], 3), round(r40["wall_ratio"], 2)), (3.162, 3.591, 16.88)))
+r40 = eq["step_lm_w2048_40k_lr5e-4"]["ratios_vs_tf_d384_20k_3seed"]
+checks.append(("equal_quality 40k ratios", (round(r40["params"], 3), round(r40["mac_per_token"], 3), round(r40["wall_ratio_vs_mean"], 2)) == (3.162, 3.591, 24.41),
+               (round(r40["params"], 3), round(r40["mac_per_token"], 3), round(r40["wall_ratio_vs_mean"], 2)), (3.162, 3.591, 24.41)))
+tfagg = load("tf_d384_L2_ff1024_ctx64_20k_3seed_aggregate.json")
+checks.append(("tf384 3seed values", (round(tfagg["val_bpc"]["mean"], 4), round(tfagg["val_bpc"]["std"], 4), round(tfagg["test_bpc"]["mean"], 4), round(tfagg["test_bpc"]["std"], 4)) == (2.1662, 0.0086, 1.9873, 0.0097),
+               (round(tfagg["val_bpc"]["mean"], 4), round(tfagg["val_bpc"]["std"], 4), round(tfagg["test_bpc"]["mean"], 4), round(tfagg["test_bpc"]["std"], 4)), (2.1662, 0.0086, 1.9873, 0.0097)))
 
 # docs text references
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935",
                "2.1957", "2.0134", "2.3203", "2.1467", "2.3199", "2.1469", "2.1942", "2.0127",
                "2.2579", "2.0793", "2.9089", "2.7737", "2.2320", "2.1996", "2.2831", "2.1156",
-               "2.0728", "1.8933", "4,912,332", "3,912,192", "2.1693", "1.9954", "2.1649", "1.9827",
-               "widths 448 and 896", "204,288", "809,984"]:
+               "2.0728", "1.8933", "4,912,332", "3,912,192", "2.1693", "1.9954", "2.1662", "1.9873",
+               "2.1649", "1.9827", "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
 bad = [c for c in checks if not c[1]]
