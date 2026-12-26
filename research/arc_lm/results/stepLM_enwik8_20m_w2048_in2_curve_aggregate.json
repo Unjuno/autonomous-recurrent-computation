@@ -1,0 +1,23 @@
+{
+  "study": "arc_step_lm_v1",
+  "corpus": "enwik8_20m",
+  "width": 2048,
+  "inner_steps": 2,
+  "lr": 0.001,
+  "batch": 32,
+  "seq": 64,
+  "seed": 0,
+  "params": 15534796,
+  "points": {
+    "5000": {"val_bpc": 2.3401665006844516, "test_bpc": 2.171959825661577},
+    "20000": {"val_bpc": 2.286868593480862, "test_bpc": 2.1106705779774537},
+    "40000": {"val_bpc": 2.267215329798093, "test_bpc": 2.1012413604210085}
+  },
+  "width_1024_seed0_reference": {
+    "1000": {"val_bpc": 2.5478855179358266, "test_bpc": 2.389233161724527},
+    "5000": {"val_bpc": 2.365432203199815, "test_bpc": 2.1985901997626214},
+    "10000": {"val_bpc": 2.329484190661531, "test_bpc": 2.166909952828871},
+    "20000": {"val_bpc": 2.317017668125065, "test_bpc": 2.1548613212617127}
+  },
+  "limits": "Single seed (seed 0) per width; 20MB enwik8 slice; derived step-loop architecture, not Original ARC; 5k->20k->40k deltas val -0.053/-0.020 and test -0.061/-0.009 show clear diminishing returns."
+}
