@@ -134,6 +134,13 @@ checks.append(("bytes speed bench params/ratios", (sb["step_lm_w1024_params"], s
                (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)), (1581312, 5259520, 2983680, 5.56, 14.55)))
 checks.append(("bytes speed bench cpu batch1 seq64", (sb["device"], sb["threads"], sb["batch"], sb["seq"], sb["random_weights"]) == ("cpu", 1, 1, 64, True),
                (sb["device"], sb["threads"], sb["batch"], sb["seq"], sb["random_weights"]), ("cpu", 1, 1, 64, True)))
+tg = load("target_gap_analysis.json")
+checks.append(("target gap width limits", (tg["targets"]["tf_bytes_d384"]["joint_max_width_both_le_10pct"], tg["targets"]["tf_char_d384"]["joint_max_width_both_le_10pct"], tg["targets"]["tf_char_d768"]["joint_max_width_both_le_10pct"]) == (325, 382, 754),
+               (tg["targets"]["tf_bytes_d384"]["joint_max_width_both_le_10pct"], tg["targets"]["tf_char_d384"]["joint_max_width_both_le_10pct"], tg["targets"]["tf_char_d768"]["joint_max_width_both_le_10pct"]), (325, 382, 754)))
+checks.append(("target gap w320/w1024", (round(tg["widths"]["320"]["params_ratio_vs_tf_bytes"], 4), round(tg["widths"]["320"]["mac_ratio_vs_tf_bytes"], 4), round(tg["widths"]["1024"]["params_ratio_vs_tf_bytes"], 3), round(tg["widths"]["1024"]["mac_ratio_vs_tf_bytes"], 3)) == (0.0902, 0.0972, 0.530, 0.800),
+               (round(tg["widths"]["320"]["params_ratio_vs_tf_bytes"], 4), round(tg["widths"]["320"]["mac_ratio_vs_tf_bytes"], 4), round(tg["widths"]["1024"]["params_ratio_vs_tf_bytes"], 3), round(tg["widths"]["1024"]["mac_ratio_vs_tf_bytes"], 3)), (0.0902, 0.0972, 0.530, 0.800)))
+checks.append(("target gap speedup", (round(tg["speed_gap"]["required_speedup_for_3x_faster_w1024"], 2), round(tg["speed_gap"]["required_speedup_for_3x_faster_w2048"], 2)) == (16.69, 43.66),
+               (round(tg["speed_gap"]["required_speedup_for_3x_faster_w1024"], 2), round(tg["speed_gap"]["required_speedup_for_3x_faster_w2048"], 2)), (16.69, 43.66)))
 
 # w448/w896 K=8 seed0 capacity files (single seed) and header discrepancy note
 for w, lv in ((448, 204288), (896, 809984)):

@@ -1,0 +1,109 @@
+{
+  "study": "target_gap_analysis",
+  "vocab": 256,
+  "step_lm_formulas": {
+    "params": "2*256*w + w^2 + 8*w (emb+W+c+head)",
+    "mac_per_token": "2*w^2 + 256*w"
+  },
+  "targets": {
+    "tf_bytes_d384": {
+      "ref_params": 2983680,
+      "ref_mac": 2949120,
+      "params_10pct_limit": 298368.0,
+      "mac_10pct_limit": 294912.0,
+      "max_width_params_le_10pct": 344,
+      "max_width_mac_le_10pct": 325,
+      "joint_max_width_both_le_10pct": 325
+    },
+    "tf_char_d384": {
+      "ref_params": 4912332,
+      "ref_mac": 3912192,
+      "params_10pct_limit": 491233.2,
+      "mac_10pct_limit": 391219.2,
+      "max_width_params_le_10pct": 487,
+      "max_width_mac_le_10pct": 382,
+      "joint_max_width_both_le_10pct": 382
+    },
+    "tf_char_d768": {
+      "ref_params": 15326924,
+      "ref_mac": 13329408,
+      "params_10pct_limit": 1532692.4000000001,
+      "mac_10pct_limit": 1332940.8,
+      "max_width_params_le_10pct": 1004,
+      "max_width_mac_le_10pct": 754,
+      "joint_max_width_both_le_10pct": 754
+    }
+  },
+  "widths": {
+    "256": {
+      "params": 198912,
+      "mac_per_token": 196608,
+      "params_ratio_vs_tf_bytes": 0.06666666666666667,
+      "mac_ratio_vs_tf_bytes": 0.06666666666666667,
+      "meets_params_10pct_vs_tf_bytes": true,
+      "meets_mac_10pct_vs_tf_bytes": true
+    },
+    "320": {
+      "params": 269056,
+      "mac_per_token": 286720,
+      "params_ratio_vs_tf_bytes": 0.09017589017589017,
+      "mac_ratio_vs_tf_bytes": 0.09722222222222222,
+      "meets_params_10pct_vs_tf_bytes": true,
+      "meets_mac_10pct_vs_tf_bytes": true
+    },
+    "325": {
+      "params": 274881,
+      "mac_per_token": 294450,
+      "params_ratio_vs_tf_bytes": 0.09212817728442728,
+      "mac_ratio_vs_tf_bytes": 0.09984334309895833,
+      "meets_params_10pct_vs_tf_bytes": true,
+      "meets_mac_10pct_vs_tf_bytes": true
+    },
+    "344": {
+      "params": 297472,
+      "mac_per_token": 324736,
+      "params_ratio_vs_tf_bytes": 0.0996996996996997,
+      "mac_ratio_vs_tf_bytes": 0.11011284722222223,
+      "meets_params_10pct_vs_tf_bytes": true,
+      "meets_mac_10pct_vs_tf_bytes": false
+    },
+    "512": {
+      "params": 528640,
+      "mac_per_token": 655360,
+      "params_ratio_vs_tf_bytes": 0.17717717717717718,
+      "mac_ratio_vs_tf_bytes": 0.2222222222222222,
+      "meets_params_10pct_vs_tf_bytes": false,
+      "meets_mac_10pct_vs_tf_bytes": false
+    },
+    "1024": {
+      "params": 1581312,
+      "mac_per_token": 2359296,
+      "params_ratio_vs_tf_bytes": 0.5299871299871299,
+      "mac_ratio_vs_tf_bytes": 0.8,
+      "meets_params_10pct_vs_tf_bytes": false,
+      "meets_mac_10pct_vs_tf_bytes": false
+    },
+    "2048": {
+      "params": 5259520,
+      "mac_per_token": 8912896,
+      "params_ratio_vs_tf_bytes": 1.7627627627627627,
+      "mac_ratio_vs_tf_bytes": 3.022222222222222,
+      "meets_params_10pct_vs_tf_bytes": false,
+      "meets_mac_10pct_vs_tf_bytes": false
+    }
+  },
+  "speed_gap": {
+    "tf_over_stepLM_w1024": 5.5639847599307,
+    "tf_over_stepLM_w2048": 14.551821084685862,
+    "required_speedup_for_3x_faster_w1024": 16.6919542797921,
+    "required_speedup_for_3x_faster_w2048": 43.65546325405759,
+    "note": "CPU random-weight batch1 seq64 measurements; not equal-quality trained inference."
+  },
+  "quality_evidence": {
+    "bytes_w1024_5k": "val 2.3029/test 2.1704 bpb",
+    "bytes_w2048_5k": "val 2.2521/test 2.1168 bpb",
+    "tf_bytes_d384_20k": "val 2.1419/test 1.9978 bpb",
+    "note": "quality at widths <=344 untested"
+  },
+  "limits": "Accounting only; equal-quality and speed targets remain unmet/unverified."
+}
