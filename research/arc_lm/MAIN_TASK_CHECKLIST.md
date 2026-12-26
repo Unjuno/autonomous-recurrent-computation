@@ -70,6 +70,7 @@
 | V32 | 最終性能目標に対するパラメータ/MAC/状態会計 | **検証済み（目標未達を定量確認）** | `inference_accounting.py`/`inference_accounting.json`: パラメータ一致Transformer d768/L2/ff2048/ctx64 = 15,326,924 params, 13,329,408 MAC/token, KV 196,608 floats@ctx64。step-LM w2048 = 15,534,796 params, 14,049,280 MAC/token, 状態2,048 floats（KVなし）。比 params 1.014・MAC 1.054（目標≤0.1は未達）、状態はTF KVの1/96（ctx64）。品質・実測速度は未検証。 |
 | V33 | PS02 他群確認20seed・共有DNN対照 | **common PASS（20/20）、heterogeneous FAIL（11/20）、MLP 3/3** | `ps02_confirm20_groups_summary.json`（seed8901–8920）: common群 joint **20/20合格**（median max active .000826; single各20/20）、heterogeneous群 joint **11/20 FAIL**（median .007975; single_0/1 20/20、single_2(u⁴)18/20）。共有DNN対照 `ps02_mlp_control.py`（3-32-tanh-3 MLP, 227params, mac192, 全入力同時→3出力同時）は探索3/3合格（max NMSE .00908/.00963/.00977、閾値近傍）。MLPは制約の異なる派生アーキテクチャ対照。 |
 | V34 | PS03 前提の介入法校正（zero-learning疎回路） | **検証済み（陽性検出・陰性非検出・出力遮断の非特異性）** | `ps03_detector_calibration.py`/`PS03_CALIBRATION.md`: 幅14疎回路で陽性・陰性A/B/Cの解析出力誤差5.55e-17。和/差摂動検出器は陽性のみ対(2,3)検出、陰性A/B/C検出0。出力座標遮断は陰性Cの無関係u/v出力も同時に0化→単一出力遮断では内部共有を同定不能。`ps03_calibration_pass=true`。学習モデルへの本適用とPS04–PS08は未実施。 |
+| V35 | PS03 学習モデルへの介入検証 | **実施・負/不確定（限定）** | `PS03_LEARNED_MODEL_TESTS.md`（phase_comm cosine w56 5seed, h4介在）。topA遮断は recall_A を全seedで recall_B より破壊、topB遮断は逆（想起の部分分離）。積出力は topA/Bどちらの遮断でも大きく破壊され分散（prod1 .19–1.79; ランダム遮断95%超は1/5seed）。h3/h5置換による位相±1模擬は予測シフト対応NMSE1.25–2.70 > ベース.21–1.30で不支持。ドナー軌道交換も受取側.12–.80 vs ドナー1.20–1.74で転移せず。自由発展スペクトルも周期4/8集中なし。PS03学習モデルの共有回路同定は未確立。 |
 
 ## 検証で見つかった不整合と対応
 
