@@ -51,7 +51,7 @@
 |---|---|---|---|
 | V14 | P01–P18 の全 18 目的を抽出し、main の現状記述と対応付ける | **検証済み（抽出）** | `main_task_audit.py` → 18/18 抽出、`docs/research-purpose-ja.md` line 97 の「A01–A05 部分、A06–A12 未確立」を確認。実装・達成状況は未検証項目を含む。 |
 | V15 | A01–A12 の全 12 研究目的を抽出 | **検証済み（抽出）** | 12/12 抽出。 |
-| V16 | PS01–PS08 が main に存在するか、実行済みか | **検証済み（未実施）** | PLAN.md に PS01–PS08 の 8 行を確認。`research/parallel_superposition/` のファイルは main 上 `PLAN.md` のみ＝未実施。 |
+| V16 | PS01–PS08 が main に存在するか、実行済みか | **PS01のみ実行・PASS、PS02–08未実施** | PLAN.md に PS01–PS08 の 8 行を確認。**PS01 を zero-learning 実行（`ps01_check.py`, `PS01_RESULTS.md`）**: 中央区間恒等式が幅14/28/56で最大誤差 6.2e-16、方向微分 2.2e-10、11×11列挙誤差0、飽和領域では恒等式が1.55破れる（全中央割合.233）→PS01 PASS。PS02–PS08は未実施。 |
 | V17 | H01–H16 / R01–R17 台帳の完全性と状態 | **検証済み（抽出）** | H 16/16（H01–H16）、R 17/17（R01–R17）抽出、各状態を `MAIN_TASK_INVENTORY.md` に保存。 |
 | V18 | 最終性能目標 6 件の状態確認 | **検証済み（抽出）** | 6 件すべて抽出。パラメータ/MAC/速度の 1/10・3x は NOT_ACHIEVED/NOT_MEASURED、累積再利用・自律形成は NOT_VERIFIED。 |
 | V19 | docs/roadmap R1–R5、ルート README 未解決表、research list の網羅 | **検証済み（抽出）** | roadmap 見出し 5/5、README 表 9 行、research list 10 行を確認。 |

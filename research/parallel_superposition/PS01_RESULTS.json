@@ -1,0 +1,35 @@
+{
+  "central_N14": {
+    "identity_max_err": 2.3592239273284576e-16,
+    "max_abs_preactivation": 0.43523263568797177,
+    "jacobian_fd_max_err": 1.0548427409329264e-10,
+    "batch": 512
+  },
+  "central_N28": {
+    "identity_max_err": 3.469446951953614e-16,
+    "max_abs_preactivation": 0.4381910323254492,
+    "jacobian_fd_max_err": 1.4788567592738389e-10,
+    "batch": 512
+  },
+  "central_N56": {
+    "identity_max_err": 6.175615574477433e-16,
+    "max_abs_preactivation": 0.43902308397167306,
+    "jacobian_fd_max_err": 2.20985084398162e-10,
+    "batch": 512
+  },
+  "exhaustive_grid_11x11_central": {
+    "max_err": 0.0,
+    "n_points": 121
+  },
+  "saturation_region_N28": {
+    "identity_max_err": 1.5504384105468256,
+    "fraction_all_central": 0.23304966517857142
+  },
+  "verdict": {
+    "central_identity_holds": true,
+    "jacobian_fd_holds": true,
+    "exhaustive_grid_holds": true,
+    "saturation_violates_identity": true,
+    "ps01_pass": true
+  }
+}

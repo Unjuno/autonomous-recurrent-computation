@@ -16,7 +16,7 @@ The previous bundle is named `ARC_REWARD_CONTROL_20261214.zip`. Neither bundle i
 
 ## Dense parallel superposition and circuit generalization (2026-12-23)
 
-[Research plan PS01–PS08](parallel_superposition/PLAN.md): Original ARC, all connections jointly active and trainable, simultaneous functional contributions, interference, causal reuse, adaptive IO and constrained adjustment. Proposed, not yet executed.
+[Research plan PS01–PS08](parallel_superposition/PLAN.md): Original ARC, all connections jointly active and trainable, simultaneous functional contributions, interference, causal reuse, adaptive IO and constrained adjustment. PS01 mathematical check executed: [PS01 results](parallel_superposition/PS01_RESULTS.md) — central-interval identity F(a+b)-F(a)-F(b)=(Wa)⊙(Wb) holds to 6.2e-16 for widths 14/28/56, finite-difference Jacobian matches to 2.2e-10, exhaustive 11×11 grid error 0, and the identity fails by 1.55 in the saturated region (only 23.3% all-central); **PS01 PASS** (zero-learning). PS02–PS08 remain proposed/not executed.
 
 ## Phase synchronization and phase-multiplexed multi-memory loops (2026-12-27)
 
