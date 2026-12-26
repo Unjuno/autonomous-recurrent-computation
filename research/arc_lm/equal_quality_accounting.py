@@ -42,5 +42,16 @@ out = {
     "targets": {"params_le_0.1x": False, "mac_le_0.1x": False, "speed_ge_3x": False},
     "verdict": "Smaller TF d384 beats step-LM w2048 20k on bpc with 3.16x fewer params, 3.59x fewer MAC/token, and 6.8-8.1x shorter wall time (contention caveat); step-LM final targets are not met in any direction.",
 }
+s40 = json.loads((R / "stepLM_enwik8_20m_w2048_in2_40k_lr0005_s0.json").read_text(encoding="utf-8-sig"))
+out["step_lm_w2048_40k_lr5e-4"] = {
+    "params": s40["params"], "mac_per_token": step_mac,
+    "val_bpc": s40["val_bpc"], "test_bpc": s40["test_bpc"], "wall_seconds": s40["wall_seconds"],
+    "ratios_vs_tf_d384_20k": {
+        "params": s40["params"] / tf["params"], "mac_per_token": step_mac / mac_tf,
+        "val_bpc_difference": s40["val_bpc"] - tf["val_bpc"],
+        "test_bpc_difference": s40["test_bpc"] - tf["test_bpc"],
+        "wall_ratio": s40["wall_seconds"] / tf_wall,
+    },
+}
 (R / "equal_quality_d384_vs_steplm.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(out, indent=2))

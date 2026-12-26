@@ -31,5 +31,19 @@
     "mac_le_0.1x": false,
     "speed_ge_3x": false
   },
-  "verdict": "Smaller TF d384 beats step-LM w2048 20k on bpc with 3.16x fewer params, 3.59x fewer MAC/token, and 6.8-8.1x shorter wall time (contention caveat); step-LM final targets are not met in any direction."
+  "verdict": "Smaller TF d384 beats step-LM w2048 20k on bpc with 3.16x fewer params, 3.59x fewer MAC/token, and 6.8-8.1x shorter wall time (contention caveat); step-LM final targets are not met in any direction.",
+  "step_lm_w2048_40k_lr5e-4": {
+    "params": 15534796,
+    "mac_per_token": 14049280,
+    "val_bpc": 2.1648964014504006,
+    "test_bpc": 1.9826751396805233,
+    "wall_seconds": 11487.111704826355,
+    "ratios_vs_tf_d384_20k": {
+      "params": 3.1624075897150274,
+      "mac_per_token": 3.5911529904462767,
+      "val_bpc_difference": -0.004421711574887688,
+      "test_bpc_difference": -0.012702735332968285,
+      "wall_ratio": 16.881948184931648
+    }
+  }
 }
