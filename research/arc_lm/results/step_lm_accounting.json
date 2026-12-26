@@ -1,0 +1,80 @@
+{
+  "vocab_enwik8_20m": 2764,
+  "inner_steps": 2,
+  "widths": {
+    "512": {
+      "params_emb": 1415168,
+      "params_W": 262144,
+      "params_c": 4096,
+      "params_head": 1417932,
+      "params_total": 3099340,
+      "mac_per_token_matmul": 1939456,
+      "elementwise_ops_per_token": 2048,
+      "state_floats": 512,
+      "state_bytes_fp32": 2048,
+      "state_bytes_fp64": 4096,
+      "kv_cache": "none (single carried state h)"
+    },
+    "1024": {
+      "params_emb": 2830336,
+      "params_W": 1048576,
+      "params_c": 8192,
+      "params_head": 2833100,
+      "params_total": 6720204,
+      "mac_per_token_matmul": 4927488,
+      "elementwise_ops_per_token": 4096,
+      "state_floats": 1024,
+      "state_bytes_fp32": 4096,
+      "state_bytes_fp64": 8192,
+      "kv_cache": "none (single carried state h)"
+    },
+    "2048": {
+      "params_emb": 5660672,
+      "params_W": 4194304,
+      "params_c": 16384,
+      "params_head": 5663436,
+      "params_total": 15534796,
+      "mac_per_token_matmul": 14049280,
+      "elementwise_ops_per_token": 8192,
+      "state_floats": 2048,
+      "state_bytes_fp32": 8192,
+      "state_bytes_fp64": 16384,
+      "kv_cache": "none (single carried state h)"
+    },
+    "4096": {
+      "params_emb": 11321344,
+      "params_W": 16777216,
+      "params_c": 32768,
+      "params_head": 11324108,
+      "params_total": 39455436,
+      "mac_per_token_matmul": 44875776,
+      "elementwise_ops_per_token": 16384,
+      "state_floats": 4096,
+      "state_bytes_fp32": 16384,
+      "state_bytes_fp64": 32768,
+      "kv_cache": "none (single carried state h)"
+    }
+  },
+  "params_checks": [
+    {
+      "tag": "stepLM_enwik8_20m_w1024_in2_5k_lr0005_s0",
+      "recorded_params": 6720204,
+      "formula_params": 6720204,
+      "expected": 6720204,
+      "pass": true
+    },
+    {
+      "tag": "stepLM_enwik8_20m_w2048_in2_5k_lr0005_s0",
+      "recorded_params": 15534796,
+      "formula_params": 15534796,
+      "expected": 15534796,
+      "pass": true
+    }
+  ],
+  "illustrative_transformer_kv_bytes": {
+    "64": 32768,
+    "128": 65536,
+    "256": 131072
+  },
+  "limits": "Accounting only. Derived step-loop LM with learnable embedding/head; not Original ARC. MAC excludes elementwise ops/normalization/softmax and embedding lookup. No equal-quality Transformer comparison is claimed."
+}
