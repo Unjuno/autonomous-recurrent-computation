@@ -52,3 +52,23 @@
 #### 他群の確認プロトコル（探索後・確認前に登録）
 
 探索 seed 8701–8703 の結果を受け、条件（幅28、各群の固定教師割当 t=2,4,6、horizon8、6000更新、定数lr 0.003、batch32）を固定し、**新しい確認 seed 8901–8920（20 seed）** で common 群・heterogeneous 群それぞれ4モード（single_0/1/2, joint）を実行する。合格基準は能動出力すべてテストNMSE≤0.01、確認合格は各群の joint が 20 seed 中16以上、各単独モードも自身の教師で16以上。失敗も分母に含め条件・閾値は変更しない。実行タグ `confirm20_groups`、出力 `ps02_confirm20_groups_*`。
+
+#### 他群確認結果（`ps02_confirm20_groups_runs.csv`, `ps02_confirm20_groups_summary.json`）
+
+| 群 | モード | 合格/20 | 能動出力 max NMSE 中央値 | 全3出力 max NMSE 中央値 |
+|---|---|---:|---:|---:|
+| common | single_0 ((u+v)²/2) | 20/20 | 0.0000520 | 11.449 |
+| common | single_1 (uv) | 20/20 | 0.000890 | 4.376 |
+| common | single_2 (u²+v²) | 20/20 | 0.001024 | 2.127 |
+| common | **joint** | **20/20** | **0.000826** | **0.000826** |
+| heterogeneous | single_0 (u²) | 20/20 | 0.000119 | 235.07 |
+| heterogeneous | single_1 (uv) | 20/20 | 0.000890 | 22.81 |
+| heterogeneous | single_2 (u⁴) | 18/20 | 0.004444 | 2.302 |
+| heterogeneous | **joint (u²,uv,u⁴)** | **11/20** | **0.007975** | **0.007975** |
+
+- **common 群 joint は 20/20 で確認 PASS**（探索2/3から改善; median .000826）、単独各20/20。共通中間を持たない独立群 joint 18/20 と同様に成立。
+- **heterogeneous 群 joint は 11/20 で確認 FAIL**（探索3/3は再現せず; 閾値16/20未満）。単独モードは single_0/1 20/20、single_2 (u⁴) 18/20 で合格。u⁴を含む混在同時獲得は難しく、事前登録基準で不支持。
+
+### 共有DNN対照（`ps02_mlp_control.py`、`ps02_mlp_control_summary.json`）
+
+派生ベースライン 3-32-tanh-3 MLP（params 227、mac/ex 192、全入力を同時入力し3出力を一回で出力）を同じデータ・seed 8701–8703・6000更新で学習: 3/3 合格（max NMSE 0.00908 / 0.00963 / 0.00977、閾値 .01近傍）。ARC joint（幅28、784 params、単一スカラー時系列読み出し、3出力を時刻2/4/6）も3/3合格（median .00149）。MLPは同時入出力で条件が異なり、パラメータは少ないが閾値余裕はARC jointより小さい（この探索3seedでは）。アーキテクチャ対照であり同一制約下の優劣比較ではない。

@@ -1,0 +1,44 @@
+{
+  "study": "ps02_mlp_control",
+  "architecture": "3-32-tanh-3 MLP (derived baseline)",
+  "seeds": [
+    8701,
+    8702,
+    8703
+  ],
+  "updates": 6000,
+  "lr": 0.003,
+  "batch": 32,
+  "note": "Inputs all available simultaneously and all 3 outputs computed at once; upper-bound architecture control, not single-scalar-time ARC.",
+  "per_seed": {
+    "8701": {
+      "nmse_u2": 0.004612309647616954,
+      "nmse_v2": 0.004680820562858476,
+      "nmse_w2": 0.009075543757351524,
+      "max_nmse": 0.009075543757351524,
+      "pass_001": true,
+      "params": 227,
+      "mac_per_example": 192
+    },
+    "8702": {
+      "nmse_u2": 0.005073674264358259,
+      "nmse_v2": 0.0032532892539816663,
+      "nmse_w2": 0.009634404732968825,
+      "max_nmse": 0.009634404732968825,
+      "pass_001": true,
+      "params": 227,
+      "mac_per_example": 192
+    },
+    "8703": {
+      "nmse_u2": 0.008991748024606592,
+      "nmse_v2": 0.006727787178107055,
+      "nmse_w2": 0.009774948524497819,
+      "max_nmse": 0.009774948524497819,
+      "pass_001": true,
+      "params": 227,
+      "mac_per_example": 192
+    }
+  },
+  "n_pass": 3,
+  "n": 3
+}

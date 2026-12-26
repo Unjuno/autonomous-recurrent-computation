@@ -1,0 +1,97 @@
+{
+  "tag": "confirm20_groups",
+  "width": 28,
+  "horizon": 8,
+  "updates": 6000,
+  "lr": 0.003,
+  "schedule": "constant",
+  "groups": {
+    "independent": [
+      "u2",
+      "v2",
+      "w2"
+    ],
+    "common": [
+      "half_uv_square",
+      "uv",
+      "u2+v2"
+    ],
+    "heterogeneous": [
+      "u2",
+      "uv",
+      "u4"
+    ]
+  },
+  "seeds": [
+    8901,
+    8902,
+    8903,
+    8904,
+    8905,
+    8906,
+    8907,
+    8908,
+    8909,
+    8910,
+    8911,
+    8912,
+    8913,
+    8914,
+    8915,
+    8916,
+    8917,
+    8918,
+    8919,
+    8920
+  ],
+  "summary": {
+    "common|single_0": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 5.1511884873117795e-05,
+      "median_max_all3_nmse": 11.44907442848114
+    },
+    "common|single_1": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.0008901712902106053,
+      "median_max_all3_nmse": 4.375608626360309
+    },
+    "common|single_2": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.001024451037173985,
+      "median_max_all3_nmse": 2.1271947645985536
+    },
+    "common|joint": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.000825756441271599,
+      "median_max_all3_nmse": 0.000825756441271599
+    },
+    "heterogeneous|single_0": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.00011887731279989049,
+      "median_max_all3_nmse": 235.0662358437355
+    },
+    "heterogeneous|single_1": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.0008901712902106053,
+      "median_max_all3_nmse": 22.807534890283492
+    },
+    "heterogeneous|single_2": {
+      "n": 20,
+      "pass_active": 18,
+      "median_max_active_nmse": 0.004443813408212668,
+      "median_max_all3_nmse": 2.30244515795002
+    },
+    "heterogeneous|joint": {
+      "n": 20,
+      "pass_active": 11,
+      "median_max_active_nmse": 0.00797536342860016,
+      "median_max_all3_nmse": 0.00797536342860016
+    }
+  }
+}
