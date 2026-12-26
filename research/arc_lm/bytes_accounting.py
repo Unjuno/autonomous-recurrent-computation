@@ -1,0 +1,99 @@
+"""Byte-level (vocab 256) step-LM vs Transformer accounting and matched-step comparison.
+
+Uses the recorded results in results/ and formula checks against their params fields.
+Single seed per arm at 5k steps; equal-quality final targets are still evaluated as
+failing/not achieved (we record ratios, not a frontier claim).
+"""
+from __future__ import annotations
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+R = HERE / "results"
+V = 256
+CTX = 64
+D, HEADS, LAYERS, FF = 384, 6, 2, 1024
+
+
+def load(name):
+    return json.loads((R / name).read_text(encoding="utf-8-sig"))
+
+
+def step_params(w):
+    emb = V * w
+    W = w * w
+    c = w * 8
+    head = w * V + V
+    total = emb + W + c + head
+    mac = 2 * w * w + w * V
+    return {"vocab": V, "width": w, "params_emb": emb, "params_W": W, "params_c": c,
+            "params_head": head, "params": total, "mac_per_token_matmul": mac,
+            "state_floats": w, "kv_cache": "none (single carried state h)"}
+
+
+def tf_params_mac():
+    tok = V * D
+    pos = CTX * D
+    per_layer = 3 * D * D + 3 * D + D * D + D + FF * D + FF + D * FF + D + 2 * D + 2 * D
+    final_ln = 2 * D
+    head = D * V + V
+    params = tok + pos + LAYERS * per_layer + final_ln + head
+    per_layer_mac = 3 * D * D + CTX * D + CTX * D + D * D + D * FF + FF * D
+    mac = LAYERS * per_layer_mac + D * V
+    kv_per_token = 2 * LAYERS * D
+    return {"vocab": V, "d": D, "heads": HEADS, "layers": LAYERS, "ff": FF, "ctx": CTX,
+            "params": params, "mac_per_token_at_ctx64": mac,
+            "kv_floats_per_token": kv_per_token, "kv_floats_at_ctx64": kv_per_token * CTX}
+
+
+tf = tf_params_mac()
+tf5 = load("tf_bytes_d384_L2_ff1024_ctx64_5k_s0.json")
+tf20 = load("tf_bytes_d384_L2_ff1024_ctx64_20k_s0.json")
+s5_2048 = load("stepLM_bytes_20m_w2048_in2_5k_lr0005_s0.json")
+s5_1024 = load("stepLM_bytes_20m_w1024_in2_5k_lr0005_s0.json")
+assert tf["params"] == tf5["params"] == tf20["params"]
+assert step_params(2048)["params"] == s5_2048["params"]
+assert step_params(1024)["params"] == s5_1024["params"]
+
+out = {
+    "study": "bytes_accounting",
+    "vocab": V,
+    "tf_bytes_d384_L2_ff1024_ctx64": tf,
+    "step_lm_bytes": {"w1024": step_params(1024), "w2048": step_params(2048)},
+    "recorded_5k_matched_steps": {
+        "tf_bytes_5k": {"val_bpc": tf5["val_bpc"], "test_bpc": tf5["test_bpc"],
+                        "wall_seconds": tf5["wall_seconds"], "steps": tf5["steps"]},
+        "step_lm_w2048_5k": {"val_bpc": s5_2048["val_bpc"], "test_bpc": s5_2048["test_bpc"],
+                             "wall_seconds": s5_2048["wall_seconds"], "steps": s5_2048["steps"]},
+        "step_lm_w1024_5k": {"val_bpc": s5_1024["val_bpc"], "test_bpc": s5_1024["test_bpc"],
+                             "wall_seconds": s5_1024["wall_seconds"], "steps": s5_1024["steps"]},
+    },
+    "ratios_stepLM_over_TF_bytes_5k": {
+        "w2048": {
+            "params": s5_2048["params"] / tf["params"],
+            "mac_per_token": step_params(2048)["mac_per_token_matmul"] / tf["mac_per_token_at_ctx64"],
+            "val_bpc_difference": s5_2048["val_bpc"] - tf5["val_bpc"],
+            "test_bpc_difference": s5_2048["test_bpc"] - tf5["test_bpc"],
+            "wall_ratio": s5_2048["wall_seconds"] / tf5["wall_seconds"],
+        },
+        "w1024": {
+            "params": s5_1024["params"] / tf["params"],
+            "mac_per_token": step_params(1024)["mac_per_token_matmul"] / tf["mac_per_token_at_ctx64"],
+            "val_bpc_difference": s5_1024["val_bpc"] - tf5["val_bpc"],
+            "test_bpc_difference": s5_1024["test_bpc"] - tf5["test_bpc"],
+            "wall_ratio": s5_1024["wall_seconds"] / tf5["wall_seconds"],
+        },
+    },
+    "tf_bytes_20k": {"val_bpc": tf20["val_bpc"], "test_bpc": tf20["test_bpc"],
+                     "wall_seconds": tf20["wall_seconds"], "steps": tf20["steps"]},
+    "targets": {"params_le_0.1x": False, "mac_le_0.1x": False, "speed_ge_3x": False},
+    "verdict": ("At matched 5k steps, byte-level step-LM beats the byte-level TF d384 on bpc at both "
+                "widths (w2048 -0.1277/-0.1425; w1024 -0.0769/-0.0889), but w2048 uses 1.763x params, "
+                "3.022x MAC/token and 13.9x wall; w1024 uses 0.530x params and 0.800x MAC/token but is "
+                "13.6x slower wall. TF bytes 20k reaches 2.1419/1.9978 in 536s; 20k step-LM runs pending. "
+                "Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) are not achieved."),
+    "limits": ("One seed per arm; derived byte-level models; params/MAC formula accounting; wall times "
+               "may include GPU contention when runs overlap."),
+}
+(R / "bytes_accounting.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(out, indent=2))

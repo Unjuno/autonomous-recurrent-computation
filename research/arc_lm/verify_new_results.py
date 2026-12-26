@@ -109,6 +109,27 @@ for fn, (v, t, steps, lr, width, params) in new_points.items():
     checks.append((f"{fn} rounded val/test", (round(j["val_bpc"], 4), round(j["test_bpc"], 4)) == (v, t), (round(j["val_bpc"], 4), round(j["test_bpc"], 4)), (v, t)))
     checks.append((f"{fn} config", (j["steps"], j["lr"], j["width"], j["params"]) == (steps, lr, width, params), (j["steps"], j["lr"], j["width"], j["params"]), (steps, lr, width, params)))
 
+# byte-level Transformer baselines and accounting
+for fn, (v, t, steps, params, wall) in {
+    "tf_bytes_d384_L2_ff1024_ctx64_5k_s0.json": (2.3798, 2.2593, 5000, 2983680, 80.459),
+    "tf_bytes_d384_L2_ff1024_ctx64_20k_s0.json": (2.1419, 1.9978, 20000, 2983680, 535.735),
+}.items():
+    j = load(fn)
+    checks.append((f"{fn} config/finite", (math.isfinite(j["val_bpc"]), j["vocab"], j["params"], j["steps"], j["d"], j["layers"], j["ff"], j["ctx"]) == (True, 256, params, steps, 384, 2, 1024, 64),
+                   (j["vocab"], j["params"], j["steps"], j["d"], j["layers"], j["ff"], j["ctx"]), (256, params, steps, 384, 2, 1024, 64)))
+    checks.append((f"{fn} rounded val/test/wall", (round(j["val_bpc"], 4), round(j["test_bpc"], 4), round(j["wall_seconds"], 3)) == (v, t, wall),
+                   (round(j["val_bpc"], 4), round(j["test_bpc"], 4), round(j["wall_seconds"], 3)), (v, t, wall)))
+ba = load("bytes_accounting.json")
+r5w2048 = ba["ratios_stepLM_over_TF_bytes_5k"]["w2048"]
+r5w1024 = ba["ratios_stepLM_over_TF_bytes_5k"]["w1024"]
+checks.append(("bytes accounting w2048 ratios", (round(r5w2048["params"], 3), round(r5w2048["mac_per_token"], 3), round(r5w2048["val_bpc_difference"], 4), round(r5w2048["test_bpc_difference"], 4), round(r5w2048["wall_ratio"], 2)) == (1.763, 3.022, -0.1277, -0.1425, 13.90),
+               (round(r5w2048["params"], 3), round(r5w2048["mac_per_token"], 3), round(r5w2048["val_bpc_difference"], 4), round(r5w2048["test_bpc_difference"], 4), round(r5w2048["wall_ratio"], 2)), (1.763, 3.022, -0.1277, -0.1425, 13.90)))
+checks.append(("bytes accounting w1024 ratios", (round(r5w1024["params"], 3), round(r5w1024["mac_per_token"], 3), round(r5w1024["val_bpc_difference"], 4), round(r5w1024["test_bpc_difference"], 4), round(r5w1024["wall_ratio"], 2)) == (0.530, 0.800, -0.0769, -0.0889, 13.59),
+               (round(r5w1024["params"], 3), round(r5w1024["mac_per_token"], 3), round(r5w1024["val_bpc_difference"], 4), round(r5w1024["test_bpc_difference"], 4), round(r5w1024["wall_ratio"], 2)), (0.530, 0.800, -0.0769, -0.0889, 13.59)))
+checks.append(("bytes accounting TF mac", (ba["tf_bytes_d384_L2_ff1024_ctx64"]["mac_per_token_at_ctx64"], ba["tf_bytes_d384_L2_ff1024_ctx64"]["kv_floats_at_ctx64"]) == (2949120, 98304),
+               (ba["tf_bytes_d384_L2_ff1024_ctx64"]["mac_per_token_at_ctx64"], ba["tf_bytes_d384_L2_ff1024_ctx64"]["kv_floats_at_ctx64"]), (2949120, 98304)))
+checks.append(("bytes accounting targets false", ba["targets"] == {"params_le_0.1x": False, "mac_le_0.1x": False, "speed_ge_3x": False}, ba["targets"], "all false"))
+
 # w448/w896 K=8 seed0 capacity files (single seed) and header discrepancy note
 for w, lv in ((448, 204288), (896, 809984)):
     j = load(f"arc_world_v20_w{w}_K8_s0.json")
@@ -158,6 +179,7 @@ for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796
                "2.2579", "2.0793", "2.9089", "2.7737", "2.2320", "2.1996", "2.2831", "2.1156",
                "2.0728", "1.8933", "4,912,332", "3,912,192", "2.1693", "1.9954", "2.1662", "1.9873",
                "2.1649", "1.9827", "2.2521", "2.1168", "2.3029", "2.1704", "5,259,520", "8,912,896", "1,581,312", "2,359,296",
+               "2.3798", "2.2593", "2.1419", "1.9978", "2,983,680", "2,949,120", "1.763", "3.022", "0.530", "0.800",
                "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 

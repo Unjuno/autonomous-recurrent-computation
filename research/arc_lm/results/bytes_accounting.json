@@ -1,0 +1,91 @@
+{
+  "study": "bytes_accounting",
+  "vocab": 256,
+  "tf_bytes_d384_L2_ff1024_ctx64": {
+    "vocab": 256,
+    "d": 384,
+    "heads": 6,
+    "layers": 2,
+    "ff": 1024,
+    "ctx": 64,
+    "params": 2983680,
+    "mac_per_token_at_ctx64": 2949120,
+    "kv_floats_per_token": 1536,
+    "kv_floats_at_ctx64": 98304
+  },
+  "step_lm_bytes": {
+    "w1024": {
+      "vocab": 256,
+      "width": 1024,
+      "params_emb": 262144,
+      "params_W": 1048576,
+      "params_c": 8192,
+      "params_head": 262400,
+      "params": 1581312,
+      "mac_per_token_matmul": 2359296,
+      "state_floats": 1024,
+      "kv_cache": "none (single carried state h)"
+    },
+    "w2048": {
+      "vocab": 256,
+      "width": 2048,
+      "params_emb": 524288,
+      "params_W": 4194304,
+      "params_c": 16384,
+      "params_head": 524544,
+      "params": 5259520,
+      "mac_per_token_matmul": 8912896,
+      "state_floats": 2048,
+      "kv_cache": "none (single carried state h)"
+    }
+  },
+  "recorded_5k_matched_steps": {
+    "tf_bytes_5k": {
+      "val_bpc": 2.379796253318913,
+      "test_bpc": 2.2592707578496785,
+      "wall_seconds": 80.45931625366211,
+      "steps": 5000
+    },
+    "step_lm_w2048_5k": {
+      "val_bpc": 2.252050877796337,
+      "test_bpc": 2.1167689322922296,
+      "wall_seconds": 1118.363788843155,
+      "steps": 5000
+    },
+    "step_lm_w1024_5k": {
+      "val_bpc": 2.3028631358703806,
+      "test_bpc": 2.170420747544548,
+      "wall_seconds": 1093.211282491684,
+      "steps": 5000
+    }
+  },
+  "ratios_stepLM_over_TF_bytes_5k": {
+    "w2048": {
+      "params": 1.7627627627627627,
+      "mac_per_token": 3.022222222222222,
+      "val_bpc_difference": -0.12774537552257614,
+      "test_bpc_difference": -0.14250182555744884,
+      "wall_ratio": 13.89974263909125
+    },
+    "w1024": {
+      "params": 0.5299871299871299,
+      "mac_per_token": 0.8,
+      "val_bpc_difference": -0.0769331174485326,
+      "test_bpc_difference": -0.0888500103051304,
+      "wall_ratio": 13.587131153900732
+    }
+  },
+  "tf_bytes_20k": {
+    "val_bpc": 2.1419345086580437,
+    "test_bpc": 1.9977669236378317,
+    "wall_seconds": 535.7354490756989,
+    "steps": 20000
+  },
+  "targets": {
+    "params_le_0.1x": false,
+    "mac_le_0.1x": false,
+    "speed_ge_3x": false
+  },
+  "verdict": "At matched 5k steps, byte-level step-LM beats the byte-level TF d384 on bpc at both widths (w2048 -0.1277/-0.1425; w1024 -0.0769/-0.0889), but w2048 uses 1.763x params, 3.022x MAC/token and 13.9x wall; w1024 uses 0.530x params and 0.800x MAC/token but is 13.6x slower wall. TF bytes 20k reaches 2.1419/1.9978 in 536s; 20k step-LM runs pending. Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) are not achieved.",
+  "limits": "One seed per arm; derived byte-level models; params/MAC formula accounting; wall times may include GPU contention when runs overlap."
+}
