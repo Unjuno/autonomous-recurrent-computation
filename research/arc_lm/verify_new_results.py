@@ -57,9 +57,21 @@ for steps, fn in [("5000", "stepLM_enwik8_20m_w2048_in2_5k_s0.json"),
     c = curve["points"][steps]
     checks.append((f"curve {steps}", c["val_bpc"] == j["val_bpc"] and c["test_bpc"] == j["test_bpc"], c, (j["val_bpc"], j["test_bpc"])))
 
+# w2048 lr 5e-4 5k 3-seed aggregate
+agg5 = load("stepLM_enwik8_20m_w2048_in2_5k_lr0005_3seed_aggregate.json")
+import statistics
+for key in ("val_bpc", "test_bpc"):
+    vals = []
+    for s in range(3):
+        j = load(f"stepLM_enwik8_20m_w2048_in2_5k_lr0005_s{s}.json")
+        assert j["lr"] == 0.0005 and j["steps"] == 5000 and j["width"] == 2048
+        vals.append(j[key])
+    checks.append((f"lr5e-4 5k {key} mean", abs(agg5[key]["mean"] - statistics.mean(vals)) < 1e-12, agg5[key]["mean"], statistics.mean(vals)))
+    checks.append((f"lr5e-4 5k {key} std", abs(agg5[key]["std"] - statistics.stdev(vals)) < 1e-12, agg5[key]["std"], statistics.stdev(vals)))
+
 # docs text references
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
-for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369"]:
+for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
 bad = [c for c in checks if not c[1]]
