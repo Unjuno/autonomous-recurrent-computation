@@ -1,0 +1,78 @@
+{
+  "tag": "confirm20",
+  "width": 28,
+  "horizon": 8,
+  "updates": 6000,
+  "lr": 0.003,
+  "schedule": "constant",
+  "targets_zero_based": [
+    [
+      1,
+      "u2"
+    ],
+    [
+      3,
+      "v2"
+    ],
+    [
+      5,
+      "w2"
+    ]
+  ],
+  "seeds": [
+    8801,
+    8802,
+    8803,
+    8804,
+    8805,
+    8806,
+    8807,
+    8808,
+    8809,
+    8810,
+    8811,
+    8812,
+    8813,
+    8814,
+    8815,
+    8816,
+    8817,
+    8818,
+    8819,
+    8820
+  ],
+  "modes": [
+    "single_u2",
+    "single_v2",
+    "single_w2",
+    "joint"
+  ],
+  "summary": {
+    "single_u2": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 6.229154347505523e-05,
+      "median_all_three_max_nmse": 9.58202496381662
+    },
+    "single_v2": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.00024112842388381494,
+      "median_all_three_max_nmse": 2.960530842739341
+    },
+    "single_w2": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.000468215376889947,
+      "median_all_three_max_nmse": 2.487633406094386
+    },
+    "joint": {
+      "n": 20,
+      "pass_active": 18,
+      "median_max_active_nmse": 0.0017261889628836726,
+      "median_all_three_max_nmse": 0.0017261889628836726
+    }
+  },
+  "params_per_model": 784,
+  "single_models_total_params": 2352
+}
