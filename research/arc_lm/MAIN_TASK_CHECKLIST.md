@@ -76,6 +76,7 @@
 | V38 | PS08 既存PS02学習の資源・品質会計 | **探索集計済み（限定）** | `ps08_resource_pilot.py`/`PS08_RESOURCE_PILOT.md`（新規計算なし）。independent joint: 幅14 3/3 median .000751・params196・MAC/ex1,568・wall11.9s; 幅28 3/3 .00149・784・6,272・12.0s; 幅56 3/3 .001037・3,136・25,088・12.4s。common幅28 2/3 .009045、heterogeneous幅28 3/3 .007331。合格条件の最小資源は幅14（196 params, 1,568 MAC）。品質は幅に対し非単調で一般的スケーリング則ではない。PS06–PS07は未実施。 |
 | V39 | PS06 逐次獲得と保持 pilot（replay/joint対照） | **探索実施（replay/joint保持3/3、no-replay忘却）** | `ps06_cumulative_pilot.py`/`PS06_RESULTS.md`（幅28、A=u²@t2→B=v²@t4、各3000更新計6000、seed8701–8703）。no_replay: pass_both 0/3（A中央値 .278忘却、B 3/3）、reverse: 0/3（B 1.335忘却、A 3/3）。replay: **3/3**（A .000141/B .000348）、joint: **3/3**（.000261/.000202）。GN変種・30%費用基準・20seed確認・累積費用比較は未実施。PS07は未実施。 |
 | V40 | PS07 凍結W IO選択 vs 固定IO pilot | **探索実施（固定IOと同一・改善なし）** | `ps07_io_selection_pilot.py`/`PS07_IO_SELECTION_PILOT.md`（PS02 joint 3seed、val512選択/test2048評価、W凍結）。固定IO(pair12,13,t=2/4/6): test max NMSE central .001493（per-seed max .001135/.001493/.003324）。時刻選択(24候補)も座標対+時刻選択(9,072候補)も全seedで固定(12,13;2,4,6)を選択し、test max NMSE .001493で改善なし。選択費用を払っても改善せず固定IO同等→動的IO必要性は不支持（限定：独立群・幅28・凍結W・読み出し選択のみ）。 |
+| V41 | 実測推論速度の予備ベンチマーク | **予備測定（速度目標に反する方向）** | `inference_speed_bench.py`/`results/inference_speed_bench.json`（CPU 1thread, batch1, seq64, 5iters, ランダム初期重み）。step-LM w2048 0.3778 s/batch（5.903 ms/token）vs TF d768/L2 0.0576 s/batch（0.899 ms/token）→TFが6.56倍速い。学習済み・GPU・同等品質の速度比較は未実施; speed≥3x目標には現状反する。 |
 
 ## 検証で見つかった不整合と対応
 

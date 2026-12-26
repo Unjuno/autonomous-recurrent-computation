@@ -1,0 +1,18 @@
+{
+  "study": "inference_speed_bench",
+  "device": "cpu",
+  "threads": 1,
+  "batch": 1,
+  "seq": 64,
+  "iters": 5,
+  "random_weights": true,
+  "step_lm_w2048_params": 15534796,
+  "tf_d768_L2_params": 15326924,
+  "step_lm_seconds_per_batch": 0.3778172999853268,
+  "tf_seconds_per_batch": 0.05756516000255942,
+  "step_lm_ms_per_token": 5.903395312270732,
+  "tf_ms_per_token": 0.899455625039991,
+  "speed_ratio_TF_over_stepLM": 0.15236242492017985,
+  "speed_ratio_stepLM_over_TF": 6.563298008179402,
+  "limits": "Random initial weights, CPU single thread, batch1 seq64; not equal-quality, not trained inference, not GPU; directional only."
+}
