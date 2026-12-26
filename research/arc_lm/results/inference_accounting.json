@@ -1,0 +1,37 @@
+{
+  "step_lm_w2048": {
+    "params": 15534796,
+    "mac_per_token": 14049280,
+    "state_floats": 2048,
+    "kv_cache_floats": 0
+  },
+  "transformer_d768_L2_ff2048_ctx64": {
+    "vocab": 2764,
+    "d": 768,
+    "heads": 8,
+    "layers": 2,
+    "ff": 2048,
+    "ctx": 64,
+    "params": 15326924,
+    "mac_per_token_at_ctx64": 13329408,
+    "kv_floats_per_token": 3072,
+    "kv_floats_at_ctx64": 196608,
+    "params_formula_parts": {
+      "tok": 2122752,
+      "pos": 49152,
+      "layers_total": 11027968,
+      "final_ln": 1536,
+      "head": 2125516
+    }
+  },
+  "ratios_stepLM_over_TF": {
+    "params": 1.0135625387063967,
+    "mac_per_token": 1.0540062994545594,
+    "persistent_state_floats_at_ctx64": 0.010416666666666666
+  },
+  "targets": {
+    "params_le_0.1_TF": false,
+    "mac_le_0.1_TF": false,
+    "note": "Accounting only; current parameter-matched comparison is ~1x, not 0.1x; no speed or equal-quality claim."
+  }
+}
