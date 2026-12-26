@@ -15,9 +15,9 @@
 |---|---|---|---|---|
 | V1 | 参照実装と仕様の整合、ユニットテスト | `arc/`, `tests/test_arc.py`, `docs/architecture.md` | **検証済み** | `python -m unittest discover -s tests` → 4/4 OK（2026-12-26、約0.03秒）。`python theory/check_scaling.py` → N=14..224 の FP64 最大誤差 4.4e-16〜3.1e-15。 |
 | V2 | `origin/main` とローカルの同期確認 | git | **検証済み** | `git fetch origin main` 後、`origin/main` = `d7d27d1`。作業ツリーはローカル変更のみ（下記）。 |
-| V3 | 既存の 20MB enwik8 step-LM 数値の JSON 照合 | `verify_new_results.py` | **検証済み（46/46）** | `python research/arc_lm/verify_new_results.py` → 46/46 PASS。w1024 1k/5k/10k/20k、w2048 5k/20k/40k、3seed 5k lr5e-4、新規 lr5e-4 単点、w448/w896 K=8 の行値、README 記載値を照合。 |
-| V4 | 新規 lr 5e-4 結果の検証と文書化（単点） | `results/stepLM_enwik8_20m_*_lr0005_*.json` | **一部検証済み** | w2048 20k lr5e-4 seed0: val 2.1957 / test 2.0134 bpc（5k 2.2595/2.0858 から -0.064/-0.072、lr1e-3 20k 2.2869/2.1107 から -0.091/-0.097）。w1024 5k lr5e-4 seed0: val 2.3203 / test 2.1467、seed1: val 2.3229 / test 2.1510（s0 とほぼ一致）。両方 finite、params 15,534,796 / 6,720,204。README/FINDINGS に追記し検証済み。 |
-| V5 | lr5e-4 の 3-seed 再現（w2048 20k、w1024 5k） | 実行中バックグラウンド | **実行中** | 22:50 時点で w1024 5k seed1 / w2048 20k seed1 が実行中。w1024 seed1 は完了（2.3229/2.1510）。残り w1024 seed2 と w2048 20k seed1/2 が実行中。完了後に集計 JSON を作り、V3 の検証を再実行する。 |
+| V3 | 既存の 20MB enwik8 step-LM 数値の JSON 照合 | `verify_new_results.py` | **検証済み（52/52）** | `python research/arc_lm/verify_new_results.py` → 52/52 PASS。w1024 1k/5k/10k/20k、w2048 5k/20k/40k、3seed 5k lr5e-4（w1024・w2048）、新規 lr5e-4 単点、w448/w896 K=8 の行値、README 記載値を照合。 |
+| V4 | 新規 lr 5e-4 結果の検証と文書化 | `results/stepLM_enwik8_20m_*_lr0005_*.json` | **一部検証済み（52/52）** | w2048 20k lr5e-4 seed0: val 2.1957 / test 2.0134 bpc（5k 2.2595/2.0858 から -0.064/-0.072、lr1e-3 20k 2.2869/2.1107 から -0.091/-0.097）。w1024 5k lr5e-4 3-seed 完了: val 2.3199 +/- 0.0032 / test 2.1469 +/- 0.0040（s0 2.3203/2.1467, s1 2.3229/2.1510, s2 2.3165/2.1431）。w2048 5k lr5e-4 3-seed 2.2635/2.0935 から全seedで w2048 が優位（対応差 val -0.061/-0.056/-0.052、test -0.061/-0.047/-0.053）。README/FINDINGS 追記、verify 52/52。 |
+| V5 | lr5e-4 の 3-seed 再現（w2048 20k、w1024 5k） | 実行中バックグラウンド | **w1024 完了・w2048 20k 実行中** | w1024 5k 3seed は完了・集計・検証済み。w2048 20k lr5e-4 は seed0 完了（2.1957/2.0134）、seed1 実行中（23:17時点）、seed2 後続。完了後に集計・検証する。 |
 | V6 | lr5e-4 での学習量スケーリング（40k/80k） | `STEP_LOOP_ROADMAP.md`, `FINDINGS` | **未実施** | 20k lr5e-4 が 5k からまだ大きく改善しているため、次に w2048 40k lr5e-4 を回す価値が高い。 |
 | V7 | 幅スケーリング > 2048（例 w4096） | `STEP_LOOP_ROADMAP.md` | **未実施** | lr5e-4 5k で w1024 2.3203/2.1467 < w2048 2.2595/2.0858（幅はまだ効く）。w4096 は未測定。GPU 空きメモリと時間を確認して設計。 |
 | V8 | コーパス拡大（>20MB） | `STEP_LOOP_ROADMAP.md` | **未実施・データ制約** | ローカル `research/arc_lm/data/` は `tinyshakespeare.txt` 1,115,394 B、`enwik8.txt` 10,000,000 B、`enwik8_20m.txt` 20,000,000 B のみ。100MB enwik8 は未取得。 |
@@ -67,7 +67,7 @@
 - `research/arc_lm/README.md`, `FINDINGS_2026_12_22.md`, `RESEARCH_LIST_VERIFICATION.md`: lr5e-4 単点と w448/w896 の追記・修正。
 - `research/arc_lm/verify_new_results.py`: 検証項目追加（46/46）。
 - `research/arc_lm/arc_world_v20.py`: 結果メタデータの修正。
-- `research/arc_lm/results/stepLM_enwik8_20m_w2048_in2_20k_lr0005_s0.json`, `..._w1024_in2_5k_lr0005_s0.json`, `..._s1.json`: 完了済み新規結果。
+- `research/arc_lm/results/stepLM_enwik8_20m_w2048_in2_20k_lr0005_s0.json`, `..._w1024_in2_5k_lr0005_s0/s1/s2.json` + `..._w1024_in2_5k_lr0005_3seed_aggregate.json`: 完了済み新規結果。
 - `research/arc_lm/MAIN_TASK_CHECKLIST.md`: 本ファイル（V1–V20 + 完全インベントリ）。
 - `research/arc_lm/main_task_audit.py`, `main_task_audit.json`: main 全タスク文書の機械監査（P/A/PS/H/R/目標/roadmap/research list/AOS phase/status）。
 - `research/arc_lm/gen_task_inventory.py`, `MAIN_TASK_INVENTORY.md`: 監査結果の全項目表。

@@ -70,6 +70,17 @@ for key in ("val_bpc", "test_bpc"):
     checks.append((f"lr5e-4 5k {key} mean", abs(agg5[key]["mean"] - statistics.mean(vals)) < 1e-12, agg5[key]["mean"], statistics.mean(vals)))
     checks.append((f"lr5e-4 5k {key} std", abs(agg5[key]["std"] - statistics.stdev(vals)) < 1e-12, agg5[key]["std"], statistics.stdev(vals)))
 
+# w1024 5k lr5e-4 3-seed aggregate
+w1024agg = load("stepLM_enwik8_20m_w1024_in2_5k_lr0005_3seed_aggregate.json")
+vals_v, vals_t = [], []
+for s in range(3):
+    j = load(f"stepLM_enwik8_20m_w1024_in2_5k_lr0005_s{s}.json")
+    assert j["lr"] == 0.0005 and j["steps"] == 5000 and j["width"] == 1024 and j["params"] == 6720204
+    vals_v.append(j["val_bpc"]); vals_t.append(j["test_bpc"])
+for key, vals in (("val_bpc", vals_v), ("test_bpc", vals_t)):
+    checks.append((f"w1024 lr5e-4 5k {key} mean", abs(w1024agg[key]["mean"] - statistics.mean(vals)) < 1e-12, w1024agg[key]["mean"], statistics.mean(vals)))
+    checks.append((f"w1024 lr5e-4 5k {key} std", abs(w1024agg[key]["std"] - statistics.stdev(vals)) < 1e-12, w1024agg[key]["std"], statistics.stdev(vals)))
+
 # lr 5e-4 single-seed points already produced (seed replications may follow)
 new_points = {
     "stepLM_enwik8_20m_w2048_in2_20k_lr0005_s0.json": (2.1957, 2.0134, 20000, 0.0005, 2048, 15534796),
@@ -91,7 +102,7 @@ for w, lv in ((448, 204288), (896, 809984)):
 # docs text references
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935",
-               "2.1957", "2.0134", "2.3203", "2.1467", "widths 448 and 896", "204,288", "809,984"]:
+               "2.1957", "2.0134", "2.3203", "2.1467", "2.3199", "2.1469", "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
 bad = [c for c in checks if not c[1]]
