@@ -97,6 +97,7 @@
 | V60 | PS05 20seed共通/異種群ゼロ学習汎化拡張 | **確認完了（支持内は群差、外挿/干渉は全滅）** | `ps05_groups_confirm.py`/`PS05_GROUPS_CONFIRM.json`: common(fresh/scaled/sign **20/20**, extrapolate 1/20, corner 2/20, concurrent **0/20** .479) vs heterogeneous(fresh/sign 12/20, scaled 18/20, extrapolate/corner/concurrent **0/20**) vs independent(再現一致)。3群とも未使用座標同時信号は0/20。幅28・単一族限定。 |
 | V59 | byte-level CPU推論速度予備bench（random weights, CPU1thread, batch1, seq64） | **実測記録（TFが5.56x/14.55x速い）** | `inference_speed_bench_bytes.py`/`results/inference_speed_bench_bytes.json`: TF bytes d384 0.01162s/batch、step-LM bytes w1024 0.06463s（TF 5.56x速い）、w2048 0.16904s（TF 14.55x速い）。random weights・非等品質・CPU限定の方向性測定。速度≥3x目標は未達。 |
 | V61 | 最終性能目標への定量ギャップ会計 | **会計完了（全目標未達を定量化）** | `target_gap_analysis.py`/`results/target_gap_analysis.json`/`TARGET_GAP_ANALYSIS.md`: byte TF d384比 params/MAC≤0.1xは **w≤325**（w320 .0902/.0972、w256 .0667/.0667、w512 .177/.222、w1024 .530/.800、w2048 1.763/3.022）。速度≥3xはCPU基準でw1024 **16.7x**/w2048 **43.7x**の高速化が必要。w≤325の品質は未測定。 |
+| V62 | PS07 20seed groups IO選択拡張（common/hetero seeds8901–8920） | **確認完了（両群とも固定配置選択・改善なし）** | `ps07_io_selection_groups_confirm.py`/`PS07_IO_SELECTION_GROUPS_CONFIRM.json`: common/heteroとも時刻・pair+time選択が全20seedで(12,13)+(2,4,6)、テストは固定IOと完全一致（median max .000826/.007975、全出力合格20/20・11/20=PS02確認一致）。 |
 
 ## 検証で見つかった不整合と対応
 

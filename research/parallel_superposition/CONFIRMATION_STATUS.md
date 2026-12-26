@@ -10,7 +10,7 @@
 | PS04 | outgoing-column top4 Jaccard proxy 3seed | independent .544/.497/.564、common .266/.473/.368、hetero .345/.604/.438（共有top座標平均3.70/3.50/3.55; topA/topB overlapは偶然水準） | **proxyは負**（commonはindependentより低い） | 因果的共有・回路同定・本格PS04 |
 | PS05 | 6条件 pilot + 6条件 extra pilot | fresh **19/20**、scaled **20/20**、extrapolate **2/20**、corner **14/20**、sign 18/20、quadrant 18–19/20、shifted-target 19/20、translated-original **0/20**、concurrent unused **0/20**×2。群拡張: common fresh/scaled/sign **20/20**・extrapolate1/20・corner2/20・concurrent **0/20**、hetero fresh/sign 12/20・scaled18/20・extrapolate/corner/concurrent **0/20** | 支持内は高率（群差あり）、外挿・合成・干渉は明確に失敗 | common/hetero群の合成・干渉、再学習条件、他幅 |
 | PS06 | replay保持 3/3（3seed）、cost pilot | 独立対 cost-to-gate: joint **750** vs preA1k **1250** vs preA3k **3250**（各20/20）; 固定B1500: B NMSE **.000767→.000261** だがA忘却 **0/20**; 関連対(u²→u⁴): joint2000/preA1k1750/preA3k3500、ペア中央値差0、30%削減 **3/20** | **累積費用削減は不支持**、replay併用時の両タスクゲートは成立 | GN/減衰GN/行フリー近似、他タスク対、圧縮・統合 |
-| PS07 | 3seed選択は固定IOと同一 | 24候補・9,072候補とも **20/20で (12,13)+(2,4,6)** 選択、テスト完全一致（median max .001726, 全出力合格18/20） | **選択は改善なし**（凍結W診断） | 学習可能IO・吸収条件・総費用計測 |
+| PS07 | 3seed選択は固定IOと同一 | 24候補・9,072候補とも **20/20で (12,13)+(2,4,6)** 選択、テスト完全一致（median max .001726, 全出力合格18/20）; groups拡張: common/heteroも各20/20で固定配置選択、median max .000826/.007975、全出力合格20/20・11/20 | **選択は改善なし**（凍結W診断） | 学習可能IO・吸収条件・総費用計測 |
 | PS08 | width14/28/56 pilot、MLP速度bench | **w14 joint 20/20**（.001372, 196 params/1,568 MAC）vs w28 18/20（.001726, 784/6,272; paired w14低誤差10/20, median比.975, w28不合格2seedをw14は合格）; 共有w14 vs 非共有3モデル（588/4,704）は両20/20; MLP control 17/20 | **最小合格資源 w14 を確認**、共有は3x資源削減 | 一般スケーリング則、等品質Transformer比較、総取得費用 |
 
 ## 最終性能目標との関係（未達）
