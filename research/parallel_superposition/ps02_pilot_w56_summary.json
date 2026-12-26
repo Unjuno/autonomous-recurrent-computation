@@ -1,0 +1,61 @@
+{
+  "tag": "pilot_w56",
+  "width": 56,
+  "horizon": 8,
+  "updates": 6000,
+  "lr": 0.003,
+  "schedule": "constant",
+  "targets_zero_based": [
+    [
+      1,
+      "u2"
+    ],
+    [
+      3,
+      "v2"
+    ],
+    [
+      5,
+      "w2"
+    ]
+  ],
+  "seeds": [
+    8701,
+    8702,
+    8703
+  ],
+  "modes": [
+    "single_u2",
+    "single_v2",
+    "single_w2",
+    "joint"
+  ],
+  "summary": {
+    "single_u2": {
+      "n": 3,
+      "pass_active": 3,
+      "median_max_active_nmse": 0.00016417120751389012,
+      "median_all_three_max_nmse": 7.667817330464993
+    },
+    "single_v2": {
+      "n": 3,
+      "pass_active": 3,
+      "median_max_active_nmse": 0.0008788966538410648,
+      "median_all_three_max_nmse": 2.2060499872848283
+    },
+    "single_w2": {
+      "n": 3,
+      "pass_active": 3,
+      "median_max_active_nmse": 0.00016123104057152735,
+      "median_all_three_max_nmse": 2.444594768431571
+    },
+    "joint": {
+      "n": 3,
+      "pass_active": 3,
+      "median_max_active_nmse": 0.0010373877044684181,
+      "median_all_three_max_nmse": 0.0010373877044684181
+    }
+  },
+  "params_per_model": 3136,
+  "single_models_total_params": 9408
+}

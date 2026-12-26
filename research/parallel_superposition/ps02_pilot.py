@@ -70,8 +70,7 @@ def init_w(seed, width=WIDTH):
 
 
 def run_one(job):
-    mode, seed = job
-    width = WIDTH
+    mode, seed, width = job
     splits = draw(seed, width)
     x_tr, u_tr, v_tr, w_tr = splits["train"]
     y_tr, times = y_for(mode, u_tr, v_tr, w_tr)
@@ -117,10 +116,11 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--modes", default="single_u2,single_v2,single_w2,joint")
     ap.add_argument("--tag", default="pilot")
+    ap.add_argument("--width", type=int, default=WIDTH)
     args = ap.parse_args()
     seeds = [int(x) for x in args.seeds.split(",")]
     modes = args.modes.split(",")
-    jobs = [(m, s) for m in modes for s in seeds]
+    jobs = [(m, s, args.width) for m in modes for s in seeds]
     rows, weights = [], {}
     with Pool(args.workers) as pool:
         for row, w in pool.imap_unordered(run_one, jobs):
@@ -136,10 +136,10 @@ def main():
         summary[m] = {"n": len(rs), "pass_active": sum(r["pass_active_001"] for r in rs),
                       "median_max_active_nmse": float(np.median([r["max_active_nmse"] for r in rs])),
                       "median_all_three_max_nmse": float(np.median([r["all_three_max_nmse"] for r in rs]))}
-    out = {"tag": args.tag, "width": WIDTH, "horizon": HORIZON, "updates": UPDATES, "lr": LR, "schedule": "constant",
+    out = {"tag": args.tag, "width": args.width, "horizon": HORIZON, "updates": UPDATES, "lr": LR, "schedule": "constant",
            "targets_zero_based": ALL_TARGETS, "seeds": seeds, "modes": modes, "summary": summary,
-           "params_per_model": WIDTH * WIDTH,
-           "single_models_total_params": 3 * WIDTH * WIDTH}
+           "params_per_model": args.width * args.width,
+           "single_models_total_params": 3 * args.width * args.width}
     (HERE / f"ps02_{args.tag}_summary.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
 
