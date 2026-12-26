@@ -1,0 +1,225 @@
+{
+  "study": "ps02_speed_bench",
+  "batch": 2048,
+  "device": "cpu_numpy_1thread",
+  "repeats": 5,
+  "seeds": {
+    "8701": {
+      "arc_w14": {
+        "params": 196,
+        "mac_per_example": 1568,
+        "median_seconds_batch2048": 0.010725499945692718,
+        "repeats": [
+          0.010725499945692718,
+          0.010498699964955449,
+          0.009593100054189563,
+          0.011361100012436509,
+          0.011538399965502322
+        ],
+        "max_nmse": 0.0004597575964514833,
+        "pass": true,
+        "speed_ratio_vs_mlp": 3.1515925384457555
+      },
+      "arc_w28": {
+        "params": 784,
+        "mac_per_example": 6272,
+        "median_seconds_batch2048": 0.02438560000155121,
+        "repeats": [
+          0.02483630005735904,
+          0.01782789989374578,
+          0.02438560000155121,
+          0.023690000060014427,
+          0.028921399964019656
+        ],
+        "max_nmse": 0.0011351901013476097,
+        "pass": true,
+        "speed_ratio_vs_mlp": 7.165491156547476
+      },
+      "arc_w56": {
+        "params": 3136,
+        "mac_per_example": 25088,
+        "median_seconds_batch2048": 0.04540810000617057,
+        "repeats": [
+          0.04314809991046786,
+          0.04950520000420511,
+          0.055963900056667626,
+          0.04540810000617057,
+          0.04418750002514571
+        ],
+        "max_nmse": 0.009792617657406525,
+        "pass": true,
+        "speed_ratio_vs_mlp": 13.342765361899694
+      },
+      "mlp_3_32_3": {
+        "params": 227,
+        "mac_per_example": 192,
+        "median_seconds_batch2048": 0.0034032000694423914,
+        "repeats": [
+          0.0034030999522656202,
+          0.003381200018338859,
+          0.003449499956332147,
+          0.0034032000694423914,
+          0.003502700012177229
+        ],
+        "max_nmse": 0.009075543757351524,
+        "pass": true
+      }
+    },
+    "8702": {
+      "arc_w14": {
+        "params": 196,
+        "mac_per_example": 1568,
+        "median_seconds_batch2048": 0.009436100022867322,
+        "repeats": [
+          0.00982010003644973,
+          0.009436100022867322,
+          0.009715999942272902,
+          0.009411000064574182,
+          0.008948099915869534
+        ],
+        "max_nmse": 0.0007510083949018389,
+        "pass": true,
+        "speed_ratio_vs_mlp": 1.5750459103089411
+      },
+      "arc_w28": {
+        "params": 784,
+        "mac_per_example": 6272,
+        "median_seconds_batch2048": 0.021820300025865436,
+        "repeats": [
+          0.021929699927568436,
+          0.028196800034493208,
+          0.021820300025865436,
+          0.01950929989106953,
+          0.018992500030435622
+        ],
+        "max_nmse": 0.001492879796485791,
+        "pass": true,
+        "speed_ratio_vs_mlp": 3.6421799508447914
+      },
+      "arc_w56": {
+        "params": 3136,
+        "mac_per_example": 25088,
+        "median_seconds_batch2048": 0.041429399978369474,
+        "repeats": [
+          0.04518179991282523,
+          0.05373939999844879,
+          0.041429399978369474,
+          0.03696050005964935,
+          0.037682399968616664
+        ],
+        "max_nmse": 0.0010373877044684177,
+        "pass": true,
+        "speed_ratio_vs_mlp": 6.915272924656415
+      },
+      "mlp_3_32_3": {
+        "params": 227,
+        "mac_per_example": 192,
+        "median_seconds_batch2048": 0.005990999983623624,
+        "repeats": [
+          0.005156500032171607,
+          0.005567300016991794,
+          0.005990999983623624,
+          0.006134400027804077,
+          0.006201600073836744
+        ],
+        "max_nmse": 0.009634404732968825,
+        "pass": true
+      }
+    },
+    "8703": {
+      "arc_w14": {
+        "params": 196,
+        "mac_per_example": 1568,
+        "median_seconds_batch2048": 0.01760419993661344,
+        "repeats": [
+          0.016778699937276542,
+          0.019579200074076653,
+          0.018525400082580745,
+          0.01760419993661344,
+          0.009932899964042008
+        ],
+        "max_nmse": 0.001319976754129736,
+        "pass": true,
+        "speed_ratio_vs_mlp": 5.1348150129176044
+      },
+      "arc_w28": {
+        "params": 784,
+        "mac_per_example": 6272,
+        "median_seconds_batch2048": 0.0236631000880152,
+        "repeats": [
+          0.023247500066645443,
+          0.0236631000880152,
+          0.02607739996165037,
+          0.021573400008492172,
+          0.05232020001858473
+        ],
+        "max_nmse": 0.0033242474904816256,
+        "pass": true,
+        "speed_ratio_vs_mlp": 6.902082572432238
+      },
+      "arc_w56": {
+        "params": 3136,
+        "mac_per_example": 25088,
+        "median_seconds_batch2048": 0.052809400018304586,
+        "repeats": [
+          0.0457266999874264,
+          0.048733499948866665,
+          0.05874410003889352,
+          0.0667189999949187,
+          0.052809400018304586
+        ],
+        "max_nmse": 0.00033724345897309226,
+        "pass": true,
+        "speed_ratio_vs_mlp": 15.403511719563356
+      },
+      "mlp_3_32_3": {
+        "params": 227,
+        "mac_per_example": 192,
+        "median_seconds_batch2048": 0.0034284000284969807,
+        "repeats": [
+          0.003572200075723231,
+          0.0034338999539613724,
+          0.0034284000284969807,
+          0.003250699955970049,
+          0.0029392000287771225
+        ],
+        "max_nmse": 0.009774948524497819,
+        "pass": true
+      }
+    }
+  },
+  "medians": {
+    "arc_w14": {
+      "params": 196,
+      "mac_per_example": 1568,
+      "median_seconds_batch2048": 0.010725499945692718,
+      "median_max_nmse": 0.0007510083949018389,
+      "pass_count": 3,
+      "speed_ratio_vs_mlp_median": 3.128427212852056
+    },
+    "arc_w28": {
+      "params": 784,
+      "mac_per_example": 6272,
+      "median_seconds_batch2048": 0.0236631000880152,
+      "median_max_nmse": 0.001492879796485791,
+      "pass_count": 3,
+      "speed_ratio_vs_mlp_median": 6.902082572432238
+    },
+    "arc_w56": {
+      "params": 3136,
+      "mac_per_example": 25088,
+      "median_seconds_batch2048": 0.04540810000617057,
+      "median_max_nmse": 0.0010373877044684177,
+      "pass_count": 3,
+      "speed_ratio_vs_mlp_median": 13.24469129294623
+    },
+    "mlp_3_32_3": {
+      "params": 227,
+      "mac_per_example": 192,
+      "median_seconds_batch2048": 0.0034284000284969807,
+      "median_max_nmse": 0.009634404732968825,
+      "pass_count": 3
+    }
+  },
+  "limits": "CPU numpy singleton timings on batch2048; MLP is a derived upper-bound architecture (simultaneous inputs/outputs), not Original ARC; one measurement session; not equal-constraint superiority."
+}

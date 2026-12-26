@@ -81,6 +81,7 @@
 | V43 | 累積再利用 pilot（A事前学習→B獲得費用・A保持） | **探索実施・累積再利用は不支持** | `ps06_reuse_cost_pilot.py`/`PS06_REUSE_COST.md`（幅28、A=u²@t2,B=v²@t4、seed8701–8703、B更新1500）。scratch_B: B 3/3合格 median .000311、A pass0/3（3.268）。pretrainA_then_B（A3000→B1500）: B 3/3 median .000181（42%低下）だが両条件ともBは合格済みで閾値更新数削減は未確認、Aは0/3忘却（.230）。旧機能保持+新規獲得費用削減の累積再利用は未確立。 |
 | V44 | equal-quality 比較: 小型TF d384 vs step-LM | **検証済み（最終目標は全方向未達）** | `equal_quality_accounting.py`/`results/equal_quality_d384_vs_steplm.json`。TF d384/L2/ff1024/ctx64 20k: params **4,912,332**、MAC/token **3,912,192**、val **2.1693**/test **1.9954**、wall 680s。step-LM w2048 20k lr5e-4 3seed（params15,534,796、MAC/token14,049,280、val2.1942/test2.0127、wall4610–5501s）よりTFが良く速い。step-LM/TF比: **params 3.162x、MAC 3.591x（≤0.1x目標に反し3倍超の過剰）、wall約7.5x遅い**→パラメータ/MAC/速度目標は全方向未達。verify 89/89。 |
 | V45 | PS06 検証ゲート到達更新数（累積費用） | **探索実施（事前学習込み総費用は増加＝累積再利用不支持）** | `ps06_cost_to_gate.py`/`PS06_COST_TO_GATE.md`（幅28、A=u²@t2,B=v²@t4、seed8701–8703、val512で両NMSE≤.01ゲート、250更新毎）。joint（A+B同時）は全seed **750更新**でゲート、停止時テスト3/3合格。preA1k_replayは総1250更新、preA3k_replayは総3250更新で、事前学習込み総費用は増加。replay保持は支持されるが累積費用削減は不支持。 |
+| V46 | 学習済みARC vs 共有MLPの実測CPU推論時間 | **測定済み（ARCが3.1–13.2x遅い）** | `ps02_speed_bench.py`/`PS02_SPEED_BENCH.md`（numpy1thread, batch2048, 3seed, 5回中央値）。MLP 3.43 ms（params227, MAC192, NMSE.00963, 3/3合格）vs ARC w14 10.73 ms（3.13x遅, .000751）、w28 23.66 ms（6.90x遅, .00149）、w56 45.41 ms（13.24x遅, .00104）、全ARC 3/3合格。MLPは同時入出力の派生上界対照。ARCの速度優位は不支持。 |
 
 ## 検証で見つかった不整合と対応
 
