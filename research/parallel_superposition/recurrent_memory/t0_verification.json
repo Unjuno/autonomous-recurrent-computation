@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "csv_rows_reproduced",
+      "value": 480,
+      "pass": true
+    },
+    {
+      "name": "central_identities",
+      "value": 1.1102230246251565e-16,
+      "pass": true
+    },
+    {
+      "name": "positive_pairs",
+      "value": [
+        [
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "negative_a_independent_copy_pairs",
+      "value": [],
+      "pass": true
+    },
+    {
+      "name": "negative_b_recompute_from_difference_pairs",
+      "value": [],
+      "pass": true
+    },
+    {
+      "name": "negative_c_shared_output_pairs",
+      "value": [],
+      "pass": true
+    },
+    {
+      "name": "neg_c_block_destroys_u_and_v",
+      "value": [
+        0.24999999999999997,
+        0.29999999999999993,
+        0.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "summary_t0_pass",
+      "value": true,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

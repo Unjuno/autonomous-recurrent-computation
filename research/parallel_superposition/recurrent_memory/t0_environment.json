@@ -1,0 +1,9 @@
+{
+  "python": "3.11.9",
+  "numpy": "2.3.5",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "precision": "fp64",
+  "device": "cpu"
+}

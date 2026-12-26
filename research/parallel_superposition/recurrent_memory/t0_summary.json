@@ -1,0 +1,184 @@
+{
+  "controls": {
+    "positive": {
+      "nonzero_weights": 20,
+      "max_abs_output_error": 5.551115123125783e-17,
+      "max_abs_preactivation": 0.4,
+      "detector": {
+        "flagged_sites": 5,
+        "flagged_pairs": [
+          [
+            2,
+            3
+          ]
+        ],
+        "first_sites": [
+          [
+            2,
+            3,
+            1,
+            2.0000000000006124e-05,
+            0.0,
+            1.0000000000037756e-05,
+            5.000099999999397e-06
+          ],
+          [
+            2,
+            3,
+            4,
+            2.0000000000006124e-05,
+            0.0,
+            1.0000000000037756e-05,
+            5.000099999999397e-06
+          ],
+          [
+            2,
+            3,
+            7,
+            2.0000000000006124e-05,
+            0.0,
+            1.0000000000037756e-05,
+            5.000099999999397e-06
+          ],
+          [
+            2,
+            3,
+            10,
+            2.0000000000006124e-05,
+            0.0,
+            1.0000000000037756e-05,
+            5.000099999999397e-06
+          ],
+          [
+            2,
+            3,
+            13,
+            2.0000000000006124e-05,
+            0.0,
+            1.0000000000037756e-05,
+            3.469446951953614e-17
+          ]
+        ],
+        "best": {
+          "p": 2,
+          "q": 3,
+          "t": 1,
+          "sum_derived": 2.0000000000006124e-05,
+          "sum_recall": 0.0,
+          "diff_recall": 1.0000000000037756e-05,
+          "diff_derived": 5.000099999999397e-06
+        }
+      }
+    },
+    "negative_a_independent_copy": {
+      "nonzero_weights": 32,
+      "max_abs_output_error": 5.551115123125783e-17,
+      "max_abs_preactivation": 0.4,
+      "detector": {
+        "flagged_sites": 0,
+        "flagged_pairs": [],
+        "first_sites": [],
+        "best": {
+          "p": 0,
+          "q": 10,
+          "t": 1,
+          "sum_derived": 4.9999999999999996e-06,
+          "sum_recall": 2.499997431293366e-11,
+          "diff_recall": 2.499997431293366e-11,
+          "diff_derived": 4.9999999999999996e-06
+        }
+      }
+    },
+    "negative_b_recompute_from_difference": {
+      "nonzero_weights": 24,
+      "max_abs_output_error": 5.551115123125783e-17,
+      "max_abs_preactivation": 0.4,
+      "detector": {
+        "flagged_sites": 0,
+        "flagged_pairs": [],
+        "first_sites": [],
+        "best": {
+          "p": 0,
+          "q": 2,
+          "t": 2,
+          "sum_derived": 5.000000000018878e-06,
+          "sum_recall": 2.499997431293366e-11,
+          "diff_recall": 2.499997431293366e-11,
+          "diff_derived": 5.000000000018878e-06
+        }
+      }
+    },
+    "negative_c_shared_output": {
+      "nonzero_weights": 32,
+      "max_abs_output_error": 5.551115123125783e-17,
+      "max_abs_preactivation": 0.4,
+      "detector": {
+        "flagged_sites": 0,
+        "flagged_pairs": [],
+        "first_sites": [],
+        "best": {
+          "p": 0,
+          "q": 1,
+          "t": 1,
+          "sum_derived": 0.0,
+          "sum_recall": 0.0,
+          "diff_recall": 0.0,
+          "diff_derived": 9.99999999995449e-06
+        }
+      },
+      "output_block": {
+        "u_slots": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          16
+        ],
+        "v_slots": [
+          2,
+          5,
+          8,
+          11,
+          14
+        ],
+        "max_abs_before_u": 0.24999999999999997,
+        "max_abs_before_v": 0.29999999999999993,
+        "max_abs_after_all": 0.0,
+        "all_outputs_destroyed": true
+      }
+    }
+  },
+  "identity_check": {
+    "difference_max_abs_err": 1.1102230246251565e-16,
+    "sum_max_abs_err": 5.551115123125783e-17
+  },
+  "T": 16,
+  "delta": 1e-05,
+  "recall_times": [
+    1,
+    4,
+    7,
+    10,
+    13,
+    16
+  ],
+  "derived_times": [
+    2,
+    5,
+    8,
+    11,
+    14
+  ],
+  "verdict": {
+    "analytic_identity_ok": true,
+    "all_analytic_outputs_match_fp64": true,
+    "positive_detected": true,
+    "negative_a_not_detected": true,
+    "negative_b_not_detected": true,
+    "negative_c_not_detected": true,
+    "negative_c_output_block_breaks_unrelated": true,
+    "t0_pass": true
+  },
+  "code_sha256": "0a005c30e5ce13612f2caa83ed3f98788d45d1a6465a75d5517c1aa4f4284ab1"
+}
