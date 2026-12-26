@@ -18,6 +18,10 @@ The previous bundle is named `ARC_REWARD_CONTROL_20261214.zip`. Neither bundle i
 
 [Research plan PS01–PS08](parallel_superposition/PLAN.md): Original ARC, all connections jointly active and trainable, simultaneous functional contributions, interference, causal reuse, adaptive IO and constrained adjustment. Proposed, not yet executed.
 
+## Phase synchronization and phase-multiplexed multi-memory loops (2026-12-27)
+
+[Phase synchronization / multi-memory research](phase_synchronization/README.md): zero-learning mathematical checks 9/9 PASS (exact opposite-sign pair rotation embedding, 8-position ring carrying 1/4/8 memories and simultaneous squares, lcm combination schedules, cross-term and frequency mixing, multiplication from squares). Autonomous 4+4 signal Original-ARC pilot: at width 56 all 5 seeds recall all 8 delayed values (max NMSE <=.01) while 6000-update product outputs remain above threshold (median max product NMSE .055); 12,000-update / width-112 exploration running. Phase intervention and independent-copy controls not yet implemented. Independent series; derived step-loop LM unaffected.
+
 ## Reward calibration and finite-time flow
 
 [Latest independent micro comparisons and matrix-free diagnostic](reward_calibration/README.md): 880 training runs, 320-state candidate audit, finite-time surrogate and Krylov checks. The optimizer has not yet established a dense scaling advantage.
