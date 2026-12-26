@@ -1,0 +1,64 @@
+{
+  "study": "ps06_cost_to_gate",
+  "width": 28,
+  "horizon": 4,
+  "gate": 0.01,
+  "gate_every": 250,
+  "max_updates": 6000,
+  "seeds": [
+    8701,
+    8702,
+    8703
+  ],
+  "summary": {
+    "joint": {
+      "n": 3,
+      "n_gated": 3,
+      "median_gate_update": 750.0,
+      "gate_updates": [
+        750,
+        750,
+        750
+      ],
+      "n_pass_both_test_at_stop": 3,
+      "updates_used": [
+        750,
+        750,
+        750
+      ]
+    },
+    "preA1k_replay": {
+      "n": 3,
+      "n_gated": 3,
+      "median_gate_update": 1250.0,
+      "gate_updates": [
+        1250,
+        1250,
+        1250
+      ],
+      "n_pass_both_test_at_stop": 3,
+      "updates_used": [
+        1250,
+        1250,
+        1250
+      ]
+    },
+    "preA3k_replay": {
+      "n": 3,
+      "n_gated": 3,
+      "median_gate_update": 3250.0,
+      "gate_updates": [
+        3250,
+        3250,
+        3250
+      ],
+      "n_pass_both_test_at_stop": 3,
+      "updates_used": [
+        3250,
+        3250,
+        3250
+      ]
+    }
+  },
+  "limits": "3-seed pilot; gate measured on validation512 every250 updates; total updates include pretraining; width28 only."
+}
