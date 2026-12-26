@@ -25,7 +25,7 @@
 | V10 | インターフェースのレバー（非線形デコーダ、最終状態外の読み出し、seq長、inner-step） | `STEP_LOOP_ROADMAP.md` 理論注記 | **未実施** | 線形ヘッドでの step ビット連結は `A+B r^T` に吸収される数学的 no-op（文書化済み）。非線形デコーダまたは最終状態外の読み出しが次の検証候補。lr5e-4 安定域での inner-step/seq 再探索も未実施。 |
 | V11 | research list 01–10 のローカル証拠確認 | `RESEARCH_LIST_VERIFICATION.md` | **検証・文書ずれ修正** | 03: 幅ラダーの数値（w14 0, w28 0, w56 .750±.216, w64 .833±.072, w112 .500, w128 .708±.505, w224 1.000, w448 1.000, w896 1.000）を JSON から確認。w448/w896 K=8 seed0 の実測 1.000 が一覧末尾「未測定」と矛盾していたため research list を修正し README に追記。4: `summary_paired.csv` の n=20, gn_ok=20, adam_ok=2, gn_better=20, ratio median 6.016e-5 / 1.247e-4 を確認。5/6/7: item05/06/07 JSON の値（.8294/47.41/.485、6.7x/.2695/6.646、.6777→.5427）を確認。08: `h06_partial_sharing_v2/analysis.json` の PARTIAL_R2 ratio .80773、params 420 vs 616、wiring 62.18 vs 92.13、R1/R4/FULL NOT_SUPPORTED を確認。09: `r12_cumulative_circuit_reuse_v3/analysis.json` overall NOT_SUPPORTED を確認。01: `RESIDUAL_PILOT.md` は commit 746b164 に存在し現ツリーに無いことを確認。10: BLOCKED のまま。02 は文献・レポート参照のみで数値再計算は未実施。 |
 | V12 | Original ARC の未解決課題（多点教師獲得、因果回路再利用、ターゲット非依存出力同定） | root README 未解決表 | **NOT_VERIFIED** | 現在の派生 step-LM 研究はこれらに答えていない。T0/T1 検討は別リモートブランチの未マージ研究であり main には入れていない。 |
-| V13 | リポジトリ全体検証 | `ALL_WORK_VERIFICATION.json` | **記録確認** | 既存記録は pass=true, 658/658 checks（generated 2026-12-22）。今回再実行は未実施。 |
+| V13 | リポジトリ全体検証 | `ALL_WORK_VERIFICATION.json` | **検証済み（658/658 PASS、再実行）** | `python research/adaptive_self_organization/src/verify_all_work.py` を再実行。初回は arc/core.py のハッシュ不一致で 521/658 FAIL（137 checks）。原因は以前の cleanup で arc/core.py を変更していたこと。frozen manifest 準拠の元の core.py（content SHA256 888561099e8b...、LF正規化）へ戻して再実行し **658/658 PASS** を確認（generated 2026-12-26T14:24:31Z）。参照テスト 4/4、verify_new_results 52/52 も再確認。 |
 
 ## 完全タスクインベントリ（main 文書の全項目）
 
@@ -60,7 +60,8 @@
 ## 検証で見つかった不整合と対応
 
 1. `research/arc_lm/RESEARCH_LIST_VERIFICATION.md` の item 03 は「w448 1.000」と書きつつ末尾に「Width 448/896 not measured」と矛盾していた。ローカル JSON `arc_world_v20_w448_K8_s0.json` と `arc_world_v20_w896_K8_s0.json` はどちらも exact/pixel 1.000（K=8、seed 0、5,000 updates、stored bits 512）を記録していたため、row 03 を修正し、`arc_world_v20.py` の結果メタデータ（`widths` と `limits`）が 16/32/64 固定の古い雛形だったのを実値に修正した。既存 JSON ヘッダの古い `widths`/`limits` は生データを書き換えず README に注記した。
-2. `verify_new_results.py` の README 照合に lr5e-4 単点と w448/w896 の値を追加し、46/46 に拡張した。
+2. `verify_new_results.py` の README 照合に lr5e-4 単点と w448/w896 の値を追加し、52/52 に拡張した。
+3. リポジトリ全体検証の再実行で、以前の cleanup により変更された `arc/core.py` が 137 個の frozen manifest 検査に抵触していた（521/658 FAIL、`arc_core_unchanged` 等）。`arc/core.py` を f101245 の manifest 準拠版へ戻し、再実行で **658/658 PASS** を確認した。dtype/activation の簡略化は取り消し、core.py は凍結仕様のまま保持する。reward.py と tests の整理は全体検証・参照テストに影響なし。
 
 ## 現在のローカル変更（d7d27d1 以降）
 

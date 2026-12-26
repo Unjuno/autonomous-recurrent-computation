@@ -8,9 +8,9 @@ SQRT2 = np.sqrt(2.0)
 
 def activation(z):
     """Bounded C1 piecewise-quadratic activation and its derivative."""
-    z = np.asarray(z, dtype=float)
-    h = np.empty_like(z, dtype=float)
-    d = np.empty_like(z, dtype=float)
+    z = np.asarray(z, dtype=float) if not np.issubdtype(np.asarray(z).dtype, np.floating) else np.asarray(z)
+    h = np.empty_like(z)
+    d = np.empty_like(z)
     lo, hi = z < -0.5, z > 0.5
     mid = ~(lo | hi)
     q = 1.0 + 0.8 * (-0.5 - z[lo])
@@ -27,7 +27,7 @@ def rollout(x, w, steps, keep=False):
     x: (B,N), w: (N,N), steps >= 1. Output column 0 is internal time 1.
     With keep=True, return (outputs, states including h0, derivatives).
     """
-    x, w = np.asarray(x, dtype=float), np.asarray(w, dtype=float)
+    x, w = np.asarray(x), np.asarray(w)
     if x.ndim != 2 or w.shape != (x.shape[1], x.shape[1]) or x.shape[1] < 14:
         raise ValueError("expected x[B,N], w[N,N], N>=14")
     if steps < 1:
@@ -50,10 +50,8 @@ def loss_grad(x, y, w, steps, times, inverse_variance):
     Active times must be distinct; the assignment is held constant during BPTT.
     """
     times = np.asarray(times, dtype=int)
-    iv = np.asarray(inverse_variance, dtype=float)
-    y = np.asarray(y, dtype=float)
-    x = np.asarray(x, dtype=float)
-    w = np.asarray(w, dtype=float)
+    iv = np.asarray(inverse_variance)
+    y = np.asarray(y)
     if y.ndim != 2 or y.shape != (len(x), len(times)) or iv.shape != times.shape or np.any(iv <= 0):
         raise ValueError("inconsistent targets, times or normalization")
     use = np.flatnonzero(times >= 0)
@@ -82,14 +80,11 @@ class AdamState:
 
     @classmethod
     def zeros(cls, w):
-        w = np.asarray(w, dtype=float)
         return cls(np.zeros_like(w), np.zeros_like(w), 0)
 
 
 def adam_update(w, state, gradient, lr=1e-3, clip=1.0):
     """Functional update: neither original weights nor optimizer state is mutated."""
-    w = np.asarray(w, dtype=float)
-    gradient = np.asarray(gradient, dtype=float)
     norm = float(np.linalg.norm(gradient))
     if not np.isfinite(norm):
         raise FloatingPointError("non-finite gradient")
