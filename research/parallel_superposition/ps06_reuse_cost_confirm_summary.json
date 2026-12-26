@@ -1,0 +1,48 @@
+{
+  "study": "ps06_reuse_cost_confirm",
+  "width": 28,
+  "A_updates": 3000,
+  "B_updates": 1500,
+  "seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005,
+    9006,
+    9007,
+    9008,
+    9009,
+    9010,
+    9011,
+    9012,
+    9013,
+    9014,
+    9015,
+    9016,
+    9017,
+    9018,
+    9019,
+    9020
+  ],
+  "summary": {
+    "scratch_B": {
+      "n": 20,
+      "pass_B": 19,
+      "pass_A": 0,
+      "pass_both": 0,
+      "median_B_nmse": 0.000766536971931859,
+      "median_A_nmse": 2.586234319892107
+    },
+    "pretrainA_then_B": {
+      "n": 20,
+      "pass_B": 20,
+      "pass_A": 0,
+      "pass_both": 0,
+      "median_B_nmse": 0.00026089667906420834,
+      "median_A_nmse": 0.2334041003912929
+    }
+  },
+  "preregistered_expectation": "If A pretraining is cumulatively reused for B, pretrainA_then_B should show lower B error / higher B pass at fixed 1500 B updates while retaining A (pass_A).",
+  "limits": "20 pre-registered seeds per mode; single width/task pair; fixed-budget B error; A retention only checked at end."
+}
