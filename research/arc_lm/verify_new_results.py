@@ -128,12 +128,18 @@ checks.append(("tf config", (tf["params"], tf["d"], tf["layers"], tf["ff"], tf["
                (tf["params"], tf["d"], tf["layers"], tf["ff"], tf["ctx"], tf["steps"], tf["lr"]), (15326924, 768, 2, 2048, 64, 5000, 0.0003)))
 checks.append(("tf rounded val/test", (round(tf["val_bpc"], 4), round(tf["test_bpc"], 4)) == (2.2831, 2.1156),
                (round(tf["val_bpc"], 4), round(tf["test_bpc"], 4)), (2.2831, 2.1156)))
+tf20 = load("tf_d768_L2_ff2048_ctx64_20k_s0.json")
+checks.append(("tf20 config", (tf20["params"], tf20["steps"], tf20["lr"], tf20["d"], tf20["layers"], tf20["ff"], tf20["ctx"]) == (15326924, 20000, 0.0003, 768, 2, 2048, 64),
+               (tf20["params"], tf20["steps"], tf20["lr"]), (15326924, 20000, 0.0003)))
+checks.append(("tf20 finite/rounded", (math.isfinite(tf20["val_bpc"]), round(tf20["val_bpc"], 4), round(tf20["test_bpc"], 4)) == (True, 2.0728, 1.8933),
+               (round(tf20["val_bpc"], 4), round(tf20["test_bpc"], 4)), (2.0728, 1.8933)))
 
 # docs text references
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935",
                "2.1957", "2.0134", "2.3203", "2.1467", "2.3199", "2.1469", "2.1942", "2.0127",
-               "2.2579", "2.0793", "2.9089", "2.7737", "2.2320", "2.1996", "2.2831", "2.1156", "widths 448 and 896", "204,288", "809,984"]:
+               "2.2579", "2.0793", "2.9089", "2.7737", "2.2320", "2.1996", "2.2831", "2.1156",
+               "2.0728", "1.8933", "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
 bad = [c for c in checks if not c[1]]
