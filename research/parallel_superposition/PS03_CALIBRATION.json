@@ -1,0 +1,41 @@
+{
+  "controls": {
+    "positive": {
+      "nonzero_weights": 20,
+      "max_output_err": 5.551115123125783e-17,
+      "flagged_pairs": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "negative_a": {
+      "nonzero_weights": 32,
+      "max_output_err": 5.551115123125783e-17,
+      "flagged_pairs": []
+    },
+    "negative_b": {
+      "nonzero_weights": 24,
+      "max_output_err": 5.551115123125783e-17,
+      "flagged_pairs": []
+    },
+    "negative_c": {
+      "nonzero_weights": 32,
+      "max_output_err": 5.551115123125783e-17,
+      "flagged_pairs": []
+    }
+  },
+  "verdict": {
+    "analytic_outputs_match": true,
+    "positive_detected_pair_2_3": true,
+    "negatives_not_detected": true,
+    "single_output_blocking_cannot_distinguish": true,
+    "ps03_calibration_pass": true
+  },
+  "output_blocking_non_specific": {
+    "negative_c_baseline_max_abs": 0.29999999999999993,
+    "negative_c_blocked_max_abs": 0.0,
+    "positive_blocked_all_outputs": true
+  }
+}
