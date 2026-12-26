@@ -97,6 +97,7 @@ for key, vals in (("val_bpc", vals_v), ("test_bpc", vals_t)):
 new_points = {
     "stepLM_enwik8_20m_w2048_in2_20k_lr0005_s0.json": (2.1957, 2.0134, 20000, 0.0005, 2048, 15534796),
     "stepLM_enwik8_20m_w1024_in2_5k_lr0005_s0.json": (2.3203, 2.1467, 5000, 0.0005, 1024, 6720204),
+    "stepLM_enwik8_20m_w4096_in2_5k_lr0005_s0.json": (2.2579, 2.0793, 5000, 0.0005, 4096, 39455436),
 }
 for fn, (v, t, steps, lr, width, params) in new_points.items():
     j = load(fn)
@@ -114,7 +115,8 @@ for w, lv in ((448, 204288), (896, 809984)):
 # docs text references
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935",
-               "2.1957", "2.0134", "2.3203", "2.1467", "2.3199", "2.1469", "2.1942", "2.0127", "widths 448 and 896", "204,288", "809,984"]:
+               "2.1957", "2.0134", "2.3203", "2.1467", "2.3199", "2.1469", "2.1942", "2.0127",
+               "2.2579", "2.0793", "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
 bad = [c for c in checks if not c[1]]
