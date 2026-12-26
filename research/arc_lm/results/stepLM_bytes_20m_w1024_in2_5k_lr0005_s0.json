@@ -1,0 +1,22 @@
+{
+  "study": "arc_step_lm_bytes_v1",
+  "tag": "stepLM_bytes_20m_w1024_in2_5k_lr0005_s0",
+  "vocab": 256,
+  "data": "enwik8_20m.txt",
+  "width": 1024,
+  "inner_steps": 2,
+  "steps": 5000,
+  "seq": 64,
+  "lr": 0.0005,
+  "seed": 0,
+  "tie": false,
+  "params": 1581312,
+  "val_ce": 1.5962230898439884,
+  "val_bpc": 2.3028631358703806,
+  "test_ce": 1.5044210217893124,
+  "test_bpc": 2.170420747544548,
+  "wall_seconds": 1093.211282491684,
+  "data_load_seconds": 1.6009700298309326,
+  "device": "cuda",
+  "limits": "Derived architecture (learnable embedding/decoder; output feedback); byte-level vocab256 so bpc is bits per byte; single seed/width; not Original ARC, not a frontier claim."
+}
