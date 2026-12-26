@@ -1,0 +1,42 @@
+{
+  "shared_ring": {
+    "nonzero_weights": 36,
+    "active_pair_coords": 16,
+    "readout_coords": 2,
+    "sequence_max_abs_err": 5.551115123125783e-17,
+    "first_8_outputs": [
+      0.0,
+      0.11777296631620665,
+      0.08318797228629535,
+      0.060020501653439494,
+      0.0025720223681299195,
+      0.11380656388821217,
+      0.14056006494046067,
+      0.041800445590241236
+    ],
+    "expected_first_8": [
+      0.0,
+      0.11777296631620669,
+      0.0831879722862954,
+      0.06002050165343955,
+      0.002572022368129926,
+      0.11380656388821218,
+      0.14056006494046067,
+      0.04180044559024129
+    ]
+  },
+  "independent_copies_static": {
+    "nonzero_weights": 32,
+    "active_pair_coords": 16,
+    "value_and_square_max_err": 2.7755575615628914e-17,
+    "best_static_constant_fit": 0.07208822386627922,
+    "max_residual_to_required_sequence": 0.07208822386627922,
+    "can_emit_required_sequence_without_selector": false
+  },
+  "verdict": {
+    "shared_ring_emits_sequential_squares": true,
+    "independent_pairs_preserve_and_square": true,
+    "independent_static_fails_sequence": true,
+    "pass": true
+  }
+}
