@@ -1,0 +1,30 @@
+{
+  "study": "ps06_reuse_cost",
+  "width": 28,
+  "A_updates": 3000,
+  "B_updates": 1500,
+  "seeds": [
+    8701,
+    8702,
+    8703
+  ],
+  "summary": {
+    "scratch_B": {
+      "n": 3,
+      "pass_B": 3,
+      "pass_A": 0,
+      "pass_both": 0,
+      "median_B_nmse": 0.0003110749567801655,
+      "median_A_nmse": 3.2683030442918617
+    },
+    "pretrainA_then_B": {
+      "n": 3,
+      "pass_B": 3,
+      "pass_A": 0,
+      "pass_both": 0,
+      "median_B_nmse": 0.0001808762441297657,
+      "median_A_nmse": 0.2299755440249509
+    }
+  },
+  "limits": "3-seed exploratory two-task pilot; same task pair as PS06; pre-training A is not retained unless both pass."
+}
