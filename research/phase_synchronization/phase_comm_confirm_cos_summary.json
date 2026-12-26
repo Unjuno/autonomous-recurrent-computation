@@ -1,0 +1,40 @@
+{
+  "tag": "confirm_cos",
+  "updates": 12000,
+  "schedule": "cosine",
+  "widths": [
+    56
+  ],
+  "seeds": [
+    8601,
+    8602,
+    8603,
+    8604,
+    8605,
+    8606,
+    8607,
+    8608,
+    8609,
+    8610,
+    8611,
+    8612,
+    8613,
+    8614,
+    8615,
+    8616,
+    8617,
+    8618,
+    8619,
+    8620
+  ],
+  "summary": {
+    "w56": {
+      "n": 20,
+      "pass_product": 20,
+      "pass_recall": 20,
+      "pass_both": 20,
+      "median_max_product_nmse": 0.0017161120075413225,
+      "median_max_recall_nmse": 0.000561411844484856
+    }
+  }
+}
