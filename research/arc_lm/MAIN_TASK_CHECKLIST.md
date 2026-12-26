@@ -27,6 +27,36 @@
 | V12 | Original ARC の未解決課題（多点教師獲得、因果回路再利用、ターゲット非依存出力同定） | root README 未解決表 | **NOT_VERIFIED** | 現在の派生 step-LM 研究はこれらに答えていない。T0/T1 検討は別リモートブランチの未マージ研究であり main には入れていない。 |
 | V13 | リポジトリ全体検証 | `ALL_WORK_VERIFICATION.json` | **記録確認** | 既存記録は pass=true, 658/658 checks（generated 2026-12-22）。今回再実行は未実施。 |
 
+## 完全タスクインベントリ（main 文書の全項目）
+
+初版の V1–V13 は step-loop LM と research list 中心で不足していた。main の全タスク文書を `main_task_audit.py` で機械抽出し、`MAIN_TASK_INVENTORY.md`（全項目の表）と `main_task_audit.json`（機械可読）に保存した。網羅件数は以下のとおり。
+
+| 分類 | 根拠文書 | 件数 | 内容・主な状態（詳細は `MAIN_TASK_INVENTORY.md`） |
+|---|---|---:|---|
+| P01–P18 | `docs/research-purpose-ja.md` | 18 | 実現したい能力（一入力多出力、並列、共有、独立、部分共有、時間再利用、相互参照、合成、局所循環、IO帰還、IO配置、時間最適化、自律回路、累積獲得、資源効率、固定状態系列生成、構造簡素化、学習原理解析）。抽出完全性 18/18 確認。 |
+| A01–A12 | `docs/research-purpose-ja.md` | 12 | 解明すべき数学的原理・学習技術（表現可能性、構造解析、寄与同定、効率的調整、干渉制御、自律回路形成、共有・独立配分、適応的IO、時間配置、状態発展制御、累積獲得、資源最適化）。抽出 12/12。A01–A05 に部分解析・小規模実証、A06–A12 の統合的達成は未確立と明記。 |
+| PS01–PS08 | `research/parallel_superposition/PLAN.md` | 8 | 全結合の同時作用・交差作用・回路汎化の検証計画。**main 上のファイルは PLAN.md のみで未実施**（`files_on_main=["PLAN.md"]` を監査で確認）。 |
+| H01–H16 | `HYPOTHESIS_LEDGER.md` | 16 | 仮説台帳。抽出台帳の状態: H01 PARTIAL、H02 PARTIAL、H03 NEGATIVE（単純時分割凍結）、H04 狭い代理支持、H05 NEGATIVE、H06 狭いwiring proxyのみ、H07 NEGATIVE、H08/H09 狭い転移、H10 NEGATIVE、H11 NEGATIVE、H12 NEGATIVE（凍結K1推論）、H13 算術のみ検証、H14 狭い代理支持、H15 最小パイロットのみ、H16 限定的v1混在。 |
+| R01–R17 | `HYPOTHESIS_LEDGER.md` | 17 | 研究目標台帳。抽出 17/17。R14–R17 は NOT_VERIFIED、R12 は cumul reuse NOT_SUPPORTED、R13 は凍結K1推論 NEGATIVE、R15 は会計のみ等（全状態は `MAIN_TASK_INVENTORY.md`）。 |
+| 最終性能目標 | `HYPOTHESIS_LEDGER.md` §3 | 6 | 同等品質 Transformer 比: パラメータ≤1/10、推論MAC≤1/10、実測推論速度≥3x、KVキャッシュなし、累積計算再利用、自律的形成。最初の3つは NOT_ACHIEVED/NOT_MEASURED、KVなしは構造可能・会計検証のみ、累積再利用・自律形成は NOT_VERIFIED。 |
+| R1–R5 | `docs/roadmap.md` | 5 | 研究ロードマップ（R1 解析的証人と獲得難度、R2 報酬供給、R3 機能的合成と再利用、R4 入力情報と長出力スケーリング、R5 言語と同等品質効率）。抽出見出し 5/5 確認。 |
+| Research list 01–10 | `research/arc_lm/RESEARCH_LIST_VERIFICATION.md` | 10 | 01 PARTIAL/費用FAIL、02 PARTIAL、03 PARTIAL、04 PARTIAL、05 NOT_VERIFIED、06 PARTIAL、07 NOT_VERIFIED、08 PARTIAL(negative)、09 PARTIAL、10 BLOCKED(hardware)。 |
+| ルート README 証拠・未解決表 | `README.md` | 9 | 構成的算術、複数出力の限定実証、教師自動選択の探索実装、頑健獲得 未確立、因果回路再利用 未確立、入力依存出力同定 Open、言語模倣 不十分、幅・獲得速度の一般則なし、深さ・一次表現性の定理と学習保証なし。 |
+| ARC-AOS フェーズ | `research/adaptive_self_organization/STATUS.json` | 5 | phase_3,4,5,6,7 は全て NOT_RUN。ledger は 3451 started/completed（cap: user-authorized none_user_authorized_2026_12_17）。`next_action` に per-order rank-one 介入、alpha sweep、追加seed、交差研究等の残課題。 |
+| ALL_WORK_VERIFICATION | `.../reports/ALL_WORK_VERIFICATION.json` | 658 | 記録は pass=true 658/658（generated 2026-12-22）。ローカル再実行は未実施。 |
+
+### 追加の検証タスク（V14–V20）
+
+| # | タスク | 状態 | ローカル検証結果 |
+|---|---|---|---|
+| V14 | P01–P18 の全 18 目的を抽出し、main の現状記述と対応付ける | **検証済み（抽出）** | `main_task_audit.py` → 18/18 抽出、`docs/research-purpose-ja.md` line 97 の「A01–A05 部分、A06–A12 未確立」を確認。実装・達成状況は未検証項目を含む。 |
+| V15 | A01–A12 の全 12 研究目的を抽出 | **検証済み（抽出）** | 12/12 抽出。 |
+| V16 | PS01–PS08 が main に存在するか、実行済みか | **検証済み（未実施）** | PLAN.md に PS01–PS08 の 8 行を確認。`research/parallel_superposition/` のファイルは main 上 `PLAN.md` のみ＝未実施。 |
+| V17 | H01–H16 / R01–R17 台帳の完全性と状態 | **検証済み（抽出）** | H 16/16（H01–H16）、R 17/17（R01–R17）抽出、各状態を `MAIN_TASK_INVENTORY.md` に保存。 |
+| V18 | 最終性能目標 6 件の状態確認 | **検証済み（抽出）** | 6 件すべて抽出。パラメータ/MAC/速度の 1/10・3x は NOT_ACHIEVED/NOT_MEASURED、累積再利用・自律形成は NOT_VERIFIED。 |
+| V19 | docs/roadmap R1–R5、ルート README 未解決表、research list の網羅 | **検証済み（抽出）** | roadmap 見出し 5/5、README 表 9 行、research list 10 行を確認。 |
+| V20 | ARC-AOS 未実行フェーズと残課題の確認 | **検証済み（記録）** | phase_3–7 = NOT_RUN、ledger 3451/3451、next_action 記録あり。 |
+
 ## 検証で見つかった不整合と対応
 
 1. `research/arc_lm/RESEARCH_LIST_VERIFICATION.md` の item 03 は「w448 1.000」と書きつつ末尾に「Width 448/896 not measured」と矛盾していた。ローカル JSON `arc_world_v20_w448_K8_s0.json` と `arc_world_v20_w896_K8_s0.json` はどちらも exact/pixel 1.000（K=8、seed 0、5,000 updates、stored bits 512）を記録していたため、row 03 を修正し、`arc_world_v20.py` の結果メタデータ（`widths` と `limits`）が 16/32/64 固定の古い雛形だったのを実値に修正した。既存 JSON ヘッダの古い `widths`/`limits` は生データを書き換えず README に注記した。
@@ -37,8 +67,10 @@
 - `research/arc_lm/README.md`, `FINDINGS_2026_12_22.md`, `RESEARCH_LIST_VERIFICATION.md`: lr5e-4 単点と w448/w896 の追記・修正。
 - `research/arc_lm/verify_new_results.py`: 検証項目追加（46/46）。
 - `research/arc_lm/arc_world_v20.py`: 結果メタデータの修正。
-- `research/arc_lm/results/stepLM_enwik8_20m_w2048_in2_20k_lr0005_s0.json`, `..._w1024_in2_5k_lr0005_s0.json`: 完了済み新規結果。
-- `research/arc_lm/MAIN_TASK_CHECKLIST.md`: 本ファイル。
+- `research/arc_lm/results/stepLM_enwik8_20m_w2048_in2_20k_lr0005_s0.json`, `..._w1024_in2_5k_lr0005_s0.json`, `..._s1.json`: 完了済み新規結果。
+- `research/arc_lm/MAIN_TASK_CHECKLIST.md`: 本ファイル（V1–V20 + 完全インベントリ）。
+- `research/arc_lm/main_task_audit.py`, `main_task_audit.json`: main 全タスク文書の機械監査（P/A/PS/H/R/目標/roadmap/research list/AOS phase/status）。
+- `research/arc_lm/gen_task_inventory.py`, `MAIN_TASK_INVENTORY.md`: 監査結果の全項目表。
 
 ## 再現コマンド
 
