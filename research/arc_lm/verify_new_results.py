@@ -98,6 +98,7 @@ new_points = {
     "stepLM_enwik8_20m_w2048_in2_20k_lr0005_s0.json": (2.1957, 2.0134, 20000, 0.0005, 2048, 15534796),
     "stepLM_enwik8_20m_w1024_in2_5k_lr0005_s0.json": (2.3203, 2.1467, 5000, 0.0005, 1024, 6720204),
     "stepLM_enwik8_20m_w4096_in2_5k_lr0005_s0.json": (2.2579, 2.0793, 5000, 0.0005, 4096, 39455436),
+    "stepLM_enwik8_100m_w1024_in2_5k_lr0005_s0.json": (2.2320, 2.1996, 5000, 0.0005, 1024, 13481904),
 }
 for fn, (v, t, steps, lr, width, params) in new_points.items():
     j = load(fn)
@@ -120,11 +121,19 @@ checks.append(("tied flag/params/config", (tied.get("tie") is True, tied["params
 checks.append(("tied rounded val/test", (round(tied["val_bpc"], 4), round(tied["test_bpc"], 4)) == (2.9089, 2.7737),
                (round(tied["val_bpc"], 4), round(tied["test_bpc"], 4)), (2.9089, 2.7737)))
 
+# same-20MB Transformer baseline
+tf = load("tf_d768_L2_ff2048_ctx64_5k_s0.json")
+checks.append(("tf finite val/test", bool(math.isfinite(tf["val_bpc"]) and math.isfinite(tf["test_bpc"])), (tf["val_bpc"], tf["test_bpc"]), "finite"))
+checks.append(("tf config", (tf["params"], tf["d"], tf["layers"], tf["ff"], tf["ctx"], tf["steps"], tf["lr"]) == (15326924, 768, 2, 2048, 64, 5000, 0.0003),
+               (tf["params"], tf["d"], tf["layers"], tf["ff"], tf["ctx"], tf["steps"], tf["lr"]), (15326924, 768, 2, 2048, 64, 5000, 0.0003)))
+checks.append(("tf rounded val/test", (round(tf["val_bpc"], 4), round(tf["test_bpc"], 4)) == (2.2831, 2.1156),
+               (round(tf["val_bpc"], 4), round(tf["test_bpc"], 4)), (2.2831, 2.1156)))
+
 # docs text references
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935",
                "2.1957", "2.0134", "2.3203", "2.1467", "2.3199", "2.1469", "2.1942", "2.0127",
-               "2.2579", "2.0793", "2.9089", "2.7737", "widths 448 and 896", "204,288", "809,984"]:
+               "2.2579", "2.0793", "2.9089", "2.7737", "2.2320", "2.1996", "2.2831", "2.1156", "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
 bad = [c for c in checks if not c[1]]
