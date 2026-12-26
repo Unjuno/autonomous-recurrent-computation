@@ -1,0 +1,36 @@
+{
+  "nonzero_weights": 56,
+  "sequence_max_abs_err": 4.163336342344337e-17,
+  "phase_shift_B1_max_abs_err": 4.163336342344337e-17,
+  "max_abs_preactivation": 0.3195046594047969,
+  "unique_pairs_in_15_steps": 15,
+  "all_15_pairs_visit_once": true,
+  "first_16_outputs": [
+    0.0,
+    0.08710708123439291,
+    -0.02244045433673519,
+    -0.09641812062729214,
+    -0.09120477140204375,
+    -0.02041810993486594,
+    0.08547503360800933,
+    0.03788858750229365,
+    0.058196393816716964,
+    -0.08949594901272473,
+    0.034474050003177006,
+    -0.051591326246415076,
+    0.037178702858888496,
+    -0.09825911393572166,
+    0.05401828473589932,
+    0.033828140500961924,
+    0.08710708123439291
+  ],
+  "readout_block_max_abs": 0.0,
+  "verdict": {
+    "sequence_matches": true,
+    "phase_shift_matches": true,
+    "all_pairs_visited": true,
+    "block_zeroes_outputs": true,
+    "central_bound": true,
+    "pass": true
+  }
+}
