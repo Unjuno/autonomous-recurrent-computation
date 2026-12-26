@@ -1,0 +1,61 @@
+{
+  "study": "ps04_sharing_confirm",
+  "width": 28,
+  "top_k": 4,
+  "groups": {
+    "independent": {
+      "n": 20,
+      "overlaps": {
+        "0_1": {
+          "mean_jaccard": 0.543809523809524,
+          "std_jaccard": 0.2953092322738815
+        },
+        "0_2": {
+          "mean_jaccard": 0.49714285714285716,
+          "std_jaccard": 0.22447456251410064
+        },
+        "1_2": {
+          "mean_jaccard": 0.5638095238095236,
+          "std_jaccard": 0.20355123820788643
+        }
+      },
+      "mean_unique_shared_top_coords": 3.7
+    },
+    "common": {
+      "n": 20,
+      "overlaps": {
+        "0_1": {
+          "mean_jaccard": 0.2661904761904762,
+          "std_jaccard": 0.18837120075314845
+        },
+        "0_2": {
+          "mean_jaccard": 0.47333333333333333,
+          "std_jaccard": 0.18083626402346653
+        },
+        "1_2": {
+          "mean_jaccard": 0.3680952380952381,
+          "std_jaccard": 0.26047731302420624
+        }
+      },
+      "mean_unique_shared_top_coords": 3.5
+    },
+    "heterogeneous": {
+      "n": 20,
+      "overlaps": {
+        "0_1": {
+          "mean_jaccard": 0.3452380952380952,
+          "std_jaccard": 0.17902615452846887
+        },
+        "0_2": {
+          "mean_jaccard": 0.6038095238095239,
+          "std_jaccard": 0.24421019708526684
+        },
+        "1_2": {
+          "mean_jaccard": 0.4376190476190477,
+          "std_jaccard": 0.22705165174464456
+        }
+      },
+      "mean_unique_shared_top_coords": 3.55
+    }
+  }
+}

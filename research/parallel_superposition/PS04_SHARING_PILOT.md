@@ -12,3 +12,15 @@
 
 - どの群でも上位4座標の overlap は中央値 ~0.3–0.5（偶然期待値は 4×4/24=0.67 coords, Jaccard ~0.14）で、ある程度の重なりはあるが、**共通中間群が独立群より多く共有する証拠は得られなかった**（0-1 overlap はむしろ低い）。異種群は一部ペアで高い。
 - 限界: 単一タスク族・幅28・3探索seed・テスト256サンプル、outgoing column一括ゼロ化の単一座標感度 proxy のみ。回路同定・因果的共有・完全な PS04 比較ではなく、PS04 は未完了。
+
+## 確認20seedでの再検証（`ps04_sharing_confirm.py`, `PS04_SHARING_CONFIRM.json`）
+
+確認モデル（independent seeds 8801–8820、common/heterogeneous seeds 8901–8920、各20seed）で同じ outgoing-column top4 overlap を集計:
+
+| 群 | Jaccard 0-1 | 0-2 | 1-2 | 1seedあたり共有top座標数平均 |
+|---|---:|---:|---:|---:|
+| independent | .544 ± .295 | .497 ± .224 | .564 ± .204 | 3.70 |
+| common | **.266 ± .188** | **.473 ± .181** | **.368 ± .260** | 3.50 |
+| heterogeneous | .345 ± .179 | .604 ± .244 | .438 ± .227 | 3.55 |
+
+- 20seedでも **common群はindependent群より共有top座標が少ない/同程度**（全ペアでJaccardが低い）。共通中間タスクがより共有された内部座標を形成する証拠は確認されず、proxy診断の負の結果を再確認。単一座標ablation proxyの限界は同じ。
