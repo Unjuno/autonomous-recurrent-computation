@@ -112,11 +112,19 @@ for w, lv in ((448, 204288), (896, 809984)):
     checks.append((f"w{w} K8 row", (row["width"], row["k"], row["seed"], row["exact_pattern_rate"], row["mean_pixel_acc"], row["learned_values"]) == (w, 8, 0, 1.0, 1.0, lv),
                    (row["width"], row["k"], row["seed"], row["exact_pattern_rate"], row["learned_values"]), (w, 8, 0, 1.0, lv)))
 
+# weight-tied negative result
+tied = load("stepLM_enwik8_20m_w2048_in2_5k_lr0005_tie_s0.json")
+checks.append(("tied finite val/test", bool(math.isfinite(tied["val_bpc"]) and math.isfinite(tied["test_bpc"])), (tied["val_bpc"], tied["test_bpc"]), "finite"))
+checks.append(("tied flag/params/config", (tied.get("tie") is True, tied["params"], tied["steps"], tied["lr"], tied["width"]) == (True, 9874124, 5000, 0.0005, 2048),
+               (tied.get("tie"), tied["params"], tied["steps"], tied["lr"], tied["width"]), (True, 9874124, 5000, 0.0005, 2048)))
+checks.append(("tied rounded val/test", (round(tied["val_bpc"], 4), round(tied["test_bpc"], 4)) == (2.9089, 2.7737),
+               (round(tied["val_bpc"], 4), round(tied["test_bpc"], 4)), (2.9089, 2.7737)))
+
 # docs text references
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935",
                "2.1957", "2.0134", "2.3203", "2.1467", "2.3199", "2.1469", "2.1942", "2.0127",
-               "2.2579", "2.0793", "widths 448 and 896", "204,288", "809,984"]:
+               "2.2579", "2.0793", "2.9089", "2.7737", "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
 bad = [c for c in checks if not c[1]]
