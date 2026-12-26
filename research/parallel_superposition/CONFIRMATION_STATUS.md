@@ -1,0 +1,18 @@
+# PS01–PS08 検証状況サマリ（20seed確認まで、2026-12-27）
+
+探索pilot・事前登録20seed確認・未検証範囲を分けて記録する。
+
+| ID | 探索/pilot | 20seed確認 | 現時点の判定 | 残る未検証 |
+|---|---|---|---|---|
+| PS01 | 中央区間恒等式 6.2e-16、FD Jacobian 2.2e-10、11×11 grid 0、飽和で破れ 1.55 | 解析検証（seed非依存） | **PASS**（zero-learning） | なし（限定条件内） |
+| PS02 | 教師7候補解析実現 ≤2.2e-16; w28 joint 3/3, common/hetero pilot | independent joint **18/20**（5seed 5/5から低下）、common **20/20**、hetero **11/20**、single各20/20、MLP control **17/20** | 共通群は成立、異種群は限定、MLP対照も20seedで低下 | 異種群の改善条件、他タスク族・幅 |
+| PS03 | 検出器校正 **PASS**; 5seed介入は負/不確定 | interventions: recall遮断分離15/20・14/20、積ランダムp95超 各1/20、位相シフト予測 **0/20**; subspace: donor転移 9/20・12/20、シフト **0/20**; spectrum: p4 .0351/p8 .0308（一様.03125） | **機構同定は不支持**（20seedでも） | 真の機構、別介入・モデル |
+| PS04 | outgoing-column top4 Jaccard proxy 3seed | independent .544/.497/.564、common .266/.473/.368、hetero .345/.604/.438（共有top座標平均3.70/3.50/3.55; topA/topB overlapは偶然水準） | **proxyは負**（commonはindependentより低い） | 因果的共有・回路同定・本格PS04 |
+| PS05 | 6条件 pilot + 6条件 extra pilot | fresh **19/20**、scaled **20/20**、extrapolate **2/20**、corner **14/20**、sign 18/20、quadrant 18–19/20、shifted-target 19/20、translated-original **0/20**、concurrent unused **0/20**×2 | 支持内は高率、外挿・合成・干渉は明確に失敗 | common/hetero群の汎化、再学習条件、他幅 |
+| PS06 | replay保持 3/3（3seed）、cost pilot | 独立対 cost-to-gate: joint **750** vs preA1k **1250** vs preA3k **3250**（各20/20）; 固定B1500: B NMSE **.000767→.000261** だがA忘却 **0/20**; 関連対(u²→u⁴): joint2000/preA1k1750/preA3k3500、ペア中央値差0、30%削減 **3/20** | **累積費用削減は不支持**、replay併用時の両タスクゲートは成立 | GN/減衰GN/行フリー近似、他タスク対、圧縮・統合 |
+| PS07 | 3seed選択は固定IOと同一 | 24候補・9,072候補とも **20/20で (12,13)+(2,4,6)** 選択、テスト完全一致（median max .001726, 全出力合格18/20） | **選択は改善なし**（凍結W診断） | 学習可能IO・吸収条件・総費用計測 |
+| PS08 | width14/28/56 pilot、MLP速度bench | **w14 joint 20/20**（.001372, 196 params/1,568 MAC）vs w28 18/20（.001726, 784/6,272）; 共有w14 vs 非共有3モデル（588/4,704）は両20/20; MLP control 17/20 | **最小合格資源 w14 を確認**、共有は3x資源削減 | 一般スケーリング則、等品質Transformer比較、総取得費用 |
+
+## 最終性能目標との関係（未達）
+- 標準バイトレベル step-LM vs byte TF d384: 5k一致比較ではbpc優位だが w2048 params 1.763x/MAC 3.022x/wall 13.9x、w1024 params 0.530x/MAC 0.800x/wall 13.6x。20k step-LMは実行中。
+- params≤1/10・MAC≤1/10・速度≥3x・累積再利用・自律形成はいずれも **NOT_ACHIEVED/NOT_VERIFIED** のまま。
