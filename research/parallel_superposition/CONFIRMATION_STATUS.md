@@ -14,5 +14,7 @@
 | PS08 | width14/28/56 pilot、MLP速度bench | **w14 joint 20/20**（.001372, 196 params/1,568 MAC）vs w28 18/20（.001726, 784/6,272; paired w14低誤差10/20, median比.975, w28不合格2seedをw14は合格）vs w56 18/20（.002940, max .020676, 3,136/25,088）; 共有w14 vs 非共有3モデル（588/4,704）は両20/20; MLP control 17/20 | **最小合格資源 w14 を確認**、共有は3x資源削減、品質は幅56で悪化し非単調 | 一般スケーリング則、等品質Transformer比較、総取得費用 |
 
 ## 最終性能目標との関係（未達）
-- 標準バイトレベル step-LM vs byte TF d384: 5k一致比較ではbpc優位だが w2048 params 1.763x/MAC 3.022x/wall 13.9x、w1024 params 0.530x/MAC 0.800x/wall 13.6x。20k step-LMは実行中。
+- 標準バイトレベル step-LM vs byte TF d384: 5k一致比較ではbpc優位だが w2048 params 1.763x/MAC 3.022x/wall 13.9x、w1024 params 0.530x/MAC 0.800x/wall 13.6x。
+- 20k一致比較: TF bytes 20k 2.1419/1.9978 bpb（535.7s）に対し、step-LM bytes w1024 2.2051/2.0704（+0.0631/+0.0727、0.530x params/0.800x MAC/7.28x wall）、w2048 2.1762/2.0376（+0.0343/+0.0398、1.763x params/3.022x MAC/7.47x wall）で品質劣位。
+- 会計上 ≤0.1x params/MACを満たす幅≤325の品質は未確認（w320/w512 5kを実行中）。
 - params≤1/10・MAC≤1/10・速度≥3x・累積再利用・自律形成はいずれも **NOT_ACHIEVED/NOT_VERIFIED** のまま。
