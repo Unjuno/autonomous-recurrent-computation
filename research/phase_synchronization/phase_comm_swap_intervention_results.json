@@ -1,0 +1,62 @@
+{
+  "8501": {
+    "recipient_to_recipient": 0.0008743536214705528,
+    "recipient_to_A_donor": 1.5032071162225458,
+    "A_swap_topA_to_recipient": 0.15037397088890533,
+    "A_swap_topA_to_A_donor": 1.3208632808585317,
+    "B_swap_topB_to_recipient": 0.31887193034260564,
+    "B_swap_topB_to_B_donor": 1.642038441155589,
+    "AB_swap_topAB_to_recipient": 1.1457738848774714,
+    "AB_swap_topAB_to_AB_donor": 2.511453967152785,
+    "random_A_swap_to_recipient_mean": 0.2722452430029141,
+    "random_A_swap_to_recipient_p05": 0.07514200796355426
+  },
+  "8502": {
+    "recipient_to_recipient": 0.0008355308890957819,
+    "recipient_to_A_donor": 1.3561971418675043,
+    "A_swap_topA_to_recipient": 0.16337361710992576,
+    "A_swap_topA_to_A_donor": 1.249423948788034,
+    "B_swap_topB_to_recipient": 0.37518331941801636,
+    "B_swap_topB_to_B_donor": 1.5499811520896267,
+    "AB_swap_topAB_to_recipient": 0.9669681700883206,
+    "AB_swap_topAB_to_AB_donor": 2.0810483502678525,
+    "random_A_swap_to_recipient_mean": 0.17669065219540359,
+    "random_A_swap_to_recipient_p05": 0.05629893435446238
+  },
+  "8503": {
+    "recipient_to_recipient": 0.0009522019230949247,
+    "recipient_to_A_donor": 1.4741016228510007,
+    "A_swap_topA_to_recipient": 0.7983411344468951,
+    "A_swap_topA_to_A_donor": 1.736708153661908,
+    "B_swap_topB_to_recipient": 0.1487551963626328,
+    "B_swap_topB_to_B_donor": 1.3118567863330648,
+    "AB_swap_topAB_to_recipient": 1.561457660250671,
+    "AB_swap_topAB_to_AB_donor": 2.7192078573583967,
+    "random_A_swap_to_recipient_mean": 0.20950315340498046,
+    "random_A_swap_to_recipient_p05": 0.051172101988847196
+  },
+  "8504": {
+    "recipient_to_recipient": 0.0008719543033732217,
+    "recipient_to_A_donor": 1.589385407914616,
+    "A_swap_topA_to_recipient": 0.4531763212958988,
+    "A_swap_topA_to_A_donor": 1.6424282115096993,
+    "B_swap_topB_to_recipient": 0.16610611377712708,
+    "B_swap_topB_to_B_donor": 1.3623096610654775,
+    "AB_swap_topAB_to_recipient": 1.06891372330016,
+    "AB_swap_topAB_to_AB_donor": 2.3656287360928183,
+    "random_A_swap_to_recipient_mean": 0.21971476273666965,
+    "random_A_swap_to_recipient_p05": 0.06203990917552416
+  },
+  "8505": {
+    "recipient_to_recipient": 0.0009599068152941378,
+    "recipient_to_A_donor": 1.476045085285104,
+    "A_swap_topA_to_recipient": 0.2611219767133495,
+    "A_swap_topA_to_A_donor": 1.394864222010961,
+    "B_swap_topB_to_recipient": 0.1189886624574817,
+    "B_swap_topB_to_B_donor": 1.2000109968871453,
+    "AB_swap_topAB_to_recipient": 0.5671415737629921,
+    "AB_swap_topAB_to_AB_donor": 1.7858303371113085,
+    "random_A_swap_to_recipient_mean": 0.1624307313348406,
+    "random_A_swap_to_recipient_p05": 0.06943503060296809
+  }
+}
