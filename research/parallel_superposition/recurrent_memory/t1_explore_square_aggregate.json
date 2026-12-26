@@ -1,0 +1,122 @@
+{
+  "square|w14|joint": {
+    "n": 5,
+    "pass_group": 1,
+    "pass_main_task": 1,
+    "median_max_req_nmse": 0.013990119481554925,
+    "median_main_max_nmse": 0.013990119481554925,
+    "median_unrewarded_mse": 0.028222017949961813,
+    "seeds": [
+      8101,
+      8102,
+      8103,
+      8104,
+      8105
+    ]
+  },
+  "square|w14|operation": {
+    "n": 5,
+    "pass_group": 1,
+    "pass_main_task": 0,
+    "median_max_req_nmse": 0.03253799726460839,
+    "median_main_max_nmse": 1.6567511517138214,
+    "median_unrewarded_mse": 0.01814000748122759,
+    "seeds": [
+      8102,
+      8101,
+      8103,
+      8104,
+      8105
+    ]
+  },
+  "square|w14|retention": {
+    "n": 5,
+    "pass_group": 5,
+    "pass_main_task": 0,
+    "median_max_req_nmse": 0.0004111755683206181,
+    "median_main_max_nmse": 12.793176948306527,
+    "median_unrewarded_mse": 0.020454507312085295,
+    "seeds": [
+      8102,
+      8101,
+      8103,
+      8104,
+      8105
+    ]
+  },
+  "square|w14|swapped": {
+    "n": 5,
+    "pass_group": 2,
+    "pass_main_task": 0,
+    "median_max_req_nmse": 0.02685650660000671,
+    "median_main_max_nmse": 1.998598593114462,
+    "median_unrewarded_mse": 0.021936476698833605,
+    "seeds": [
+      8101,
+      8102,
+      8103,
+      8104,
+      8105
+    ]
+  },
+  "square|w28|joint": {
+    "n": 5,
+    "pass_group": 2,
+    "pass_main_task": 2,
+    "median_max_req_nmse": 0.017930339563144666,
+    "median_main_max_nmse": 0.017930339563144666,
+    "median_unrewarded_mse": 0.0047670036104130635,
+    "seeds": [
+      8101,
+      8102,
+      8103,
+      8104,
+      8105
+    ]
+  },
+  "square|w28|operation": {
+    "n": 5,
+    "pass_group": 2,
+    "pass_main_task": 0,
+    "median_max_req_nmse": 0.011024391464144283,
+    "median_main_max_nmse": 1.237214827906892,
+    "median_unrewarded_mse": 0.004344687593991418,
+    "seeds": [
+      8101,
+      8102,
+      8103,
+      8104,
+      8105
+    ]
+  },
+  "square|w28|retention": {
+    "n": 5,
+    "pass_group": 5,
+    "pass_main_task": 0,
+    "median_max_req_nmse": 0.00013634800843825617,
+    "median_main_max_nmse": 4.040454321592146,
+    "median_unrewarded_mse": 0.008509613104541612,
+    "seeds": [
+      8101,
+      8102,
+      8103,
+      8104,
+      8105
+    ]
+  },
+  "square|w28|swapped": {
+    "n": 5,
+    "pass_group": 2,
+    "pass_main_task": 0,
+    "median_max_req_nmse": 0.03688450161166513,
+    "median_main_max_nmse": 2.026849248240143,
+    "median_unrewarded_mse": 0.00804544154449108,
+    "seeds": [
+      8101,
+      8102,
+      8103,
+      8104,
+      8105
+    ]
+  }
+}
