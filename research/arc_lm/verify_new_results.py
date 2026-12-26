@@ -129,6 +129,12 @@ checks.append(("bytes accounting w1024 ratios", (round(r5w1024["params"], 3), ro
 checks.append(("bytes accounting TF mac", (ba["tf_bytes_d384_L2_ff1024_ctx64"]["mac_per_token_at_ctx64"], ba["tf_bytes_d384_L2_ff1024_ctx64"]["kv_floats_at_ctx64"]) == (2949120, 98304),
                (ba["tf_bytes_d384_L2_ff1024_ctx64"]["mac_per_token_at_ctx64"], ba["tf_bytes_d384_L2_ff1024_ctx64"]["kv_floats_at_ctx64"]), (2949120, 98304)))
 checks.append(("bytes accounting targets false", ba["targets"] == {"params_le_0.1x": False, "mac_le_0.1x": False, "speed_ge_3x": False}, ba["targets"], "all false"))
+b20 = load("stepLM_bytes_20m_w1024_in2_20k_lr0005_s0.json")
+checks.append(("bytes w1024 20k config/rounded", (b20["steps"], b20["lr"], b20["width"], b20["params"], round(b20["val_bpc"], 4), round(b20["test_bpc"], 4)) == (20000, 0.0005, 1024, 1581312, 2.2051, 2.0704),
+               (b20["steps"], b20["lr"], b20["width"], b20["params"], round(b20["val_bpc"], 4), round(b20["test_bpc"], 4)), (20000, 0.0005, 1024, 1581312, 2.2051, 2.0704)))
+r20 = ba["ratios_stepLM_over_TF_bytes_20k"]["w1024"]
+checks.append(("bytes accounting 20k ratios", (round(r20["params"], 3), round(r20["mac_per_token"], 3), round(r20["val_bpc_difference"], 4), round(r20["test_bpc_difference"], 4), round(r20["wall_ratio"], 2)) == (0.530, 0.800, 0.0631, 0.0727, 7.28),
+               (round(r20["params"], 3), round(r20["mac_per_token"], 3), round(r20["val_bpc_difference"], 4), round(r20["test_bpc_difference"], 4), round(r20["wall_ratio"], 2)), (0.530, 0.800, 0.0631, 0.0727, 7.28)))
 sb = load("inference_speed_bench_bytes.json")
 checks.append(("bytes speed bench params/ratios", (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)) == (1581312, 5259520, 2983680, 5.56, 14.55),
                (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)), (1581312, 5259520, 2983680, 5.56, 14.55)))
@@ -192,6 +198,7 @@ for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796
                "2.0728", "1.8933", "4,912,332", "3,912,192", "2.1693", "1.9954", "2.1662", "1.9873",
                "2.1649", "1.9827", "2.2521", "2.1168", "2.3029", "2.1704", "5,259,520", "8,912,896", "1,581,312", "2,359,296",
                "2.3798", "2.2593", "2.1419", "1.9978", "2,983,680", "2,949,120", "1.763", "3.022", "0.530", "0.800",
+               "2.2051", "2.0704", "7.28x",
                "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
