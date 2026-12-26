@@ -1,0 +1,529 @@
+{
+  "study": "phase_comm_subspace_intervention_confirm",
+  "width": 56,
+  "seeds": [
+    8601,
+    8602,
+    8603,
+    8604,
+    8605,
+    8606,
+    8607,
+    8608,
+    8609,
+    8610,
+    8611,
+    8612,
+    8613,
+    8614,
+    8615,
+    8616,
+    8617,
+    8618,
+    8619,
+    8620
+  ],
+  "summary": {
+    "n": 20,
+    "medians": {
+      "recipient_to_recipient": 0.0009040777246574726,
+      "recipient_to_donorA": 1.4689109529148263,
+      "A_subspace_swap_to_recipient": 0.9573873049376538,
+      "A_subspace_swap_to_donorA": 1.0323150353062078,
+      "B_subspace_swap_to_recipient": 1.0249304180539602,
+      "B_subspace_swap_to_donorB": 0.9689691622692923,
+      "A_subspace_shift_to_recipient": 0.9505612177276335,
+      "A_subspace_shift_to_shift+1_pairing": 1.7156332072804028,
+      "random_subspace_swap_to_recipient_mean": 0.198982868551208,
+      "random_subspace_swap_p05": 0.08896202850838003
+    },
+    "directional_counts": {
+      "donorA_transfer_lt_recipient": 9,
+      "donorB_transfer_lt_recipient": 12,
+      "shift_beats_recipient": 0
+    }
+  },
+  "per_seed": {
+    "8601": {
+      "probe_A_top_singular": [
+        1.7038683494415665,
+        1.6870168082527668,
+        1.5175891775095705,
+        1.4467120668623263
+      ],
+      "probe_B_top_singular": [
+        2.043082149953996,
+        1.8831791266788207,
+        1.704436070544384,
+        1.5875173448090707
+      ],
+      "recipient_to_recipient": 0.0008449222647779306,
+      "recipient_to_donorA": 1.559892632075695,
+      "A_subspace_swap_to_recipient": 0.9625050479242555,
+      "A_subspace_swap_to_donorA": 1.1169232104251785,
+      "B_subspace_swap_to_recipient": 0.8352945989926763,
+      "B_subspace_swap_to_donorB": 0.7763117342313843,
+      "A_subspace_shift_to_recipient": 0.9252875552093274,
+      "A_subspace_shift_to_shift+1_pairing": 1.763982449596523,
+      "random_subspace_swap_to_recipient_mean": 0.1916590415283106,
+      "random_subspace_swap_p05": 0.04728380876191608
+    },
+    "8602": {
+      "probe_A_top_singular": [
+        1.887316588032182,
+        1.8212076114091964,
+        1.6625725542390835,
+        1.3387398245966307
+      ],
+      "probe_B_top_singular": [
+        1.815595884395478,
+        1.6617439250733428,
+        1.6475711383263214,
+        1.4333909698995335
+      ],
+      "recipient_to_recipient": 0.0009728731528232844,
+      "recipient_to_donorA": 1.5956243252581346,
+      "A_subspace_swap_to_recipient": 0.8434459154772033,
+      "A_subspace_swap_to_donorA": 1.1085294893401463,
+      "B_subspace_swap_to_recipient": 1.1119473535435815,
+      "B_subspace_swap_to_donorB": 1.200156071786842,
+      "A_subspace_shift_to_recipient": 0.9594860437782881,
+      "A_subspace_shift_to_shift+1_pairing": 1.9045258962109588,
+      "random_subspace_swap_to_recipient_mean": 0.2082231016639619,
+      "random_subspace_swap_p05": 0.08880732380732653
+    },
+    "8603": {
+      "probe_A_top_singular": [
+        1.8100219466467486,
+        1.6799137894825633,
+        1.6065453584086558,
+        1.4565936136512379
+      ],
+      "probe_B_top_singular": [
+        2.122083704688481,
+        1.672386548811449,
+        1.5465060792902918,
+        1.440953905161991
+      ],
+      "recipient_to_recipient": 0.0009247690956998898,
+      "recipient_to_donorA": 1.4562820592410743,
+      "A_subspace_swap_to_recipient": 0.545292169495511,
+      "A_subspace_swap_to_donorA": 0.8249047071476104,
+      "B_subspace_swap_to_recipient": 1.1322809059965178,
+      "B_subspace_swap_to_donorB": 1.2971040131452312,
+      "A_subspace_shift_to_recipient": 0.600010116440589,
+      "A_subspace_shift_to_shift+1_pairing": 1.4644431673908587,
+      "random_subspace_swap_to_recipient_mean": 0.22806659782181837,
+      "random_subspace_swap_p05": 0.10508310433748443
+    },
+    "8604": {
+      "probe_A_top_singular": [
+        1.8017564298186393,
+        1.7007108442490146,
+        1.603080551979236,
+        1.394418075127981
+      ],
+      "probe_B_top_singular": [
+        1.806678691155226,
+        1.5736567330123972,
+        1.4691212486450562,
+        1.4222240531453252
+      ],
+      "recipient_to_recipient": 0.0009366447204683444,
+      "recipient_to_donorA": 1.4718794557898585,
+      "A_subspace_swap_to_recipient": 0.8046721033338002,
+      "A_subspace_swap_to_donorA": 0.7373201470568767,
+      "B_subspace_swap_to_recipient": 1.038244060883439,
+      "B_subspace_swap_to_donorB": 1.0729170145626084,
+      "A_subspace_shift_to_recipient": 0.8294405817010224,
+      "A_subspace_shift_to_shift+1_pairing": 1.5393652383007217,
+      "random_subspace_swap_to_recipient_mean": 0.20217423229771248,
+      "random_subspace_swap_p05": 0.08780043802353187
+    },
+    "8605": {
+      "probe_A_top_singular": [
+        1.813352410915349,
+        1.7142584611459961,
+        1.6175314846759645,
+        1.5097244766168336
+      ],
+      "probe_B_top_singular": [
+        1.8244044579541034,
+        1.7206074267066647,
+        1.537113755160428,
+        1.3980233424553528
+      ],
+      "recipient_to_recipient": 0.0008397272584528433,
+      "recipient_to_donorA": 1.4387162930338904,
+      "A_subspace_swap_to_recipient": 1.0654053632408955,
+      "A_subspace_swap_to_donorA": 0.949290205601008,
+      "B_subspace_swap_to_recipient": 1.177769975002624,
+      "B_subspace_swap_to_donorB": 1.181600350845477,
+      "A_subspace_shift_to_recipient": 1.103370407541716,
+      "A_subspace_shift_to_shift+1_pairing": 1.7951555186660328,
+      "random_subspace_swap_to_recipient_mean": 0.16747343562457923,
+      "random_subspace_swap_p05": 0.07470310875128182
+    },
+    "8606": {
+      "probe_A_top_singular": [
+        2.0963893619946603,
+        1.9034816804488612,
+        1.597426015217657,
+        1.5138250484422962
+      ],
+      "probe_B_top_singular": [
+        1.9026548939346788,
+        1.8382281294070586,
+        1.7554118688711218,
+        1.671507680211282
+      ],
+      "recipient_to_recipient": 0.000913472570302896,
+      "recipient_to_donorA": 1.6495871161186022,
+      "A_subspace_swap_to_recipient": 0.8267215680034643,
+      "A_subspace_swap_to_donorA": 0.7896798841662611,
+      "B_subspace_swap_to_recipient": 1.0164261814734987,
+      "B_subspace_swap_to_donorB": 0.9717808460878063,
+      "A_subspace_shift_to_recipient": 0.8848890760732699,
+      "A_subspace_shift_to_shift+1_pairing": 1.6408623778316143,
+      "random_subspace_swap_to_recipient_mean": 0.24399618331707074,
+      "random_subspace_swap_p05": 0.08475345195137172
+    },
+    "8607": {
+      "probe_A_top_singular": [
+        1.8220500148085068,
+        1.6283707324471017,
+        1.5544296566775273,
+        1.361716018779999
+      ],
+      "probe_B_top_singular": [
+        1.7704230315589011,
+        1.5715071777082963,
+        1.5137655077707293,
+        1.3440489228220134
+      ],
+      "recipient_to_recipient": 0.0008370462317638331,
+      "recipient_to_donorA": 1.4356417631446492,
+      "A_subspace_swap_to_recipient": 1.0667092113636771,
+      "A_subspace_swap_to_donorA": 1.1209047322176537,
+      "B_subspace_swap_to_recipient": 0.83232768543706,
+      "B_subspace_swap_to_donorB": 0.7445857187666626,
+      "A_subspace_shift_to_recipient": 0.9416363916769788,
+      "A_subspace_shift_to_shift+1_pairing": 1.690242418311466,
+      "random_subspace_swap_to_recipient_mean": 0.24766907305620958,
+      "random_subspace_swap_p05": 0.10326637675780465
+    },
+    "8608": {
+      "probe_A_top_singular": [
+        1.7486467640072918,
+        1.6191416789706863,
+        1.438068910417706,
+        1.3498011120866562
+      ],
+      "probe_B_top_singular": [
+        1.9100430679530238,
+        1.6949114410089219,
+        1.6090212142690887,
+        1.4391110009431027
+      ],
+      "recipient_to_recipient": 0.0007047600775619634,
+      "recipient_to_donorA": 1.3714886805402444,
+      "A_subspace_swap_to_recipient": 0.9607071637070312,
+      "A_subspace_swap_to_donorA": 0.9426395863857427,
+      "B_subspace_swap_to_recipient": 0.9425398813021066,
+      "B_subspace_swap_to_donorB": 0.5534206120834488,
+      "A_subspace_shift_to_recipient": 1.0815790170648656,
+      "A_subspace_shift_to_shift+1_pairing": 1.7081085415313406,
+      "random_subspace_swap_to_recipient_mean": 0.2259348230893588,
+      "random_subspace_swap_p05": 0.08911673320943352
+    },
+    "8609": {
+      "probe_A_top_singular": [
+        1.7620705353865707,
+        1.5829423939419835,
+        1.4763492124292905,
+        1.4523278319826747
+      ],
+      "probe_B_top_singular": [
+        1.9261707227362983,
+        1.7416940236645762,
+        1.640200966645835,
+        1.5782548549200353
+      ],
+      "recipient_to_recipient": 0.0007440197780197444,
+      "recipient_to_donorA": 1.4659424500397944,
+      "A_subspace_swap_to_recipient": 0.9181857960701516,
+      "A_subspace_swap_to_donorA": 0.8993724265495291,
+      "B_subspace_swap_to_recipient": 1.2759632516748374,
+      "B_subspace_swap_to_donorB": 1.2642191115320918,
+      "A_subspace_shift_to_recipient": 0.8623608957680544,
+      "A_subspace_shift_to_shift+1_pairing": 1.6585613963369719,
+      "random_subspace_swap_to_recipient_mean": 0.17415898262970958,
+      "random_subspace_swap_p05": 0.08297288381468888
+    },
+    "8610": {
+      "probe_A_top_singular": [
+        1.8963275381126603,
+        1.7120261070540936,
+        1.5204496385140758,
+        1.3948300304328334
+      ],
+      "probe_B_top_singular": [
+        2.072789079882543,
+        1.728309002298155,
+        1.586873284305566,
+        1.359932940925074
+      ],
+      "recipient_to_recipient": 0.0008114426198953875,
+      "recipient_to_donorA": 1.524095133857235,
+      "A_subspace_swap_to_recipient": 0.9540674461682763,
+      "A_subspace_swap_to_donorA": 1.0189712439256073,
+      "B_subspace_swap_to_recipient": 1.1177199979536323,
+      "B_subspace_swap_to_donorB": 0.8252980379569894,
+      "A_subspace_shift_to_recipient": 1.013151714264016,
+      "A_subspace_shift_to_shift+1_pairing": 1.7159958880179655,
+      "random_subspace_swap_to_recipient_mean": 0.17469749650950406,
+      "random_subspace_swap_p05": 0.07651213565370266
+    },
+    "8611": {
+      "probe_A_top_singular": [
+        1.804234123106277,
+        1.587135549199082,
+        1.4731282855565686,
+        1.3660318200921546
+      ],
+      "probe_B_top_singular": [
+        1.7760410349698645,
+        1.5713479097488725,
+        1.4365580616365232,
+        1.353661745991222
+      ],
+      "recipient_to_recipient": 0.0007657136262273667,
+      "recipient_to_donorA": 1.38205831321714,
+      "A_subspace_swap_to_recipient": 0.9140924966833822,
+      "A_subspace_swap_to_donorA": 0.9829018373564931,
+      "B_subspace_swap_to_recipient": 0.8908677005818348,
+      "B_subspace_swap_to_donorB": 0.7540094334820336,
+      "A_subspace_shift_to_recipient": 0.88041460985302,
+      "A_subspace_shift_to_shift+1_pairing": 1.656477671188032,
+      "random_subspace_swap_to_recipient_mean": 0.18374813568340265,
+      "random_subspace_swap_p05": 0.07199171788574459
+    },
+    "8612": {
+      "probe_A_top_singular": [
+        1.8803362123794318,
+        1.669871137964921,
+        1.6409782926014895,
+        1.5194002274600373
+      ],
+      "probe_B_top_singular": [
+        1.757044469977095,
+        1.6827560082408175,
+        1.57136269318455,
+        1.4437129200253849
+      ],
+      "recipient_to_recipient": 0.0011311316530970613,
+      "recipient_to_donorA": 1.569148195477739,
+      "A_subspace_swap_to_recipient": 1.02911751191301,
+      "A_subspace_swap_to_donorA": 1.314601868081989,
+      "B_subspace_swap_to_recipient": 0.9634558269894601,
+      "B_subspace_swap_to_donorB": 1.1138597699066484,
+      "A_subspace_shift_to_recipient": 0.9040852190018732,
+      "A_subspace_shift_to_shift+1_pairing": 1.8921079821450957,
+      "random_subspace_swap_to_recipient_mean": 0.1720507165091396,
+      "random_subspace_swap_p05": 0.09872659325134245
+    },
+    "8613": {
+      "probe_A_top_singular": [
+        1.8176888819842827,
+        1.6465519055585196,
+        1.5195397320790758,
+        1.4272802308548327
+      ],
+      "probe_B_top_singular": [
+        1.83936064045623,
+        1.792527466989544,
+        1.6452067921004876,
+        1.5258715615707183
+      ],
+      "recipient_to_recipient": 0.00100613993457726,
+      "recipient_to_donorA": 1.585128430241764,
+      "A_subspace_swap_to_recipient": 1.097228698143063,
+      "A_subspace_swap_to_donorA": 0.8532550468258879,
+      "B_subspace_swap_to_recipient": 1.1801499003009135,
+      "B_subspace_swap_to_donorB": 1.2487316206943826,
+      "A_subspace_shift_to_recipient": 1.0258126968578425,
+      "A_subspace_shift_to_shift+1_pairing": 1.5437941195573055,
+      "random_subspace_swap_to_recipient_mean": 0.18170143411762174,
+      "random_subspace_swap_p05": 0.09452931973009678
+    },
+    "8614": {
+      "probe_A_top_singular": [
+        2.001842771840265,
+        1.8760289208806544,
+        1.6956539129214157,
+        1.3933305043349877
+      ],
+      "probe_B_top_singular": [
+        1.8674196970161683,
+        1.7245024935479778,
+        1.5805438136190704,
+        1.4826488156165718
+      ],
+      "recipient_to_recipient": 0.0007262768371100992,
+      "recipient_to_donorA": 1.413294724649107,
+      "A_subspace_swap_to_recipient": 1.168070793350171,
+      "A_subspace_swap_to_donorA": 1.3160332663172798,
+      "B_subspace_swap_to_recipient": 1.0334346546344215,
+      "B_subspace_swap_to_donorB": 0.9661574784507783,
+      "A_subspace_shift_to_recipient": 1.1625252147842269,
+      "A_subspace_shift_to_shift+1_pairing": 1.9132260829745535,
+      "random_subspace_swap_to_recipient_mean": 0.1957915048047035,
+      "random_subspace_swap_p05": 0.088443148619246
+    },
+    "8615": {
+      "probe_A_top_singular": [
+        1.7908283361890156,
+        1.5902912657384092,
+        1.4154724303644814,
+        1.2530389899817835
+      ],
+      "probe_B_top_singular": [
+        1.9958840289089146,
+        1.5558624590722843,
+        1.4646005195137837,
+        1.3874256794638269
+      ],
+      "recipient_to_recipient": 0.0008946828790120493,
+      "recipient_to_donorA": 1.3606416177133378,
+      "A_subspace_swap_to_recipient": 0.8980234388199925,
+      "A_subspace_swap_to_donorA": 0.9707232870348033,
+      "B_subspace_swap_to_recipient": 0.9961943290376601,
+      "B_subspace_swap_to_donorB": 0.8446806553602644,
+      "A_subspace_shift_to_recipient": 0.8172790547804313,
+      "A_subspace_shift_to_shift+1_pairing": 1.6244714764251267,
+      "random_subspace_swap_to_recipient_mean": 0.17976711125866457,
+      "random_subspace_swap_p05": 0.11033706424122318
+    },
+    "8616": {
+      "probe_A_top_singular": [
+        1.7338866373589026,
+        1.653268015186754,
+        1.4576067745876955,
+        1.2858686131902344
+      ],
+      "probe_B_top_singular": [
+        2.119942495536584,
+        1.7317521891048269,
+        1.6018514902713472,
+        1.3885489216701998
+      ],
+      "recipient_to_recipient": 0.001226527295392302,
+      "recipient_to_donorA": 1.5626594044088866,
+      "A_subspace_swap_to_recipient": 1.1656361396338981,
+      "A_subspace_swap_to_donorA": 1.1225756937955738,
+      "B_subspace_swap_to_recipient": 1.5130769455405482,
+      "B_subspace_swap_to_donorB": 1.1710115212182548,
+      "A_subspace_shift_to_recipient": 1.073022585324277,
+      "A_subspace_shift_to_shift+1_pairing": 1.8252826195308218,
+      "random_subspace_swap_to_recipient_mean": 0.22096028679310672,
+      "random_subspace_swap_p05": 0.11548508070620288
+    },
+    "8617": {
+      "probe_A_top_singular": [
+        1.7772586551947054,
+        1.599567575990925,
+        1.4397641420718383,
+        1.3269540358992893
+      ],
+      "probe_B_top_singular": [
+        1.9102094595189063,
+        1.7180372571256093,
+        1.5595801867707213,
+        1.4950530209776283
+      ],
+      "recipient_to_recipient": 0.000940051286035306,
+      "recipient_to_donorA": 1.4642761122927914,
+      "A_subspace_swap_to_recipient": 1.185983854516329,
+      "A_subspace_swap_to_donorA": 1.0780280488571274,
+      "B_subspace_swap_to_recipient": 0.7904256337123063,
+      "B_subspace_swap_to_donorB": 0.858774769996176,
+      "A_subspace_shift_to_recipient": 1.2146818204845873,
+      "A_subspace_shift_to_shift+1_pairing": 1.7594870160169338,
+      "random_subspace_swap_to_recipient_mean": 0.22026795517713466,
+      "random_subspace_swap_p05": 0.09933002484663288
+    },
+    "8618": {
+      "probe_A_top_singular": [
+        2.010708382284013,
+        1.7946381327407899,
+        1.6962423728601803,
+        1.5337250838587597
+      ],
+      "probe_B_top_singular": [
+        1.8619244157038126,
+        1.7156357554085262,
+        1.6265697906590293,
+        1.5858335713824034
+      ],
+      "recipient_to_recipient": 0.0008773215415849018,
+      "recipient_to_donorA": 1.4304517743494638,
+      "A_subspace_swap_to_recipient": 0.8602587572828482,
+      "A_subspace_swap_to_donorA": 1.0456588266868085,
+      "B_subspace_swap_to_recipient": 1.054258932048653,
+      "B_subspace_swap_to_donorB": 0.9530610922217693,
+      "A_subspace_shift_to_recipient": 0.8417593349260494,
+      "A_subspace_shift_to_shift+1_pairing": 1.71527052654284,
+      "random_subspace_swap_to_recipient_mean": 0.16083449988173384,
+      "random_subspace_swap_p05": 0.062373613258122455
+    },
+    "8619": {
+      "probe_A_top_singular": [
+        1.8468594088016155,
+        1.7683409545265034,
+        1.4267796641728612,
+        1.3292914287448627
+      ],
+      "probe_B_top_singular": [
+        1.9777608722771303,
+        1.7923276975807159,
+        1.6608468028352732,
+        1.5698588347715292
+      ],
+      "recipient_to_recipient": 0.0014053880210982792,
+      "recipient_to_donorA": 1.5055046763615467,
+      "A_subspace_swap_to_recipient": 1.3626713336989935,
+      "A_subspace_swap_to_donorA": 1.0818735479019725,
+      "B_subspace_swap_to_recipient": 0.9384996199694808,
+      "B_subspace_swap_to_donorB": 0.8179957348758082,
+      "A_subspace_shift_to_recipient": 1.3857772907770864,
+      "A_subspace_shift_to_shift+1_pairing": 1.8341513991029617,
+      "random_subspace_swap_to_recipient_mean": 0.21085413616145826,
+      "random_subspace_swap_p05": 0.10835026006421881
+    },
+    "8620": {
+      "probe_A_top_singular": [
+        1.9573938534741757,
+        1.7962505044897674,
+        1.686060187753812,
+        1.5226836915359283
+      ],
+      "probe_B_top_singular": [
+        2.01620298326227,
+        1.748073666917723,
+        1.5735529341342858,
+        1.3873903606136289
+      ],
+      "recipient_to_recipient": 0.0010076830097553772,
+      "recipient_to_donorA": 1.5880953459421943,
+      "A_subspace_swap_to_recipient": 0.896441958499852,
+      "A_subspace_swap_to_donorA": 1.1698422027530324,
+      "B_subspace_swap_to_recipient": 0.9049068718231906,
+      "B_subspace_swap_to_donorB": 1.0853838050338513,
+      "A_subspace_shift_to_recipient": 1.0435560370679189,
+      "A_subspace_shift_to_shift+1_pairing": 2.0763361208078663,
+      "random_subspace_swap_to_recipient_mean": 0.22910320453948635,
+      "random_subspace_swap_p05": 0.0968389378892805
+    }
+  },
+  "limits": "20 pre-registered cosine models; ridge lam1e-2, rank4, 20 random subspace draws, T0=4, batch256; not proof of mechanism."
+}

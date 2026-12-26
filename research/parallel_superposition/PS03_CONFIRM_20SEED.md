@@ -12,4 +12,32 @@
 ## 判定と限界
 
 - 20seedでも **座標遮断・近傍時刻置換による位相同期の機構同定は不支持**。想起の部分的遮断差は単一座標top4 proxyの範囲で15/14 of 20にとどまり、積はランダム遮断と区別できない。
-- 単一T0=4・単一座標感度上位4・batch256・幅56 cosineモデルの限定。分散部分空間介入・スペクトル・軌道交換の20seed確認は別途未実施。
+- 単一T0=4・単一座標感度上位4・batch256・幅56 cosineモデルの限定。分散部分空間介入の20seed確認は未実施。
+
+## スペクトル20seed確認（`phase_comm_spectrum_confirm.py` → `phase_comm_spectrum_confirm_results.json`）
+
+事前登録cosine確認20seed（8601–8620）の自由発展（T=64, batch512, 非DCビン=32本なので一様割合 .03125）:
+
+| モデル | mean period4(bin16) | mean period8(bin8) | max p4 | max p8 |
+|---|---:|---:|---:|---:|
+| cosine (20seed) | **.03514** | **.03081** | .04997 | .04766 |
+| untrained_init (20seed) | .01205 | .00562 | .06536 | .02268 |
+
+- cosineの平均は一様 .03125 近傍（period4 +.0039、period8 -.0004）で強い周期的集中なし。5seed pilot（.0446/.0328、max .0664）の結論を20seedで確認。untrainedは高周波側に偏り平均が低いがmax p4 .065と大きい個体あり。
+- スペクトル診断は因果的位相多重化の必要十分条件ではない。
+
+## 分散部分空間介入20seed確認（`phase_comm_subspace_intervention_confirm.py` → `phase_comm_subspace_intervention_confirm_results.json`）
+
+同じ確認20seed（8601–8620）で h4→A/B ridge probe（λ=.01, rank4, 20 random draws, batch256）。
+
+| 指標 | 中央値 |
+|---|---:|
+| recipient→recipient（ベース） | .000904 |
+| recipient→donorA | 1.469 |
+| A部分空間スワップ→recipient / donorA | .957 / 1.032 |
+| B部分空間スワップ→recipient / donorB | 1.025 / .969 |
+| A部分空間h5シフト→recipient / shift+1 pairing | .951 / **1.716** |
+| random rank4スワップ→recipient 平均 / p05 | .199 / .089 |
+
+- 「ドナー転移が受取より低い」seedは A **9/20**、B **12/20** でほぼ偶然。位相シフト予測対応は **0/20**（.951 vs 1.716）。
+- 標的部分空間スワップはランダムrank4平均 .199 より大きく破壊するが、内容転移・位相シフトは生じない。5seedの負/不確定結果を20seedで確認。単一T0=4・ridge linear probe・rank4固定の限定。
