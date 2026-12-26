@@ -104,6 +104,8 @@ new_points = {
     "stepLM_bytes_20m_w1024_in2_20k_lr0005_s0.json": (2.2051, 2.0704, 20000, 0.0005, 1024, 1581312),
     "stepLM_bytes_20m_w2048_in2_20k_lr0005_s0.json": (2.1762, 2.0376, 20000, 0.0005, 2048, 5259520),
     "stepLM_bytes_20m_w1024_in2_5k_lr0005_s0.json": (2.3029, 2.1704, 5000, 0.0005, 1024, 1581312),
+    "stepLM_bytes_20m_w512_in2_5k_lr0005_s0.json": (2.4112, 2.2854, 5000, 0.0005, 512, 528640),
+    "stepLM_bytes_20m_w320_in2_5k_lr0005_s0.json": (2.5559, 2.4372, 5000, 0.0005, 320, 269056),
 }
 for fn, (v, t, steps, lr, width, params) in new_points.items():
     j = load(fn)
@@ -140,6 +142,12 @@ checks.append(("bytes accounting 20k ratios", (round(r20["params"], 3), round(r2
 r20b = ba["ratios_stepLM_over_TF_bytes_20k"]["w2048"]
 checks.append(("bytes accounting 20k w2048 ratios", (round(r20b["params"], 3), round(r20b["mac_per_token"], 3), round(r20b["val_bpc_difference"], 4), round(r20b["test_bpc_difference"], 4), round(r20b["wall_ratio"], 2)) == (1.763, 3.022, 0.0343, 0.0398, 7.47),
                (round(r20b["params"], 3), round(r20b["mac_per_token"], 3), round(r20b["val_bpc_difference"], 4), round(r20b["test_bpc_difference"], 4), round(r20b["wall_ratio"], 2)), (1.763, 3.022, 0.0343, 0.0398, 7.47)))
+n320 = ba["narrow_widths_5k"]["320"]["ratios_vs_tf_bytes_5k"]
+checks.append(("bytes accounting w320 ratios", (round(n320["params"], 3), round(n320["mac_per_token"], 3), round(n320["val_bpc_difference"], 4), round(n320["test_bpc_difference"], 4), round(n320["wall_ratio"], 2)) == (0.090, 0.097, 0.1761, 0.1779, 11.23),
+               (round(n320["params"], 3), round(n320["mac_per_token"], 3), round(n320["val_bpc_difference"], 4), round(n320["test_bpc_difference"], 4), round(n320["wall_ratio"], 2)), (0.090, 0.097, 0.1761, 0.1779, 11.23)))
+n512 = ba["narrow_widths_5k"]["512"]["ratios_vs_tf_bytes_5k"]
+checks.append(("bytes accounting w512 ratios", (round(n512["params"], 3), round(n512["mac_per_token"], 3), round(n512["val_bpc_difference"], 4), round(n512["test_bpc_difference"], 4), round(n512["wall_ratio"], 2)) == (0.177, 0.222, 0.0314, 0.0262, 11.34),
+               (round(n512["params"], 3), round(n512["mac_per_token"], 3), round(n512["val_bpc_difference"], 4), round(n512["test_bpc_difference"], 4), round(n512["wall_ratio"], 2)), (0.177, 0.222, 0.0314, 0.0262, 11.34)))
 sb = load("inference_speed_bench_bytes.json")
 checks.append(("bytes speed bench params/ratios", (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)) == (1581312, 5259520, 2983680, 5.56, 14.55),
                (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)), (1581312, 5259520, 2983680, 5.56, 14.55)))
@@ -203,7 +211,7 @@ for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796
                "2.0728", "1.8933", "4,912,332", "3,912,192", "2.1693", "1.9954", "2.1662", "1.9873",
                "2.1649", "1.9827", "2.2521", "2.1168", "2.3029", "2.1704", "5,259,520", "8,912,896", "1,581,312", "2,359,296",
                "2.3798", "2.2593", "2.1419", "1.9978", "2,983,680", "2,949,120", "1.763", "3.022", "0.530", "0.800",
-               "2.2051", "2.0704", "2.1762", "2.0376", "7.28x", "7.47x",
+               "2.2051", "2.0704", "2.1762", "2.0376", "2.5559", "2.4372", "2.4112", "2.2854", "7.28x", "7.47x",
                "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 

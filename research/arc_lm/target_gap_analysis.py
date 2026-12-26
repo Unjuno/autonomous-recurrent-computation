@@ -64,7 +64,10 @@ out = {"study": "target_gap_analysis", "vocab": V,
        "step_lm_formulas": {"params": "2*256*w + w^2 + 8*w (emb+W+c+head)", "mac_per_token": "2*w^2 + 256*w"},
        "targets": targets, "widths": widths, "speed_gap": speed_gap,
        "quality_evidence": {"bytes_w1024_5k": "val 2.3029/test 2.1704 bpb", "bytes_w2048_5k": "val 2.2521/test 2.1168 bpb",
-                            "tf_bytes_d384_20k": "val 2.1419/test 1.9978 bpb", "note": "quality at widths <=344 untested"},
+                            "tf_bytes_d384_5k": "val 2.3798/test 2.2593 bpb",
+                            "bytes_w320_5k": "val 2.5559/test 2.4372 bpb (params/MAC meet <=0.1x accounting targets but worse than TF bytes 5k by +0.176/+0.178)",
+                            "bytes_w512_5k": "val 2.4112/test 2.2854 bpb (worse than TF bytes 5k by +0.031/+0.026)",
+                            "tf_bytes_d384_20k": "val 2.1419/test 1.9978 bpb", "note": "quality at widths <=325 tested at w320 5k only and fails badly; w256 untested"},
        "limits": "Accounting only; equal-quality and speed targets remain unmet/unverified."}
 (R / "target_gap_analysis.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(out, indent=2))

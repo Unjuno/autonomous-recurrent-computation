@@ -115,11 +115,45 @@
       "wall_ratio": 7.470090261343975
     }
   },
+  "narrow_widths_5k": {
+    "320": {
+      "val_bpc": 2.5558675444809245,
+      "test_bpc": 2.4372057443822226,
+      "wall_seconds": 903.8575937747955,
+      "params": 269056,
+      "mac_per_token": 286720,
+      "ratios_vs_tf_bytes_5k": {
+        "params": 0.09017589017589017,
+        "mac_per_token": 0.09722222222222222,
+        "val_bpc_difference": 0.17607129116201126,
+        "test_bpc_difference": 0.17793498653254414,
+        "wall_ratio": 11.23372203319782
+      },
+      "val_bpc_difference_vs_tf_bytes_20k": 0.41393303582288077,
+      "test_bpc_difference_vs_tf_bytes_20k": 0.4394388207443909
+    },
+    "512": {
+      "val_bpc": 2.4112237341260156,
+      "test_bpc": 2.2854236274950597,
+      "wall_seconds": 912.0543808937073,
+      "params": 528640,
+      "mac_per_token": 655360,
+      "ratios_vs_tf_bytes_5k": {
+        "params": 0.17717717717717718,
+        "mac_per_token": 0.2222222222222222,
+        "val_bpc_difference": 0.03142748080710245,
+        "test_bpc_difference": 0.026152869645381216,
+        "wall_ratio": 11.33559696205093
+      },
+      "val_bpc_difference_vs_tf_bytes_20k": 0.26928922546797196,
+      "test_bpc_difference_vs_tf_bytes_20k": 0.28765670385722797
+    }
+  },
   "targets": {
     "params_le_0.1x": false,
     "mac_le_0.1x": false,
     "speed_ge_3x": false
   },
-  "verdict": "At matched 5k steps, byte-level step-LM beats the byte-level TF d384 on bpc at both widths (w2048 -0.1277/-0.1425; w1024 -0.0769/-0.0889), but w2048 uses 1.763x params, 3.022x MAC/token and 13.9x wall; w1024 uses 0.530x params and 0.800x MAC/token but is 13.6x slower wall. At matched 20k steps, TF bytes reaches 2.1419/1.9978 in 535.7s; step-LM bytes w1024 reaches 2.2051/2.0704 in 3902.8s (+0.0631/+0.0727 worse, 0.530x params/0.800x MAC/7.28x wall) and w2048 reaches 2.1762/2.0376 in 4002.0s (+0.0343/+0.0398 worse, 1.763x params/3.022x MAC/7.47x wall). Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) are not achieved.",
+  "verdict": "At matched 5k steps, byte-level step-LM beats the byte-level TF d384 on bpc at w1024/w2048, but at the narrow widths w320/w512 (which approach or meet the <=0.1x accounting targets) step-LM is WORSE than TF bytes 5k: w320 +0.1761/+0.1779 bpc with 0.090x params/0.097x MAC and 11.2x wall; w512 +0.0314/+0.0262 bpc with 0.177x params/0.222x MAC and 11.3x wall. At matched 20k steps, TF bytes reaches 2.1419/1.9978 in 535.7s; step-LM bytes w1024 reaches 2.2051/2.0704 in 3902.8s (+0.0631/+0.0727 worse) and w2048 reaches 2.1762/2.0376 in 4002.0s (+0.0343/+0.0398 worse). Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) are not achieved.",
   "limits": "One seed per arm; derived byte-level models; params/MAC formula accounting; wall times may include GPU contention when runs overlap."
 }
