@@ -1,0 +1,200 @@
+{
+  "study": "ps08_resource_confirm",
+  "horizon": 8,
+  "seeds_w14_w28": [
+    8801,
+    8802,
+    8803,
+    8804,
+    8805,
+    8806,
+    8807,
+    8808,
+    8809,
+    8810,
+    8811,
+    8812,
+    8813,
+    8814,
+    8815,
+    8816,
+    8817,
+    8818,
+    8819,
+    8820
+  ],
+  "seeds_w56": [
+    8701,
+    8702,
+    8703
+  ],
+  "configs": {
+    "independent_w14_joint": {
+      "n": 20,
+      "width": 14,
+      "params_per_model": 196,
+      "inference_mac_per_example": 1568,
+      "training_updates": 6000,
+      "training_mac_estimate": 903168000,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.0013715979373702305,
+      "max_max_active_nmse": 0.00479568660657822,
+      "median_wall_seconds": 6.777559450070839
+    },
+    "independent_w28_joint": {
+      "n": 20,
+      "width": 28,
+      "params_per_model": 784,
+      "inference_mac_per_example": 6272,
+      "training_updates": 6000,
+      "training_mac_estimate": 3612672000,
+      "pass_active": 18,
+      "median_max_active_nmse": 0.0017261889628836726,
+      "max_max_active_nmse": 0.01345303561250814,
+      "median_wall_seconds": 10.649445699993521
+    },
+    "independent_w56_joint": {
+      "n": 3,
+      "width": 56,
+      "params_per_model": 3136,
+      "inference_mac_per_example": 25088,
+      "training_updates": 6000,
+      "training_mac_estimate": 14450688000,
+      "pass_active": 3,
+      "median_max_active_nmse": 0.0010373877044684181,
+      "max_max_active_nmse": 0.00979261765740654,
+      "median_wall_seconds": 14.586019100039266
+    },
+    "nonshared_single_w14": {
+      "n": 60,
+      "width": 14,
+      "params_per_model": 196,
+      "inference_mac_per_example": 1568,
+      "training_updates": 6000,
+      "training_mac_estimate": 903168000,
+      "pass_active": 60,
+      "median_max_active_nmse": 0.00013321230034578422,
+      "max_max_active_nmse": 0.002923544830567,
+      "median_wall_seconds": 6.7624732500407845,
+      "models_total": 3,
+      "total_params_three_models": 588,
+      "total_inference_mac_per_example_three_models_horizon8": 4704,
+      "per_mode": {
+        "single_u2": {
+          "n": 20,
+          "pass": 20,
+          "median_max_active_nmse": 8.168635323866762e-05
+        },
+        "single_v2": {
+          "n": 20,
+          "pass": 20,
+          "median_max_active_nmse": 0.0002342982659248752
+        },
+        "single_w2": {
+          "n": 20,
+          "pass": 20,
+          "median_max_active_nmse": 0.0002510731479539995
+        }
+      }
+    },
+    "nonshared_single_w28": {
+      "n": 60,
+      "width": 28,
+      "params_per_model": 784,
+      "inference_mac_per_example": 6272,
+      "training_updates": 6000,
+      "training_mac_estimate": 3612672000,
+      "pass_active": 60,
+      "median_max_active_nmse": 0.00019523678698747969,
+      "max_max_active_nmse": 0.008447792197886887,
+      "median_wall_seconds": 10.63088000001153,
+      "models_total": 3,
+      "total_params_three_models": 2352,
+      "total_inference_mac_per_example_three_models_horizon8": 18816,
+      "per_mode": {
+        "single_u2": {
+          "n": 20,
+          "pass": 20,
+          "median_max_active_nmse": 6.229154347505523e-05
+        },
+        "single_v2": {
+          "n": 20,
+          "pass": 20,
+          "median_max_active_nmse": 0.00024112842388381494
+        },
+        "single_w2": {
+          "n": 20,
+          "pass": 20,
+          "median_max_active_nmse": 0.000468215376889947
+        }
+      }
+    },
+    "common_w28_joint": {
+      "n": 20,
+      "width": 28,
+      "params_per_model": 784,
+      "inference_mac_per_example": 6272,
+      "training_updates": 6000,
+      "training_mac_estimate": 3612672000,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.000825756441271599,
+      "max_max_active_nmse": 0.007016985798041049,
+      "median_wall_seconds": 10.562333900015801
+    },
+    "heterogeneous_w28_joint": {
+      "n": 20,
+      "width": 28,
+      "params_per_model": 784,
+      "inference_mac_per_example": 6272,
+      "training_updates": 6000,
+      "training_mac_estimate": 3612672000,
+      "pass_active": 11,
+      "median_max_active_nmse": 0.00797536342860016,
+      "max_max_active_nmse": 0.024305657984989622,
+      "median_wall_seconds": 10.101254849985708
+    }
+  },
+  "seeds_all_pass_joint_configs": [
+    "independent_w14_joint",
+    "independent_w56_joint",
+    "common_w28_joint"
+  ],
+  "min_params_all_pass_joint": [
+    196,
+    "independent_w14_joint"
+  ],
+  "paired_w14_vs_w28_joint": {
+    "pass_active_w14": 20,
+    "pass_active_w28": 18,
+    "median_max_active_nmse_w14": 0.0013715979373702305,
+    "median_max_active_nmse_w28": 0.0017261889628836726,
+    "params_ratio_w14_over_w28": 0.25,
+    "mac_ratio_w14_over_w28": 0.25,
+    "quality_w14_better_median": true
+  },
+  "shared_vs_nonshared_w14": {
+    "shared_params": 196,
+    "nonshared_params_3models": 588,
+    "shared_mac_horizon8": 1568,
+    "nonshared_mac_3models_horizon8": 4704,
+    "shared_pass_active": 20,
+    "nonshared_pass_counts": {
+      "single_u2": {
+        "n": 20,
+        "pass": 20,
+        "median_max_active_nmse": 8.168635323866762e-05
+      },
+      "single_v2": {
+        "n": 20,
+        "pass": 20,
+        "median_max_active_nmse": 0.0002342982659248752
+      },
+      "single_w2": {
+        "n": 20,
+        "pass": 20,
+        "median_max_active_nmse": 0.0002510731479539995
+      }
+    }
+  },
+  "limits": "Archived dense-matrix accounting; single task family, 20 seeds at widths 14/28, 3 seeds at width56; MAC counts matmul only at horizon 8; wall times under CPU worker load; not Transformer comparison."
+}
