@@ -74,6 +74,7 @@
 | V36 | PS04 共有・独立形成の proxy 診断 | **探索実施（共通中間群の共有増は不支持）** | `ps04_sharing_pilot.py`/`PS04_SHARING_PILOT.md`（PS02 joint幅28・seed8701–8703、新規学習なし）。内部座標 outgoing column ゼロ化感度の上位4座標overlap: independent 2.33/2.67/2.00（Jaccard .422/.511/.359）、common 1.67/2.33/2.00（.295/.422/.359）、heterogeneous 1.67/2.67/2.67（.270/.511/.511）。共通中間群が独立群より多く共有する証拠なし。単一座標proxy・3seed・単一タスク族の限定。PS05–PS08は未実施。 |
 | V37 | PS05 学習済みjointモデルの汎化 pilot（zero-learning） | **一部検証（外挿は0/3失敗）** | `ps05_generalization_pilot.py`/`PS05_GENERALIZATION_PILOT.md`（PS02 joint幅28・seed8701–8703、入力U[-0.5,0.5]学習）。fresh same-range 3/3（median max .00150）、scaled 0.8 3/3（.000766）、correlated v=-u 3/3（.00242）、sign-negated 3/3（.00157）、corner grid 2/3（median .00591; seed8703 .0173失敗）、**extrapolate U[-0.6,0.6] 0/3（median .0211、範囲外で失敗）**。前段変換課題・同時別計算・他群/幅は未実施。 |
 | V38 | PS08 既存PS02学習の資源・品質会計 | **探索集計済み（限定）** | `ps08_resource_pilot.py`/`PS08_RESOURCE_PILOT.md`（新規計算なし）。independent joint: 幅14 3/3 median .000751・params196・MAC/ex1,568・wall11.9s; 幅28 3/3 .00149・784・6,272・12.0s; 幅56 3/3 .001037・3,136・25,088・12.4s。common幅28 2/3 .009045、heterogeneous幅28 3/3 .007331。合格条件の最小資源は幅14（196 params, 1,568 MAC）。品質は幅に対し非単調で一般的スケーリング則ではない。PS06–PS07は未実施。 |
+| V39 | PS06 逐次獲得と保持 pilot（replay/joint対照） | **探索実施（replay/joint保持3/3、no-replay忘却）** | `ps06_cumulative_pilot.py`/`PS06_RESULTS.md`（幅28、A=u²@t2→B=v²@t4、各3000更新計6000、seed8701–8703）。no_replay: pass_both 0/3（A中央値 .278忘却、B 3/3）、reverse: 0/3（B 1.335忘却、A 3/3）。replay: **3/3**（A .000141/B .000348）、joint: **3/3**（.000261/.000202）。GN変種・30%費用基準・20seed確認・累積費用比較は未実施。PS07は未実施。 |
 
 ## 検証で見つかった不整合と対応
 

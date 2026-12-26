@@ -1,0 +1,54 @@
+{
+  "study": "ps06_cumulative_pilot",
+  "width": 28,
+  "horizon": 4,
+  "lr": 0.003,
+  "phase_updates": 3000,
+  "total_updates": 6000,
+  "seeds": [
+    8701,
+    8702,
+    8703
+  ],
+  "summary": {
+    "no_replay": {
+      "n": 3,
+      "pass_both": 0,
+      "pass_A": 0,
+      "pass_B": 3,
+      "median_A_nmse": 0.2782949668002267,
+      "median_B_nmse": 5.290971124234483e-05
+    },
+    "reverse_no_replay": {
+      "n": 3,
+      "pass_both": 0,
+      "pass_A": 3,
+      "pass_B": 0,
+      "median_A_nmse": 0.00013097863227887882,
+      "median_B_nmse": 1.334862468938412
+    },
+    "replay": {
+      "n": 3,
+      "pass_both": 3,
+      "pass_A": 3,
+      "pass_B": 3,
+      "median_A_nmse": 0.0001408093176512194,
+      "median_B_nmse": 0.0003484156084773278
+    },
+    "joint": {
+      "n": 3,
+      "pass_both": 3,
+      "pass_A": 3,
+      "pass_B": 3,
+      "median_A_nmse": 0.0002611505153946333,
+      "median_B_nmse": 0.0002020246793393876
+    }
+  },
+  "task_A": "u^2 at t=2",
+  "task_B": "v^2 at t=4",
+  "input_range": [
+    -0.5,
+    0.5
+  ],
+  "limits": "Exploratory 3-seed sequential retention pilot only; single width/task pair; no GN/gradient variants or 20-seed confirmation."
+}
