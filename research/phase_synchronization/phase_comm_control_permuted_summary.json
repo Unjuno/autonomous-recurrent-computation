@@ -1,0 +1,12 @@
+{
+  "control_permuted": {
+    "n": 5,
+    "updates": 12000,
+    "width": 56,
+    "pass_product": 5,
+    "pass_recall": 5,
+    "pass_all": 5,
+    "median_max_product_nmse": 0.0038274634779926287,
+    "median_max_recall_nmse": 0.0009434342289212756
+  }
+}
