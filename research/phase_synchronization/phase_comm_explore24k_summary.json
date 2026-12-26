@@ -1,0 +1,24 @@
+{
+  "tag": "explore24k",
+  "updates": 24000,
+  "widths": [
+    56
+  ],
+  "seeds": [
+    8501,
+    8502,
+    8503,
+    8504,
+    8505
+  ],
+  "summary": {
+    "w56": {
+      "n": 5,
+      "pass_product": 0,
+      "pass_recall": 5,
+      "pass_both": 0,
+      "median_max_product_nmse": 0.03157530350212053,
+      "median_max_recall_nmse": 0.003410419508506606
+    }
+  }
+}

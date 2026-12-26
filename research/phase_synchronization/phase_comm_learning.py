@@ -83,7 +83,7 @@ def init_weight(width, seed):
 
 
 def run_one(job):
-    width, seed, updates = job
+    width, seed, updates, schedule = job
     splits = draw(seed, width)
     x_tr, A_tr, B_tr = splits["train"]
     y_tr = targets(ACTIVE, A_tr, B_tr)
@@ -98,7 +98,12 @@ def run_one(job):
     for step in range(updates):
         idx = batch_idx[step]
         _, g = loss_grad(x_tr[idx], y_tr[idx], w, HORIZON, np.array(ACTIVE), iv)
-        w, opt = adam_update(w, opt, g, lr=LR, clip=CLIP)
+        if schedule == "cosine":
+            frac = step / max(1, updates - 1)
+            lr_step = 3e-4 + (LR - 3e-4) * 0.5 * (1.0 + math.cos(math.pi * frac))
+        else:
+            lr_step = LR
+        w, opt = adam_update(w, opt, g, lr=lr_step, clip=CLIP)
     wall = time.perf_counter() - t0
     x_te, A_te, B_te = splits["test"]
     out = rollout(x_te, w, HORIZON)
@@ -121,7 +126,7 @@ def run_one(job):
     max_op = max(prod1 + prod2)
     max_ret = max(recA + recB)
     return {
-        "width": width, "seed": seed, "updates": updates, "lr": LR,
+        "width": width, "seed": seed, "updates": updates, "lr": LR, "schedule": schedule,
         "params": width * width,
         "max_product_nmse": max_op, "max_recall_nmse": max_ret,
         "pass_product_001": bool(max_op <= 0.01),
@@ -141,11 +146,12 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--tag", default="explore")
     ap.add_argument("--updates", type=int, default=UPDATES)
+    ap.add_argument("--schedule", choices=["constant", "cosine"], default="constant")
     args = ap.parse_args()
     UPDATES = args.updates
     widths = [int(x) for x in args.widths.split(",")]
     seeds = [int(x) for x in args.seeds.split(",")]
-    jobs = [(w, s, UPDATES) for w in widths for s in seeds]
+    jobs = [(w, s, UPDATES, args.schedule) for w in widths for s in seeds]
     rows, weights = [], {}
     with Pool(args.workers) as pool:
         for row, w in pool.imap_unordered(run_one, jobs):
@@ -171,7 +177,7 @@ def main():
             "median_max_product_nmse": float(np.median([r["max_product_nmse"] for r in rs])),
             "median_max_recall_nmse": float(np.median([r["max_recall_nmse"] for r in rs])),
         }
-    out = {"tag": args.tag, "updates": UPDATES, "widths": widths, "seeds": seeds, "summary": summary}
+    out = {"tag": args.tag, "updates": UPDATES, "schedule": args.schedule, "widths": widths, "seeds": seeds, "summary": summary}
     (HERE / f"phase_comm_{args.tag}_summary.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
 
