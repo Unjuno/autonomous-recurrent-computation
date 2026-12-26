@@ -1,0 +1,33 @@
+{
+  "tag": "explore12k",
+  "updates": 12000,
+  "widths": [
+    56,
+    112
+  ],
+  "seeds": [
+    8501,
+    8502,
+    8503,
+    8504,
+    8505
+  ],
+  "summary": {
+    "w56": {
+      "n": 5,
+      "pass_product": 0,
+      "pass_recall": 5,
+      "pass_both": 0,
+      "median_max_product_nmse": 0.043402499565091054,
+      "median_max_recall_nmse": 0.00221222785320611
+    },
+    "w112": {
+      "n": 5,
+      "pass_product": 0,
+      "pass_recall": 2,
+      "pass_both": 0,
+      "median_max_product_nmse": 0.03346392078003324,
+      "median_max_recall_nmse": 0.011385851926857093
+    }
+  }
+}
