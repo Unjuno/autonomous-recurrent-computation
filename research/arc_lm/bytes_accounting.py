@@ -56,7 +56,9 @@ assert step_params(2048)["params"] == s5_2048["params"]
 assert step_params(1024)["params"] == s5_1024["params"]
 
 s20_1024 = load("stepLM_bytes_20m_w1024_in2_20k_lr0005_s0.json")
+s20_2048 = load("stepLM_bytes_20m_w2048_in2_20k_lr0005_s0.json")
 assert step_params(1024)["params"] == s20_1024["params"]
+assert step_params(2048)["params"] == s20_2048["params"]
 out = {
     "study": "bytes_accounting",
     "vocab": V,
@@ -92,6 +94,9 @@ out = {
         "w1024": {"val_bpc": s20_1024["val_bpc"], "test_bpc": s20_1024["test_bpc"],
                   "wall_seconds": s20_1024["wall_seconds"], "steps": s20_1024["steps"],
                   "params": s20_1024["params"], "mac_per_token": step_params(1024)["mac_per_token_matmul"]},
+        "w2048": {"val_bpc": s20_2048["val_bpc"], "test_bpc": s20_2048["test_bpc"],
+                  "wall_seconds": s20_2048["wall_seconds"], "steps": s20_2048["steps"],
+                  "params": s20_2048["params"], "mac_per_token": step_params(2048)["mac_per_token_matmul"]},
     },
     "ratios_stepLM_over_TF_bytes_20k": {
         "w1024": {
@@ -101,15 +106,23 @@ out = {
             "test_bpc_difference": s20_1024["test_bpc"] - tf20["test_bpc"],
             "wall_ratio": s20_1024["wall_seconds"] / tf20["wall_seconds"],
         },
+        "w2048": {
+            "params": s20_2048["params"] / tf["params"],
+            "mac_per_token": step_params(2048)["mac_per_token_matmul"] / tf["mac_per_token_at_ctx64"],
+            "val_bpc_difference": s20_2048["val_bpc"] - tf20["val_bpc"],
+            "test_bpc_difference": s20_2048["test_bpc"] - tf20["test_bpc"],
+            "wall_ratio": s20_2048["wall_seconds"] / tf20["wall_seconds"],
+        },
     },
     "targets": {"params_le_0.1x": False, "mac_le_0.1x": False, "speed_ge_3x": False},
     "verdict": ("At matched 5k steps, byte-level step-LM beats the byte-level TF d384 on bpc at both "
                 "widths (w2048 -0.1277/-0.1425; w1024 -0.0769/-0.0889), but w2048 uses 1.763x params, "
                 "3.022x MAC/token and 13.9x wall; w1024 uses 0.530x params and 0.800x MAC/token but is "
-                "13.6x slower wall. At matched 20k steps, TF bytes reaches 2.1419/1.9978 in 535.7s while "
-                "step-LM bytes w1024 reaches 2.2051/2.0704 in 3902.8s (+0.0631/+0.0727 bpc worse with "
-                "0.530x params/0.800x MAC and 7.28x slower wall); 20k w2048 pending. "
-                "Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) are not achieved."),
+                "13.6x slower wall. At matched 20k steps, TF bytes reaches 2.1419/1.9978 in 535.7s; "
+                "step-LM bytes w1024 reaches 2.2051/2.0704 in 3902.8s (+0.0631/+0.0727 worse, 0.530x "
+                "params/0.800x MAC/7.28x wall) and w2048 reaches 2.1762/2.0376 in 4002.0s "
+                "(+0.0343/+0.0398 worse, 1.763x params/3.022x MAC/7.47x wall). Final targets "
+                "(params<=0.1x, MAC<=0.1x, speed>=3x) are not achieved."),
     "limits": ("One seed per arm; derived byte-level models; params/MAC formula accounting; wall times "
                "may include GPU contention when runs overlap."),
 }
