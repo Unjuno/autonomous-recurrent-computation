@@ -72,6 +72,7 @@
 | V34 | PS03 前提の介入法校正（zero-learning疎回路） | **検証済み（陽性検出・陰性非検出・出力遮断の非特異性）** | `ps03_detector_calibration.py`/`PS03_CALIBRATION.md`: 幅14疎回路で陽性・陰性A/B/Cの解析出力誤差5.55e-17。和/差摂動検出器は陽性のみ対(2,3)検出、陰性A/B/C検出0。出力座標遮断は陰性Cの無関係u/v出力も同時に0化→単一出力遮断では内部共有を同定不能。`ps03_calibration_pass=true`。学習モデルへの本適用とPS04–PS08は未実施。 |
 | V35 | PS03 学習モデルへの介入検証 | **実施・負/不確定（限定）** | `PS03_LEARNED_MODEL_TESTS.md`（phase_comm cosine w56 5seed, h4介在）。topA遮断は recall_A を全seedで recall_B より破壊、topB遮断は逆（想起の部分分離）。積出力は topA/Bどちらの遮断でも大きく破壊され分散（prod1 .19–1.79; ランダム遮断95%超は1/5seed）。h3/h5置換による位相±1模擬は予測シフト対応NMSE1.25–2.70 > ベース.21–1.30で不支持。ドナー軌道交換も受取側.12–.80 vs ドナー1.20–1.74で転移せず。自由発展スペクトルも周期4/8集中なし。PS03学習モデルの共有回路同定は未確立。 |
 | V36 | PS04 共有・独立形成の proxy 診断 | **探索実施（共通中間群の共有増は不支持）** | `ps04_sharing_pilot.py`/`PS04_SHARING_PILOT.md`（PS02 joint幅28・seed8701–8703、新規学習なし）。内部座標 outgoing column ゼロ化感度の上位4座標overlap: independent 2.33/2.67/2.00（Jaccard .422/.511/.359）、common 1.67/2.33/2.00（.295/.422/.359）、heterogeneous 1.67/2.67/2.67（.270/.511/.511）。共通中間群が独立群より多く共有する証拠なし。単一座標proxy・3seed・単一タスク族の限定。PS05–PS08は未実施。 |
+| V37 | PS05 学習済みjointモデルの汎化 pilot（zero-learning） | **一部検証（外挿は0/3失敗）** | `ps05_generalization_pilot.py`/`PS05_GENERALIZATION_PILOT.md`（PS02 joint幅28・seed8701–8703、入力U[-0.5,0.5]学習）。fresh same-range 3/3（median max .00150）、scaled 0.8 3/3（.000766）、correlated v=-u 3/3（.00242）、sign-negated 3/3（.00157）、corner grid 2/3（median .00591; seed8703 .0173失敗）、**extrapolate U[-0.6,0.6] 0/3（median .0211、範囲外で失敗）**。前段変換課題・同時別計算・他群/幅は未実施。 |
 
 ## 検証で見つかった不整合と対応
 
