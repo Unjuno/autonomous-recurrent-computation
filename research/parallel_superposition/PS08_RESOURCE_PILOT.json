@@ -1,0 +1,77 @@
+{
+  "study": "ps08_resource_pilot",
+  "horizon": 8,
+  "source": "existing PS02 exploration runs (3 seeds each)",
+  "configs": {
+    "independent_w14": {
+      "n": 3,
+      "width": 14,
+      "params": 196,
+      "inference_mac_per_example": 1568,
+      "training_updates": 6000,
+      "training_mac_estimate": 903168000,
+      "median_max_active_nmse": 0.0007510083949018364,
+      "median_wall_seconds": 9.351711299968883,
+      "pass_active": 3
+    },
+    "independent_w28": {
+      "n": 3,
+      "width": 28,
+      "params": 784,
+      "inference_mac_per_example": 6272,
+      "training_updates": 6000,
+      "training_mac_estimate": 3612672000,
+      "median_max_active_nmse": 0.001492879796485792,
+      "median_wall_seconds": 9.767629099893384,
+      "pass_active": 3
+    },
+    "independent_w56": {
+      "n": 3,
+      "width": 56,
+      "params": 3136,
+      "inference_mac_per_example": 25088,
+      "training_updates": 6000,
+      "training_mac_estimate": 14450688000,
+      "median_max_active_nmse": 0.0010373877044684181,
+      "median_wall_seconds": 14.586019100039266,
+      "pass_active": 3
+    },
+    "common": {
+      "n": 3,
+      "width": 28,
+      "params": 784,
+      "inference_mac_per_example": 6272,
+      "training_updates": 6000,
+      "training_mac_estimate": 3612672000,
+      "median_max_active_nmse": 0.009045244415354257,
+      "median_wall_seconds": 10.37283479992766,
+      "pass_active": 2
+    },
+    "heterogeneous": {
+      "n": 3,
+      "width": 28,
+      "params": 784,
+      "inference_mac_per_example": 6272,
+      "training_updates": 6000,
+      "training_mac_estimate": 3612672000,
+      "median_max_active_nmse": 0.007331436746827294,
+      "median_wall_seconds": 9.736863899976015,
+      "pass_active": 3
+    }
+  },
+  "passing_configs": [
+    "independent_w14",
+    "independent_w28",
+    "independent_w56",
+    "heterogeneous"
+  ],
+  "min_params_passing": [
+    196,
+    "independent_w14"
+  ],
+  "min_inference_mac_passing": [
+    1568,
+    "independent_w14"
+  ],
+  "limits": "Exploratory 3-seed width28-family accounting only; not equal-quality Transformer comparison, not a scaling law."
+}
