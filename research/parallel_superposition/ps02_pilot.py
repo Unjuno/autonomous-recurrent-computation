@@ -116,6 +116,7 @@ def main():
     ap.add_argument("--seeds", default="8701,8702,8703")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--modes", default="single_u2,single_v2,single_w2,joint")
+    ap.add_argument("--tag", default="pilot")
     args = ap.parse_args()
     seeds = [int(x) for x in args.seeds.split(",")]
     modes = args.modes.split(",")
@@ -126,20 +127,20 @@ def main():
             rows.append(row); weights[f"{row['mode']}_{row['seed']}"] = w
             print(f"{row['mode']} s{row['seed']}: max_active={row['max_active_nmse']:.4g} all3={row['all_three_max_nmse']:.4g} pass={row['pass_active_001']}", flush=True)
     rows.sort(key=lambda r: (r["mode"], r["seed"]))
-    with open(HERE / "ps02_pilot_runs.csv", "w", newline="", encoding="utf-8") as f:
+    with open(HERE / f"ps02_{args.tag}_runs.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0].keys())); wr.writeheader(); wr.writerows(rows)
-    np.savez_compressed(HERE / "ps02_pilot_weights.npz", **weights)
+    np.savez_compressed(HERE / f"ps02_{args.tag}_weights.npz", **weights)
     summary = {}
     for m in modes:
         rs = [r for r in rows if r["mode"] == m]
         summary[m] = {"n": len(rs), "pass_active": sum(r["pass_active_001"] for r in rs),
                       "median_max_active_nmse": float(np.median([r["max_active_nmse"] for r in rs])),
                       "median_all_three_max_nmse": float(np.median([r["all_three_max_nmse"] for r in rs]))}
-    out = {"width": WIDTH, "horizon": HORIZON, "updates": UPDATES, "lr": LR, "schedule": "constant",
+    out = {"tag": args.tag, "width": WIDTH, "horizon": HORIZON, "updates": UPDATES, "lr": LR, "schedule": "constant",
            "targets_zero_based": ALL_TARGETS, "seeds": seeds, "modes": modes, "summary": summary,
            "params_per_model": WIDTH * WIDTH,
            "single_models_total_params": 3 * WIDTH * WIDTH}
-    (HERE / "ps02_pilot_summary.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    (HERE / f"ps02_{args.tag}_summary.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
 
 
