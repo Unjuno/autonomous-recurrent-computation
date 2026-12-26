@@ -39,7 +39,7 @@ def stats(rows, w):
 def main():
     w14 = load("ps02_confirm20_w14_runs.csv")
     w28 = load("ps02_confirm20_runs.csv")
-    w56 = load("ps02_pilot_w56_runs.csv")
+    w56 = load("ps02_confirm20_w56_runs.csv")
     configs = {}
     for w, rows in ((14, w14), (28, w28), (56, w56)):
         configs[f"independent_w{w}_joint"] = stats([r for r in rows if r["mode"] == "joint"], w)
@@ -67,7 +67,7 @@ def main():
     passing = {k: v for k, v in configs.items() if k.endswith("_joint") and v["pass_active"] == v["n"]}
     out = {
         "study": "ps08_resource_confirm", "horizon": HORIZON,
-        "seeds_w14_w28": list(range(8801, 8821)), "seeds_w56": [8701, 8702, 8703],
+        "seeds_w14_w28_w56": list(range(8801, 8821)),
         "configs": configs,
         "seeds_all_pass_joint_configs": list(passing.keys()),
         "min_params_all_pass_joint": min((v["params_per_model"], k) for k, v in passing.items()) if passing else None,
@@ -85,7 +85,7 @@ def main():
             "nonshared_mac_3models_horizon8": 3 * HORIZON * 14 * 14,
             "shared_pass_active": joint14["pass_active"], "nonshared_pass_counts": configs["nonshared_single_w14"]["per_mode"],
         },
-        "limits": "Archived dense-matrix accounting; single task family, 20 seeds at widths 14/28, 3 seeds at width56; MAC counts matmul only at horizon 8; wall times under CPU worker load; not Transformer comparison.",
+        "limits": "Archived dense-matrix accounting; single task family, 20 seeds at widths 14/28/56; MAC counts matmul only at horizon 8; wall times under CPU worker load; not Transformer comparison.",
     }
     (HERE / "PS08_RESOURCE_CONFIRM.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
