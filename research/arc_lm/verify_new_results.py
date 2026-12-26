@@ -133,13 +133,21 @@ checks.append(("tf20 config", (tf20["params"], tf20["steps"], tf20["lr"], tf20["
                (tf20["params"], tf20["steps"], tf20["lr"]), (15326924, 20000, 0.0003)))
 checks.append(("tf20 finite/rounded", (math.isfinite(tf20["val_bpc"]), round(tf20["val_bpc"], 4), round(tf20["test_bpc"], 4)) == (True, 2.0728, 1.8933),
                (round(tf20["val_bpc"], 4), round(tf20["test_bpc"], 4)), (2.0728, 1.8933)))
+tf384 = load("tf_d384_L2_ff1024_ctx64_20k_s0.json")
+checks.append(("tf384 config", (tf384["params"], tf384["steps"], tf384["lr"], tf384["d"], tf384["layers"], tf384["ff"], tf384["ctx"]) == (4912332, 20000, 0.0003, 384, 2, 1024, 64),
+               (tf384["params"], tf384["steps"], tf384["lr"], tf384["d"]), (4912332, 20000, 0.0003, 384)))
+checks.append(("tf384 finite/rounded", (math.isfinite(tf384["val_bpc"]), round(tf384["val_bpc"], 4), round(tf384["test_bpc"], 4)) == (True, 2.1693, 1.9954),
+               (round(tf384["val_bpc"], 4), round(tf384["test_bpc"], 4)), (2.1693, 1.9954)))
+eq = load("equal_quality_d384_vs_steplm.json")
+checks.append(("equal_quality ratios", (round(eq["ratios_stepLM_over_TF"]["params"], 3), round(eq["ratios_stepLM_over_TF"]["mac_per_token"], 3)) == (3.162, 3.591),
+               (round(eq["ratios_stepLM_over_TF"]["params"], 3), round(eq["ratios_stepLM_over_TF"]["mac_per_token"], 3)), (3.162, 3.591)))
 
 # docs text references
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796", "2.369", "2.2635", "2.0935",
                "2.1957", "2.0134", "2.3203", "2.1467", "2.3199", "2.1469", "2.1942", "2.0127",
                "2.2579", "2.0793", "2.9089", "2.7737", "2.2320", "2.1996", "2.2831", "2.1156",
-               "2.0728", "1.8933", "widths 448 and 896", "204,288", "809,984"]:
+               "2.0728", "1.8933", "4,912,332", "3,912,192", "2.1693", "1.9954", "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
 bad = [c for c in checks if not c[1]]
