@@ -129,6 +129,11 @@ checks.append(("bytes accounting w1024 ratios", (round(r5w1024["params"], 3), ro
 checks.append(("bytes accounting TF mac", (ba["tf_bytes_d384_L2_ff1024_ctx64"]["mac_per_token_at_ctx64"], ba["tf_bytes_d384_L2_ff1024_ctx64"]["kv_floats_at_ctx64"]) == (2949120, 98304),
                (ba["tf_bytes_d384_L2_ff1024_ctx64"]["mac_per_token_at_ctx64"], ba["tf_bytes_d384_L2_ff1024_ctx64"]["kv_floats_at_ctx64"]), (2949120, 98304)))
 checks.append(("bytes accounting targets false", ba["targets"] == {"params_le_0.1x": False, "mac_le_0.1x": False, "speed_ge_3x": False}, ba["targets"], "all false"))
+sb = load("inference_speed_bench_bytes.json")
+checks.append(("bytes speed bench params/ratios", (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)) == (1581312, 5259520, 2983680, 5.56, 14.55),
+               (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)), (1581312, 5259520, 2983680, 5.56, 14.55)))
+checks.append(("bytes speed bench cpu batch1 seq64", (sb["device"], sb["threads"], sb["batch"], sb["seq"], sb["random_weights"]) == ("cpu", 1, 1, 64, True),
+               (sb["device"], sb["threads"], sb["batch"], sb["seq"], sb["random_weights"]), ("cpu", 1, 1, 64, True)))
 
 # w448/w896 K=8 seed0 capacity files (single seed) and header discrepancy note
 for w, lv in ((448, 204288), (896, 809984)):

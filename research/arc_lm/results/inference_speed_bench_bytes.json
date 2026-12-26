@@ -1,0 +1,20 @@
+{
+  "study": "inference_speed_bench_bytes",
+  "device": "cpu",
+  "threads": 1,
+  "batch": 1,
+  "seq": 64,
+  "iters": 3,
+  "random_weights": true,
+  "step_lm_w1024_params": 1581312,
+  "step_lm_w2048_params": 5259520,
+  "tf_d384_bytes_params": 2983680,
+  "step_lm_w1024_seconds_per_batch": 0.0646343999930347,
+  "step_lm_w2048_seconds_per_batch": 0.16904220000530282,
+  "tf_d384_bytes_seconds_per_batch": 0.011616566684097052,
+  "speed_ratio_TF_over_stepLM_w1024": 0.1797273075227573,
+  "speed_ratio_TF_over_stepLM_w2048": 0.06871992131983991,
+  "speed_ratio_stepLM_w1024_over_TF": 5.5639847599307,
+  "speed_ratio_stepLM_w2048_over_TF": 14.551821084685862,
+  "limits": "Random initial weights; not equal-quality, not trained inference; directional architecture timing only. Same batch/seq/threads for all models."
+}
