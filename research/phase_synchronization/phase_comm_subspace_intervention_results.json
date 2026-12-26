@@ -1,0 +1,122 @@
+{
+  "8501": {
+    "probe_A_top_singular": [
+      1.8922757391541742,
+      1.652407010236511,
+      1.3881070208767698,
+      1.3566077220464512
+    ],
+    "probe_B_top_singular": [
+      1.8164575567318135,
+      1.7950307499832294,
+      1.649615300736474,
+      1.399318265949435
+    ],
+    "recipient_to_recipient": 0.0008743536214705528,
+    "recipient_to_donorA": 1.5032071162225458,
+    "A_subspace_swap_to_recipient": 1.3402229206075529,
+    "A_subspace_swap_to_donorA": 1.4237858309581424,
+    "B_subspace_swap_to_recipient": 1.0550335853087023,
+    "B_subspace_swap_to_donorB": 1.5008905255396152,
+    "A_subspace_shift_to_recipient": 1.5458914100866377,
+    "A_subspace_shift_to_shift+1_pairing": 2.24778446181461,
+    "random_subspace_swap_to_recipient_mean": 0.22688792760566248,
+    "random_subspace_swap_p05": 0.1250970880436984
+  },
+  "8502": {
+    "probe_A_top_singular": [
+      1.6209426984253992,
+      1.6147996742501833,
+      1.47848682581844,
+      1.3079269727167175
+    ],
+    "probe_B_top_singular": [
+      1.908472610692582,
+      1.7508604830700916,
+      1.4461351010091534,
+      1.3056718691521538
+    ],
+    "recipient_to_recipient": 0.0008355308890957819,
+    "recipient_to_donorA": 1.3561971418675043,
+    "A_subspace_swap_to_recipient": 1.3738705309275314,
+    "A_subspace_swap_to_donorA": 1.0809759942613226,
+    "B_subspace_swap_to_recipient": 1.2056569589901946,
+    "B_subspace_swap_to_donorB": 1.0146000239685955,
+    "A_subspace_shift_to_recipient": 1.4859142533787022,
+    "A_subspace_shift_to_shift+1_pairing": 1.9492358872743611,
+    "random_subspace_swap_to_recipient_mean": 0.19925547699047524,
+    "random_subspace_swap_p05": 0.1020684490801529
+  },
+  "8503": {
+    "probe_A_top_singular": [
+      1.8895638587580463,
+      1.599927185658243,
+      1.547142194087985,
+      1.4881941935338878
+    ],
+    "probe_B_top_singular": [
+      1.9117206638885949,
+      1.8527803993264955,
+      1.69643217352127,
+      1.4182660348633715
+    ],
+    "recipient_to_recipient": 0.0009522019230949247,
+    "recipient_to_donorA": 1.4741016228510007,
+    "A_subspace_swap_to_recipient": 1.0829620564650604,
+    "A_subspace_swap_to_donorA": 1.1896695698015824,
+    "B_subspace_swap_to_recipient": 0.8786237147236426,
+    "B_subspace_swap_to_donorB": 0.8962186674845154,
+    "A_subspace_shift_to_recipient": 1.0403016112000627,
+    "A_subspace_shift_to_shift+1_pairing": 1.8754507723729175,
+    "random_subspace_swap_to_recipient_mean": 0.15004470847299414,
+    "random_subspace_swap_p05": 0.06926696924018702
+  },
+  "8504": {
+    "probe_A_top_singular": [
+      1.7365932284002388,
+      1.615728849028509,
+      1.4453873196255567,
+      1.326182438858685
+    ],
+    "probe_B_top_singular": [
+      1.83457097223449,
+      1.779568758381818,
+      1.5217747287864207,
+      1.4893208177616686
+    ],
+    "recipient_to_recipient": 0.0008719543033732217,
+    "recipient_to_donorA": 1.589385407914616,
+    "A_subspace_swap_to_recipient": 1.0197051603408682,
+    "A_subspace_swap_to_donorA": 0.8033502271199016,
+    "B_subspace_swap_to_recipient": 1.0410401965703653,
+    "B_subspace_swap_to_donorB": 0.9204178388772017,
+    "A_subspace_shift_to_recipient": 0.857537178126245,
+    "A_subspace_shift_to_shift+1_pairing": 1.6493998546943687,
+    "random_subspace_swap_to_recipient_mean": 0.18040489788257036,
+    "random_subspace_swap_p05": 0.07815333437421144
+  },
+  "8505": {
+    "probe_A_top_singular": [
+      1.9157115366562891,
+      1.7533064383301107,
+      1.6319586769973313,
+      1.398758952149274
+    ],
+    "probe_B_top_singular": [
+      1.927185255067634,
+      1.7353739245377446,
+      1.599625005260582,
+      1.3980592085355035
+    ],
+    "recipient_to_recipient": 0.0009599068152941378,
+    "recipient_to_donorA": 1.476045085285104,
+    "A_subspace_swap_to_recipient": 0.5682767686344661,
+    "A_subspace_swap_to_donorA": 0.8059893402421523,
+    "B_subspace_swap_to_recipient": 1.179815235667776,
+    "B_subspace_swap_to_donorB": 0.8924693474413139,
+    "A_subspace_shift_to_recipient": 0.525117991844735,
+    "A_subspace_shift_to_shift+1_pairing": 1.393291785822826,
+    "random_subspace_swap_to_recipient_mean": 0.14941064122012987,
+    "random_subspace_swap_p05": 0.06224165567669249
+  }
+}
