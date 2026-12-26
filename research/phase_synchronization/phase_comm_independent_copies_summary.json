@@ -1,0 +1,57 @@
+{
+  "width": 56,
+  "updates_per_copy": 12000,
+  "n_copies": 4,
+  "total_params": 12544,
+  "shared_params": 3136,
+  "total_updates": 48000,
+  "summary_per_seed": {
+    "8501": {
+      "n_copies": 4,
+      "max_product_nmse": 0.001153884770583447,
+      "max_recall_nmse": 7.217911833964574e-05,
+      "pass_product_001": true,
+      "pass_recall_001": true,
+      "pass_both_001": true,
+      "combined_wall_seconds": 329.9104570999043
+    },
+    "8502": {
+      "n_copies": 4,
+      "max_product_nmse": 0.0005334291739001801,
+      "max_recall_nmse": 6.295812501555084e-05,
+      "pass_product_001": true,
+      "pass_recall_001": true,
+      "pass_both_001": true,
+      "combined_wall_seconds": 336.06388299993705
+    },
+    "8503": {
+      "n_copies": 4,
+      "max_product_nmse": 0.0007766306375160595,
+      "max_recall_nmse": 8.789006890571149e-05,
+      "pass_product_001": true,
+      "pass_recall_001": true,
+      "pass_both_001": true,
+      "combined_wall_seconds": 339.7665004999144
+    },
+    "8504": {
+      "n_copies": 4,
+      "max_product_nmse": 0.0005666460689994253,
+      "max_recall_nmse": 0.0001413992234800073,
+      "pass_product_001": true,
+      "pass_recall_001": true,
+      "pass_both_001": true,
+      "combined_wall_seconds": 340.39857729990035
+    },
+    "8505": {
+      "n_copies": 4,
+      "max_product_nmse": 0.0004814445104991139,
+      "max_recall_nmse": 9.065403257547741e-05,
+      "pass_product_001": true,
+      "pass_recall_001": true,
+      "pass_both_001": true,
+      "combined_wall_seconds": 329.73635030002333
+    }
+  },
+  "n_pass_both": 5,
+  "n_seeds": 5
+}
