@@ -123,10 +123,12 @@ def main():
     ap.add_argument("--groups", default="common,heterogeneous")
     ap.add_argument("--seeds", default="8701,8702,8703")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--modes", default="single_0,single_1,single_2,joint")
+    ap.add_argument("--tag", default="pilot_groups")
     args = ap.parse_args()
     groups = args.groups.split(",")
     seeds = [int(x) for x in args.seeds.split(",")]
-    modes = ["single_0", "single_1", "single_2", "joint"]
+    modes = args.modes.split(",")
     jobs = [(grp, m, s) for grp in groups for m in modes for s in seeds]
     rows, weights = [], {}
     with Pool(args.workers) as pool:
@@ -134,7 +136,7 @@ def main():
             rows.append(row); weights[f"{row['group']}_{row['mode']}_{row['seed']}"] = w
             print(f"{row['group']} {row['mode']} s{row['seed']}: active={row['max_active_nmse']:.4g} all3={row['max_all3_nmse']:.4g} pass={row['pass_active_001']}", flush=True)
     rows.sort(key=lambda r: (r["group"], r["mode"], r["seed"]))
-    tag = "pilot_groups"
+    tag = args.tag
     with open(HERE / f"ps02_{tag}_runs.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0].keys())); wr.writeheader(); wr.writerows(rows)
     np.savez_compressed(HERE / f"ps02_{tag}_weights.npz", **weights)
