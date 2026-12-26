@@ -57,7 +57,7 @@
 | V19 | docs/roadmap R1–R5、ルート README 未解決表、research list の網羅 | **検証済み（抽出）** | roadmap 見出し 5/5、README 表 9 行、research list 10 行を確認。 |
 | V20 | ARC-AOS 未実行フェーズと残課題の確認 | **検証済み（記録）** | phase_3–7 = NOT_RUN、ledger 3451/3451、next_action 記録あり。 |
 | V21 | step-loop LM のパラメータ・MAC・状態メモリ会計 | **検証済み** | `step_lm_accounting.py` → vocab 2764、w1024 params 6,720,204・w2048 params 15,534,796 が記録 JSON と一致（PASS）。w2048 内訳: emb 5,660,672 + W 4,194,304 + c 16,384 + head 5,663,436、matmul 14,049,280 MAC/token、状態 2048 floats（KVキャッシュなし）。w4096 予測 39,455,436 params / 44,875,776 MAC/token。結果は `results/step_lm_accounting.json`。 |
-| V22 | パラメータ効率レバー（embedding/head が w2048 の 73% を占める） | **未実施（提案）** | weight tying（embedding と head の共有で最大 ~5.66M 削減）や出力符号化によるパラメータ削減を、lr5e-4 の同一プロトコルで検証する候補。 |
+| V22 | パラメータ効率レバー（embedding/head が w2048 の 73% を占める） | **実装済み・実行待ち** | `arc_step_lm_v1.py --tie` を実装。w2048 のパラメータは 15,534,796 → 9,874,124（-36.4%、head weight 5,660,672 を embedding と共有、bias 2,764 は残る）。クラス単体テストで shape (B,T,V) とパラメータ削減を確認済み。同条件 5k lr5e-4 学習はGPU待ち。 |
 
 ## 検証で見つかった不整合と対応
 

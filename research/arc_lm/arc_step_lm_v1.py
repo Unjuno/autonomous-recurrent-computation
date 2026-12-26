@@ -26,7 +26,7 @@ RESULTS = ROOT / "results"
 
 
 class ARCStepLM(nn.Module):
-    def __init__(self, vocab: int, width: int = 64, inner_steps: int = 10, seed: int = 0, feedback: float = 1.0):
+    def __init__(self, vocab: int, width: int = 64, inner_steps: int = 10, seed: int = 0, feedback: float = 1.0, tie: bool = False):
         super().__init__()
         self.width, self.inner, self.feedback = int(width), int(inner_steps), float(feedback)
         self.emb = nn.Embedding(vocab, width)
@@ -35,6 +35,8 @@ class ARCStepLM(nn.Module):
         self.W = nn.Parameter(q)
         self.c = nn.Parameter(torch.zeros(width, 8))
         self.head = nn.Linear(width, vocab)
+        if tie:
+            self.head.weight = self.emb.weight
         u = torch.zeros(width)
         u[0] = 1.0
         self.register_buffer("u", u)
@@ -61,9 +63,9 @@ class ARCStepLM(nn.Module):
         return sum(p.numel() for p in self.parameters())
 
 
-def train(data, steps, device, width, inner, lr, batch, seq, seed, feedback):
+def train(data, steps, device, width, inner, lr, batch, seq, seed, feedback, tie=False):
     torch.manual_seed(seed)
-    model = ARCStepLM(data["vocab"], width=width, inner_steps=inner, seed=seed, feedback=feedback).to(device)
+    model = ARCStepLM(data["vocab"], width=width, inner_steps=inner, seed=seed, feedback=feedback, tie=tie).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     rng = torch.Generator().manual_seed(seed + 1)
     for step in range(steps):
@@ -90,17 +92,19 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tag", type=str, default="")
+    ap.add_argument("--tie", action="store_true", help="tie the output head weight to the embedding matrix")
     args = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.set_num_threads(4)
     data = load_data()
     t0 = time.time()
-    model = train(data, args.steps, device, args.width, args.inner, args.lr, args.batch, args.seq, args.seed, args.feedback)
+    model = train(data, args.steps, device, args.width, args.inner, args.lr, args.batch, args.seq, args.seed, args.feedback, tie=args.tie)
     va = evaluate(model, data["val"], args.batch, args.seq, device)
     te = evaluate(model, data["test"], args.batch, args.seq, device)
     tag = args.tag or f"stepLM_fb{args.feedback}_w{args.width}"
     rec = {"study": "arc_step_lm_v1", "tag": tag, "feedback": args.feedback, "width": args.width,
            "inner_steps": args.inner, "steps": args.steps, "seq": args.seq, "lr": args.lr, "seed": args.seed,
+           "tie": bool(args.tie),
            "params": model.params(), "val_ce": va, "val_bpc": bpc(va), "test_ce": te, "test_bpc": bpc(te),
            "wall_seconds": time.time() - t0, "device": str(device),
            "limits": "Derived architecture (learnable embedding and decoder; output feedback into intermediate states); one width, 2,000-step scale, single seed per arm; not Original ARC, not a frontier-model claim."}
