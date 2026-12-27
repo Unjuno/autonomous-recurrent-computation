@@ -191,6 +191,9 @@ checks.append(("bytes accounting narrow cosine 20k w512", (round(ncos512["val_bp
 cosagg = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_3seed_aggregate.json")
 checks.append(("bytes cos w1024 20k 3seed aggregate", (round(cosagg["val_bpc"]["mean"], 4), round(cosagg["val_bpc"]["std"], 4), round(cosagg["test_bpc"]["mean"], 4), round(cosagg["test_bpc"]["std"], 4), round(cosagg["wall_seconds"]["mean"], 1)) == (2.0913, 0.0026, 1.9334, 0.0021, 4492.3),
                (round(cosagg["val_bpc"]["mean"], 4), round(cosagg["val_bpc"]["std"], 4), round(cosagg["test_bpc"]["mean"], 4), round(cosagg["test_bpc"]["std"], 4), round(cosagg["wall_seconds"]["mean"], 1)), (2.0913, 0.0026, 1.9334, 0.0021, 4492.3)))
+cosagg2 = load("stepLM_bytes_cos_20m_w2048_in2_20k_lr0005_3seed_aggregate.json")
+checks.append(("bytes cos w2048 20k 3seed aggregate", (round(cosagg2["val_bpc"]["mean"], 4), round(cosagg2["val_bpc"]["std"], 4), round(cosagg2["test_bpc"]["mean"], 4), round(cosagg2["test_bpc"]["std"], 4), round(cosagg2["wall_seconds"]["mean"], 1)) == (2.0144, 0.0036, 1.8562, 0.0034, 4905.8),
+               (round(cosagg2["val_bpc"]["mean"], 4), round(cosagg2["val_bpc"]["std"], 4), round(cosagg2["test_bpc"]["mean"], 4), round(cosagg2["test_bpc"]["std"], 4), round(cosagg2["wall_seconds"]["mean"], 1)), (2.0144, 0.0036, 1.8562, 0.0034, 4905.8)))
 in1 = load("stepLM_bytes_cos_20m_w1024_in1_20k_lr0005_s0.json")
 checks.append(("bytes cos w1024 inner1 20k config/rounded", (in1["steps"], in1["lr"], in1["lr_min"], in1["inner_steps"], in1["width"], in1["params"], round(in1["val_bpc"], 4), round(in1["test_bpc"], 4)) == (20000, 0.0005, 0.00005, 1, 1024, 1581312, 2.1047, 1.9454),
                (in1["steps"], in1["lr"], in1["lr_min"], in1["inner_steps"], in1["width"], in1["params"], round(in1["val_bpc"], 4), round(in1["test_bpc"], 4)), (20000, 0.0005, 0.00005, 1, 1024, 1581312, 2.1047, 1.9454)))
