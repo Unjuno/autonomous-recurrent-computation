@@ -188,6 +188,21 @@ checks.append(("bytes accounting narrow cosine 20k w512", (round(ncos512["val_bp
                round(ncos512["ratios_vs_tf_bytes_5k"]["val_bpc_difference"], 4), round(ncos512["ratios_vs_tf_bytes_5k"]["test_bpc_difference"], 4),
                round(ncos512["ratios_vs_tf_bytes_5k"]["wall_ratio"], 2), round(ncos512["val_bpc_difference_vs_tf_bytes_20k"], 4),
                round(ncos512["test_bpc_difference_vs_tf_bytes_20k"], 4)), (2.2372, 2.0951, 5820.11, 528640, 655360, -0.1426, -0.1642, 72.34, 0.0952, 0.0973)))
+ncos512 = ba["narrow_widths_cosine_20k"]["512"]
+for fn, (v, t, w) in {
+    "stepLM_bytes_cos_20m_w320_in2_40k_lr0005_s0.json": (2.3360, 2.1998, 320),
+    "stepLM_bytes_cos_20m_w512_in2_40k_lr0005_s0.json": (2.1816, 2.0384, 512),
+}.items():
+    j = load(fn)
+    checks.append((f"{fn} config/rounded", (j["steps"], j["lr"], j["lr_min"], j["width"], j["params"], round(j["val_bpc"], 4), round(j["test_bpc"], 4)) == (40000, 0.0005, 0.000025, w, j["params"], v, t),
+                   (j["steps"], j["lr"], j["lr_min"], j["width"], j["params"], round(j["val_bpc"], 4), round(j["test_bpc"], 4)), (40000, 0.0005, 0.000025, w, j["params"], v, t)))
+n40 = ba["narrow_widths_cosine_40k"]
+for w, (dv, dt) in {"320": (0.1941, 0.2020), "512": (0.0397, 0.0406)}.items():
+    r = n40[w]
+    checks.append((f"bytes accounting narrow cosine 40k w{w}", (round(r["val_bpc"], 4), round(r["test_bpc"], 4), round(r["wall_seconds"], 2), r["params"], r["mac_per_token"],
+                   round(r["val_bpc_difference_vs_tf_bytes_20k"], 4), round(r["test_bpc_difference_vs_tf_bytes_20k"], 4)) == ({"320": 2.3360, "512": 2.1816}[w], {"320": 2.1998, "512": 2.0384}[w], round(r["wall_seconds"], 2), r["params"], r["mac_per_token"], dv, dt),
+                   (round(r["val_bpc"], 4), round(r["test_bpc"], 4), round(r["wall_seconds"], 2), r["params"], r["mac_per_token"],
+                   round(r["val_bpc_difference_vs_tf_bytes_20k"], 4), round(r["test_bpc_difference_vs_tf_bytes_20k"], 4)), ({"320": 2.3360, "512": 2.1816}[w], {"320": 2.1998, "512": 2.0384}[w], round(r["wall_seconds"], 2), r["params"], r["mac_per_token"], dv, dt)))
 sb = load("inference_speed_bench_bytes.json")
 checks.append(("bytes speed bench params/ratios", (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)) == (1581312, 5259520, 2983680, 5.56, 14.55),
                (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)), (1581312, 5259520, 2983680, 5.56, 14.55)))
