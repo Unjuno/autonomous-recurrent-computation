@@ -1,0 +1,60 @@
+{
+  "study": "ps06_optimizer_variants",
+  "width": 28,
+  "updates": 6000,
+  "seeds": [
+    9201,
+    9202,
+    9203,
+    9204,
+    9205,
+    9206,
+    9207,
+    9208,
+    9209,
+    9210,
+    9211,
+    9212,
+    9213,
+    9214,
+    9215,
+    9216,
+    9217,
+    9218,
+    9219,
+    9220
+  ],
+  "optimizers": [
+    "adam",
+    "sgd",
+    "rmsprop",
+    "adamw"
+  ],
+  "summary": {
+    "adam": {
+      "n": 20,
+      "pass_active": 17,
+      "median_max_active_nmse": 0.00196515019828848,
+      "median_wall_seconds": 11.322121150034945
+    },
+    "sgd": {
+      "n": 20,
+      "pass_active": 19,
+      "median_max_active_nmse": 0.00120060914267526,
+      "median_wall_seconds": 10.924065350031015
+    },
+    "rmsprop": {
+      "n": 20,
+      "pass_active": 8,
+      "median_max_active_nmse": 0.019990511845869217,
+      "median_wall_seconds": 11.28479955001967
+    },
+    "adamw": {
+      "n": 20,
+      "pass_active": 20,
+      "median_max_active_nmse": 0.0007180044035430329,
+      "median_wall_seconds": 11.30537799996091
+    }
+  },
+  "limits": "20 seeds per optimizer, single task family, width28, constant-ish lr (SGD/RMSprop fixed; Adam/AdamW 0.003), no GN variants."
+}
