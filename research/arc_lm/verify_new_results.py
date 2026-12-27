@@ -133,6 +133,28 @@ checks.append(("bytes accounting w1024 ratios", (round(r5w1024["params"], 3), ro
 checks.append(("bytes accounting TF mac", (ba["tf_bytes_d384_L2_ff1024_ctx64"]["mac_per_token_at_ctx64"], ba["tf_bytes_d384_L2_ff1024_ctx64"]["kv_floats_at_ctx64"]) == (2949120, 98304),
                (ba["tf_bytes_d384_L2_ff1024_ctx64"]["mac_per_token_at_ctx64"], ba["tf_bytes_d384_L2_ff1024_ctx64"]["kv_floats_at_ctx64"]), (2949120, 98304)))
 checks.append(("bytes accounting targets false", ba["targets"] == {"params_le_0.1x": False, "mac_le_0.1x": False, "speed_ge_3x": False}, ba["targets"], "all false"))
+cos1024 = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_s0.json")
+cos2048 = load("stepLM_bytes_cos_20m_w2048_in2_20k_lr0005_s0.json")
+checks.append(("bytes cos w1024 20k config/rounded", (cos1024["steps"], cos1024["lr"], cos1024["lr_min"], cos1024["width"], cos1024["params"], round(cos1024["val_bpc"], 4), round(cos1024["test_bpc"], 4)) == (20000, 0.0005, 0.00005, 1024, 1581312, 2.0888, 1.9343),
+               (cos1024["steps"], cos1024["lr"], cos1024["lr_min"], cos1024["width"], cos1024["params"], round(cos1024["val_bpc"], 4), round(cos1024["test_bpc"], 4)), (20000, 0.0005, 0.00005, 1024, 1581312, 2.0888, 1.9343)))
+checks.append(("bytes cos w2048 20k config/rounded", (cos2048["steps"], cos2048["lr"], cos2048["lr_min"], cos2048["width"], cos2048["params"], round(cos2048["val_bpc"], 4), round(cos2048["test_bpc"], 4)) == (20000, 0.0005, 0.00005, 2048, 5259520, 2.0105, 1.8601),
+               (cos2048["steps"], cos2048["lr"], cos2048["lr_min"], cos2048["width"], cos2048["params"], round(cos2048["val_bpc"], 4), round(cos2048["test_bpc"], 4)), (20000, 0.0005, 0.00005, 2048, 5259520, 2.0105, 1.8601)))
+rcos = ba["ratios_stepLM_over_TF_bytes_cosine_20k"]
+checks.append(("bytes accounting cosine 20k ratios w1024", (round(rcos["w1024"]["params"], 3), round(rcos["w1024"]["mac_per_token"], 3), round(rcos["w1024"]["val_bpc_difference"], 4), round(rcos["w1024"]["test_bpc_difference"], 4), round(rcos["w1024"]["wall_ratio"], 2)) == (0.530, 0.800, -0.0531, -0.0635, 9.99),
+               (round(rcos["w1024"]["params"], 3), round(rcos["w1024"]["mac_per_token"], 3), round(rcos["w1024"]["val_bpc_difference"], 4), round(rcos["w1024"]["test_bpc_difference"], 4), round(rcos["w1024"]["wall_ratio"], 2)), (0.530, 0.800, -0.0531, -0.0635, 9.99)))
+checks.append(("bytes accounting cosine 20k ratios w2048", (round(rcos["w2048"]["params"], 3), round(rcos["w2048"]["mac_per_token"], 3), round(rcos["w2048"]["val_bpc_difference"], 4), round(rcos["w2048"]["test_bpc_difference"], 4), round(rcos["w2048"]["wall_ratio"], 2)) == (1.763, 3.022, -0.1315, -0.1377, 10.16),
+               (round(rcos["w2048"]["params"], 3), round(rcos["w2048"]["mac_per_token"], 3), round(rcos["w2048"]["val_bpc_difference"], 4), round(rcos["w2048"]["test_bpc_difference"], 4), round(rcos["w2048"]["wall_ratio"], 2)), (1.763, 3.022, -0.1315, -0.1377, 10.16)))
+cos1024 = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_s0.json")
+cos2048 = load("stepLM_bytes_cos_20m_w2048_in2_20k_lr0005_s0.json")
+checks.append(("bytes cos w1024 20k config/rounded", (cos1024["steps"], cos1024["lr"], cos1024["lr_min"], cos1024["width"], cos1024["params"], round(cos1024["val_bpc"], 4), round(cos1024["test_bpc"], 4)) == (20000, 0.0005, 0.00005, 1024, 1581312, 2.0888, 1.9343),
+               (cos1024["steps"], cos1024["lr"], cos1024["lr_min"], cos1024["width"], cos1024["params"], round(cos1024["val_bpc"], 4), round(cos1024["test_bpc"], 4)), (20000, 0.0005, 0.00005, 1024, 1581312, 2.0888, 1.9343)))
+checks.append(("bytes cos w2048 20k config/rounded", (cos2048["steps"], cos2048["lr"], cos2048["lr_min"], cos2048["width"], cos2048["params"], round(cos2048["val_bpc"], 4), round(cos2048["test_bpc"], 4)) == (20000, 0.0005, 0.00005, 2048, 5259520, 2.0105, 1.8601),
+               (cos2048["steps"], cos2048["lr"], cos2048["lr_min"], cos2048["width"], cos2048["params"], round(cos2048["val_bpc"], 4), round(cos2048["test_bpc"], 4)), (20000, 0.0005, 0.00005, 2048, 5259520, 2.0105, 1.8601)))
+rcos = ba["ratios_stepLM_over_TF_bytes_cosine_20k"]
+checks.append(("bytes accounting cosine 20k ratios w1024", (round(rcos["w1024"]["params"], 3), round(rcos["w1024"]["mac_per_token"], 3), round(rcos["w1024"]["val_bpc_difference"], 4), round(rcos["w1024"]["test_bpc_difference"], 4), round(rcos["w1024"]["wall_ratio"], 2)) == (0.530, 0.800, -0.0531, -0.0635, 9.99),
+               (round(rcos["w1024"]["params"], 3), round(rcos["w1024"]["mac_per_token"], 3), round(rcos["w1024"]["val_bpc_difference"], 4), round(rcos["w1024"]["test_bpc_difference"], 4), round(rcos["w1024"]["wall_ratio"], 2)), (0.530, 0.800, -0.0531, -0.0635, 9.99)))
+checks.append(("bytes accounting cosine 20k ratios w2048", (round(rcos["w2048"]["params"], 3), round(rcos["w2048"]["mac_per_token"], 3), round(rcos["w2048"]["val_bpc_difference"], 4), round(rcos["w2048"]["test_bpc_difference"], 4), round(rcos["w2048"]["wall_ratio"], 2)) == (1.763, 3.022, -0.1315, -0.1377, 10.16),
+               (round(rcos["w2048"]["params"], 3), round(rcos["w2048"]["mac_per_token"], 3), round(rcos["w2048"]["val_bpc_difference"], 4), round(rcos["w2048"]["test_bpc_difference"], 4), round(rcos["w2048"]["wall_ratio"], 2)), (1.763, 3.022, -0.1315, -0.1377, 10.16)))
 b20 = load("stepLM_bytes_20m_w1024_in2_20k_lr0005_s0.json")
 checks.append(("bytes w1024 20k config/rounded", (b20["steps"], b20["lr"], b20["width"], b20["params"], round(b20["val_bpc"], 4), round(b20["test_bpc"], 4)) == (20000, 0.0005, 1024, 1581312, 2.2051, 2.0704),
                (b20["steps"], b20["lr"], b20["width"], b20["params"], round(b20["val_bpc"], 4), round(b20["test_bpc"], 4)), (20000, 0.0005, 1024, 1581312, 2.2051, 2.0704)))
@@ -211,7 +233,8 @@ for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796
                "2.0728", "1.8933", "4,912,332", "3,912,192", "2.1693", "1.9954", "2.1662", "1.9873",
                "2.1649", "1.9827", "2.2521", "2.1168", "2.3029", "2.1704", "5,259,520", "8,912,896", "1,581,312", "2,359,296",
                "2.3798", "2.2593", "2.1419", "1.9978", "2,983,680", "2,949,120", "1.763", "3.022", "0.530", "0.800",
-               "2.2051", "2.0704", "2.1762", "2.0376", "2.5559", "2.4372", "2.4112", "2.2854", "7.28x", "7.47x",
+               "2.2051", "2.0704", "2.1762", "2.0376", "2.5559", "2.4372", "2.4112", "2.2854",
+               "2.0888", "1.9343", "2.0105", "1.8601", "9.99x", "10.16x", "7.28x", "7.47x",
                "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
