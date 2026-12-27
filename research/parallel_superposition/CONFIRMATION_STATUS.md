@@ -17,6 +17,6 @@
 - 標準バイトレベル step-LM vs byte TF d384: 5k一致比較ではbpc優位だが w2048 params 1.763x/MAC 3.022x/wall 13.9x、w1024 params 0.530x/MAC 0.800x/wall 13.6x。
 - 20k一致比較（constant lr）: TF bytes 20k 2.1419/1.9978 bpb（535.7s）に対し、step-LM bytes w1024 2.2051/2.0704（+0.0631/+0.0727、0.530x params/0.800x MAC/7.28x wall）、w2048 2.1762/2.0376（+0.0343/+0.0398、1.763x params/3.022x MAC/7.47x wall）で品質劣位。
 - 20k一致比較（cosine lr 5e-4→5e-5）: w1024 **2.0888/1.9343**（TF bytes 20k比 **−0.0531/−0.0635 better**、params0.530x/MAC0.800x/wall 9.99x遅い）、w2048 **2.0105/1.8601**（TF比 **−0.1315/−0.1377 better**、params1.763x/MAC3.022x/wall 10.16x遅い）。学習率スケジュールだけでTF品質を上回った。
-- 狭幅（会計上 ≤0.1x params/MAC）: w320 5k 2.5559/2.4372（TF bytes 5k 2.3798/2.2593比 +0.1761/+0.1779、wall 11.23x）、w512 5k 2.4112/2.2854（+0.0314/+0.0262、11.34x）。狭幅は等品質に遠い。
+- 狭幅（会計上 ≤0.1x params/MAC）: w320 5k 2.5559/2.4372（TF bytes 5k 2.3798/2.2593比 +0.1761/+0.1779、wall 11.23x）、w512 5k 2.4112/2.2854（+0.0314/+0.0262、11.34x）。**40k cosine**: w320 **2.3360/2.1998**（TF bytes 20k比 +0.1941/+0.2020、21.94x遅い）、w512 **2.1816/2.0384**（TF bytes 20k比 +0.0397/+0.0406、22.06x遅い）。40kでも target-compliant widths は TF bytes 20k に届かない。
 - 速度: CPU random-weight batch1 seq64でTF bytes d384が 5.56x/14.55x 速い、GPU batch1 seq64で 21.84x/19.66x 速い。≥3x目標は未達。
 - params≤1/10・MAC≤1/10・速度≥3x・累積再利用・自律形成はいずれも **NOT_ACHIEVED/NOT_VERIFIED** のまま。
