@@ -55,6 +55,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--data", default="enwik8_20m.txt")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--save", type=str, default="", help="path to save model state_dict (torch.save)")
     args = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.set_num_threads(4)
@@ -64,6 +65,9 @@ def main():
     t0 = time.time()
     model = train_cosine(data, args.steps, device, args.width, args.inner, args.lr, args.lr_min,
                          args.batch, args.seq, args.seed)
+    if args.save:
+        torch.save(model.state_dict(), args.save)
+        print(f"saved checkpoint to {args.save}", flush=True)
     va = evaluate(model, data["val"], args.batch, args.seq, device)
     te = evaluate(model, data["test"], args.batch, args.seq, device)
     tag = args.tag or f"stepLM_bytes_cos_w{args.width}_in{args.inner}_{args.steps}_s{args.seed}"
