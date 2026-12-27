@@ -1,12 +1,12 @@
 {
   "control_squares": {
-    "n": 5,
+    "n": 20,
     "updates": 12000,
     "width": 56,
-    "pass_product": 5,
-    "pass_recall": 5,
-    "pass_all": 5,
-    "median_max_product_nmse": 0.00217722848126414,
-    "median_max_recall_nmse": 0.0008183239941325817
+    "pass_product": 20,
+    "pass_recall": 20,
+    "pass_all": 20,
+    "median_max_product_nmse": 0.002598332041339722,
+    "median_max_recall_nmse": 0.0007603231268773252
   }
 }

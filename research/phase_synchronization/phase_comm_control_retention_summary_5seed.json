@@ -1,0 +1,12 @@
+{
+  "control_retention": {
+    "n": 5,
+    "updates": 12000,
+    "width": 56,
+    "pass_product": null,
+    "pass_recall": 5,
+    "pass_all": 5,
+    "median_max_product_nmse": null,
+    "median_max_recall_nmse": 8.551544196717111e-05
+  }
+}
