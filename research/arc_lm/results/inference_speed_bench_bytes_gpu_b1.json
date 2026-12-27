@@ -1,0 +1,20 @@
+{
+  "study": "inference_speed_bench_bytes",
+  "device": "cuda",
+  "threads": 1,
+  "batch": 1,
+  "seq": 64,
+  "iters": 3,
+  "random_weights": true,
+  "step_lm_w1024_params": 1581312,
+  "step_lm_w2048_params": 5259520,
+  "tf_d384_bytes_params": 2983680,
+  "step_lm_w1024_seconds_per_batch": 0.10390136666440715,
+  "step_lm_w2048_seconds_per_batch": 0.09351140000702192,
+  "tf_d384_bytes_seconds_per_batch": 0.004756666681108375,
+  "speed_ratio_TF_over_stepLM_w1024": 0.04578059782863123,
+  "speed_ratio_TF_over_stepLM_w2048": 0.05086723844099425,
+  "speed_ratio_stepLM_w1024_over_TF": 21.843314579317248,
+  "speed_ratio_stepLM_w2048_over_TF": 19.659018862602405,
+  "limits": "Random initial weights; not equal-quality, not trained inference; directional architecture timing only. Same batch/seq/threads for all models."
+}

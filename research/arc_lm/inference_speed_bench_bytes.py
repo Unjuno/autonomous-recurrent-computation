@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--seq", type=int, default=64)
     ap.add_argument("--iters", type=int, default=5)
     ap.add_argument("--threads", type=int, default=1)
+    ap.add_argument("--out", type=str, default="inference_speed_bench_bytes.json")
     args = ap.parse_args()
     torch.set_num_threads(args.threads)
     dev = torch.device(args.device)
@@ -64,7 +65,7 @@ def main():
         "speed_ratio_stepLM_w2048_over_TF": t_2048 / t_tf,
         "limits": "Random initial weights; not equal-quality, not trained inference; directional architecture timing only. Same batch/seq/threads for all models.",
     }
-    (HERE / "results" / "inference_speed_bench_bytes.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    (HERE / "results" / args.out).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
 
 
