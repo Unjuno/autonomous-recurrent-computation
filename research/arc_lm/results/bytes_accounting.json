@@ -193,12 +193,12 @@
     "320": {
       "val_bpc": 2.336012420986596,
       "test_bpc": 2.1997865540776855,
-      "wall_seconds": 11756.212827205658,
+      "wall_seconds": 11789.754703760147,
       "params": 269056,
       "mac_per_token": 286720,
       "val_bpc_difference_vs_tf_bytes_20k": 0.19407791232855232,
       "test_bpc_difference_vs_tf_bytes_20k": 0.20201963043985383,
-      "wall_ratio_vs_tf_bytes_20k": 21.944063711834975
+      "wall_ratio_vs_tf_bytes_20k": 22.006672741370654
     },
     "512": {
       "val_bpc": 2.1816057306091943,
