@@ -171,6 +171,10 @@ so no clean provision of the shifted phase; direct timed readout multiplexing te
 - 費用は独立コピーで **params 12,544（4倍）・学習更新 48,000（4倍）・学習時間 約330s/seed（共有モデル約76.5s/seedの4.3倍）**。
 - したがって、この4+4課題の品質を満たすには共有モデル1個が4独立コピーより **パラメータ・学習更新・実時間とも約4倍安い**。独立コピーは同じ品質を出せるため、共有は品質上の必然ではないが、資源効率の比較では共有が優位（既知の固定制約下、単一タスク族・5seed・幅56の限定）。
 
+### 学習による独立コピー対照の20seed確認（`phase_comm_independent_copies_20seed.py`）
+
+確認cosine 20seed（8601–8620）で独立コピー4モデルを訓練（19/20 pass_both; 8606のみ失敗: max product .0808 / max recall .0793）。共有モデルは20/20 pass_both（product median .001716、recall .000561）。params 12,544（4x）、updates 48,000（4x）、combined wall 約340s/seed（共有約76.5s/seedの4.4x）。20seedでも共有モデルは約4倍安い資源で同等以上の合格率を示す。単一タスク族・幅56・12,000更新の限定。
+
 ### 実行中・次の探索
 
 - 確認20seed（幅56・cosine・12,000更新・seed 8601–8620）を実行中。
