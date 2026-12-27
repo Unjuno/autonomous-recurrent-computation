@@ -60,6 +60,7 @@ s20_2048 = load("stepLM_bytes_20m_w2048_in2_20k_lr0005_s0.json")
 cos20_1024 = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_s0.json")
 cos20_2048 = load("stepLM_bytes_cos_20m_w2048_in2_20k_lr0005_s0.json")
 cosagg1024 = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_3seed_aggregate.json")
+cos40_2048 = load("stepLM_bytes_cos_20m_w2048_in2_40k_lr0005_s0.json")
 cosagg2048 = load("stepLM_bytes_cos_20m_w2048_in2_20k_lr0005_3seed_aggregate.json")
 assert step_params(1024)["params"] == s20_1024["params"] == cos20_1024["params"] == cosagg1024["params"]
 assert step_params(2048)["params"] == s20_2048["params"] == cos20_2048["params"]
@@ -167,6 +168,21 @@ out = {
             "wall_ratio": cos20_2048["wall_seconds"] / tf20["wall_seconds"],
         },
     },
+    "step_lm_bytes_cosine_40k": {
+        "w2048": {"val_bpc": cos40_2048["val_bpc"], "test_bpc": cos40_2048["test_bpc"],
+                  "wall_seconds": cos40_2048["wall_seconds"], "steps": cos40_2048["steps"],
+                  "params": cos40_2048["params"], "mac_per_token": step_params(2048)["mac_per_token_matmul"],
+                  "schedule": "cosine", "lr": cos40_2048["lr"], "lr_min": cos40_2048["lr_min"]},
+    },
+    "ratios_stepLM_over_TF_bytes_cosine_40k": {
+        "w2048": {
+            "params": cos40_2048["params"] / tf["params"],
+            "mac_per_token": step_params(2048)["mac_per_token_matmul"] / tf["mac_per_token_at_ctx64"],
+            "val_bpc_difference": cos40_2048["val_bpc"] - tf20["val_bpc"],
+            "test_bpc_difference": cos40_2048["test_bpc"] - tf20["test_bpc"],
+            "wall_ratio": cos40_2048["wall_seconds"] / tf20["wall_seconds"],
+        },
+    },
     "narrow_widths_5k": {
         str(w): {
             "val_bpc": narrow5[w]["val_bpc"], "test_bpc": narrow5[w]["test_bpc"],
@@ -236,11 +252,15 @@ out = {
                 "TF bytes 20k by -0.0531/-0.0635 (w1024, 0.530x params/0.800x MAC/9.99x wall) and -0.1314/-0.1377 "
                 "(w2048, 1.763x/3.022x/10.16x wall). A 3-seed confirmation (seeds 0-2) for w1024 cosine 20k gives "
                 "val 2.0913 +/- 0.0026 / test 1.9334 +/- 0.0021 (mean wall 4492.3s), still beating TF bytes 20k by "
-                "-0.0506/-0.0644. A 3-seed confirmation (seeds 0-2) for w2048 cosine 20k gives val 2.0144 +/- 0.0036 / test 1.8562 +/- 0.0034 (mean wall 4905.8s), still beating TF bytes 20k by -0.1275/-0.1416. Reducing inner steps from 2 to 1 at w1024 cosine 20k gives 2.1047/1.9454 bpb "
-                "(+0.0159/+0.0111 worse than inner=2) but halves MAC to 0.400x and wall to 2106.9s (3.93x slower than "
-                "TF bytes 20k). At 40k cosine steps, target-compliant w320 reaches 2.3360/2.1998 "
-                "(+0.1941/+0.2020 worse than TF bytes 20k) and w512 reaches 2.1816/2.0384 (+0.0397/+0.0406 worse). "
-                "Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) remain unachieved."),
+                "-0.0506/-0.0644. A 3-seed confirmation (seeds 0-2) for w2048 cosine 20k gives val 2.0144 +/- 0.0036 / "
+                "test 1.8562 +/- 0.0034 (mean wall 4905.8s), still beating TF bytes 20k by -0.1275/-0.1416. "
+                "At 40k cosine steps, w2048 reaches 1.9923/1.8291 (+0.0182/-0.0310 improvement vs 20k cosine; "
+                "TF bytes 20k by -0.1496/-0.1687, 1.763x params/3.022x MAC/18.88x wall). Reducing inner steps from 2 "
+                "to 1 at w1024 cosine 20k gives 2.1047/1.9454 bpb (+0.0159/+0.0111 worse than inner=2) but halves "
+                "MAC to 0.400x and wall to 2106.9s (3.93x slower than TF bytes 20k). Cosine schedule on narrow "
+                "target-compliant widths: w320 2.3971/2.2679 bpb (+0.0173/+0.0086 vs TF bytes 5k; +0.2551/+0.2701 vs "
+                "TF bytes 20k) and w512 2.2372/2.0951 (+0.0953/+0.0973 vs TF bytes 20k). Final targets "
+                "(params<=0.1x, MAC<=0.1x, speed>=3x) remain unachieved."),
 
     "limits": ("One seed per arm; derived byte-level models; params/MAC formula accounting; wall times "
                "may include GPU contention when runs overlap."),
