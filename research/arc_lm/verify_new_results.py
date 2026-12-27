@@ -170,6 +170,24 @@ checks.append(("bytes accounting w320 ratios", (round(n320["params"], 3), round(
 n512 = ba["narrow_widths_5k"]["512"]["ratios_vs_tf_bytes_5k"]
 checks.append(("bytes accounting w512 ratios", (round(n512["params"], 3), round(n512["mac_per_token"], 3), round(n512["val_bpc_difference"], 4), round(n512["test_bpc_difference"], 4), round(n512["wall_ratio"], 2)) == (0.177, 0.222, 0.0314, 0.0262, 11.34),
                (round(n512["params"], 3), round(n512["mac_per_token"], 3), round(n512["val_bpc_difference"], 4), round(n512["test_bpc_difference"], 4), round(n512["wall_ratio"], 2)), (0.177, 0.222, 0.0314, 0.0262, 11.34)))
+ncos320 = ba["narrow_widths_cosine_20k"]["320"]
+checks.append(("bytes accounting narrow cosine 20k w320", (round(ncos320["val_bpc"], 4), round(ncos320["test_bpc"], 4), round(ncos320["wall_seconds"], 2), ncos320["params"], ncos320["mac_per_token"],
+               round(ncos320["ratios_vs_tf_bytes_5k"]["val_bpc_difference"], 4), round(ncos320["ratios_vs_tf_bytes_5k"]["test_bpc_difference"], 4),
+               round(ncos320["ratios_vs_tf_bytes_5k"]["wall_ratio"], 2), round(ncos320["val_bpc_difference_vs_tf_bytes_20k"], 4),
+               round(ncos320["test_bpc_difference_vs_tf_bytes_20k"], 4)) == (2.3971, 2.2679, 5840.37, 269056, 286720, 0.0173, 0.0086, 72.59, 0.2551, 0.2701),
+               (round(ncos320["val_bpc"], 4), round(ncos320["test_bpc"], 4), round(ncos320["wall_seconds"], 2), ncos320["params"], ncos320["mac_per_token"],
+               round(ncos320["ratios_vs_tf_bytes_5k"]["val_bpc_difference"], 4), round(ncos320["ratios_vs_tf_bytes_5k"]["test_bpc_difference"], 4),
+               round(ncos320["ratios_vs_tf_bytes_5k"]["wall_ratio"], 2), round(ncos320["val_bpc_difference_vs_tf_bytes_20k"], 4),
+               round(ncos320["test_bpc_difference_vs_tf_bytes_20k"], 4)), (2.3971, 2.2679, 5840.37, 269056, 286720, 0.0173, 0.0086, 72.59, 0.2551, 0.2701)))
+ncos512 = ba["narrow_widths_cosine_20k"]["512"]
+checks.append(("bytes accounting narrow cosine 20k w512", (round(ncos512["val_bpc"], 4), round(ncos512["test_bpc"], 4), round(ncos512["wall_seconds"], 2), ncos512["params"], ncos512["mac_per_token"],
+               round(ncos512["ratios_vs_tf_bytes_5k"]["val_bpc_difference"], 4), round(ncos512["ratios_vs_tf_bytes_5k"]["test_bpc_difference"], 4),
+               round(ncos512["ratios_vs_tf_bytes_5k"]["wall_ratio"], 2), round(ncos512["val_bpc_difference_vs_tf_bytes_20k"], 4),
+               round(ncos512["test_bpc_difference_vs_tf_bytes_20k"], 4)) == (2.2372, 2.0951, 5863.06, 528640, 655360, -0.1426, -0.1642, 72.87, 0.0952, 0.0973),
+               (round(ncos512["val_bpc"], 4), round(ncos512["test_bpc"], 4), round(ncos512["wall_seconds"], 2), ncos512["params"], ncos512["mac_per_token"],
+               round(ncos512["ratios_vs_tf_bytes_5k"]["val_bpc_difference"], 4), round(ncos512["ratios_vs_tf_bytes_5k"]["test_bpc_difference"], 4),
+               round(ncos512["ratios_vs_tf_bytes_5k"]["wall_ratio"], 2), round(ncos512["val_bpc_difference_vs_tf_bytes_20k"], 4),
+               round(ncos512["test_bpc_difference_vs_tf_bytes_20k"], 4)), (2.2372, 2.0951, 5863.06, 528640, 655360, -0.1426, -0.1642, 72.87, 0.0952, 0.0973)))
 sb = load("inference_speed_bench_bytes.json")
 checks.append(("bytes speed bench params/ratios", (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)) == (1581312, 5259520, 2983680, 5.56, 14.55),
                (sb["step_lm_w1024_params"], sb["step_lm_w2048_params"], sb["tf_d384_bytes_params"], round(sb["speed_ratio_stepLM_w1024_over_TF"], 2), round(sb["speed_ratio_stepLM_w2048_over_TF"], 2)), (1581312, 5259520, 2983680, 5.56, 14.55)))
