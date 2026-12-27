@@ -71,6 +71,8 @@ for w in narrow_cos:
 narrow_cos40 = {w: load(f"stepLM_bytes_cos_20m_w{w}_in2_40k_lr0005_s0.json") for w in (320, 512)}
 for w in narrow_cos40:
     assert step_params(w)["params"] == narrow_cos40[w]["params"]
+in1_2048 = load("stepLM_bytes_cos_20m_w1024_in1_20k_lr0005_s0.json")
+assert in1_2048["params"] == step_params(1024)["params"]
 out = {
     "study": "bytes_accounting",
     "vocab": V,
@@ -201,18 +203,38 @@ out = {
             "test_bpc_difference_vs_tf_bytes_20k": narrow_cos[w]["test_bpc"] - tf20["test_bpc"],
         } for w in (320, 512)
     },
+    "step_lm_bytes_inner1_cosine_20k": {
+        "w1024": {"val_bpc": in1_2048["val_bpc"], "test_bpc": in1_2048["test_bpc"],
+                  "wall_seconds": in1_2048["wall_seconds"], "steps": in1_2048["steps"],
+                  "params": in1_2048["params"],
+                  "mac_per_token": step_params(1024)["mac_per_token_matmul"] // 2,
+                  "inner_steps": 1, "schedule": "cosine"},
+    },
+    "ratios_stepLM_over_TF_bytes_inner1_cosine_20k": {
+        "w1024": {
+            "params": in1_2048["params"] / tf["params"],
+            "mac_per_token": (step_params(1024)["mac_per_token_matmul"] // 2) / tf["mac_per_token_at_ctx64"],
+            "val_bpc_difference": in1_2048["val_bpc"] - tf20["val_bpc"],
+            "test_bpc_difference": in1_2048["test_bpc"] - tf20["test_bpc"],
+            "wall_ratio": in1_2048["wall_seconds"] / tf20["wall_seconds"],
+        },
+    },
     "targets": {"params_le_0.1x": False, "mac_le_0.1x": False, "speed_ge_3x": False},
     "verdict": ("At matched 5k steps, byte-level step-LM beats the byte-level TF d384 on bpc at w1024/w2048, "
                 "but at narrow widths w320/w512 (which approach or meet the <=0.1x accounting targets) step-LM "
-                "is WORSE than TF bytes 5k: w256 +0.2663/+0.2582 (0.0667x/0.0667x), w320 +0.1761/+0.1779 (0.090x/0.097x) "
-                "and w512 +0.0314/+0.0262 (0.177x/0.222x). At matched 20k steps, TF "
+                "is WORSE than TF bytes 5k: w320 +0.1761/+0.1779 bpc with 0.090x params/0.097x MAC and 11.2x wall; "
+                "w512 +0.0314/+0.0262 bpc with 0.177x params/0.222x MAC and 11.3x wall. At matched 20k steps, TF "
                 "bytes reaches 2.1419/1.9978 in 535.7s; constant-lr step-LM reaches 2.2051/2.0704 "
                 "(+0.0631/+0.0727, w1024) and 2.1762/2.0376 (+0.0343/+0.0398, w2048). A cosine lr schedule "
                 "(5e-4 -> 5e-5) substantially improves both to w1024 2.0888/1.9343 and w2048 2.0105/1.8601, beating "
                 "TF bytes 20k by -0.0531/-0.0635 (w1024, 0.530x params/0.800x MAC/9.99x wall) and -0.1314/-0.1377 "
-                "(w2048, 1.763x/3.022x/10.16x wall). At 40k cosine steps, target-compliant w320 reaches "
-                "2.3360/2.1998 (+0.1941/+0.2020 worse than TF bytes 20k) and w512 reaches 2.1816/2.0384 "
-                "(+0.0397/+0.0406 worse). Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) remain unachieved."),
+                "(w2048, 1.763x/3.022x/10.16x wall). A 3-seed confirmation (seeds 0-2) for w1024 cosine 20k gives "
+                "val 2.0913 +/- 0.0026 / test 1.9334 +/- 0.0021 (mean wall 4492.3s), still beating TF bytes 20k by "
+                "-0.0506/-0.0644. Reducing inner steps from 2 to 1 at w1024 cosine 20k gives 2.1047/1.9454 bpb "
+                "(+0.0159/+0.0111 worse than inner=2) but halves MAC to 0.400x and wall to 2106.9s (3.93x slower than "
+                "TF bytes 20k). At 40k cosine steps, target-compliant w320 reaches 2.3360/2.1998 "
+                "(+0.1941/+0.2020 worse than TF bytes 20k) and w512 reaches 2.1816/2.0384 (+0.0397/+0.0406 worse). "
+                "Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) remain unachieved."),
 
     "limits": ("One seed per arm; derived byte-level models; params/MAC formula accounting; wall times "
                "may include GPU contention when runs overlap."),
