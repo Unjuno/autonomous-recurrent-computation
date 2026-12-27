@@ -22,7 +22,8 @@ import torch.nn.functional as F
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from arc_lm_v1 import batched, bpc, evaluate, load_bytes  # noqa: E402
+from arc_lm_v1 import batched  # noqa: E402
+from arc_step_lm_bytes_v1 import load_bytes  # noqa: E402
 from arc_step_lm_v1 import ARCStepLM, RESULTS  # noqa: E402
 
 

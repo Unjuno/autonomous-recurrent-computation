@@ -183,6 +183,21 @@ out = {
             "wall_ratio": cos40_2048["wall_seconds"] / tf20["wall_seconds"],
         },
     },
+    "step_lm_bytes_cosine_40k": {
+        "w2048": {"val_bpc": cos40_2048["val_bpc"], "test_bpc": cos40_2048["test_bpc"],
+                  "wall_seconds": cos40_2048["wall_seconds"], "steps": cos40_2048["steps"],
+                  "params": cos40_2048["params"], "mac_per_token": step_params(2048)["mac_per_token_matmul"],
+                  "schedule": "cosine", "lr": cos40_2048["lr"], "lr_min": cos40_2048["lr_min"]},
+    },
+    "ratios_stepLM_over_TF_bytes_cosine_40k": {
+        "w2048": {
+            "params": cos40_2048["params"] / tf["params"],
+            "mac_per_token": step_params(2048)["mac_per_token_matmul"] / tf["mac_per_token_at_ctx64"],
+            "val_bpc_difference": cos40_2048["val_bpc"] - tf20["val_bpc"],
+            "test_bpc_difference": cos40_2048["test_bpc"] - tf20["test_bpc"],
+            "wall_ratio": cos40_2048["wall_seconds"] / tf20["wall_seconds"],
+        },
+    },
     "narrow_widths_5k": {
         str(w): {
             "val_bpc": narrow5[w]["val_bpc"], "test_bpc": narrow5[w]["test_bpc"],
@@ -254,8 +269,8 @@ out = {
                 "val 2.0913 +/- 0.0026 / test 1.9334 +/- 0.0021 (mean wall 4492.3s), still beating TF bytes 20k by "
                 "-0.0506/-0.0644. A 3-seed confirmation (seeds 0-2) for w2048 cosine 20k gives val 2.0144 +/- 0.0036 / "
                 "test 1.8562 +/- 0.0034 (mean wall 4905.8s), still beating TF bytes 20k by -0.1275/-0.1416. "
-                "At 40k cosine steps, w2048 reaches 1.9923/1.8291 (+0.0182/-0.0310 improvement vs 20k cosine; "
-                "TF bytes 20k by -0.1496/-0.1687, 1.763x params/3.022x MAC/18.88x wall). Reducing inner steps from 2 "
+                "At 40k cosine steps, w2048 reaches 1.9923/1.8291 (20k 2.0105/1.8601 -> -0.0182/-0.0310), beating "
+                "TF bytes 20k by -0.1496/-0.1687 at 1.763x params/3.022x MAC/18.88x wall. Reducing inner steps from 2 "
                 "to 1 at w1024 cosine 20k gives 2.1047/1.9454 bpb (+0.0159/+0.0111 worse than inner=2) but halves "
                 "MAC to 0.400x and wall to 2106.9s (3.93x slower than TF bytes 20k). Cosine schedule on narrow "
                 "target-compliant widths: w320 2.3971/2.2679 bpb (+0.0173/+0.0086 vs TF bytes 5k; +0.2551/+0.2701 vs "
