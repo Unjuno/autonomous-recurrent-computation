@@ -62,7 +62,7 @@ cos20_2048 = load("stepLM_bytes_cos_20m_w2048_in2_20k_lr0005_s0.json")
 cosagg1024 = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_3seed_aggregate.json")
 assert step_params(1024)["params"] == s20_1024["params"] == cos20_1024["params"] == cosagg1024["params"]
 assert step_params(2048)["params"] == s20_2048["params"] == cos20_2048["params"]
-narrow5 = {w: load(f"stepLM_bytes_20m_w{w}_in2_5k_lr0005_s0.json") for w in (320, 512)}
+narrow5 = {w: load(f"stepLM_bytes_20m_w{w}_in2_5k_lr0005_s0.json") for w in (256, 320, 512)}
 for w in narrow5:
     assert step_params(w)["params"] == narrow5[w]["params"]
 narrow_cos = {w: load(f"stepLM_bytes_cos_20m_w{w}_in2_20k_lr0005_s0.json") for w in (320, 512)}
@@ -173,7 +173,7 @@ out = {
             },
             "val_bpc_difference_vs_tf_bytes_20k": narrow5[w]["val_bpc"] - tf20["val_bpc"],
             "test_bpc_difference_vs_tf_bytes_20k": narrow5[w]["test_bpc"] - tf20["test_bpc"],
-        } for w in (320, 512)
+        } for w in (256, 320, 512)
     },
     "narrow_widths_cosine_40k": {
         str(w): {
@@ -204,8 +204,8 @@ out = {
     "targets": {"params_le_0.1x": False, "mac_le_0.1x": False, "speed_ge_3x": False},
     "verdict": ("At matched 5k steps, byte-level step-LM beats the byte-level TF d384 on bpc at w1024/w2048, "
                 "but at narrow widths w320/w512 (which approach or meet the <=0.1x accounting targets) step-LM "
-                "is WORSE than TF bytes 5k: w320 +0.1761/+0.1779 bpc with 0.090x params/0.097x MAC and 11.2x wall; "
-                "w512 +0.0314/+0.0262 bpc with 0.177x params/0.222x MAC and 11.3x wall. At matched 20k steps, TF "
+                "is WORSE than TF bytes 5k: w256 +0.2663/+0.2582 (0.0667x/0.0667x), w320 +0.1761/+0.1779 (0.090x/0.097x) "
+                "and w512 +0.0314/+0.0262 (0.177x/0.222x). At matched 20k steps, TF "
                 "bytes reaches 2.1419/1.9978 in 535.7s; constant-lr step-LM reaches 2.2051/2.0704 "
                 "(+0.0631/+0.0727, w1024) and 2.1762/2.0376 (+0.0343/+0.0398, w2048). A cosine lr schedule "
                 "(5e-4 -> 5e-5) substantially improves both to w1024 2.0888/1.9343 and w2048 2.0105/1.8601, beating "

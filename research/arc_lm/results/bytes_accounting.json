@@ -139,6 +139,22 @@
       "lr_min": 5e-05
     }
   },
+  "step_lm_bytes_cosine_20k_3seed": {
+    "w1024": {
+      "val_bpc_mean": 2.0913376839350093,
+      "val_bpc_std": 0.0025963927531814667,
+      "test_bpc_mean": 1.9334346901717516,
+      "test_bpc_std": 0.002068313306368863,
+      "wall_seconds_mean": 4492.2521276474,
+      "params": 1581312,
+      "mac_per_token": 2359296,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
   "ratios_stepLM_over_TF_bytes_cosine_20k": {
     "w1024": {
       "params": 0.5299871299871299,
@@ -156,6 +172,22 @@
     }
   },
   "narrow_widths_5k": {
+    "256": {
+      "val_bpc": 2.646142732018092,
+      "test_bpc": 2.517452720287821,
+      "wall_seconds": 968.412121295929,
+      "params": 198912,
+      "mac_per_token": 196608,
+      "ratios_vs_tf_bytes_5k": {
+        "params": 0.06666666666666667,
+        "mac_per_token": 0.06666666666666667,
+        "val_bpc_difference": 0.26634647869917893,
+        "test_bpc_difference": 0.2581819624381425,
+        "wall_ratio": 12.036047115325214
+      },
+      "val_bpc_difference_vs_tf_bytes_20k": 0.5042082233600484,
+      "test_bpc_difference_vs_tf_bytes_20k": 0.5196857966499893
+    },
     "320": {
       "val_bpc": 2.5558675444809245,
       "test_bpc": 2.4372057443822226,
@@ -250,6 +282,6 @@
     "mac_le_0.1x": false,
     "speed_ge_3x": false
   },
-  "verdict": "At matched 5k steps, byte-level step-LM beats the byte-level TF d384 on bpc at w1024/w2048, but at narrow widths w320/w512 (which approach or meet the <=0.1x accounting targets) step-LM is WORSE than TF bytes 5k: w320 +0.1761/+0.1779 bpc with 0.090x params/0.097x MAC and 11.2x wall; w512 +0.0314/+0.0262 bpc with 0.177x params/0.222x MAC and 11.3x wall. At matched 20k steps, TF bytes reaches 2.1419/1.9978 in 535.7s; constant-lr step-LM reaches 2.2051/2.0704 (+0.0631/+0.0727, w1024) and 2.1762/2.0376 (+0.0343/+0.0398, w2048). A cosine lr schedule (5e-4 -> 5e-5) substantially improves both to w1024 2.0888/1.9343 and w2048 2.0105/1.8601, beating TF bytes 20k by -0.0531/-0.0635 (w1024, 0.530x params/0.800x MAC/9.99x wall) and -0.1314/-0.1377 (w2048, 1.763x/3.022x/10.16x wall). At 40k cosine steps, target-compliant w320 reaches 2.3360/2.1998 (+0.1941/+0.2020 worse than TF bytes 20k) and w512 reaches 2.1816/2.0384 (+0.0397/+0.0406 worse). Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) remain unachieved.",
+  "verdict": "At matched 5k steps, byte-level step-LM beats the byte-level TF d384 on bpc at w1024/w2048, but at narrow widths w320/w512 (which approach or meet the <=0.1x accounting targets) step-LM is WORSE than TF bytes 5k: w256 +0.2663/+0.2582 (0.0667x/0.0667x), w320 +0.1761/+0.1779 (0.090x/0.097x) and w512 +0.0314/+0.0262 (0.177x/0.222x). At matched 20k steps, TF bytes reaches 2.1419/1.9978 in 535.7s; constant-lr step-LM reaches 2.2051/2.0704 (+0.0631/+0.0727, w1024) and 2.1762/2.0376 (+0.0343/+0.0398, w2048). A cosine lr schedule (5e-4 -> 5e-5) substantially improves both to w1024 2.0888/1.9343 and w2048 2.0105/1.8601, beating TF bytes 20k by -0.0531/-0.0635 (w1024, 0.530x params/0.800x MAC/9.99x wall) and -0.1314/-0.1377 (w2048, 1.763x/3.022x/10.16x wall). At 40k cosine steps, target-compliant w320 reaches 2.3360/2.1998 (+0.1941/+0.2020 worse than TF bytes 20k) and w512 reaches 2.1816/2.0384 (+0.0397/+0.0406 worse). Final targets (params<=0.1x, MAC<=0.1x, speed>=3x) remain unachieved.",
   "limits": "One seed per arm; derived byte-level models; params/MAC formula accounting; wall times may include GPU contention when runs overlap."
 }
