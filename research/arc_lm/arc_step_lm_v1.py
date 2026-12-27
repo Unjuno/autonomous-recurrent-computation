@@ -40,6 +40,7 @@ class ARCStepLM(nn.Module):
         u = torch.zeros(width)
         u[0] = 1.0
         self.register_buffer("u", u)
+        self.last_bits = torch.empty(0)
 
     def forward(self, tokens):
         b, t = tokens.shape

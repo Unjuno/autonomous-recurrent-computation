@@ -1,0 +1,17 @@
+{
+  "study": "inference_speed_bench_bytes_jit",
+  "device": "cuda",
+  "batch": 1,
+  "seq": 64,
+  "iters": 5,
+  "random_weights": true,
+  "eager_step_seconds_per_batch": 0.06050737998448312,
+  "eager_tf_seconds_per_batch": 0.003415079996921122,
+  "jit_step_seconds_per_batch": 0.031068140012212097,
+  "jit_tf_seconds_per_batch": 0.002165220002643764,
+  "jit_speedup_step": 1.9475700817847224,
+  "jit_speedup_tf": 1.5772438794908885,
+  "speed_ratio_TF_over_stepLM_jit": 0.06969261763957131,
+  "speed_ratio_stepLM_over_TF_jit": 14.348722057932894,
+  "limits": "Random initial weights; TorchScript scripted forward; not equal-quality/trained; directional only."
+}
