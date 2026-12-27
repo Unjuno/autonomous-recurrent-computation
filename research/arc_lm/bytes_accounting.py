@@ -59,7 +59,8 @@ s20_1024 = load("stepLM_bytes_20m_w1024_in2_20k_lr0005_s0.json")
 s20_2048 = load("stepLM_bytes_20m_w2048_in2_20k_lr0005_s0.json")
 cos20_1024 = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_s0.json")
 cos20_2048 = load("stepLM_bytes_cos_20m_w2048_in2_20k_lr0005_s0.json")
-assert step_params(1024)["params"] == s20_1024["params"] == cos20_1024["params"]
+cosagg1024 = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_3seed_aggregate.json")
+assert step_params(1024)["params"] == s20_1024["params"] == cos20_1024["params"] == cosagg1024["params"]
 assert step_params(2048)["params"] == s20_2048["params"] == cos20_2048["params"]
 narrow5 = {w: load(f"stepLM_bytes_20m_w{w}_in2_5k_lr0005_s0.json") for w in (320, 512)}
 for w in narrow5:
@@ -134,6 +135,13 @@ out = {
                   "wall_seconds": cos20_2048["wall_seconds"], "steps": cos20_2048["steps"],
                   "params": cos20_2048["params"], "mac_per_token": step_params(2048)["mac_per_token_matmul"],
                   "schedule": "cosine", "lr": cos20_2048["lr"], "lr_min": cos20_2048["lr_min"]},
+    },
+    "step_lm_bytes_cosine_20k_3seed": {
+        "w1024": {"val_bpc_mean": cosagg1024["val_bpc"]["mean"], "val_bpc_std": cosagg1024["val_bpc"]["std"],
+                  "test_bpc_mean": cosagg1024["test_bpc"]["mean"], "test_bpc_std": cosagg1024["test_bpc"]["std"],
+                  "wall_seconds_mean": cosagg1024["wall_seconds"]["mean"],
+                  "params": cosagg1024["params"], "mac_per_token": step_params(1024)["mac_per_token_matmul"],
+                  "seeds": cosagg1024["seeds"]},
     },
     "ratios_stepLM_over_TF_bytes_cosine_20k": {
         "w1024": {

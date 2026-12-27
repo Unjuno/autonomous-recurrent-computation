@@ -188,6 +188,9 @@ checks.append(("bytes accounting narrow cosine 20k w512", (round(ncos512["val_bp
                round(ncos512["ratios_vs_tf_bytes_5k"]["val_bpc_difference"], 4), round(ncos512["ratios_vs_tf_bytes_5k"]["test_bpc_difference"], 4),
                round(ncos512["ratios_vs_tf_bytes_5k"]["wall_ratio"], 2), round(ncos512["val_bpc_difference_vs_tf_bytes_20k"], 4),
                round(ncos512["test_bpc_difference_vs_tf_bytes_20k"], 4)), (2.2372, 2.0951, 5820.11, 528640, 655360, -0.1426, -0.1642, 72.34, 0.0952, 0.0973)))
+cosagg = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_3seed_aggregate.json")
+checks.append(("bytes cos w1024 20k 3seed aggregate", (round(cosagg["val_bpc"]["mean"], 4), round(cosagg["val_bpc"]["std"], 4), round(cosagg["test_bpc"]["mean"], 4), round(cosagg["test_bpc"]["std"], 4), round(cosagg["wall_seconds"]["mean"], 1)) == (2.0913, 0.0026, 1.9334, 0.0021, 4492.3),
+               (round(cosagg["val_bpc"]["mean"], 4), round(cosagg["val_bpc"]["std"], 4), round(cosagg["test_bpc"]["mean"], 4), round(cosagg["test_bpc"]["std"], 4), round(cosagg["wall_seconds"]["mean"], 1)), (2.0913, 0.0026, 1.9334, 0.0021, 4492.3)))
 ncos512 = ba["narrow_widths_cosine_20k"]["512"]
 for fn, (v, t, w) in {
     "stepLM_bytes_cos_20m_w320_in2_40k_lr0005_s0.json": (2.3360, 2.1998, 320),
