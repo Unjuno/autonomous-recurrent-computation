@@ -35,6 +35,7 @@ class MultiMatrixStepLM(nn.Module):
                  norm: str = "rms", seed: int = 0, feedback: float = 1.0,
                  activation: str = "gelu", e: int = 0, head_nonlin: bool = False,
                  tie_io: bool = False, residual: bool = False,
+                 emb_scale: float = 1.0, cycle_continuous: bool = False,
                  n_mats_override=None):
         super().__init__()
         self.D, self.inner, self.n_mats = int(D), int(inner_steps), int(n_mats)
@@ -45,6 +46,8 @@ class MultiMatrixStepLM(nn.Module):
         self.head_nonlin = bool(head_nonlin)
         self.tie_io = bool(tie_io and not self.bottleneck_head)
         self.residual = bool(residual)
+        self.emb_scale = float(emb_scale)
+        self.cycle_continuous = bool(cycle_continuous)
         if activation == "gelu":
             self.act = F.gelu
         elif activation == "swish":
@@ -97,10 +100,11 @@ class MultiMatrixStepLM(nn.Module):
         h = torch.zeros(b, self.D, device=dev)
         logits = []
         for step_tok in range(t):
-            h = h + self.emb(tokens[:, step_tok])
+            h = h + self.emb_scale * self.emb(tokens[:, step_tok])
             bit = torch.zeros(b, device=dev)
+            phase = step_tok * self.inner if self.cycle_continuous else 0
             for i in range(self.inner):
-                Wi = self.W[i % self.n_mats]
+                Wi = self.W[(phase + i) % self.n_mats]
                 z = h @ Wi.T
                 z = z + self.feedback * bit[:, None] * self.u[None, :]
                 if self.norm_kind == "rms":

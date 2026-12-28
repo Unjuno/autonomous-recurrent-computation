@@ -503,6 +503,110 @@ _expdt = (ROOT / "MAIN_TASK_CHECKLIST.md").read_text(encoding="utf-8")
 checks.append(("EXPERIMENT_LIST derived section", "Phase 7" in _explog and "2.2018/2.0870" in _explog and "0.15397" in _explog, True, True))
 checks.append(("MAIN_TASK_CHECKLIST derived row", "V76" in _expdt and "2.5073" in _expdt and "0.15397" in _expdt, True, True))
 
+# --- Wave 15 follow-ups: EMA, long horizon, controls, fused kernel ---
+_m3e = ["mm_opt_v2_d240_ema0.99.json", "mm_ema_v1_d240_ema0.99_seed1.json",
+        "mm_ema_v1_d240_ema0.99_seed2.json"]
+_m3ev = [load(f)["val_bpc"] for f in _m3e]
+_m3et = [load(f)["test_bpc"] for f in _m3e]
+checks.append(("M3 EMA 0.99 2k 3-seed stats",
+               (round(_stats.mean(_m3ev), 4), round(_stats.stdev(_m3ev), 4),
+                round(_stats.mean(_m3et), 4), round(_stats.stdev(_m3et), 4)) ==
+               (2.4988, 0.0042, 2.3915, 0.0118),
+               (round(_stats.mean(_m3ev), 4), round(_stats.stdev(_m3ev), 4),
+                round(_stats.mean(_m3et), 4), round(_stats.stdev(_m3et), 4)),
+               (2.4988, 0.0042, 2.3915, 0.0118)))
+
+_m2e5 = ["mm_long_v3_K3_M2_D273_ema0.99_5k.json",
+         "mm_long_confirm_v1_M2_D273_ema0.99_5k_seed1.json",
+         "mm_long_confirm_v1_M2_D273_ema0.99_5k_seed2.json"]
+_m2e5v = [load(f)["val_bpc"] for f in _m2e5]
+_m2e5t = [load(f)["test_bpc"] for f in _m2e5]
+checks.append(("M2 EMA 0.99 5k 3-seed stats",
+               (round(_stats.mean(_m2e5v), 4), round(_stats.stdev(_m2e5v), 4),
+                round(_stats.mean(_m2e5t), 4), round(_stats.stdev(_m2e5t), 4)) ==
+               (2.3700, 0.0055, 2.2552, 0.0121),
+               (round(_stats.mean(_m2e5v), 4), round(_stats.stdev(_m2e5v), 4),
+                round(_stats.mean(_m2e5t), 4), round(_stats.stdev(_m2e5t), 4)),
+               (2.3700, 0.0055, 2.2552, 0.0121)))
+
+_w15 = {
+    "mm_ema_v1_M2_D273_ema0.99.json": (2.4968, 2.3847),
+    "mm_long_confirm_v1_M2_D273_ema0.99_10k.json": (2.2930, 2.1795),
+    "mm_long_confirm_v1_M3_D240_ema0.99_5k_seed1.json": (2.3668, 2.2554),
+    "mm_long_40k_ema_v1_K3_M2_D273_ema0.99_40k.json": (2.2052, 2.0875),
+    "mm_long_v3_K3_M3_D240_ema0.99_5k.json": (2.3695, 2.2510),
+    "mm_opt_v2_d240_wd0.01.json": (2.5112, 2.3904),
+    "mm_opt_v2_d240_wd0.1.json": (2.5205, 2.4098),
+    "mm_opt_v2_d240_ema0.995.json": (2.5065, 2.3896),
+    "mm_opt_v2_tie_io_M3_D273.json": (3.0010, 2.9313),
+    "mm_opt_v2_K4_M4_D216.json": (2.5366, 2.4295),
+    "mm_opt_v2_feedback0.json": (2.5144, 2.4050),
+    "mm_ema_v1_d240_ema0.98.json": (2.5038, 2.3855),
+    "mm_ema_v1_d240_ema0.97.json": (2.5050, 2.3863),
+    "mm_ema_v1_d240_ema0.99_seed1.json": (2.4948, 2.3840),
+    "mm_ema_v1_d240_ema0.99_seed2.json": (2.4983, 2.4051),
+    "mm_ema_v1_d240_ema0.99_wd0.01.json": (2.5009, 2.3838),
+    "mm_long_v2_K3_M3_D240_lr1.5e-3_5k.json": (2.3936, 2.2759),
+    "mm_long_v2_K3_M3_D240_lr2e-3_5k.json": (2.3840, 2.2644),
+    "mm_long_v2_K3_M3_D240_lr2.5e-3_5k.json": (2.3820, 2.2685),
+    "mm_long_v2_K3_M2_D273_lr3e-3_5k.json": (2.3751, 2.2507),
+    "mm_long_v2_K3_M2_D273_lr3e-3_10k.json": (2.2994, 2.1862),
+    "mm_long_v3_K3_M2_D273_ema0.99_5k.json": (2.3653, 2.2412),
+    "mm_emb_v1_emb0.5.json": (2.5000, 2.3921),
+    "mm_emb_v1_emb0.75.json": (2.5009, 2.3893),
+    "mm_emb_v1_emb1.5.json": (2.5204, 2.4190),
+    "mm_cycle_v1_M2_D273_K3_cont.json": (2.6932, 2.5991),
+}
+_w15_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4))
+            for f, exp in _w15.items()
+            if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4)) != exp]
+checks.append(("Wave 15 result values", not _w15_bad, _w15_bad, []))
+
+_err2 = load("mm_long_v3_K3_M3_D240_ema0.99_10k.json")
+checks.append(("Wave 15 CUDA failure preserved",
+               (_err2["val_bpc"] is None and "illegal memory access" in (_err2["error"] or "")) is True,
+               (_err2["val_bpc"], (_err2["error"] or "")[:40]), (None, "illegal memory access")))
+
+_k1 = load("inference_speed_mm_kernel_v1.json")
+_k1_ratio = _k1["batch1_seq64_tf_eager_seconds_per_batch"] / _k1["batch1_seq64_mm_kernel_seconds_per_batch"]
+checks.append(("fused kernel v1 correctness/ratio",
+               (_k1["mm_params"], _k1["mm_mac_per_token"], _k1["kernel_correctness_max_abs_diff"] < 1e-5,
+                abs(_k1["batch1_seq64_speedup_mm_kernel_over_tf_eager"] - _k1_ratio) < 1e-9,
+                _k1["batch1_seq64_speedup_mm_kernel_over_tf_eager"] > 1.0) ==
+               (296176, 234240, True, True, True),
+               (_k1["mm_params"], _k1["mm_mac_per_token"],
+                round(_k1["batch1_seq64_speedup_mm_kernel_over_tf_eager"], 3)),
+               (296176, 234240, ">1.0")))
+
+_k2 = load("inference_speed_mm_kernel_v2.json")
+_k2_ratio1 = _k2["batch1_seq64_tf_eager_seconds_per_batch"] / _k2["batch1_seq64_mm_kernel_seconds_per_batch"]
+_k2_ratio32 = _k2["batch32_seq64_tf_eager_seconds_per_batch"] / _k2["batch32_seq64_mm_kernel_seconds_per_batch"]
+checks.append(("fused kernel v2 correctness/ratio/target",
+               (_k2["mb_kernel_max_abs_diff"] < 1e-5, _k2["sb_kernel_max_abs_diff"] < 1e-5,
+                abs(_k2["batch1_seq64_speedup_mm_kernel_over_tf_eager"] - _k2_ratio1) < 1e-9,
+                abs(_k2["batch32_seq64_speedup_mm_kernel_over_tf_eager"] - _k2_ratio32) < 1e-9,
+                _k2["batch1_seq64_speedup_mm_kernel_over_tf_eager"] > 1.0) ==
+               (True, True, True, True, True),
+               (round(_k2["mb_kernel_max_abs_diff"], 9), round(_k2["sb_kernel_max_abs_diff"], 9),
+                round(_k2["batch1_seq64_speedup_mm_kernel_over_tf_eager"], 3),
+                round(_k2["batch32_seq64_speedup_mm_kernel_over_tf_eager"], 3)),
+               ("<1e-5", "<1e-5", ">1.0", ">1.0")))
+
+_mm_log15 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 15", "2.4988", "2.3915", "2.3700", "2.2552", "2.3653", "2.2412",
+                "2.2930", "2.1795", "3.0010", "2.6932", "fused_mm_inference_v1.py",
+                "fused_mm_inference_v2.py", "1.84x", "1.53x", "2.2052", "2.0875",
+                "inference_speed_mm_kernel_v1.json", "inference_speed_mm_kernel_v2.json"]:
+    checks.append((f"HP_ARCH log Wave15 contains {_needle}", _needle in _mm_log15,
+                   _needle in _mm_log15, True))
+_mm_readme15 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["2.4988", "2.3700", "2.2930", "2.2052/2.0875", "1.84x", "fused_mm_inference_v1.py"]:
+    checks.append((f"README Wave15 contains {_needle}", _needle in _mm_readme15,
+                   _needle in _mm_readme15, True))
+for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _txt = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave15 40k EMA values", "2.2052/2.0875" in _txt and "2.2930/2.1795" in _txt, True, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

@@ -19,7 +19,9 @@ TF d384 L2 ff1024 ctx64 の予算: params 2,983,680 / MAC/token 2,949,120。
 | model | params | 比 (≤0.1) | MAC/token | 比 (≤0.1) | val_bpc mean±sd | test_bpc mean±sd |
 |---|---|---|---|---|---|---|
 | **K3_M3_D240** (3 独立 W, inner3, full untied IO) | 296,176 | 0.0993 | 234,240 | 0.0794 | **2.5073 ± 0.0057** | **2.3989 ± 0.0094** |
+| **K3_M3_D240 + EMA0.99** (3 seeds) | 296,176 | 0.0993 | 234,240 | 0.0794 | **2.4988 ± 0.0042** | **2.3915 ± 0.0118** |
 | **K3_M2_D273** (2 独立 W を W0,W1,W0 と巡回) | 289,363 | 0.0970 | 293,475 | 0.0995 | **2.5053 ± 0.0013** | **2.3944 ± 0.0020** |
+| **K3_M2_D273 + EMA0.99** (2k seed0) | 289,363 | 0.0970 | 293,475 | 0.0995 | **2.4968** | **2.3847** |
 
 (± は 3 seed の標本標準偏差 ddof=1)
 
@@ -46,6 +48,14 @@ TF d384 L2 ff1024 ctx64 の予算: params 2,983,680 / MAC/token 2,949,120。
 
 *wall は複数ジョブ並列下の実測 (単独時は 2000 step ~30s)。single seed。
 
+EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
+| config | steps | val_bpc | test_bpc | 備考 |
+|---|---|---|---|---|
+| K3_M3_D240 + EMA0.99 | 5,000 | 2.3695 (seed0) / 2.3681 (2seed mean) | 2.2510 / 2.2532 | noEMA 2.3773/2.2592 |
+| **K3_M2_D273 + EMA0.99** | 5,000 | **2.3653** (3seed mean **2.3700 ±0.0055**) | **2.2412** (mean **2.2552 ±0.0121**) | seeds 0/1/2 = 2.3653/2.3685/2.3761 |
+| **K3_M2_D273 + EMA0.99** | 10,000 | **2.2930** | **2.1795** | noEMA 2.2994/2.1862; TF b32 5k lr1e-3 (10.24M tok) 2.2824/2.1554 が +0.0106/+0.0241 上 |
+| **K3_M2_D273 + EMA0.99** | 40,000 | **2.2052** | **2.0875** | wall 692s solo; TF b32 20k lr3e-4 (40.96M tok) 2.1419/1.9978 が +0.0633/+0.0897 上 |
+
 ### Transformer d384 比較 (同一 20MB enwik8, vocab256; params 2,983,680, MAC 2,949,120)
 | model / run | tokens | val_bpc | test_bpc |
 |---|---|---|---|
@@ -63,12 +73,14 @@ TF d384 L2 ff1024 ctx64 の予算: params 2,983,680 / MAC/token 2,949,120。
 | **mm K3_M3_D240 10k lr3e-3** | 10.24M | **2.3063** | **2.1949** |
 | **mm K3_M3_D240 20k lr3e-3** | 20.48M | **2.2489** | **2.1267** |
 
-- 同一 step/batch (b16) では 2k/5k とも本モデルが TF を明確に上回る (5k lr1e-3 で -0.0204/-0.0309)。
-- 同一トークン数 (10.24M) では lr 調整済み TF b32 5k (2.2824/2.1554) が本モデル 10k より良い
-  (+0.0239/+0.0395)。本モデル 20k (2x tokens) はその TF を -0.0335/-0.0287 上回る。
+- 同一 step/batch (b16) では 2k/5k とも本モデルが TF を明確に上回る
+  (5k lr1e-3 で -0.0204/-0.0309; EMA0.99 M2 5k 2.3653/2.2412 では -0.0324/-0.0489)。
+- 同一トークン数 (10.24M) では lr 調整済み TF b32 5k (2.2824/2.1554) が本モデル 10k
+  (EMA M2 2.2930/2.1795; noEMA M3 2.3063/2.1949) よりやや良い (+0.0106/+0.0241)。
+  本モデル 20k (2x tokens) はその TF を -0.0335/-0.0287 上回る。
 - 同一トークン数 (40.96M) では既存 TF b32 20k lr3e-4 (2.1419/1.9978) が本モデル 40k
-  (2.2018/2.0870) を +0.0599/+0.0892 上回る (TF は 10x params / 12.6x MAC)。TF を lr 調整
-  すれば差はさらに開く可能性が高い。
+  (EMA M2 2.2052/2.0875; noEMA M3 2.2018/2.0870) を +0.059〜0.090 上回る
+  (TF は 10x params / 12.6x MAC)。TF を lr 調整すれば差はさらに開く可能性が高い。
 - 既存 step-LM w2048 20k lr5e-4 3seed (char-level, 15.5M params, 2.1942/2.0127) は別ユニット
   (bpc の定義が異なる) なので直接比較しない。パラメータは本モデルの ~52x。
 - TF は LR {3e-4, 1e-3, 3e-3} のみ、constant LR, AdamW wd0.01。cosine 等は未探索。
@@ -101,6 +113,11 @@ TF d384 L2 ff1024 ctx64 の予算: params 2,983,680 / MAC/token 2,949,120。
   random weights, random-weight forward 比較): eager は mm 0.15397 s/batch vs TF d384 0.00221 s/batch
   で TF が **69.7x 速い**。mm を CUDA graph capture すると 0.00497 s/batch (eager 比 31x 高速) だが
   それでも TF eager より **2.25x 遅い**。TF の graph capture は今回失敗 (エラーを JSON に保存)。
+  融合 NVRTC/Driver-API CUDA カーネル (`fused_mm_inference_v1.py`, PyTorch 出力との max diff 5.36e-7)
+  では batch1 **0.001822 s/batch vs TF eager 0.003348 s/batch = 1.84x 高速**、batch32 0.001756 vs
+  0.003074 s = 1.75x 高速 (`inference_speed_mm_kernel_v1.json`)。8-block grid barrier 版 v2
+  (max diff 5.96e-7) は batch1 0.002025 vs TF 0.003102 s = 1.53x で v1 より遅く、改善せず
+  (`inference_speed_mm_kernel_v2.json`)。最良でも **1.84x で ≥3x 未達**。
 - 同等品質 frontier 主張: **NO** (TF は 10x 予算、LR/トークン数/step が不一致、single seed 中心)。
 - 累積計算再利用・自律形成: **NOT_VERIFIED**。
 - すべて derived architecture であり Original ARC の主張ではない。
@@ -759,6 +776,65 @@ Kronecker と同じ「フルランクだが低パラメータ・低 MAC」の別
 圧倒。低ランク W=AB の記憶崩壊は因子直交でも起きる (部分等長の反復収縮)。
 → Kronecker 系列 (フルランク構造化遷移) を優先的に検証する価値が高い。
 
+## Wave 15: EMA・長 horizon 追試・追加対照・融合推論カーネル (追記)
+
+### EMA と optimizer (2000 step, lr3e-3, K3_M3_D240 unless noted)
+| config | val_bpc | test_bpc | 備考 |
+|---|---|---|---|
+| base (EMAなし) | 2.5139 | 2.3924 | seed0 |
+| **EMA 0.99** | **2.5032** | **2.3855** | seed0, -0.0107/-0.0069 |
+| EMA 0.98 | 2.5038 | 2.3855 | 同等 |
+| EMA 0.97 | 2.5050 | 2.3863 | やや弱い |
+| EMA 0.995 | 2.5065 | 2.3896 | 弱い |
+| EMA 0.99 3-seed mean (seed0/1/2) | **2.4988 ± 0.0042** | **2.3915 ± 0.0118** | seed1 2.4948/2.3840, seed2 2.4983/2.4051 (EMAなし 3seed 2.5073/2.3989 から -0.0085/-0.0074) |
+| EMA 0.99 + wd0.01 | 2.5009 | 2.3838 | seed0 のみ、僅かに追加改善 |
+| wd0.01 (EMAなし) | 2.5112 | 2.3904 | seed0 のみ |
+| wd0.1 (EMAなし) | 2.5205 | 2.4098 | 強い wd は悪化 |
+| **K3_M2_D273 + EMA 0.99** | **2.4968** | **2.3847** | seed0, 2k 最良 (EMAなし 2.5052/2.3931) |
+| K4_M4_D216 (EMAなし) | 2.5366 | 2.4295 | 4 行列・深さ4 は劣る |
+| feedback0 (EMAなし) | 2.5144 | 2.4050 | test +0.013 悪化 |
+| tie_io_M3_D273 (EMAなし) | 3.0010 | 2.9313 | IO tying は大幅悪化 |
+| emb_scale 0.5 / 0.75 / 1.5 (EMA0.99) | 2.5000 / 2.5009 / 2.5204 | 2.3921 / 2.3893 / 2.4190 | ~中立〜悪化 (default 1.0: 2.5032/2.3855) |
+| continuous cycle M2_D273 (EMA0.99) | 2.6932 | 2.5991 | token 間で位相を進めると +0.196/+0.214 大幅悪化 (負の結果) |
+
+### 長 horizon (seed0 unless noted; lr3e-3→3e-4, batch16 seq64)
+- K3_M2_D273 (EMAなし): 5k 2.3751/2.2507、10k **2.2994/2.1862**。
+- **K3_M2_D273 + EMA 0.99**:
+  - 5k: seed0 **2.3653/2.2412**, seed1 2.3685/2.2633, seed2 2.3761/2.2610
+    → 3-seed mean **2.3700 ± 0.0055 / 2.2552 ± 0.0121**
+  - 10k: **2.2930/2.1795** (EMAなし 2.2994/2.1862 から -0.0064/-0.0067)
+  - 40k: **2.2052/2.0875** (単独 wall 692s)。noEMA M3_D240 40k (2.2018/2.0870) とほぼ同等で、
+    M3 の方が MAC 20% 少ない (234,240 vs 293,475)。40k では shape 差はほぼ消える。
+- K3_M3_D240 + EMA 0.99: 5k seed0 2.3695/2.2510, seed1 2.3668/2.2554
+  → 2-seed mean 2.3681 ±0.0019 / 2.2532 ±0.0031 (EMAなし 2.3773/2.2592 から -0.0092/-0.0060)。
+- K3_M3_D240 (EMAなし) 5k の LR sweep: lr1.5e-3 2.3936/2.2759、lr2e-3 2.3840/2.2644、
+  lr2.5e-3 2.3820/2.2685、lr3e-3 **2.3773/2.2592** → 5k でも lr3e-3 が最良。
+- **K3_M2_D273 EMA0.99 は 5k 3seed で M3_D240 EMA とほぼ同等 (val -0.002/test +0.002)**。
+  M2 は MAC 293,475 (0.0995x) をほぼ使い切り、M3 は MAC 234,240 (0.0794x) で 20% 少ない計算。
+
+### この追加分の失敗・停止
+- `mm_long_v3` の K3_M3_D240 EMA0.99 10k が 3 ジョブ並列中に step ~8000-10000 で
+  `CUDA error: an illegal memory access`、後続の EMA0.98 5k も同一プロセスで連鎖失敗
+  (val=None のエラー JSON を保存、再試行せず)。長時間/並列では 2 ジョブ以下推奨。
+- `mm_cycle_v1` は最初の M2_D273 continuous cycle の大幅悪化を受けて残りを停止。
+- `mm_emb_v1` は 0.5/0.75/1.5 の 3 config 後に停止 (2.0/1.25 未実行)。
+
+### 融合推論カーネル (`fused_mm_inference_v1.py`)
+PyTorch 同梱の `nvrtc64_120_0.dll` を ctypes で呼び CUDA C を PTX にコンパイルし、
+`nvcuda.dll` (CUDA Driver API) でロード・実行。1024 threads/block を 1 シーケンスに割り当て、
+転置 W/head のコアレス読み (`__ldg` + 4 アキュムレータ展開)、RMSNorm/GELU/feedback を
+1 カーネル内で実行。PyTorch モデルとの最大絶対誤差 **5.36e-7**。
+- 単独 GPU, batch1 seq64, random weights: kernel **0.001822 s/batch** vs TF d384 eager 0.003348 s/batch
+  → **1.84x 高速** (`inference_speed_mm_kernel_v1.json`)。
+- batch32 seq64: kernel **0.001756 s/batch** vs TF eager 0.003074 s/batch → **1.75x 高速**。
+- torch CUDA graph (0.00497 s) より約 2.7x 高速だが、**目標 ≥3x には依然未達**。
+  TF eager の実測は実行毎に 0.00221-0.00335 s と変動。random weights・full forward・
+  TF は KV cache なしの比較であり、equal-quality trained 推論の証明ではない。
+- `fused_mm_inference_v2.py`: 8 blocks/sequence + global software barrier 版も実装・検証
+  (max diff 5.96e-7)。単独では batch1 0.002025 vs TF eager 0.003102 s = 1.53x で v1 の
+  1.84x より遅く、grid barrier/30-lane 利用率のオーバーヘッドが勝った (改善せず)。
+  fp16 重みや cooperative grid 最適化は未実施。
+
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 
 ### 新規スクリプト
@@ -774,6 +850,12 @@ Kronecker と同じ「フルランクだが低パラメータ・低 MAC」の別
 | `run_mm_controls_v1.py`, `run_mm_confirm_v1.py` | アーキ対照 (K4/K2/swish/feedback2/residual/tie_io) と M2 3-seed + tied M1 対照 |
 | `run_mm_long_v1.py` | K3_M3_D240 lr3e-3 の 5k/10k/20k/40k step 長 horizon (JSON 存在 config は skip 可能) |
 | `inference_speed_mm_v1.py` | GPU 推論速度 (batch1 seq64, random weights, eager/graph) の方向性ベンチ |
+| `fused_mm_inference_v1.py` | NVRTC + CUDA Driver API による単一block融合推論カーネル (K3_M3_D240) と速度測定 |
+| `fused_mm_inference_v2.py` | 8-block/sequence global barrier 融合カーネル (batch1) と単一block版 |
+| `run_mm_opt_v2.py`, `run_mm_ema_v1.py` | wd/EMA/feedback0/K4_M4/tie_io/EMA decay/seed/M2 の 2k 追試 |
+| `run_mm_long_v2.py`, `run_mm_long_v3.py`, `run_mm_long_confirm_v1.py`, `run_mm_long_40k_ema.py` | 5k LR sweep、M2/M3 EMA 長 horizon、3-seed 5k、10k/40k EMA |
+| `run_mm_emb_v1.py`, `run_mm_cycle_v1.py` | emb_scale sweep と continuous cycle 対照 |
+| `run_mm_controls_v1.py`, `run_mm_confirm_v1.py` | lr3e-3 の K4/swish/feedback2/residual/tying 対照と seed/tied 対照 |
 
 ### 停止・途中終了 (JSON なし、結果として捏造しない)
 - `dense_variants_v1` は 4 config で停止 (残り未実行)。
