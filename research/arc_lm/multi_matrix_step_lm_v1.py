@@ -36,7 +36,9 @@ class MultiMatrixStepLM(nn.Module):
                  activation: str = "gelu", e: int = 0, head_nonlin: bool = False,
                  tie_io: bool = False, residual: bool = False,
                  emb_scale: float = 1.0, cycle_continuous: bool = False,
-                 n_mats_override=None):
+                 e_in: int = 0, z_bias: bool = False, post_bias: bool = False,
+                 step_gamma: bool = False, residual_mix: float = 0.0,
+                 w_init: str = "orth", n_mats_override=None):
         super().__init__()
         self.D, self.inner, self.n_mats = int(D), int(inner_steps), int(n_mats)
         self.feedback = float(feedback)
@@ -48,6 +50,12 @@ class MultiMatrixStepLM(nn.Module):
         self.residual = bool(residual)
         self.emb_scale = float(emb_scale)
         self.cycle_continuous = bool(cycle_continuous)
+        self.e_in = int(e_in) if 0 < int(e_in) < self.D else 0
+        self.z_bias = bool(z_bias)
+        self.post_bias = bool(post_bias)
+        self.step_gamma = bool(step_gamma)
+        self.residual_mix = float(residual_mix)
+        self.w_init = w_init
         if activation == "gelu":
             self.act = F.gelu
         elif activation == "swish":
@@ -57,7 +65,11 @@ class MultiMatrixStepLM(nn.Module):
         else:
             raise ValueError(activation)
         g = torch.Generator().manual_seed(int(seed))
-        self.emb = nn.Embedding(vocab, self.D)
+        if self.e_in:
+            self.emb = nn.Embedding(vocab, self.e_in)
+            self.inp = nn.Linear(self.e_in, self.D, bias=False)
+        else:
+            self.emb = nn.Embedding(vocab, self.D)
         if self.bottleneck_head:
             self.head_down = nn.Linear(self.D, self.e, bias=False)
             self.head_out = nn.Linear(self.e, vocab)
@@ -65,22 +77,39 @@ class MultiMatrixStepLM(nn.Module):
             self.head = nn.Linear(self.D, vocab)
             if self.tie_io:
                 self.head.weight = self.emb.weight
-        # independent orthogonal dense transitions
+        # independent dense transitions (orthogonal or Gaussian init)
         mats = []
         for _ in range(self.n_mats):
-            q, _ = torch.linalg.qr(torch.randn(self.D, self.D, generator=g))
+            if self.w_init == "orth":
+                q, _ = torch.linalg.qr(torch.randn(self.D, self.D, generator=g))
+            elif self.w_init == "gauss":
+                q = torch.randn(self.D, self.D, generator=g) / math.sqrt(self.D)
+            else:
+                raise ValueError(self.w_init)
             mats.append(q)
         self.W = nn.Parameter(torch.stack(mats, 0))  # (n_mats, D, D)
         if norm in ("rms", "layer"):
-            self.gamma = nn.Parameter(torch.ones(self.D))
+            if self.step_gamma:
+                self.gamma = nn.Parameter(torch.ones(self.inner, self.D))
+            else:
+                self.gamma = nn.Parameter(torch.ones(self.D))
+        if self.z_bias:
+            self.zb = nn.Parameter(torch.zeros(self.D))
+        if self.post_bias:
+            self.pb = nn.Parameter(torch.zeros(self.D))
         u = torch.zeros(self.D)
         u[0] = 1.0
         self.register_buffer("u", u)
 
     def params(self):
-        # W (M*D^2) + embedding (256*D) + gamma (D, if norm) + head
-        base = self.n_mats * self.D * self.D + 256 * self.D
+        # W (M*D^2) + embedding (256*D or 256*e_in + e_in*D) + norm/bias + head
+        emb_p = (256 * self.e_in + self.e_in * self.D) if self.e_in else 256 * self.D
+        base = self.n_mats * self.D * self.D + emb_p
         if self.norm_kind in ("rms", "layer"):
+            base += self.D * (self.inner if self.step_gamma else 1)
+        if self.z_bias:
+            base += self.D
+        if self.post_bias:
             base += self.D
         if self.bottleneck_head:
             base += self.D * self.e + 256 * self.e + 256
@@ -92,7 +121,8 @@ class MultiMatrixStepLM(nn.Module):
 
     def mac_per_token(self):
         head_mac = (self.D * self.e + 256 * self.e) if self.bottleneck_head else 256 * self.D
-        return self.inner * self.D * self.D + head_mac
+        in_mac = self.D * self.e_in if self.e_in else 0
+        return self.inner * self.D * self.D + in_mac + head_mac
 
     def forward(self, tokens):
         b, t = tokens.shape
@@ -100,21 +130,36 @@ class MultiMatrixStepLM(nn.Module):
         h = torch.zeros(b, self.D, device=dev)
         logits = []
         for step_tok in range(t):
-            h = h + self.emb_scale * self.emb(tokens[:, step_tok])
+            if self.e_in:
+                h = h + self.emb_scale * self.inp(self.emb(tokens[:, step_tok]))
+            else:
+                h = h + self.emb_scale * self.emb(tokens[:, step_tok])
             bit = torch.zeros(b, device=dev)
             phase = step_tok * self.inner if self.cycle_continuous else 0
             for i in range(self.inner):
+                prev_h = h
                 Wi = self.W[(phase + i) % self.n_mats]
                 z = h @ Wi.T
                 z = z + self.feedback * bit[:, None] * self.u[None, :]
+                if self.z_bias:
+                    z = z + self.zb
+                if self.norm_kind in ("rms", "layer"):
+                    gamma_i = self.gamma[i] if self.step_gamma else self.gamma
                 if self.norm_kind == "rms":
-                    z = z * torch.rsqrt(z.pow(2).mean(dim=-1, keepdim=True) + 1e-5) * self.gamma
+                    z = z * torch.rsqrt(z.pow(2).mean(dim=-1, keepdim=True) + 1e-5) * gamma_i
                 elif self.norm_kind == "layer":
                     mu = z.mean(dim=-1, keepdim=True)
                     var = z.var(dim=-1, keepdim=True, unbiased=False)
-                    z = (z - mu) * torch.rsqrt(var + 1e-5) * self.gamma
+                    z = (z - mu) * torch.rsqrt(var + 1e-5) * gamma_i
+                if self.post_bias:
+                    z = z + self.pb
                 a = self.act(z)
-                h = h + a if self.residual else a
+                if self.residual:
+                    h = h + a
+                elif self.residual_mix != 0.0:
+                    h = a + self.residual_mix * prev_h
+                else:
+                    h = a
                 if self.D > 13:
                     bit = (h[:, 12] - h[:, 13]) / math.sqrt(2.0)
                 else:

@@ -22,6 +22,7 @@ TF d384 L2 ff1024 ctx64 の予算: params 2,983,680 / MAC/token 2,949,120。
 | **K3_M3_D240 + EMA0.99** (3 seeds) | 296,176 | 0.0993 | 234,240 | 0.0794 | **2.4988 ± 0.0042** | **2.3915 ± 0.0118** |
 | **K3_M2_D273** (2 独立 W を W0,W1,W0 と巡回) | 289,363 | 0.0970 | 293,475 | 0.0995 | **2.5053 ± 0.0013** | **2.3944 ± 0.0020** |
 | **K3_M2_D273 + EMA0.99** (2k seed0) | 289,363 | 0.0970 | 293,475 | 0.0995 | **2.4968** | **2.3847** |
+| **K3_M3_D266 + input-bottleneck e_in=32 + EMA0.99** (3 seeds, new best) | 297,590 | 0.0997 | 288,876 | 0.0980 | **2.4768 ± 0.0025** | **2.3666 ± 0.0059** |
 
 (± は 3 seed の標本標準偏差 ddof=1)
 
@@ -55,6 +56,9 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
 | **K3_M2_D273 + EMA0.99** | 5,000 | **2.3653** (3seed mean **2.3700 ±0.0055**) | **2.2412** (mean **2.2552 ±0.0121**) | seeds 0/1/2 = 2.3653/2.3685/2.3761 |
 | **K3_M2_D273 + EMA0.99** | 10,000 | **2.2930** | **2.1795** | noEMA 2.2994/2.1862; TF b32 5k lr1e-3 (10.24M tok) 2.2824/2.1554 が +0.0106/+0.0241 上 |
 | **K3_M2_D273 + EMA0.99** | 40,000 | **2.2052** | **2.0875** | wall 692s solo; TF b32 20k lr3e-4 (40.96M tok) 2.1419/1.9978 が +0.0633/+0.0897 上 |
+| **K3_M3_D266 e_in=32 + EMA0.99** | 5,000 | **2.3403** | **2.2290** | seed0, input-bottleneck new best |
+| **K3_M3_D266 e_in=32 + EMA0.99** | 10,000 | **2.2714** | **2.1590** | 10.24M tokens; TF b32 5k lr1e-3 2.2824/2.1554 とほぼ同等 (val -0.0110, test +0.0036) |
+| **K3_M3_D266 e_in=32 + EMA0.99** | 40,000 | **2.1803** | **2.0484** | 40.96M tokens, wall 740s; TF b32 20k lr3e-4 2.1419/1.9978 が +0.0384/+0.0506 上 |
 
 ### Transformer d384 比較 (同一 20MB enwik8, vocab256; params 2,983,680, MAC 2,949,120)
 | model / run | tokens | val_bpc | test_bpc |
@@ -75,12 +79,14 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
 
 - 同一 step/batch (b16) では 2k/5k とも本モデルが TF を明確に上回る
   (5k lr1e-3 で -0.0204/-0.0309; EMA0.99 M2 5k 2.3653/2.2412 では -0.0324/-0.0489)。
-- 同一トークン数 (10.24M) では lr 調整済み TF b32 5k (2.2824/2.1554) が本モデル 10k
-  (EMA M2 2.2930/2.1795; noEMA M3 2.3063/2.1949) よりやや良い (+0.0106/+0.0241)。
-  本モデル 20k (2x tokens) はその TF を -0.0335/-0.0287 上回る。
-- 同一トークン数 (40.96M) では既存 TF b32 20k lr3e-4 (2.1419/1.9978) が本モデル 40k
-  (EMA M2 2.2052/2.0875; noEMA M3 2.2018/2.0870) を +0.059〜0.090 上回る
-  (TF は 10x params / 12.6x MAC)。TF を lr 調整すれば差はさらに開く可能性が高い。
+- 同一トークン数 (10.24M) では input-bottleneck e32 D266 10k EMA (2.2714/2.1590) が
+  lr 調整済み TF b32 5k (2.2824/2.1554) とほぼ同等 (val -0.0110 / test +0.0036)。
+  旧 M2 EMA 10k は 2.2930/2.1795 で TF に +0.0106/+0.0241 劣っていた。
+- 同一 step/batch b16 5k: e32 5k 2.3403/2.2290 vs TF 5k lr1e-3 2.3977/2.2901 → -0.0574/-0.0611。
+- 同一トークン数 (40.96M) では TF b32 20k lr3e-4 (2.1419/1.9978) が input-bottleneck
+  e32 40k EMA (2.1803/2.0484) を +0.0384/+0.0506 上回る (TF は 10x params / 12.6x MAC)。
+  input bottleneck なしの M2 EMA 40k (2.2052/2.0875) / M3 noEMA 40k (2.2018/2.0870) からは
+  -0.025/-0.039 改善し、差は縮小した。TF を lr 調整すれば差はさらに開く可能性が高い。
 - 既存 step-LM w2048 20k lr5e-4 3seed (char-level, 15.5M params, 2.1942/2.0127) は別ユニット
   (bpc の定義が異なる) なので直接比較しない。パラメータは本モデルの ~52x。
 - TF は LR {3e-4, 1e-3, 3e-3} のみ、constant LR, AdamW wd0.01。cosine 等は未探索。
@@ -99,7 +105,12 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
 4. **bottleneck head**: 低 LR では D258/e62 が full D240 に勝つ (lr1e-3 2.5773 vs 2.5936;
    lr2e-3 2.5169 vs 2.5296) が、lr3e-3 では full D240 2.5139 が D258/e62 2.5163 に勝ち、
    同 D240 e113 も test +0.015 悪化。高 LR では full untied IO が最良。
-5. **失敗・負の結果**: IO tying (tie_io_D240, step1000 CE 2.2659 vs 1.9495 で停止)、
+5. **input bottleneck が strong lead**: embedding 256×D を rank e_in に分解 (256×e_in → e_in×D)
+   すると埋め込み params が ~61k→~17k に減り、D を 240→266 に拡大できる。e_in=32, D=266, full head +
+   EMA0.99 で 2k 3-seed **2.4768±0.0025 / 2.3666±0.0059** (旧 best 2.4988/2.3915 から -0.022/-0.025)、
+   5k **2.3403/2.2290**、10k **2.2714/2.1590**。e_in=4/8 は悪化 (2.561/2.508)、e_in 28-48 は
+   2.480-2.485 で plateau (e32/e36 3-seed はほぼ同等)。head bottleneck 併用は悪化。
+6. **失敗・負の結果**: IO tying (tie_io_D240, step1000 CE 2.2659 vs 1.9495 で停止)、
    residual (3.3235/3.2390)、Tied matrix M1 (2.6035/2.4829)、上記の swish/feedback2/
    LayerNorm/relu2/norm-none/K4/K5/高 LR 6e-3/低 LR 3e-4/5e-4。
    途中停止・CUDA エラー (triple_inner5_D218 の illegal memory access と連鎖失敗) は
@@ -117,7 +128,9 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
   では batch1 **0.001822 s/batch vs TF eager 0.003348 s/batch = 1.84x 高速**、batch32 0.001756 vs
   0.003074 s = 1.75x 高速 (`inference_speed_mm_kernel_v1.json`)。8-block grid barrier 版 v2
   (max diff 5.96e-7) は batch1 0.002025 vs TF 0.003102 s = 1.53x で v1 より遅く、改善せず
-  (`inference_speed_mm_kernel_v2.json`)。最良でも **1.84x で ≥3x 未達**。
+  (`inference_speed_mm_kernel_v2.json`)。interleaved 7-round 比較 (`inference_speed_compare_v1.json`)
+  では v1 min 1.500 ms vs TF eager min 2.978 ms = **1.985x**、v2 は min 1.902x で、最良でも
+  **1.985x で ≥3x 未達** (batch32 は v1 1.198x min / 1.666x med)。
 - 同等品質 frontier 主張: **NO** (TF は 10x 予算、LR/トークン数/step が不一致、single seed 中心)。
 - 累積計算再利用・自律形成: **NOT_VERIFIED**。
 - すべて derived architecture であり Original ARC の主張ではない。
@@ -834,6 +847,70 @@ PyTorch 同梱の `nvrtc64_120_0.dll` を ctypes で呼び CUDA C を PTX にコ
   (max diff 5.96e-7)。単独では batch1 0.002025 vs TF eager 0.003102 s = 1.53x で v1 の
   1.84x より遅く、grid barrier/30-lane 利用率のオーバーヘッドが勝った (改善せず)。
   fp16 重みや cooperative grid 最適化は未実施。
+
+### Wave 17 追記: 融合カーネル v3 と interleaved 比較 (`inference_speed_compare_v1.py`)
+- `fused_mm_inference_v3.py`: W/head を row-major に保持し float4 16B ベクトルロード +
+  4 アキュムレータで計算する単一 block カーネル。PyTorch との最大誤差 **5.36e-7**。
+  interleaved 比較では batch1 min 2.395 ms / med 4.817 ms で v1 より遅かった
+  (row-major は各 thread が異なる行を読むため warp 内メモリトランザクションが不利、負の結果)。
+- `inference_speed_compare_v1.py` で全実装を round-robin 交錯・7 rounds 測定 (共有 GPU に
+  他プロセス負荷があるため min/median 併記; random weights, batch1/32 seq64):
+  - batch1: `mm_v1_sb_kernel` min **1.500 ms** / med 2.982 ms、`mm_v2_mb_kernel` min **1.565 ms** /
+    med 2.621 ms、`tf_eager` min 2.978 ms / med 3.934 ms、`mm_v3_rm_kernel` min 2.395 ms、
+    `mm_torch_graph` min 4.288 ms、`mm_torch_eager` min 145.5 ms。
+    → 最良 min 比 **1.985x** (v1) / median 比 1.501x (v2; min 1.903x)。**≥3x は未達**。
+  - batch32: `mm_v1_sb_kernel` min 3.123 ms (TF eager min 3.742 ms, 1.198x; median 1.666x)、
+    `mm_v3_rm_kernel` 5.872 ms、`mm_torch_graph` 11.34 ms。v2 multi-block は batch32 では
+    256 blocks 必要で deadlock するため未実行。
+  - 結果は `inference_speed_compare_v1.json`。共有 GPU 負荷の変動が大きく median は
+    外部負荷の影響を受けやすい。fp16/cooperative 最適化は未実施。
+
+## Wave 16: input bottleneck による幅拡大 (2k/5k/10k で大幅改善)
+
+動機: full untied embedding は 256×D = 61,440 params (D240) を消費する。
+埋め込み行列を低ランク分解 `emb(256×e_in) @ inp(e_in×D)` にすると params が
+256e_in + e_in D になり、余った予算を W の幅 D に回せる (head はフル保持)。
+
+予算式 (M3 K3, full head, gamma, bias, EMA0.99, lr3e-3→3e-4, batch16 seq64):
+params = 3D² + (e_in+257)D + 256e_in + 256 <= 298,368; MAC = 3D² + (e_in+256)D <= 294,912。
+
+| config (2k, seed0) | e_in | D | params | MAC | val_bpc | test_bpc |
+|---|---|---|---|---|---|---|
+| **in32_D266** | **32** | **266** | **297,590** | **288,876** | **2.4750** | **2.3615** |
+| in36_D265 | 36 | 265 | 297,792 | 288,055 | 2.4802 | 2.3675 |
+| in40_D264 | 40 | 264 | 297,992 | 287,232 | 2.4815 | 2.3703 |
+| in44_D263 | 44 | 263 | 298,190 | 286,407 | 2.4811 | 2.3735 |
+| in48_D261 | 48 | 261 | 296,512 | 283,707 | 2.4852 | 2.3773 |
+| in28_D267 | 28 | 267 | 297,386 | 289,695 | 2.4827 | 2.3791 |
+| in24_D268 | 24 | 268 | 297,180 | 290,512 | 2.4832 | 2.3716 |
+| in16_D270 | 16 | 270 | 296,762 | 292,140 | 2.4866 | 2.3759 |
+| in64_D257 | 64 | 257 | 297,284 | 280,387 | 2.4932 | 2.3805 |
+| in96_D248 | 96 | 248 | 296,888 | 271,808 | 2.4983 | 2.3907 |
+| in8_D272 | 8 | 272 | 296,336 | 293,760 | 2.5078 | 2.3946 |
+| in4_D273 | 4 | 273 | 296,120 | 294,567 | 2.5610 | 2.4407 |
+| in16_eh64_D290 (both bottleneck) | 16/64 | 290 | 296,526 | 291,884 | 2.4868 | 2.3757 |
+| in32_eh64_D286 | 32/64 | 286 | 297,962 | 289,228 | 2.4855 | 2.3806 |
+| in16_eh32_D300 | 16/32 | 300 | 297,244 | 292,592 | 2.4921 | 2.3855 |
+| K4_M3_D253_in16_eh64 | 16/64 | 253 | 233,256 | 292,660 | 2.5272 | 2.4306 |
+| K3_M2_D291_in16_eh64 | 16/64 | 291 | 213,669 | 293,707 | 2.5140 | 2.3958 |
+
+- **3-seed 確認 (e32 D266, EMA0.99, 2k)**:
+  seed0 2.4750/2.3615, seed1 2.4759/2.3651, seed2 2.4797/2.3731
+  → **val 2.4768 ± 0.0025 / test 2.3666 ± 0.0059**。
+- 3-seed 確認 (e36 D265): seed0 2.4802/2.3675, seed1 2.4785/2.3643, seed2 2.4722/2.3716
+  → val 2.4770 ± 0.0042 / test 2.3678 ± 0.0036。e32 と同等だが test は e32 が僅かに良い。
+- **長 horizon (e32 D266, EMA0.99, seed0)**:
+  - 5k: **2.3403 / 2.2290**
+  - 10k (10.24M tokens): **2.2714 / 2.1590**
+    → 同一トークン数の lr 調整済み TF b32 5k lr1e-3 (2.2824/2.1554) とほぼ同等
+      (val は -0.0110 上、test は +0.0036 下)。params 297,590 = 0.0997x, MAC 288,876 = 0.0980x。
+  - 40k (40.96M tokens): **2.1803 / 2.0484** (wall 740s)。同一トークンの TF b32 20k lr3e-4
+    (2.1419/1.9978) には +0.0384/+0.0506 劣るが、旧 M2 EMA 40k 2.2052/2.0875 から
+    -0.0249/-0.0391 改善。`mm_inbot_long_v2_e32_D266_ema0.99_40k.json`。
+- その他の対照 (M3 D240): residual_mix 0.05 = 2.5019/2.3948、0.1 = 2.5107/2.4008、
+  0.25 = 2.5035/2.3928 (改善なし)。gauss_init と z_bias/post_bias/step_gamma は
+  途中停止 (JSON なし、結果なし)。input bottleneck の e_in は 32-44 が plateau で、
+  小さすぎ (4/8) も大きすぎ (64/96) も悪化。head bottleneck 併用は悪化。
 
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 

@@ -38,7 +38,7 @@ MB_SRC = r"""
       atomicAdd(&bar[1], 1); \
     } \
     int _tgt = gen + 1; \
-    while (*(volatile int*)&bar[1] < _tgt) { } \
+    while (*(volatile int*)&bar[1] < _tgt) { __nanosleep(64); } \
     gen = _tgt; \
     __threadfence(); \
   } \

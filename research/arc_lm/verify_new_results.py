@@ -607,6 +607,105 @@ for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
     _txt = (ROOT / _fn).read_text(encoding="utf-8")
     checks.append((f"{_fn} Wave15 40k EMA values", "2.2052/2.0875" in _txt and "2.2930/2.1795" in _txt, True, True))
 
+# --- Wave 16: input bottleneck widening ---
+_e32 = ["mm_arch_v2_in32_D266.json", "mm_inbot_v3_e32_D266_seed1.json",
+        "mm_inbot_v3_e32_D266_seed2.json"]
+_e32v = [load(f)["val_bpc"] for f in _e32]
+_e32t = [load(f)["test_bpc"] for f in _e32]
+checks.append(("input-bottleneck e32_D266 2k 3-seed stats",
+               (round(_stats.mean(_e32v), 4), round(_stats.stdev(_e32v), 4),
+                round(_stats.mean(_e32t), 4), round(_stats.stdev(_e32t), 4)) ==
+               (2.4768, 0.0025, 2.3666, 0.0059),
+               (round(_stats.mean(_e32v), 4), round(_stats.stdev(_e32v), 4),
+                round(_stats.mean(_e32t), 4), round(_stats.stdev(_e32t), 4)),
+               (2.4768, 0.0025, 2.3666, 0.0059)))
+_e36 = ["mm_inbot_v2_e36_D265.json", "mm_inbot_v3_e36_D265_seed1.json",
+        "mm_inbot_v3_e36_D265_seed2.json"]
+_e36v = [load(f)["val_bpc"] for f in _e36]
+_e36t = [load(f)["test_bpc"] for f in _e36]
+checks.append(("input-bottleneck e36_D265 2k 3-seed stats",
+               (round(_stats.mean(_e36v), 4), round(_stats.stdev(_e36v), 4),
+                round(_stats.mean(_e36t), 4), round(_stats.stdev(_e36t), 4)) ==
+               (2.4770, 0.0042, 2.3678, 0.0036),
+               (round(_stats.mean(_e36v), 4), round(_stats.stdev(_e36v), 4),
+                round(_stats.mean(_e36t), 4), round(_stats.stdev(_e36t), 4)),
+               (2.4770, 0.0042, 2.3678, 0.0036)))
+_w16 = {
+    "mm_inbot_v1_in16_D270.json": (2.4866, 2.3759),
+    "mm_inbot_v1_in24_D268.json": (2.4832, 2.3716),
+    "mm_inbot_v1_in8_D272.json": (2.5078, 2.3946),
+    "mm_inbot_v1_in16_eh32_D300.json": (2.4921, 2.3855),
+    "mm_inbot_v1_in16_eh64_D290.json": (2.4868, 2.3757),
+    "mm_inbot_v1_in32_eh64_D286.json": (2.4855, 2.3806),
+    "mm_inbot_v1_in4_D273.json": (2.5610, 2.4407),
+    "mm_inbot_v1_K4_M3_D253_in16_eh64.json": (2.5272, 2.4306),
+    "mm_inbot_v1_K3_M2_D291_in16_eh64.json": (2.5140, 2.3958),
+    "mm_inbot_v2_e28_D267.json": (2.4827, 2.3791),
+    "mm_inbot_v2_e30_D266.json": (2.4841, 2.3784),
+    "mm_inbot_v2_e34_D265.json": (2.4884, 2.3769),
+    "mm_inbot_v2_e40_D264.json": (2.4815, 2.3703),
+    "mm_inbot_v2_e44_D263.json": (2.4811, 2.3735),
+    "mm_inbot_v2_e48_D261.json": (2.4852, 2.3773),
+    "mm_inbot_long_v1_e32_D266_ema0.99_5k.json": (2.3403, 2.2290),
+    "mm_inbot_long_v1_e32_D266_ema0.99_10k.json": (2.2714, 2.1590),
+    "mm_arch_v2_in64_D257.json": (2.4932, 2.3805),
+    "mm_arch_v2_in96_D248.json": (2.4983, 2.3907),
+    "mm_arch_v3_resmix0.05.json": (2.5019, 2.3948),
+    "mm_arch_v3_resmix0.1.json": (2.5107, 2.4008),
+    "mm_arch_v3_resmix0.25.json": (2.5035, 2.3928),
+    "mm_inbot_long_v2_e32_D266_ema0.99_40k.json": (2.1803, 2.0484),
+}
+_w16_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4))
+            for f, exp in _w16.items()
+            if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4)) != exp]
+checks.append(("Wave 16 input-bottleneck values", not _w16_bad, _w16_bad, []))
+_e32j = load("mm_arch_v2_in32_D266.json")
+checks.append(("e32_D266 params/MAC/within",
+               (_e32j["params"], _e32j["mac_per_token_approx"],
+                bool(_e32j["within_target_params"] and _e32j["within_target_mac"])) ==
+               (297590, 288876, True),
+               (_e32j["params"], _e32j["mac_per_token_approx"]), (297590, 288876)))
+_mm_log16 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 16", "e_in=32", "2.4768", "2.3666", "2.3403", "2.2290",
+                "2.2714", "2.1590", "297,590", "288,876", "2.5610",
+                "2.1803", "2.0484", "Wave 17", "1.985x", "inference_speed_compare_v1.json"]:
+    checks.append((f"HP_ARCH log Wave16 contains {_needle}", _needle in _mm_log16,
+                   _needle in _mm_log16, True))
+_mm_readme16 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["input-bottleneck", "2.4768", "2.3666", "2.3403/2.2290", "2.2714/2.1590",
+                "297,590", "288,876", "2.1803/2.0484", "1.985x"]:
+    checks.append((f"README Wave16 contains {_needle}", _needle in _mm_readme16,
+                   _needle in _mm_readme16, True))
+for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _txt = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave16/17 40k + speed values",
+                   "2.1803/2.0484" in _txt and "1.985x" in _txt, True, True))
+
+_sc = load("inference_speed_compare_v1.json")
+_b1 = _sc["batch1_seq64"]
+_b32 = _sc["batch32_seq64"]
+_v1m = _b1["mm_v1_sb_kernel"]
+_v2m = _b1["mm_v2_mb_kernel"]
+_tfm = _b1["tf_eager"]
+checks.append(("speed compare kernels correct + target not met",
+               (_sc["mm_params"], _sc["mm_mac_per_token"], _sc["tf_params"]) == (296176, 234240, 2983680)
+               and all(v < 1e-5 for v in _sc["kernel_max_abs_diff"].values())
+               and abs(_v1m["speedup_vs_tf_eager_min"] - _tfm["min_seconds"] / _v1m["min_seconds"]) < 1e-9
+               and abs(_v2m["speedup_vs_tf_eager_min"] - _tfm["min_seconds"] / _v2m["min_seconds"]) < 1e-9
+               and _v1m["min_seconds"] < _tfm["min_seconds"]
+               and round(_v1m["speedup_vs_tf_eager_min"], 3) == 1.985
+               and round(_v2m["speedup_vs_tf_eager_min"], 3) == 1.903
+               and _v1m["speedup_vs_tf_eager_min"] < 3.0,
+               (_sc["kernel_max_abs_diff"], round(_v1m["speedup_vs_tf_eager_min"], 3),
+                round(_v2m["speedup_vs_tf_eager_min"], 3)),
+               ("<1e-5", 1.985, 1.903)))
+checks.append(("speed compare batch32 v1 min > tf favorable",
+               round(_b32["mm_v1_sb_kernel"]["speedup_vs_tf_eager_min"], 3) == 1.198
+               and round(_b32["mm_v1_sb_kernel"]["speedup_vs_tf_eager_median"], 3) == 1.666,
+               (round(_b32["mm_v1_sb_kernel"]["speedup_vs_tf_eager_min"], 3),
+                round(_b32["mm_v1_sb_kernel"]["speedup_vs_tf_eager_median"], 3)),
+               (1.198, 1.666)))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

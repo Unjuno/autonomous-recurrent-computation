@@ -1,0 +1,15 @@
+{
+  "study": "inference_speed_mm_kernel_v3",
+  "device": "cuda",
+  "random_weights": true,
+  "mm_params": 296176,
+  "mm_mac_per_token": 234240,
+  "kernel_max_abs_diff": 5.364418029785156e-07,
+  "batch1_seq64_mm_kernel_seconds_per_batch": 0.008109581000171602,
+  "batch1_seq64_tf_eager_seconds_per_batch": 0.005634484000038356,
+  "batch1_seq64_speedup_mm_kernel_over_tf_eager": 0.6947934794558595,
+  "batch32_seq64_mm_kernel_seconds_per_batch": 0.011517566667559246,
+  "batch32_seq64_tf_eager_seconds_per_batch": 0.009855176663647096,
+  "batch32_seq64_speedup_mm_kernel_over_tf_eager": 0.8556648247068982,
+  "limits": "Random initial weights; full T=64 forward without KV cache for TF; row-major float4 fused kernel for derived K3_M3_D240; TF PyTorch eager same GPU. Directional benchmark, not equal-quality trained inference."
+}
