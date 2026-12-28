@@ -1,0 +1,21 @@
+{
+  "study": "hp_sweep_v1",
+  "name": "onecycle",
+  "tag": "hp_sweep_v1_w512_onecycle",
+  "width": 512,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "config": {
+    "schedule": "onecycle"
+  },
+  "params": 524544,
+  "val_bpc": 2.693136459295028,
+  "test_bpc": 2.5818551710455737,
+  "wall_seconds": 378.1507422924042,
+  "device": "cuda"
+}

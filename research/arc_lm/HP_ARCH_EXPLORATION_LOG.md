@@ -1,0 +1,791 @@
+# Hyperparameter & Architecture Exploration Log (2026-12-28)
+
+目的: これまで「cosine + AdamW + GELU + byte enwik8 + 単一状態 step-LM」の一本道に
+限定されていた探索を広げる。パラメータベースの効率（再帰・通信・低ランク遷移）を軸に、
+未着手だったハイパーパラメータとアーキテクチャを一括で比較する。
+
+すべて derived architecture（Original ARC ではない）。単一 seed・短期予算 (2,000-3,000 step)
+での相対比較であり、frontier 主張ではない。
+
+## 最終統合サマリ (2026-12-28)
+
+本探索の主結果は **複数独立 dense 遷移行列のサイクル (multi-matrix cycled dense inner) +
+RMSNorm + 高 LR (3e-3) + CUDA graph trainer**。すべて derived architecture であり、
+Original ARC ではなく、frontier 主張でもない。詳細・失敗・途中停止は下記の各 Wave を参照。
+
+### ターゲット予算と結果 (2000 step, 3 seeds, seed0/1/2)
+TF d384 L2 ff1024 ctx64 の予算: params 2,983,680 / MAC/token 2,949,120。
+
+| model | params | 比 (≤0.1) | MAC/token | 比 (≤0.1) | val_bpc mean±sd | test_bpc mean±sd |
+|---|---|---|---|---|---|---|
+| **K3_M3_D240** (3 独立 W, inner3, full untied IO) | 296,176 | 0.0993 | 234,240 | 0.0794 | **2.5073 ± 0.0057** | **2.3989 ± 0.0094** |
+| **K3_M2_D273** (2 独立 W を W0,W1,W0 と巡回) | 289,363 | 0.0970 | 293,475 | 0.0995 | **2.5053 ± 0.0013** | **2.3944 ± 0.0020** |
+
+(± は 3 seed の標本標準偏差 ddof=1)
+
+- seed0 単体の最良: K3_M2_D273 val 2.5052 / test 2.3931、K3_M3_D240 seed2 val 2.5039 / test 2.4097。
+  両構成は seed 内でほぼ同等 (差は seed 分散以下)。K3_M3_D240 は MAC を 20% 余らせ、
+  K3_M2_D273 は MAC をほぼ使い切る。
+- 学習条件: batch16, seq64, Adam (β1=0.9, β2=0.999), cosine lr 3e-3→3e-4,
+  clip 1.0, RMSNorm を preactivation z に適用, GELU, feedback 1.0, 直交初期化 W。
+  CUDA graph trainer (`fast_graph_train_v1.py`) で 2000 step + eval が ~30-120s。
+- 比較参照 (旧ベスト D325_in2_full_rms): 2.8176 / 2.7311 (267k params, 294k MAC, lr5e-4)。
+  → 本構成は同一予算内で **val -0.31 / test -0.33 bpc** 改善 (ただし derived 内比較)。
+- LR 転用: 単一遷移 D320 inner1 RMS は lr1e-3 で 2.7828/2.6993 (lr5e-4 2.8186 から -0.036 のみ)、
+  one-side inner2 D336 は 2.6423/2.5343、full inner2 D325 は 2.6678/2.5624 で、
+  高 LR の恩恵は深い inner / multi-matrix ほど大きい。
+
+### 長 horizon (K3_M3_D240, seed0, lr3e-3→3e-4, batch16)
+| steps | tokens | val_bpc | test_bpc | wall(s)* |
+|---|---|---|---|---|
+| 2,000 | 2.05M | 2.5139 | 2.3924 | ~120 |
+| 5,000 | 5.12M | 2.3773 | 2.2592 | 216 |
+| 10,000 | 10.24M | 2.3063 | 2.1949 | 431 |
+| 20,000 | 20.48M | 2.2489 | 2.1267 | 917 |
+| 40,000 | 40.96M | 2.2018 | 2.0870 | 668 |
+
+*wall は複数ジョブ並列下の実測 (単独時は 2000 step ~30s)。single seed。
+
+### Transformer d384 比較 (同一 20MB enwik8, vocab256; params 2,983,680, MAC 2,949,120)
+| model / run | tokens | val_bpc | test_bpc |
+|---|---|---|---|
+| TF d384 L2 ff1024 ctx64, b16 2k, lr3e-4 | 2.05M | 2.7932 | 2.7091 |
+| TF same, b16 2k, lr1e-3 | 2.05M | 2.6323 | 2.5353 |
+| TF same, b16 2k, lr3e-3 | 2.05M | 2.8356 | 2.7688 |
+| TF same, b16 5k, lr3e-4 | 5.12M | 2.4854 | 2.3827 |
+| TF same, b16 5k, lr1e-3 | 5.12M | 2.3977 | 2.2901 |
+| TF same, b16 5k, lr3e-3 | 5.12M | 2.5472 | 2.4580 |
+| TF same, b32 5k, lr3e-4 | 10.24M | 2.3798 | 2.2593 |
+| TF same, b32 5k, lr1e-3 | 10.24M | 2.2824 | 2.1554 |
+| TF same, b32 20k, lr3e-4 (既存) | 40.96M | 2.1419 | 1.9978 |
+| **mm K3_M3_D240 2k lr3e-3** | 2.05M | **2.5139** | **2.3924** |
+| **mm K3_M3_D240 5k lr3e-3** | 5.12M | **2.3773** | **2.2592** |
+| **mm K3_M3_D240 10k lr3e-3** | 10.24M | **2.3063** | **2.1949** |
+| **mm K3_M3_D240 20k lr3e-3** | 20.48M | **2.2489** | **2.1267** |
+
+- 同一 step/batch (b16) では 2k/5k とも本モデルが TF を明確に上回る (5k lr1e-3 で -0.0204/-0.0309)。
+- 同一トークン数 (10.24M) では lr 調整済み TF b32 5k (2.2824/2.1554) が本モデル 10k より良い
+  (+0.0239/+0.0395)。本モデル 20k (2x tokens) はその TF を -0.0335/-0.0287 上回る。
+- 同一トークン数 (40.96M) では既存 TF b32 20k lr3e-4 (2.1419/1.9978) が本モデル 40k
+  (2.2018/2.0870) を +0.0599/+0.0892 上回る (TF は 10x params / 12.6x MAC)。TF を lr 調整
+  すれば差はさらに開く可能性が高い。
+- 既存 step-LM w2048 20k lr5e-4 3seed (char-level, 15.5M params, 2.1942/2.0127) は別ユニット
+  (bpc の定義が異なる) なので直接比較しない。パラメータは本モデルの ~52x。
+- TF は LR {3e-4, 1e-3, 3e-3} のみ、constant LR, AdamW wd0.01。cosine 等は未探索。
+
+### 主要な発見
+1. **行列多様性が効く**: 同一 D273/inner3/MAC 293,475 で、単一行列 tie M1 は lr3e-3 で
+   2.6035/2.4829、独立 2 行列 M2 は 2.5052/2.3931 (**-0.098/-0.090**)。lr1e-3 では
+   2.7318 vs 2.5987 (-0.133)。同一 MAC で W を共有しないことが本質。
+2. **高 LR が必須**: K3_M3_D240 は lr5e-4 2.7244 → lr1e-3 2.5936 → lr2e-3 2.5296 →
+   **lr3e-3 2.5139** → lr4e-3 2.5145 → lr6e-3 2.5332。最適は ~3e-3。lr floor は 10% が最良
+   (min0 2.5190 / min4e-4 2.5374 / min6e-4 2.5264)。warmup 100 は改善なし。
+   β1/β2 変更 (0.95/0.99) も悪化 or 同等。
+3. **形状**: inner3 K3 が最良。K4 (2.5244 at lr3e-3)・K5 (2.6101 at lr1e-3) は悪化。
+   swish 2.5278、feedback2 2.5206、relu2 2.7938 (at lr5e-4)、LayerNorm 2.7487、
+   norm なし 2.8460、residual 3.3235 と全て GELU/RMSNorm/feedback1 に劣る。
+4. **bottleneck head**: 低 LR では D258/e62 が full D240 に勝つ (lr1e-3 2.5773 vs 2.5936;
+   lr2e-3 2.5169 vs 2.5296) が、lr3e-3 では full D240 2.5139 が D258/e62 2.5163 に勝ち、
+   同 D240 e113 も test +0.015 悪化。高 LR では full untied IO が最良。
+5. **失敗・負の結果**: IO tying (tie_io_D240, step1000 CE 2.2659 vs 1.9495 で停止)、
+   residual (3.3235/3.2390)、Tied matrix M1 (2.6035/2.4829)、上記の swish/feedback2/
+   LayerNorm/relu2/norm-none/K4/K5/高 LR 6e-3/低 LR 3e-4/5e-4。
+   途中停止・CUDA エラー (triple_inner5_D218 の illegal memory access と連鎖失敗) は
+   結果を捏造せず「失敗/未完」として記録。
+
+### 目標達成状況 (正直な整理)
+- パラメータ ≤ 1/10 (vs TF d384 2,983,680): **満たす** (296,176 = 0.0993x; 289,363 = 0.0970x)。
+- 推論 MAC ≤ 1/10 (vs 2,949,120): **満たす** (234,240 = 0.0794x; 293,475 = 0.0995x)。
+- KV キャッシュなし: 構造上 yes (状態 D floats のみ; accounting 上の性質)。
+- 実測推論速度 ≥ 3x: **未達** (`inference_speed_mm_v1.json`, GPU RTX3080 Laptop, batch1 seq64,
+  random weights, random-weight forward 比較): eager は mm 0.15397 s/batch vs TF d384 0.00221 s/batch
+  で TF が **69.7x 速い**。mm を CUDA graph capture すると 0.00497 s/batch (eager 比 31x 高速) だが
+  それでも TF eager より **2.25x 遅い**。TF の graph capture は今回失敗 (エラーを JSON に保存)。
+- 同等品質 frontier 主張: **NO** (TF は 10x 予算、LR/トークン数/step が不一致、single seed 中心)。
+- 累積計算再利用・自律形成: **NOT_VERIFIED**。
+- すべて derived architecture であり Original ARC の主張ではない。
+
+## 実行ファイル
+
+| スクリプト | 内容 |
+|---|---|
+| `arc_step_lm_bytes_hp_v1.py` | schedule / warmup / weight decay / activation / init / clip を可変にした step-LM |
+| `run_hp_sweep_v1.py` | HP 12 config の一括比較 (w512, 2000 step, batch16, seq64) |
+| `nnt_lite_bytes_v1.py` | NNT-lite: N セル + 低ランク通信 `M_ji = a_ji I + U_ji V_ji` + 共有 W |
+| `run_nnt_sweep_v1.py` | topology (full/local/hub/self) + rank 比較 (N=4, d=128, inner=4, 3000 step) |
+| `run_param_scaling_v1.py` | inner 深さ / feedback / width / NNT 状態分解 (D=512 固定) |
+| `arc_step_lm_bytes_arch_v1.py` | 低ランク遷移 `W=A B` / `W=aI+AB`、RMSNorm、residual、tie 対応 |
+| `run_arch_sweep_v1.py` | アーキテクチャ変種 + LR sweep + batch/seq sweep |
+
+## Track A: HP sweep 結果 (w512, 2000 step, batch16, seq64, seed0)
+
+| config | val_bpc | test_bpc | 備考 |
+|---|---|---|---|
+| baseline (cosine, gelu, init1.0, Adam) | **2.6463** | **2.5415** | 最良 |
+| adamw_wd0.001 | 2.6464 | 2.5416 | 同等 |
+| adamw_wd0.01 | 2.6471 | 2.5426 | 同等 |
+| linear | 2.6482 | 2.5433 | ほぼ同等 |
+| swish | 2.6484 | 2.5432 | ほぼ同等 |
+| warmup10pct | 2.6690 | 2.5573 | 悪化 +0.023 |
+| invsqrt | 2.6853 | 2.5824 | 悪化 +0.039 |
+| onecycle | 2.6931 | 2.5819 | 悪化 +0.047 |
+| init1.5 | 2.6977 | 2.5911 | 悪化 +0.051 |
+| init0.5 | 2.7573 | 2.6682 | 悪化 +0.111 |
+| relu2 | NaN | NaN | 発散 |
+| noclip | 2.7378 | 2.6369 | 悪化 +0.0915（勾配クリップが重要） |
+
+所見: この予算では baseline cosine + GELU + 直交 init1.0 が最も安定。warmup/onecycle/invsqrt は
+短予算では不利。weight decay はほぼ無影響。init scale は 1.0 が最適。relu2 は正規化なしで発散。
+**勾配クリップなし (noclip) は +0.0915 悪化** → clip は効いている。clip 値のスイープを追加
+(`run_clip_sweep_v1.py`, w256, clip ∈ {0.25, 0.5, 1.0, 2.0, 5.0, none})。
+
+## Track B: NNT topology sweep (N=4, d=128, inner=4, 3000 step)
+
+| config | val_bpc | test_bpc | params | wall |
+|---|---|---|---|---|
+| full_r1 | 2.9921 | 2.9086 | 282,896 | 2096s |
+| local_r1 | 2.9999 | 2.9177 | 282,896 | 2660s |
+| hub_r1 | (terminated at 2500/3000) | | 282,896 | — |
+| self_r1 / full_r4 | (not run: sweep stopped) | | | |
+
+所見: full_r1 は step-LM w256 inner2 (2.9816, 196,864 params) より悪い。ただし wall は
+GPU 3 ジョブ並列下の値なので速度比較には使わない。topology 差 (local -0.0078 vs full) は
+わずかで、NNT cell 実装は 512 全状態に対して共有 nonlinear block が d=128 幅しかなく
+容量不足の可能性。ハブ実行中に sweep を停止し、ターゲット予算の frontier sweep に GPU を
+再配分した (部分結果は保存済み)。
+
+## Track C: parameter-based scaling (2000 step, batch16, seq64)
+
+| config | val_bpc | test_bpc | params |
+|---|---|---|---|
+| inner1_w256 | 2.9979 | 2.9111 | 196,864 |
+| inner2_w256 | 2.9816 | 2.8868 | 196,864 |
+| inner4_w256 | 2.9851 | 2.9049 | 196,864 |
+| inner8_w256 | NaN | NaN | 196,864 |
+| fb0.0_w256 | 2.9786 | — | 196,864 |
+| fb0.5 / fb1.0 / fb2.0 | (running) | | |
+| width 128/256/512 | (running) | | |
+| NNT D=512: (1,512)/(2,256)/(4,128)/(8,64) | (running) | | |
+
+所見: inner 1→2 は val -0.0163 の改善だが計算量は 2 倍。inner4 は inner2 よりわずかに悪く、
+inner8 は正規化なしで発散 (NaN)。**feedback=0.0 (2.9786) は feedback=1.0 (2.9816) と同等か
+わずかに良い** — 2000 step では scalar bit feedback の寄与はほぼない。残り feedback 値で確認中。
+
+## Track D: architecture / LR / batch / seq sweep (2000 step)
+
+| config | val_bpc | test_bpc | params | 備考 |
+|---|---|---|---|---|
+| **w512_rmsnorm** | **2.6241** | **2.5202** | 525,056 | baseline 2.6463 から **-0.0222 改善（新最良）** |
+| **w320_rms (target内)** | **2.8186** | **2.7350** | 266,816 | ターゲット両内 (MAC 286,720); w320_dense 2.8713 から -0.0527 |
+| w320_dense (target内) | 2.8713 | 2.7821 | 266,496 | 同予算の dense 対照 |
+| w272_rms (target内) | 2.8848 | 2.8056 | 213,776 | MAC 217,600; w272_dense 2.9451 から -0.0603 |
+| w272_dense (target内) | 2.9451 | 2.8616 | 213,504 | 同予算の dense 対照 |
+| w512_residual | 1.96e27 (発散) | 1.97e27 | 524,544 | 正規化なし residual は発散 |
+| w512_tie | 3.0979 | 3.0437 | 393,472 | embedding/head tying は -0.45 悪化 |
+| w512_lowrank_r256 | 2.6848 | 2.5829 | 524,544 | `W=AB` 低ランク (r=w/2)、同 params で +0.0385 悪化 |
+| w512_lowrank_r128 | 2.8812 | 2.8045 | 393,472 | r=w/4 で +0.235 悪化、param 25%減では割に合わず |
+| w512_lowrank_r64/r32 | (running) | | | `W=AB` 低ランク遷移 (param/MAC削減) |
+| w512_idlowrank_r128/r64 | (running) | | | `W=aI+AB` (NNT通信形式) |
+| w256 lr 1e-4..2e-3 | (running) | | | LR スケール則 |
+| w256 seq32/seq128, batch8/32 | (running) | | | 系列長・バッチ |
+
+**リード: RMSNorm が効く。** w512_rmsnorm (norm を活性化前 z に適用、gamma 学習) が
+2.6241/2.5202 で baseline 2.6463/2.5415 を -0.0222/-0.0213 上回った。
+
+## Track E: clip sweep (follow-up)
+
+w256 inner2 の baseline (clip1.0) = 2.9816。clip0.25 = 2.9817、clip0.5 = 2.9816、
+clip2.0 = **2.9784** (最良)、clip5.0 = 2.9841。noclip のみ実行中。clip≈2.0 が最良だが差は小さい
+(-0.0032)。clip なしだけが +0.09 悪化 → クリップは必要だが閾値は 0.25〜5 で鈍感。
+
+## Track F: norm sweep (RMSNorm リードの追試, w256, 2000 step)
+
+`run_norm_sweep_v1.py` (PID 24204) 実行中。`arc_step_lm_bytes_arch_v1.py` に
+`norm_place ∈ {z, pre, state, pre_z, z_state}` / `norm ∈ {rms, layer}` / `norm_affine` を追加。
+14 config: placement 5種, layernorm, no-affine, RMSNorm+relu2/swish（relu2 は norm なしで発散）,
+RMSNorm+lowrank r128/r64, RMSNorm+tie, RMSNorm+residual, RMSNorm+lr1e-3, RMSNorm+inner4。
+
+結果 (途中):
+| config | val_bpc | 備考 |
+|---|---|---|
+| rms_z | **2.9218** | w256 baseline 2.9816 から -0.0598 |
+| rms_pre | 2.9326 | z 適用より +0.0108 悪い |
+| 他 12 config | (running) | |
+
+## 文献リード (NNT / NGC)
+
+- NNT (Hamdi & Sasano, 2026, alphaXiv 2612.nnt):
+  - 64 cells (8x8 grid), 各セルが Transformer block を適用、全セル共有 block でパラメータ削減。
+  - 通信チャネルは静的学習・線形、「scaled copy + rank-one correction maps」で
+    同一または隣接レイヤー接続に限定。attention/softmax なし。
+  - 入力は bottom layer に注入、top-layer 状態を平均して readout。
+  - LM では cross-layer skip connections がある場合のみ 12-layer Transformer を上回る。
+  - 通信除去 ablation: sorting -5.6pt, addition -9.0pt, reversal 差なし, parity -45.3pt。
+  - 訓練スループットは 5-13x 低い。
+- NGC (Pei & Wang, 2025/2026):
+  - 重みを独立パラメータとして扱わず、低ランク分解 `W = A B^T` の「ニューロン状態」を学習。
+  - パラメータベース / 通信ベースの効率化と整合。→ Track D の低ランク遷移 `W=AB` に対応。
+
+## 次の判断ポイント
+
+1. Track D の低ランク遷移で params/MAC を下げても bpc 劣化が小さい rank を特定
+   → 有望 rank を w1024/w2048 の長い run へ昇格。
+2. Track C の inner 深さ・feedback・NNT 状態分解の結果から、再帰/通信の費用対効果を判断。
+3. Track A で baseline が最良なら、次は LR 大きさ (Track D) と正規化 (rmsnorm) を確認。
+4. NNT は論文仕様 (bottom 注入 / top 平均 readout / 隣接+gird 接続) に寄せた改良版を検討。
+
+## 遠い目標への推論 (低コスト・シミュレーション)
+
+### 仮説 G: 状態容量とパラメータ容量の分離 (decoupled wide-state low-rank)
+NNT の核心「パラメータ容量と状態容量は別物」を step-LM に直接適用する。
+状態次元 D を大きくし、遷移を低ランク `W = A B` (A: D×r, B: r×D) にする。
+- パラメータ ≈ 2Dr + 2De (低ランク埋め込み/ヘッド)
+- MAC/token ≈ inner·2Dr + 2De
+- **D (記憶容量) と r (パラメータ・計算) を独立に動かせる**
+
+シミュレーション (手計算):
+| 構成 | params | MAC/token | 状態次元 |
+|---|---|---|---|
+| dense w512 (baseline) | 524,544 | 655k | 512 |
+| dec D2048 r64 e64 | 557,312 | 803k | **2048 (4x)** |
+| dec D4096 r32 e32 | 540,928 | 803k | **4096 (8x)** |
+| dec D4096 r32 e64 | 819,456 | 1.065M | 4096 |
+
+→ baseline とほぼ同じ params/MAC で状態容量を 4〜8 倍にできる。
+`decoupled_step_lm_v1.py` + `run_decoupled_sweep_v1.py` を実装・起動 (PID 32024)。
+14 config: D 512/1024/2048/4096, r 32/64/128, e 32/64/128, RMSNorm 有無, identity_lowrank。
+
+### 仮説 H: パラメータ空間の最適化 (Muon / 直交投影)
+- **Muon**: 直交化した momentum で W を更新 (Newton-Schulz 5反復)、embed/head は Adam。
+  大行列の更新方向をスペクトル的に揃える → パラメータベース最適化の有力候補。
+- **周期直交投影**: W を SVD 極分解で最近傍直交行列に射影 (10/25/50 step ごと)。
+  直交初期化が効く (init1.0 最良, initズレで悪化) ことから、学習中も直交性を保つと
+  再帰の安定性が上がる可能性。
+`opt_experiments_v1.py` + `run_opt_sweep_v1.py` を実装・起動 (PID 28472)。12 config
+(Adam control, orth_e10/25/50, Muon lr 0.002..0.05, momentum 0.9, RMSNorm 併用)。
+結果: orth_e10 2.9473 / orth_e25 2.9618 vs Adam control 2.6463 → **直交投影は大幅悪化**。
+スペクトル解析の解釈と一致 (学習された特異値プロファイルを壊す)。Muon 結果待ち。
+
+### その他の未着手の遠い方向 (メモ)
+- **多時間スケール**: slow/fast 状態を分け、slow は低頻度更新 (NNT 拡張)。
+- **状態依存/動的ルーティング**: 入力依存に通信・反復を変える (NNT Dynamic 拡張)。
+- **stateful 学習**: バッチ間で状態を保持 (Transformer-XL 的)。
+- **NNT 忠実版**: bottom 注入 / top 平均 readout / 8x8 grid 近傍+クロスレイヤー接続。
+- **Deep supervision**: 中間 inner step にも next-byte loss を付ける。
+
+## 学習済み W のスペクトル解析 (低コストシミュレーション, `spectral_analysis_v1.json`)
+
+40k cosine checkpoint の W を SVD 解析:
+| ckpt | sv_max | sv_min | stable rank | frac(sv>1) | frac(sv>2) | ‖WᵀW−I‖/row |
+|---|---|---|---|---|---|---|
+| w512 | 4.57 | 0.005 | 55.1 | 0.60 | 0.20 | 0.117 |
+| w1024 | 8.63 | 0.0003 | 48.1 | 0.65 | 0.32 | 0.158 |
+| w2048 | 23.36 | 0.0004 | 26.9 | 0.72 | 0.46 | 0.362 |
+
+**重要な発見**:
+- 学習後の W は直交から大きく外れ、**低有効ランク + 高ゲイン** (sv_max が幅とともに 4.6→23.4)。
+- stable rank は 55→48→27 と幅とともに低下 → **広い W のパラメータの大部分はほぼ使われていない**。
+  パラメータベースの低ランク化は理論的に整合的。ただし w512 lowrank r256 (+0.0385) は
+  2000 step の学習不足/optimization の問題もあり得る。
+- 高ゲインは activations を増幅するため RMSNorm が効く説明と整合。
+- 直交投影 (orth_e10) が大きく悪化したのは、学習が獲得した**特異値プロファイル (増幅＋減衰構造)**
+  を壊すためと解釈できる。単純な直交性維持ではなく、学習されたスペクトルを許す必要がある。
+- 追加シミュレーション `ckpt_spectral_truncation_v1.py` 結果 (w1024 40k ckpt,
+  baseline val 2.0513 / test 1.8726):
+  | operation | val_bpc | delta |
+  |---|---|---|
+  | baseline | 2.0513 | 0 |
+  | SVD truncate rank 512 | 2.3232 | +0.272 |
+  | rank 384 | 2.7859 | +0.735 |
+  | rank 256 | 3.6916 | +1.640 |
+  | rank 128 | 5.1539 | +3.103 |
+  | rank 64 | 7.4418 | +5.391 |
+  | 推論時のみ RMSNorm | 7.4696 | +5.418 |
+  | W をスペクトルノルム1に正規化 | 8.0155 | +7.964 |
+
+  **解釈**: stable rank は小さいが、小さい特異値方向も動的に重要。事後的な SVD 切断・
+  スケール変更・推論時 norm は壊滅的。→ 低ランク化・正規化は**学習時から**組み込む必要がある
+  (低コスト事後圧縮は不可)。高ゲインを許した上で正規化を学習時に入れる RMSNorm の優位と整合。
+  lowrank 学習 (r=w/2 で +0.039) が SVD 切断 (+0.272) よりはるかにマシなのは、学習が
+  低ランク制約下でダイナミクスを再編成するため。
+
+## Wave 2: ターゲット予算フロンティア (target params≤298,368 / MAC≤294,912)
+
+先行結果から (a) RMSNorm、(b) low-rank / bottleneck 遷移、(c) 広い状態 D と小さい bottleneck e
+を統合する。`arc_step_lm_bytes_arch_v1.py` を拡張:
+- `lowrank` を効率実装 `(h Bᵀ) Aᵀ` に変更 (W を materialize しない、実計算も O(Dr))。
+- **`bottleneck`** 追加: `z = act(h Bᵀ) Aᵀ` — 低ランク隠れ層 r に非線形性を入れた
+  パラメータベースブロック (MLP 型)。線形 lowrank と同パラメータで比較可能。
+
+新規起動 (低価値トラック NNT sweep, decoupled_sweep の後半は停止して GPU を再配分):
+- **Track I** `run_arch_frontier_v1.py` (PID 3344): 16 config
+  - w272/w320 dense 対照 vs RMSNorm (両ターゲット内)
+  - w272/w320 lowrank r128 RMSNorm (ターゲット内)
+  - w320 bottleneck r128 RMSNorm
+  - w256 bottleneck r128 (no norm / rms), r64 rms, r64 rms inner4
+  - w384 lowrank r64 rms (inner2 / inner4), r96 rms (ターゲット内)
+  - w384 bottleneck r96 rms, r64 rms inner4 (線形 vs 非線形比較)
+- **Track J** `run_decoupled_frontier_v1.py` (PID 1928): 15 config
+  - D512 r128/r96/r64 × e16/e32/e64 × rms、identity_lowrank、bottleneck 比較
+  - D768 r64 e16/e32 rms、bottleneck
+  - D1024 r32/r48/r64 e16/e32 rms (広い状態容量のターゲット内テスト)
+  すべて params≤298k / MAC≤295k の範囲を主対象に設計。
+
+## 更新した次の判断ポイント
+1. 学習済み W の SVD 切断で品質が保たれる rank を確認 → 低ランク r の設計指針に。
+2. Track I/J でターゲット予算内の最良構成を特定 → w1024/w2048 の長い run へ昇格。
+   特に RMSNorm + lowrank/bottleneck + inner4 (パラメータ再利用) の費用対効果。
+3. feedback=0 が同等 → feedback の必要性を再検証 (feedback sweep の残り)。
+4. RMSNorm + Muon の相性 (opt sweep) を確認。orth 投影は悪化なので停止も検討。
+
+## Wave 3: Kronecker / tensor-train 分解による「フルランク高効率遷移」
+
+SVD 切断が壊滅的 (rank512 で +0.272) → 低ランク W=AB は状態の表現力を制限しすぎる。
+そこで**フルランクを保つ構造化行列**を導入する:
+- 状態を P×Q 行列 H (D=P·Q) と見なし、遷移を **k 個の Kronecker 積の和**で表す:
+  `z = Σ_m A_m H B_m^T`
+- パラメータ: 遷移あたり k(P²+Q²) (dense の D² と比べ 50〜100 倍削減)
+- MAC/inner: k·D·(P+Q) (dense の D² と比べ D/(P+Q) 倍削減、例 D512=16×32 で ~10x)
+- k>1 で非分離な tensor-train operator になり、フルランク (rank≤k·min(P,Q)... ) を維持可能。
+- k=1 は完全可分 (A⊗B) だが必要十分な混合か検証。k=2..8 で表現力を増やす。
+- 埋め込み/ヘッドは e ボトルネックで更に削減可能 (D=768/1024 をターゲット内に収める)。
+
+手計算の予算例:
+| config | D (P×Q) | k | 遷移 params | 全 params | MAC/token | 状態次元 |
+|---|---|---|---|---|---|---|
+| dense w512 baseline | 512 | — | 262,144 | 524,544 | 655k | 512 |
+| kron D512 k1 RMS | 512 (16×32) | 1 | 1,280 | 263,680 | 180k | 512 |
+| kron D512 k3 RMS | 512 (16×32) | 3 | 3,840 | ~266k | 278k | 512 |
+| kron D384 k6 RMS | 384 (16×24) | 6 | 4,992 | ~202k | 283k | 384 |
+| kron D320 k8 RMS | 320 (16×20) | 8 | 5,248 | ~170k | 266k | 320 |
+| kron D768 k3 e16 RMS | 768 (24×32) | 3 | 4,800 | ~37k | 287k | 768 |
+| kron D1024 k2 e16 RMS | 1024 (32×32) | 2 | 4,096 | ~45k | 299k | 1024 |
+
+実装 `kron_step_lm_v1.py` + sweep `run_kron_sweep_v1.py` — **部分結果 (k1/k2 完了後に停止)**:
+| config | val_bpc | test_bpc | params | MAC | 所見 |
+|---|---|---|---|---|---|
+| D512_k1_rms | 3.2714 | 3.2150 | 264,192 | 180,224 | dense w320_rms (2.8186, params同程度) より **+0.45 悪化** |
+| D512_k2_rms | 3.2331 | 3.1857 | 265,472 | 229,376 | k=2 で -0.038 改善するが依然大きく劣る |
+
+**教訓**: Kronecker 和 (低 TT ランク k=1,2) は記憶容量シミュレーションでは dense 同等でも、
+LM 学習の表現力には不足。forward は explicit `W=Σ A⊗B` と一致をユニット検証済み。
+Kronecker k>2 はコスト対効果が悪そうなので sweep を停止し、より表現力の高い
+Butterfly/Monarch (D log D ステージ積) に GPU を集中。arch_frontier も w272/w320 の
+dense/rms 対照を得て停止 (残りの lowrank/bottleneck はメモリシミュ結果から優先度低)。
+
+### 追加確定: ターゲット予算内 dense + RMSNorm
+`arch_frontier` でターゲット (params≤298,368 / MAC≤294,912) の両方を満たす:
+- **w320_rms**: params 266,816 / MAC 286,720, val 2.8186 / test 2.7350。
+- **w272_rms**: params 213,776 / MAC 217,600, val 2.8848 / test 2.8056。
+RMSNorm の改善幅は幅が狭いほど大きい (-0.0527 at w320, -0.0603 at w272, -0.0222 at w512) が、
+w320 でも w512 には +0.194 劣る → 次は「ターゲット内で w512 並みの状態容量を確保する構造化遷移」。
+
+## Wave 5: RMSNorm 追試 (優先度の高い 12 config)
+
+`run_rms_followup_v1.py` を起動: w256 RMSNorm で inner4/inner8 (パラメータ再利用深さ)、
+relu2/swish、no-affine、residual、lr1e-3、feedback=0、および w320/w512 の inner4/lr1e-3。
+(その後、下記 Wave 6 を優先するため開始直後に停止・未完了。)
+
+## Wave 6: 予算の再解釈 — inner=1 + 密状態 + ボトルネック I/O (重要)
+
+これまでのターゲット内探索は「inner=2 を固定」して遷移を構造化する方向に偏っていた。
+しかし MAC 予算の観点では:
+- **inner=1 なら dense 遷移の MAC は D²** (inner2 の半分) → D=448〜512 が MAC≤294,912 に入る。
+- **埋め込み/ヘッドを e 次元ボトルネック**にすれば params も ≤298,368 に入る。
+  - D512 e16: params 287,488 / MAC 282,624 (両ターゲット内)
+  - D448 e64: params 291,520 / MAC 274,432 (両ターゲット内)
+  - D480 e40: params 290,056 / MAC 290,056 (両ターゲット内)
+  - D512 e20: params 293,652 / MAC 293,652 (両ターゲット内)
+  - D368 e16 inner2: params ~155k / MAC ~291k (両ターゲット内、inner2 比較)
+- inner=1 は feedback が実質効かない (bit は初回 0) が、Track C で feedback=0 ≈ feedback=1
+  (w256 2.9786 vs 2.9816) なのでコストは小さいと予想。
+- inner1 vs inner2 の差は w256 で +0.0163 (2.9979 vs 2.9816) と小さい → w512 inner1 RMS は
+  ~2.64-2.68 台が期待でき、ターゲット内最良 w320_rms 2.8186 を大きく超える可能性。
+- リスク: e ボトルネックの表現損失。decoupled の lowrank 比較では e64 が full IO 比 +0.054
+  (2.9348 vs 2.8812)。e16 はさらに損失があり得るため、e と D のトレードオフを掃引する。
+
+`run_dense_io_sweep_v1.py` (11 config, 起動済み): D448/D416/D384 e64 inner1, D512 e16/e20/e32/e64
+inner1, D480 e40, D512 e16 no-norm, D368 e16 inner2, D512 e16 inner2。
+rms_followup は停止して GPU をこの高優先トラックに再配分。
+
+### 最大 e のパレートフロンティア (代数的に厳密)
+DecoupledStepLM の会計では (emb_tok lookup は 0 MAC, bias/γ込み):
+- `params(D,e) = D² + e(2D+512) + D + 256`
+- `MAC(D,e)    = D² + e(2D+256)`
+両制約下で各 D の最大 e:
+| D | 320 | 336 | 352 | 368 | 384 | 400 | 416 | 432 | 448 | 464 | 480 | 496 | 512 | 528 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e_max | 169 | 156 | 142 | 130 | 117 | 104 | 92 | 80 | 68 | 57 | 45 | 34 | 23 | 11 |
+
+D512 の実質最大は e23 (params 298,240 / MAC 291,584)。sweep v1 の e16/20 は
+やや保守的で、中 D では e を大きく取り切れていなかったため、
+`run_dense_io_frontier_v2.py` に上記パレート点 (D400 e104, D432 e80, D384 e117,
+D448 e68, D416 e92, D368 e130, D352 e142, D336 e156, D464 e57, D496 e34,
+D512 e23 + D400 e104 no-norm) を用意した。
+
+### 低コストシミュレーション: I/O 低ランク切断の影響 (post-hoc)
+`io_rank_sensitivity_v1.py` / `results/io_rank_sensitivity_v1.json`:
+w512 40k 学習済み ckpt (baseline val 2.1803, 16 batches) の埋め込み E または
+ヘッド H を SVD rank k で post-hoc 切断した val bpc:
+| k | 16 | 32 | 64 | 128 | 192 | 256(full) |
+|---|---|---|---|---|---|---|
+| head rank k | 4.544 | 3.967 | 3.125 | 2.438 | 2.196 | 2.180 |
+| emb rank k | 6.362 | 5.370 | 4.321 | 2.900 | 2.330 | 2.180 |
+
+post-hoc 切断は学習済みフルランク表現を壊すため大きく劣化する (訓練済み lowrank I/O の
+e64 ペナルティが +0.05 程度だったのとは異なる; 学習時からの適応が必要)。
+ただし I/O ボトルネック e が小さいと能力不足リスクが高いことを示す → max-e フロンティアを優先。
+
+### Butterfly/Monarch トラックの中断
+`run_struct_sweep_v1.py` の初回 config (D512_bfly_rms_in2) は 50 分経過しても
+未完了 (unoptimized butterfly はステージごとの小カーネル乱発で非常に遅い; 速度目標
+≥3x にも不利)。Kronecker が k1/k2 で 3.27/3.23 と振るわなかったことも踏まえ、
+dense inner1 + bottleneck I/O フロンティアを優先して停止 (結果なしを記録)。
+
+### v1 結果: dense inner1 + bottleneck I/O (一部で停止)
+| config | val_bpc | test_bpc | params | MAC | 所見 |
+|---|---|---|---|---|---|
+| D448_e64_rms_in1 | 2.8462 | 2.7631 | 291,520 | 274,432 | w320_rms 2.8186 に +0.0276 及ばず |
+| D512_e16_rms_in1 | 3.1192 | 3.0483 | 287,488 | 282,624 | e16 は壊滅的 (ボトルネック容量不足) |
+| **D400_e104_rms_in1** (v2) | **2.8283** | **2.7426** | 297,104 | 269,824 | w320_rms に +0.0097 及ばず、テスト +0.0076 |
+
+- **e の大きさが決定的**: e16 3.1192 → e64 2.8462 → e104 2.8283 (D は 512→448→400 と
+  むしろ縮小しているのに改善)。ボトルネック解消が支配的で、D の拡大の利得は小さい。
+- 学習ログも同傾向: step500 train CE D448_e64 2.2363 / D400_e104 2.2045 / D512_e16 2.4764。
+- **結論 (重要)**: dense inner1 + I/O ボトルネックは、予算内で full-IO dense w320 inner2 RMS
+  (2.8186) を超えられない。inner1 で D を広げても、e を上げるためのボトルネック損失と
+  inner2 のパラメータ再利用 (2 回適用) の利得に負ける。v1 は D512_e16 完了後に停止
+  (残りは v2 max-e フロンティアに吸収)。D400 e104 が現時点のボトルネック最良。
+- 未検証のターゲット内 full-IO dense 最大幅: **D344 inner1** (params 295,064 / MAC 206,400)
+  と **D325 inner2** (params 272,606 / MAC 294,450, w320 より僅かに広い)。後者は w320 を
+  わずかに改善する可能性。D344 inner1 はボトルネックなしの inner1 対照。
+- v2 追加結果: **D432_e80_rms_in1** val 2.8252 / test 2.7440 (params 297,392 / MAC 276,224)。
+  D400_e104 (2.8283/2.7426) より val -0.0030 (test +0.0013)。max-e フロンティアは
+  D400-432 付近で ~2.825 に飽和し、w320_rms (2.8186/2.7350) を僅差で超えられない。
+  D384_e117 以降は不要と判断し v2 を停止 (D400, D432 の 2 点と v1 の D448, D512 で
+  D-e トレードオフの傾向は把握済み)。
+
+### Wave 8: dense variants (one-side full I/O, nonlinear bottleneck, max-width controls)
+`run_dense_variants_v1.py` を起動:
+- D325 inner2 full IO RMS (ターゲット内最大幅 inner2)
+- D344 inner1 full IO RMS (ターゲット内最大幅 inner1, ボトルネックなし対照)
+- one-side full I/O: D368 e109 input_full / head_full, D352 e137 input_full / head_full
+  (どちらか一方をフル IO にしてパラメータをボトルネック側に集中; e が 109/137 と大きい)
+- D400 both e104 に head_nonlin / input_nonlin / both_nonlin (GELU をボトルネック内に挿入,
+  パラメータ・MAC ほぼ同じで表現力増)
+- D400 e104 head_init_match (head_out 重み ×√3 で初期ロジット分散を full head に一致)
+- D432 e80 head_nonlin, D400 e104 head_nonlin+initmatch
+**注意**: これらの dense I/O バリアントはすべて derived architecture (dense 遷移は
+Original ARC の「学習可能 W 1枚」に近いが、ボトルネック I/O は Original ARC 仕様外)。
+
+## Wave 7: Shifted-block (block-diagonal + fixed cyclic permutation) 全ランク遷移
+
+dense W の低パラメータ化の失敗 (lowrank は部分空間崩壊, Kronecker は表現力不足) と
+butterfly の速度問題を踏まえた新構造:
+- 状態 D を g ブロック×b 次元 (D=g·b) に reshape し、各ブロックに密 b×b 行列 W_i を適用、
+  その後フラット座標を固定シフト (roll) してブロック境界を跨がせる。
+- 演算子 `T = Roll_s · blockdiag(W_1..W_g)` は **フルランク** (W_i 直交初期化、
+  Roll は置換) で、低ランクのような部分空間崩壊がない。パラメータ D·b、MAC/step D·b。
+- D=512, b64: transition params/MAC 32,768、full I/O + RMS で
+  params 295,680 / MAC(inner4) 264,192 — **両ターゲット内**。inner4 のパラメータ再利用。
+  D512 b32 inner9: params 279,296 / MAC 283,136。D448 b64 inner6: params258,752/MAC289,408。
+  D512 b128 e127 inner2: params261,376/MAC294,656。D384 b64 inner7: params221,824/MAC273,024。
+- ブロック内は密行列 (b64) なので 2×2 butterfly より局所混合が強く、実装は
+  einsum 1回 + roll で dense に近い速度 (GPU カーネル数が少ない)。
+- `shifted_block_step_lm_v1.py` + `run_shifted_block_sweep_v1.py` (10 config) を起動。
+  shift=1 と shift=33 (半分ブロックずらしで跨ブロック混合を速く) を比較。
+- 追補: `run_dense_io_frontier_v2.py` の max-e パレート点 12 config も並行起動。
+- **途中経過 (停止)**: D512 b64 inner4 shift1 rms は step500 train CE 2.2292, step1000
+  2.1623, step1500 2.1098 (compare dense D325 inner2 full: step500 2.1707, step1000
+  2.0499, step1500 1.9775)。収束が明確に遅く、2000 step 完了まで約35分と高コスト。
+  GPU を dense variants に優先するため step1500 で停止 (final val なし)。
+  仮説: cyclic shift=1 はブロック間混合が遅すぎる (境界を跨ぐのは 1 座標/step)、
+  また transition パラメータ 32k で lr=5e-4 は不足の可能性。将来 shift=33/ランダム置換と
+  lr sweep を少 token スクリーニング (batch 大) で再検証する。**現時点では負の結果。**
+
+### ターゲット内 dense 新ベースライン
+- **D325_in2_full_rms** (full IO, inner2, RMS): val **2.8176** / test **2.7311**,
+  params 272,606, MAC 294,450 — 両ターゲット内。w320_rms (2.8186/2.7350) を
+  わずかに更新 (val -0.0010, test -0.0039)。理論最大幅 D325 (MAC 制約) の効果は小さい。
+- **D344_in1_full_rms**: val **2.9102** / test **2.8352** (params 295,064, MAC 206,400)。
+  inner2 D325 (2.8176) から **+0.0926 悪化**。同一予算内では「幅を削ってでも inner2 の
+  深さ(パラメータ再利用)を取る」方が圧倒的に有利。inner1 は幅 344 では MAC を大きく
+  余らせてもパラメータ上限で D を増やせない (D344 が full-IO params 上限)。
+- 対照的に bottleneck I/O なら D400-432 inner1 で 2.825-2.828 と inner1 でも大幅改善
+  → 幅 D の効果は大きく、full-IO の幅上限 D344 が損。**one-side full I/O
+  (input_full + bottleneck head) は内訳: emb 256D は lookup で MAC 0、head bottleneck
+  は MAC e(D+256) と軽いため、幅を稼ぐのに有利**。inner2 D340 e106 で両予算内
+  (params 266k/MAC 294,376) の計算を確認。head_full (bottleneck input + full head) は
+  MAC 256D が重く inner2 では D320 e25 程度が限界。
+
+## Wave 9 結果 (CUDA graph trainer, 2000 step, seed0, すべて両ターゲット内)
+| config | val_bpc | test_bpc | params | MAC | 備考 |
+|---|---|---|---|---|---|
+| **pair_inner3_D273** (K3 M2 D273 full IO) | **2.7366** | **2.6385** | 289,636 | 293,475 | **大幅新ベスト** (-0.0810/-0.0926 vs D325) |
+| D340_in2_inputfull_e106 (one-side) | 2.7940 | 2.6938 | 266,412 | 294,376 | inner2 full-emb+bottleneck-head 最良 |
+| D340_in2_inputfull_e106_headnonlin | 2.7967 | 2.7031 | 266,412 | 294,376 | nonlinearity は僅かに悪化 |
+| D300_e134_in2_both_rms | 2.8016 | 2.7074 | 239,564 | 294,704 | both bottleneck inner2 |
+| D288_e155_in2_both_rms | 2.7941 | 2.7191 | 252,128 | 294,848 | val は D340 one-side 並み |
+| **triple_inner4_D240** (K4 M3 D240 full IO) | **2.7296** | **2.6374** | 296,416 | 291,840 | 更に更新 (pair_inner3 を val -0.0070) |
+| oneside D344_in2_inputfull_e97 | 2.7803 | 2.6862 | 265,200 | 294,872 | one-side 最良 (幅優先が有利) |
+| both D272_e183_in2_rms | 2.8122 | 2.7278 | 267,760 | 294,368 | both bottleneck は幅狭く不利 |
+| D325_in2_full_rms (旧ベスト) | 2.8176 | 2.7311 | 272,606 | 294,450 | 参照 |
+
+**解釈**: D273 は D325 より 52 も狭いのに、inner3 (W0,W1,W0 の独立2行列サイクル) が
+深さ + 行列多様性で **-0.081 bpc** 改善。パラメータを W の多様性に使う設計が効く。
+memory capacity 要件 (フルランク) も各 W_i が直交初期化・フルランクで満たす。
+残りの sweep (triple_inner4_D240, pair_inner4_D240, triple_inner5_D218, pair_inner2_D278,
+tied 対照, both bottleneck 残り, one-side 残り) を CUDA graph で高速収集中。
+追加で `run_mm_diagonal_v1.py` を準備: K5 M4 D216, K6 M5 D196, K7 M6 D180,
+K8 M6 D176, K9 M7 D166, 非最大 K6 M4 D201 / K7 M5 D187 / K3 M3 D240。
+- GPU 3 並列でもほぼ線形にスループット (各 config 1~2 分)。4 本目は不要。
+
+## Wave 11: 多行列モデルの HP tuning + 深さ/幅ダイアゴナル
+### `run_mm_tuning_v1.py` (K4 M3 D240 base, 2000 step, CUDA graph)
+| config | val_bpc | test_bpc | 備考 |
+|---|---|---|---|
+| **lr1e-3** | **2.5962** | **2.4881** | base (2.7296) から **-0.1334**、新ベスト |
+| lr7e-4 | 2.6558 | 2.5557 | LR増で単調改善 |
+| clip2 | 2.7183 | 2.6240 | clip 2 は base より -0.0113 |
+| swish | 2.7227 | 2.6199 | GELU より僅かに良い |
+| feedback0 | 2.7259 | 2.6327 | feedback は僅かに効く |
+| norm_layer | 2.7487 | 2.6462 | RMS > Layer |
+| relu2 | 2.7938 | 2.6986 | RMSNorm 下でも GELU に劣る |
+| norm_none | 2.8460 | 2.7522 | RMSNorm 必須 |
+| lr3e-4 | 2.8632 | 2.7828 | LR 不足 |
+
+### `run_mm_diagonal_v1.py` (lr5e-4, K/M/D diagonal)
+| config | val_bpc | test_bpc | params | MAC |
+|---|---|---|---|---|
+| **K3_M3_D240** | **2.7244** | **2.6184** | 296,176 | 234,240 |
+| K5_M4_D216 | 2.7298 | 2.6338 | 297,688 | 288,576 |
+| K6_M5_D196 | 2.7542 | 2.6445 | 293,080 | 280,672 |
+| K6_M4_D201 | 2.7692 | 2.6738 | 265,174 | 293,862 |
+| K7_M6_D180 | 2.7748 | 2.6885 | 287,176 | 272,880 |
+| K7_M5_D187 | 2.7879 | 2.6954 | 271,219 | 292,655 |
+| K8_M6_D176 | 2.7955 | 2.7089 | 276,576 | 292,864 |
+| K9_M7_D166 | 2.8127 | 2.7266 | 278,472 | 290,500 |
+
+**解釈**: lr5e-4 では K3 M3 D240 (浅く・広く) が最良。深く細くするほど悪化 (2000 step では
+最適化が追いつかない)。ただし LR 1e-3 で形の最適点が動く可能性が高いので
+`run_mm_lr_v2.py` で K3/K4/K5/K3-M2/tied と lr1.5e-3/2e-3 を再探索中。
+**注**: `params()` 式が gamma を二重計上しており +D 過大だった (実 numel と不一致)。
+修正済み (`run_lr_transfer_v1.py` では assert で実 numel 一致を確認)。旧 JSON の params は
+最大 +D 過大だが全 config 予算内の結論は不変。
+**失敗**: `mm_sweep_v1` の triple_inner5_D218 が eval 付近で CUDA illegal memory access、
+以降の同時実行 config (pair_inner2_D278, tied 対照, pair_inner4_none) は同一プロセス内で
+連鎖失敗し JSON は val=None。3 並列 + グラフキャプチャの競合が原因の可能性。以降 2 並列以下。
+## Wave 12: LR 1e-3〜 の転用と形状/正則化探索 (途中結果)
+| config | val_bpc | test_bpc | params | MAC | 備考 |
+|---|---|---|---|---|---|
+| **mm K3_M3_D240 lr3e-3** | **2.5139** | **2.3924** | 296,176 | 234,240 | 現ベスト (lr 飽和域) |
+| mm K3_M3_D240 lr4e-3 | 2.5145 | 2.3994 | 296,176 | 234,240 | lr3e-3 と同等以下 (最適は ~3e-3) |
+| mm K3_M3_D240 lr6e-3 | 2.5332 | 2.4246 | 296,176 | 234,240 | 高すぎて悪化 (負の境界) |
+| mm K3_M3_D240 lr2e-3 warmup100 | 2.5269 | 2.4166 | 296,176 | 234,240 | no-warmup 2.5296/2.4069 と同等以下 |
+| mm K3_M3_D240 lr2e-3 min4e-4 | 2.5374 | 2.4169 | 296,176 | 234,240 | floor 4e-4 は悪化 |
+| mm K3_M3_D240 lr3e-3 beta2=0.95 | 2.5220 | 2.4114 | 296,176 | 234,240 | default 0.999 より悪い |
+| mm K3_M3_D240 lr3e-3 beta2=0.99 | 2.5146 | 2.3991 | 296,176 | 234,240 | default 0.999 より僅かに悪い |
+| mm K3_M3_D240 lr3e-3 min1.5e-4 | 2.5123 | 2.3925 | 296,176 | 234,240 | default min3e-4 と同等 |
+| mm K3_M3_D240 lr3e-3 min0 | 2.5190 | 2.4036 | 296,176 | 234,240 | min0 は悪化 (floor 必要) |
+| mm K3_M3_D240 lr3e-3 beta1=0.95 | 2.5319 | 2.4220 | 296,176 | 234,240 | default 0.9 より悪い |
+
+## Wave 13: 長 horizon 検証 (2000→5000 steps) と Transformer 同一予算比較
+`run_mm_long_v1.py`: K3_M3_D240, full untied IO, RMSNorm, GELU, lr3e-3→3e-4 cosine,
+batch16 seq64, seed0, 全ターゲット内 (params 296,176 = 0.0993x TF d384, MAC 234,240 = 0.0794x)。
+| run | val_bpc | test_bpc | wall(s) | 備考 |
+|---|---|---|---|---|
+| mm K3_M3_D240 2k | 2.5139 | 2.3924 | ~120 | 5k の起点 |
+| **mm K3_M3_D240 5k** | **2.3773** | **2.2592** | 216 | **TF d384 L2 ff1024 ctx64 5k (batch32, lr3e-4) 2.3798/2.2593 に勝る/同等** |
+| **mm K3_M3_D240 10k** | **2.3063** | **2.1949** | 431 | 10.24M tokens; TF d384 5k batch32 lr3e-4 (10.24M) 2.3798/2.2593 に -0.0735/-0.0644。ただし TF を lr1e-3 に調整すると 2.2824/2.1554 で TF が上 |
+| mm K3_M3_D240 20k | 2.2489 | 2.1267 | 917 | 20.48M tokens; 3並列下の wall |
+| mm K3_M3_D240 40k | 2.2018 | 2.0870 | 668 | 40.96M tokens; 単独実行 |
+| 3-seed 2k (seed0/1/2) | 2.5139/2.5041/2.5039 (mean 2.5073 ±0.0057) | 2.3924/2.3945/2.4097 (mean 2.3989 ±0.0094) | | 2000 step seed 安定 |
+
+同一 batch16/seq64 の TF bytes d384 L2 ff1024 ctx64 (2,983,680 params, 2,949,120 MAC):
+| run | lr | val_bpc | test_bpc |
+|---|---|---|---|
+| TF 2k b16 | 3e-4 | 2.7932 | 2.7091 |
+| TF 2k b16 | 1e-3 | 2.6323 | 2.5353 |
+| TF 5k b16 | 3e-4 | 2.4854 | 2.3827 |
+| TF 5k b16 | 1e-3 | 2.3977 | 2.2901 |
+| TF 2k b16 lr3e-3 | 3e-3 | 2.8356 | 2.7688 (lr 高すぎ) |
+| TF 5k b32 lr1e-3 (10.24M tok) | 1e-3 | 2.2824 | 2.1554 (TF LR 調整時) |
+| mm K3_M3_D240 2k b16 (lr3e-3) | 3e-3 | **2.5139** | **2.3924** |
+| mm K3_M3_D240 5k b16 (lr3e-3) | 3e-3 | **2.3773** | **2.2592** |
+
+注意制限: 派生アーキテクチャ (独立3行列サイクル + full untied IO) であり Original ARC ではない。
+長 horizon は single seed。TF は learning-rate を {3e-4, 1e-3, 3e-3} のみ探索 (constant LR)。
+推論速度≥3x は別途 GPU ベンチで **未達** (TF eager の 69.7x 遅い; CUDA graph でも 2.25x 遅い)。
+累積再利用・自律形成は未検証。
+| mm K3_M3_D258_e62 lr4e-3 | 2.5197 | 2.4135 | 298,122 | 231,560 | bottleneck は lr4 で更に悪化 |
+| mm K3_M3_D240 lr3e-3 min6e-4 | 2.5264 | 2.4053 | 296,176 | 234,240 | floor 6e-4 は悪化 |
+| mm K3_M3_D258_e62 lr3e-3 | 2.5163 | 2.4055 | 298,122 | 231,560 | bottleneck は lr2e-3 2.5169 から頭打ち |
+| mm K3_M2_D273 lr2e-3 | 2.5241 | 2.4173 | 289,363 | 293,475 | M3 D240 lr2e-3 2.5296/2.4069 と val/test 逆転 |
+| mm K4_M3_D240 lr3e-3 (control) | 2.5244 | 2.4103 | 296,176 | 291,840 | K3 2.5139/2.3924 より悪い (深さ3が最適) |
+| mm K3_M2_D273 lr3e-3 (control) | 2.5052 | 2.3931 | 289,363 | 293,475 | M3 D240 とほぼ同等 (val -0.0087/test +0.0007) |
+| mm swish lr3e-3 (control) | 2.5278 | 2.4168 | 296,176 | 234,240 | 高 LR では GELU が明確に勝つ |
+| TF 5k b16 lr3e-3 | - | 2.5472 | 2.4580 | lr3e-3 は TF でも悪化 (TF 最良は lr1e-3) |
+| mm K3_M3_D258_e62 lr2e-3 | 2.5169 | 2.4047 | 298,122 | 231,560 | bottleneck 最良 (full D240 lr2e-3 2.5296 に勝つ) |
+| mm K4_M3_D240 lr2e-3 | 2.5305 | 2.4209 | 296,176 | 291,840 | K3 より僅かに悪い |
+| mm K3_M3_D258_e62 lr2e-3 min4e-4 | 2.5292 | 2.4155 | 298,122 | 231,560 | floor 4e-4 は悪化 (2e-4 > 4e-4) |
+| mm K3_M3_D240_e113 lr2e-3 | 2.5298 | 2.4222 | 290,784 | 228,848 | 同 D240 で bottleneck head は test +0.015 悪化 |
+| mm K3_M3_D240 lr2.5e-3 | 2.5200 | 2.4070 | 296,176 | 234,240 | lr2e-3 から val -0.010 / test 同等 |
+| mm K3_M3_D240 lr2e-3 | 2.5296 | 2.4069 | 296,176 | 234,240 | 前ベスト |
+| mm K3_M2_D292_e71 lr1e-3 | 2.5832 | 2.4676 | 284,736 | 294,700 | bottleneck 2行列版 |
+| mm K3_M3_D240 lr1.5e-3 | 2.5481 | 2.4398 | 296,176 | 234,240 | lr 増で更に改善 |
+| **mm K3_M3_D258_e62 lr1e-3** | **2.5773** | **2.4558** | 298,122 | 231,560 | bottleneck head で D258 拡大が full D240 (2.5936) に勝つ |
+| mm K4_M3_D256_e64 lr1e-3 | 2.5982 | 2.4827 | 295,424 | 294,912 | bottleneck head は full K4 2.5962 とほぼ同等 |
+| **mm Tied_M1_K3_D273 lr1e-3** | 2.7318 | 2.6297 | 214,834 | 293,475 | 単一行列 tie 対照: 独立2行列 (2.5987) に -0.133 大敗 → 行列多様性が本質 |
+| mm K4_M2_D241 lr1e-3 | 2.6594 | 2.5583 | 240,051 | 294,020 | 2行列 inner4 は劣る |
+| mm K3_M3_D240 lr1e-3 min2e-4 | 2.5892 | 2.4697 | 296,176 | 234,240 | lr1e-3 最良 |
+| mm K3_M3_D240 lr1e-3 | 2.5936 | 2.4738 | 296,176 | 234,240 | 基準 |
+| mm K4_M3_D240 lr1e-3 | 2.5962 | 2.4881 | 296,176 | 291,840 | 深さ4は僅かに悪化 |
+| mm K3_M3_D240 lr1e-3 clip2 | 2.5963 | 2.4721 | 296,176 | 234,240 | clip2 はほぼ中立 |
+| mm K5_M4_D216 lr1e-3 | 2.6101 | 2.5001 | 297,688 | 288,576 | 深さ5は更に悪化 |
+| one-side D336_in2_e116 lr1e-3 | 2.6423 | 2.5343 | 268,176 | 294,464 | lr5e-4 2.7781 から -0.136 |
+| both D288_in2_e155 lr1e-3 | 2.6594 | 2.5754 | 252,128 | 294,848 | lr5e-4 2.7941 から -0.135 |
+| D320_in1_full_rms lr1e-3 | 2.7828 | 2.6993 | 266,816 | 184,320 | lr5e-4 2.8186 から -0.036 のみ |
+| mm K2_M2_D278 lr1e-3 | 2.6093 | 2.5039 | 297,438 | 225,736 | K2 は K3 より悪い |
+| mm K3_M2_D273 lr1e-3 | 2.5987 | 2.4846 | 289,363 | 293,475 | M3 D240 に僅かに劣る |
+| mm K2_M1_D325 lr1e-3 | 2.6678 | 2.5624 | 272,606 | 294,450 | lr5e-4 2.8176 から -0.150 |
+
+**解釈**: LR 1e-3 の恩恵は深いモデル (inner 2-4) で極端に大きく (-0.13)、
+単一遷移 inner1 では小さい (-0.036)。2000 step では深いモデルが LR 不足だった。
+multi-matrix が依然最良 (2.5892 vs one-side 2.6423)。K3 が K4/K5 より良く、
+浅く広い方が良い傾向 (ただし K2 は未確認)。min lr 2e-4 が 1e-4 より -0.0044。
+後続: `run_mm_bottleneck_v1.py` は 4 config 完了後に残り hnl を停止 (JSON なし)。
+`run_mm_bottleneck_v2.py` (bottleneck を lr2e-3 で展開)、`run_mm_lr_v3.py`
+(lr2.5e-3/3e-3/4e-3, K4, K3_M2, min4e-4, warmup, clip2)、`run_mm_lr_v4.py`
+(bottleneck D258_e62 + lr3e-3/4e-3/5e-3, floor, warmup, clip2) を実行中。
+
+## Wave 9: 複数遷移行列サイクル (multi-matrix cycled dense inner) + one-side I/O (計画時点)
+仮説: これまでの結果は (a) inner 深さが支配的、(b) full-IO では幅が params 上限で
+D344 に固定されるが bottleneck/one-side で幅を稼げる、(c) inner2 D325 は同じ W を
+2回使うため params 25k 余り。→ 余った予算を **独立した密 W_1..W_k のサイクル**
+(W_0,W_1,...,W_{k-1},W_0,...) に配分し、同一 MAC で表現力・勾配経路を増やす。
+- `multi_matrix_step_lm_v1.py` + `run_multi_matrix_sweep_v1.py` を起動。全 config
+  full untied IO / RMS / GELU / feedback1.0、2000 step、すべて両ターゲット内:
+  - tied_inner3_D273: params 215,107 / MAC 293,475 (1行列×3回, 深さ対照)
+  - **pair_inner3_D273**: params 289,636 / MAC 293,475 (W1,W2,W1; 両予算をほぼ満たす)
+  - **triple_inner4_D240**: params 296,416 / MAC 291,840 (W1,W2,W3,W1)
+  - pair_inner4_D240: params 238,816 / MAC 291,840 (W1,W2,W1,W2)
+  - pair_inner2_D278: params 297,716 / MAC 225,736 (W1,W2; MAC 余り)
+  - triple_inner5_D218: params 254,880 / MAC 293,428 (3行列×5)
+  - tied_inner4_D240: params 181,216 / MAC 291,840 (深さ4対照)
+  - pair_inner4_D240_none: 同上 norm none (norm 対照)
+- 並行して `run_dense_variants_v1.py` (one-side I/O, 非線形 bottleneck, head init) が進行中。
+- 観察: GPU 利用率は 1 ジョブで ~48% だが 2 並列で ~98% になり各ジョブは約2倍遅くなる。
+  スループットはほぼ2倍なので 2 並列維持。ただし 3 本目は入れない。
+## Wave 10: CUDA Graph 高速学習ループ (探索スループット 19x)
+eager の step-LM は小行列・系列ループのため Python/CUDA 起動オーバーヘッド支配
+(D325 inner2 full で 317 ms/step、GPU 利用率 1ジョブ ~48%)。
+`fast_graph_train_v1.py` で forward/backward/grad-clip/手書きAdam更新/stepカウンタを
+1 つの CUDA Graph にキャプチャし、静的入力バッファへ batch を copy、LR は device
+scalar を `fill_` してから replay する方式を実装。
+- **検証**: D64 25 step で eager と重み最大差 1.0e-5、最終 loss 差 2.4e-6。
+  D325 inner2 full rms 2000 step を再現: 学習ログ CE 2.1707 / 2.0499 / 1.9775 / 1.9002
+  が eager と完全一致、val **2.8176** / test **2.7311** も完全一致。
+- **速度**: 2000 step + eval が 568s → **30s** (19x)。以降の探索は全てこの
+  `cuda_graph_v1` trainer を使用 (JSON に `trainer` field 記録)。
+- これにより 1 config ~30-60s で回るため、Wave 9 の 3 sweep を同時再起動:
+  `run_multi_matrix_sweep_v1.py`, `run_oneside_inner2_v1.py`,
+  `run_both_inner2_v1.py`。事前に途中停止した eager 実行の観察 (step500):
+  pair_inner3_D273 2.1049 vs tied_inner3_D273 2.2035 (独立性の効果が大きい示唆)、
+  D340_in2_inputfull_e106 2.1594 (D325_in2_full 2.1707 と同等で step1000 では
+  2.0714 vs D325 2.0499 とやや遅れ)。
+
+### dense variants 停止前の結果
+- `run_dense_variants_v1.py` は 4 config で停止 (one-side の inner1 比較だけで十分):
+  - D325_in2_full_rms val 2.8176 / test 2.7311 (既報, 新ベースライン)
+  - D344_in1_full_rms 2.9102 / 2.8352
+  - **D368_in1_inputfull_e109_rms** val **2.8551** / test **2.7833**, params 298,272,
+    MAC 203,440
+  - D368_in1_headfull_e109_rms val 2.8887 / test 2.8180, params 298,272, MAC 269,744
+  - **input_full (full emb + bottleneck head) が head_full を明確に上回る**
+    (-0.0336 val)。full embedding lookup は MAC 0 で head bottleneck は軽いため、
+    同じ D/e でも MAC が 25% 少ない。full head は MAC 256D が重く不利。残り
+    (D352 inputfull/headfull, 非線形 bottleneck, head init) は停止し、one-side は
+    inner2 に直接適用する (`run_oneside_inner2_v1.py`)。
+- 停止時の未完 config は JSON なし (結果として記録しない)。
+初期化: A_m,B_m は直交行列 × 1/sqrt(k) (出力スケールを dense 直交 init とほぼ揃える)。
+RMSNorm を z に適用。低価値になった param_scaling sweep (fb0.5 以降/width/NNT分解) は
+停止して GPU を Kron sweep に再配分 (fb0.0/1.0 の結果は保存済み)。
+
+## Wave 4: Butterfly / Monarch 構造化フルランク遷移
+
+Kronecker と同じ「フルランクだが低パラメータ・低 MAC」の別構造:
+- **Butterfly**: log2(D) ステージの学習 2×2 混合 (stride 2^l)。
+  パラメータ `2·D·log2D` (D512 で 9,216)、MAC/transition `2·D·log2D` (inner2 で 18,432)。
+  一般 2×2 行列 (4 パラメータ/ペア) で初期化は回転行列 — 学習されたゲインを許す。
+- **Monarch**: 2 層ブロック対角 (サイズ b, g=D/b) を reshape/transpose で挟む。
+  パラメータ `D·(b+g)` (D512, b16,g32 で 24,576)、MAC 同様。
+- D512 は emb/head 込みでも params ~272k (butterfly) / ~287k (monarch)、MAC ~150-180k で
+  両ターゲット内。inner 4/8 のパラメータ再利用も MAC 内 (butterfly inner8 でも ~205k)。
+- D768/1024 は e=16 ボトルネックでターゲット内。
+
+実装 `structured_step_lm_v1.py` + `run_struct_sweep_v1.py` (PID 起動済み, 11 config)。
+
+### GPU 優先度の再配分 (スループット改善)
+複数 sweep 並列で 1 config が ~1000s かかっていたため、低価値・重複トラックを停止:
+- 停止: norm_sweep (rms_z 2.9218, rms_pre 2.9326 の 2 config のみ保存), arch_sweep
+  (lowrank r256 2.6848, r128 2.8812, rmsnorm 2.6241, residual 発散, tie 3.0979 保存),
+  decoupled_frontier (開始直後), clip_sweep (noclip 実行中に停止; clip0.25-5 保存),
+  opt_sweep (orth_e10/e25 保存), muon_sweep (開始直後).
+- 継続: **Track I arch_frontier**, **Track K kron_sweep** + 新規 **Track L struct_sweep**。
+  優先度の高い 3 本に GPU を集中する。停止分の再開は結果次第で後日コンパクトに実施。
+
+### 低コストシミュレーション: 状態の線形メモリ容量
+`memory_capacity_sim_v1.py` (初版, R² はプローブ過学習で負に発散; 参考値):
+- dense の k=1 (直前トークン) 線形デコード精度 **50%** (dense_rms 45%)。
+- lowrank_r128_none 1.5%、lowrank_r64_rms 3.4%、bottleneck_r64_rms 1.3% — ほぼ chance (1/256=0.39%)。
+- lowrank は state_rms が崩壊 (0.02-0.07 vs dense 0.43) → RMSNorm で 0.63 に回復するが精度は低い。
+  直交因子 A,B の低ランク W=AB は部分等長で、反復適用により線形に取り出せる記憶が速く消える。
+`memory_capacity_sim_v2.py` 結果 (T=3000, KMAX=16, λ=5; 線形プローブ精度):
+| config | state_rms | k=0 | k=1 (直前) | k=2 | 平均(k1..16) |
+|---|---|---|---|---|---|
+| dense_none | 0.436 | 1.000 | **0.899** | 0.010 | 0.0596 |
+| dense_rms | 0.639 | 1.000 | 0.880 | 0.024 | 0.0597 |
+| lowrank_r64_none | 0.034 | 1.000 | 0.008 | 0.003 | 0.0042 |
+| lowrank_r128_none | 0.074 | 1.000 | 0.026 | 0.003 | 0.0053 |
+| lowrank_r128_rms | 0.639 | 1.000 | 0.218 | 0.009 | 0.0169 |
+| **kron_k1_none** | 0.448 | 1.000 | **0.907** | 0.011 | 0.0607 |
+| **kron_k1_rms** | 0.649 | 1.000 | **0.894** | 0.023 | 0.0608 |
+| **kron_k2_rms** | 0.634 | 1.000 | **0.740** | 0.006 | 0.0503 |
+| **kron_k3_rms** | 0.645 | 1.000 | **0.707** | 0.010 | 0.0488 |
+| bottleneck_r64_rms | 0.634 | 0.985 | 0.041 | 0.001 | 0.0055 |
+
+**結論 (アーキテクチャ選択の強い根拠)**: フルランク直交 Kronecker k=1 は dense と
+同等の状態記憶 (k=1 精度 0.907 vs 0.899)、k=2/3 も 0.74/0.71 と低ランク (0.01-0.22) を
+圧倒。低ランク W=AB の記憶崩壊は因子直交でも起きる (部分等長の反復収縮)。
+→ Kronecker 系列 (フルランク構造化遷移) を優先的に検証する価値が高い。
+
+## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
+
+### 新規スクリプト
+| スクリプト | 内容 |
+|---|---|
+| `fast_graph_train_v1.py` | forward/backward/grad-clip/手書き Adam/step count を 1 CUDA graph 化。eager と数値一致 (~19x 高速)。`warmup`, `beta1`, `beta2`, `eps` を追加 |
+| `dense_io_step_lm_v1.py` | full / input_full / head_full / both の I/O と bottleneck head, head_nonlin, input_nonlin, head_init_match |
+| `multi_matrix_step_lm_v1.py` | 独立 dense transition W_0..W_{M-1} を inner step で巡回。bottleneck head (`e`), `head_nonlin`, `tie_io`, `residual` 対応 |
+| `run_multi_matrix_sweep_v1.py`, `run_mm_diagonal_v1.py`, `run_mm_tuning_v1.py` | Wave 9/11 初期 sweep |
+| `run_oneside_inner2_v1.py`, `run_both_inner2_v1.py`, `run_dense_variants_v1.py` | I/O bottleneck 系 sweep |
+| `run_mm_lr_v2.py`, `run_mm_lr_v3.py`, `run_mm_lr_v4.py`, `run_mm_lr_v5.py`, `run_mm_opt_v1.py` | 高 LR front / LR floor / warmup / clip / beta / seed sweep |
+| `run_mm_bottleneck_v1.py`, `run_mm_bottleneck_v2.py`, `run_mm_variants_v1.py` | bottleneck head + 高 LR/形状、variant sweep (variants_v1 は未実行のまま) |
+| `run_mm_controls_v1.py`, `run_mm_confirm_v1.py` | アーキ対照 (K4/K2/swish/feedback2/residual/tie_io) と M2 3-seed + tied M1 対照 |
+| `run_mm_long_v1.py` | K3_M3_D240 lr3e-3 の 5k/10k/20k/40k step 長 horizon (JSON 存在 config は skip 可能) |
+| `inference_speed_mm_v1.py` | GPU 推論速度 (batch1 seq64, random weights, eager/graph) の方向性ベンチ |
+
+### 停止・途中終了 (JSON なし、結果として捏造しない)
+- `dense_variants_v1` は 4 config で停止 (残り未実行)。
+- `oneside_inner2_v1` は 6 config で停止 (残り headinitmatch/headnonlin_match 未実行)。
+- `both_inner2_v1` は 3 config で停止 (headnonlin 等未実行)。
+- `mm_bottleneck_v1` は 4 config 後に hnl を停止 (step1000 まで、JSON なし)。
+- `mm_bottleneck_v2` は 3 config 後に D262_e47 を停止。
+- `mm_lr_v3` は 6 config 後に K4 bottleneck D256_e64 を停止。
+- `mm_lr_v4` は 3 config で停止 (D240 lr5e-3 が step500 CE 2.0444 の時点で停止)。
+- `mm_lr_v5` は lr4e-3/lr6e-3 の 2 config 後に lr8e-3 start 直後に停止 (lr8e-3 JSON なし)。
+- `mm_controls_v1` は 5 config 後に tie_io_D240 を停止 (step1000 CE 2.2659、JSON なし)。
+- `run_mm_variants_v1.py` は作成のみで未実行。
+- `mm_sweep_v1` は triple_inner5_D218 が eval 付近で `RuntimeError: CUDA error: an illegal memory access was encountered`、以降の 4 同時実行 config も同一プロセスで連鎖失敗し val=None JSON を保存 (捏造なし)。以降 2 並列以下を推奨。
+- `params()` 初期バグ: gamma を二重計上し実 numel +D 過大だった。`multi_matrix_step_lm_v1.py` 修正済み。旧 JSON (mm_sweep/mm_tuning/mm_diagonal) の params は +D 過大だが全 config 予算内の結論は不変。新規スクリプトは `assert actual == m.params()` 済み。
+- 既存記録: shifted-block v1 は step2000 で eval 前に停止 (JSON なし)、Kronecker/Monarch 初期 sweep は一部のみ、など。

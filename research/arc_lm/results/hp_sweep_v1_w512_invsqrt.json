@@ -1,0 +1,21 @@
+{
+  "study": "hp_sweep_v1",
+  "name": "invsqrt",
+  "tag": "hp_sweep_v1_w512_invsqrt",
+  "width": 512,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "config": {
+    "schedule": "invsqrt"
+  },
+  "params": 524544,
+  "val_bpc": 2.685283408989162,
+  "test_bpc": 2.5824005495292908,
+  "wall_seconds": 378.9053707122803,
+  "device": "cuda"
+}

@@ -1,0 +1,21 @@
+{
+  "study": "quantize_bench",
+  "device": "cuda",
+  "width": 2048,
+  "inner": 2,
+  "seq": 64,
+  "iters": 3,
+  "random_weights": false,
+  "results": {
+    "fp32": {
+      "dtype": "float32",
+      "val_bpc": 2.145568829912703,
+      "seconds_per_batch": 0.06389209996753682,
+      "params": 5259520
+    },
+    "fp16": {
+      "error": "RuntimeError('expected mat1 and mat2 to have the same dtype, but got: float != struct c10::Half')"
+    }
+  },
+  "limits": "Single checkpoint; dynamic quantization may not support all layers; directional only."
+}

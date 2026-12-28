@@ -1,0 +1,22 @@
+{
+  "study": "hp_sweep_v1",
+  "name": "adamw_wd0.001",
+  "tag": "hp_sweep_v1_w512_adamw_wd0.001",
+  "width": 512,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "config": {
+    "adamw": true,
+    "weight_decay": 0.001
+  },
+  "params": 524544,
+  "val_bpc": 2.6464162381775425,
+  "test_bpc": 2.5416301058396087,
+  "wall_seconds": 365.5713665485382,
+  "device": "cuda"
+}

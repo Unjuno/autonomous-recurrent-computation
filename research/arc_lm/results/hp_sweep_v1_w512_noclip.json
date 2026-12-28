@@ -1,0 +1,21 @@
+{
+  "study": "hp_sweep_v1",
+  "name": "noclip",
+  "tag": "hp_sweep_v1_w512_noclip",
+  "width": 512,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "config": {
+    "clip": 0.0
+  },
+  "params": 524544,
+  "val_bpc": 2.7377555414946344,
+  "test_bpc": 2.6368682397283867,
+  "wall_seconds": 599.2713932991028,
+  "device": "cuda"
+}

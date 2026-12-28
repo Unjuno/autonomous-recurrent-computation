@@ -1,0 +1,22 @@
+{
+  "study": "nnt_sweep_v1",
+  "name": "local_r1",
+  "tag": "nnt_sweep_v1_local_r1",
+  "n_cells": 4,
+  "d": 128,
+  "inner_steps": 4,
+  "topology": "local",
+  "rank": 1,
+  "steps": 3000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "params": 282896,
+  "val_bpc": 2.9999039183117944,
+  "test_bpc": 2.917689708105386,
+  "wall_seconds": 2660.2260072231293,
+  "device": "cuda",
+  "limits": "Derived architecture (NNT-lite). NOT Original ARC; single seed; directional comparison only."
+}

@@ -1,0 +1,22 @@
+{
+  "study": "nnt_sweep_v1",
+  "name": "full_r1",
+  "tag": "nnt_sweep_v1_full_r1",
+  "n_cells": 4,
+  "d": 128,
+  "inner_steps": 4,
+  "topology": "full",
+  "rank": 1,
+  "steps": 3000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "params": 282896,
+  "val_bpc": 2.9921230308513387,
+  "test_bpc": 2.9085520172655266,
+  "wall_seconds": 2095.7241480350494,
+  "device": "cuda",
+  "limits": "Derived architecture (NNT-lite). NOT Original ARC; single seed; directional comparison only."
+}

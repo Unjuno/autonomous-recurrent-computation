@@ -1,0 +1,17 @@
+{
+  "study": "inference_speed_mm_v1",
+  "device": "cuda",
+  "batch": 1,
+  "seq": 64,
+  "random_weights": true,
+  "mm_params": 296176,
+  "mm_mac_per_token": 234240,
+  "tf_params": 2983680,
+  "tf_mac_per_token": 2949120,
+  "mm_eager_seconds_per_batch": 0.15397151000797749,
+  "mm_graph_seconds_per_batch": 0.004971564002335072,
+  "tf_eager_seconds_per_batch": 0.002210195001680404,
+  "tf_graph_error": "RuntimeError('CUDA error: operation failed due to a previous error during capture\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n')",
+  "speedup_mm_over_tf_eager": 0.014354571190253901,
+  "limits": "Random initial weights; full 64-token forward without KV cache for both models; timing-only directional benchmark, not equal-quality trained inference."
+}

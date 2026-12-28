@@ -1,0 +1,84 @@
+{
+  "study": "ckpt_spectral_truncation_v1",
+  "checkpoint": "stepLM_bytes_cos_20m_w1024_in2_40k_lr0005_s0.pt",
+  "width": 1024,
+  "inner": 2,
+  "sv_max": 8.633370399475098,
+  "sv_min": 0.00031286425655707717,
+  "stable_rank": 48.0598030090332,
+  "eval_batches": 16,
+  "baseline": {
+    "val": 2.051278685893312,
+    "test": 1.872564494339829
+  },
+  "inference_rms": {
+    "val": 7.469584200873074,
+    "test": 7.450075563850765
+  },
+  "truncation": [
+    {
+      "rank": 512,
+      "val_bpc": 2.3232301974221823,
+      "test_bpc": 2.1989107754238297,
+      "delta_val_vs_baseline": 0.2719515115288704
+    },
+    {
+      "rank": 384,
+      "val_bpc": 2.7859158754624938,
+      "test_bpc": 2.6808393665419517,
+      "delta_val_vs_baseline": 0.7346371895691819
+    },
+    {
+      "rank": 256,
+      "val_bpc": 3.691614845539355,
+      "test_bpc": 3.6283794905481885,
+      "delta_val_vs_baseline": 1.640336159646043
+    },
+    {
+      "rank": 192,
+      "val_bpc": 4.222543174948535,
+      "test_bpc": 4.159260847195852,
+      "delta_val_vs_baseline": 2.171264489055223
+    },
+    {
+      "rank": 128,
+      "val_bpc": 5.153916317085474,
+      "test_bpc": 5.107469736488885,
+      "delta_val_vs_baseline": 3.102637631192162
+    },
+    {
+      "rank": 96,
+      "val_bpc": 5.907597392809756,
+      "test_bpc": 5.848790505086981,
+      "delta_val_vs_baseline": 3.8563187069164444
+    },
+    {
+      "rank": 64,
+      "val_bpc": 7.441794857185696,
+      "test_bpc": 7.3975823312238145,
+      "delta_val_vs_baseline": 5.390516171292385
+    },
+    {
+      "rank": 48,
+      "val_bpc": 8.528643604870814,
+      "test_bpc": 8.47142282714562,
+      "delta_val_vs_baseline": 6.477364918977502
+    },
+    {
+      "rank": 32,
+      "val_bpc": 10.070556081977472,
+      "test_bpc": 9.991918476722985,
+      "delta_val_vs_baseline": 8.01927739608416
+    },
+    {
+      "rank": 16,
+      "val_bpc": 12.433885947755309,
+      "test_bpc": 12.380643902666502,
+      "delta_val_vs_baseline": 10.382607261861997
+    }
+  ],
+  "spectral_norm_1": {
+    "val": 8.01550829955026,
+    "test": 8.00566809720283
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "study": "tf_baseline_bytes_v1",
+  "tag": "tf_bytes_d384_L2_ff1024_ctx64_2000_b16_lr0p003_s0",
+  "vocab": 256,
+  "data": "enwik8_20m.txt",
+  "params": 2983680,
+  "d": 384,
+  "heads": 6,
+  "layers": 2,
+  "ff": 1024,
+  "ctx": 64,
+  "batch": 16,
+  "steps": 2000,
+  "lr": 0.003,
+  "seed": 0,
+  "val_ce": 1.965484108775854,
+  "val_bpc": 2.8355941766769885,
+  "test_ce": 1.9191541858017445,
+  "test_bpc": 2.768754226557473,
+  "wall_seconds": 54.85777831077576,
+  "device": "cuda",
+  "limits": "Derived byte-level Transformer baseline (vocab256, bpc=bits/byte); same byte split/batch as byte-level step-LM; one seed."
+}

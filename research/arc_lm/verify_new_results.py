@@ -290,6 +290,219 @@ for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796
                "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 
+# --- Derived architecture exploration (Wave 9-14, 2026-12-28) ---
+# All are derived architectures (NOT Original ARC), single seed unless noted,
+# 2000-step short-horizon comparisons. Budgets: params<=298368, MAC<=294912.
+
+_k3 = load("mm_lr_v3_K3_M3_D240_lr3e-3.json")
+checks.append(("mm K3_M3_D240 lr3e-3 config/budget/values",
+               (round(_k3["val_bpc"], 4), round(_k3["test_bpc"], 4), _k3["params"],
+                _k3["mac_per_token_approx"], _k3["trainer"], _k3["steps"], _k3["lr"],
+                _k3["D"], _k3["n_mats"], _k3["inner"], _k3["within_target_params"],
+                _k3["within_target_mac"]) ==
+               (2.5139, 2.3924, 296176, 234240, "cuda_graph_v1", 2000, 0.003, 240, 3, 3, True, True),
+               (round(_k3["val_bpc"], 4), round(_k3["test_bpc"], 4), _k3["params"],
+                _k3["mac_per_token_approx"], _k3["within_target_params"], _k3["within_target_mac"]),
+               (2.5139, 2.3924, 296176, 234240, True, True)))
+
+import statistics as _stats
+_m3v = [load(f)["val_bpc"] for f in ("mm_lr_v3_K3_M3_D240_lr3e-3.json",
+                                      "mm_opt_v1_seed1_lr3e-3.json",
+                                      "mm_opt_v1_seed2_lr3e-3.json")]
+_m3t = [load(f)["test_bpc"] for f in ("mm_lr_v3_K3_M3_D240_lr3e-3.json",
+                                      "mm_opt_v1_seed1_lr3e-3.json",
+                                      "mm_opt_v1_seed2_lr3e-3.json")]
+checks.append(("mm K3_M3_D240 3-seed mean/sd",
+               (round(_stats.mean(_m3v), 4), round(_stats.stdev(_m3v), 4),
+                round(_stats.mean(_m3t), 4), round(_stats.stdev(_m3t), 4)) ==
+               (2.5073, 0.0057, 2.3989, 0.0094),
+               (round(_stats.mean(_m3v), 4), round(_stats.stdev(_m3v), 4),
+                round(_stats.mean(_m3t), 4), round(_stats.stdev(_m3t), 4)),
+               (2.5073, 0.0057, 2.3989, 0.0094)))
+
+_m2v = [load(f)["val_bpc"] for f in ("mm_controls_v1_K3_M2_D273.json",
+                                      "mm_confirm_v1_K3_M2_D273_seed1.json",
+                                      "mm_confirm_v1_K3_M2_D273_seed2.json")]
+_m2t = [load(f)["test_bpc"] for f in ("mm_controls_v1_K3_M2_D273.json",
+                                      "mm_confirm_v1_K3_M2_D273_seed1.json",
+                                      "mm_confirm_v1_K3_M2_D273_seed2.json")]
+_m2j = load("mm_controls_v1_K3_M2_D273.json")
+checks.append(("mm K3_M2_D273 3-seed mean/sd + budget",
+               (round(_stats.mean(_m2v), 4), round(_stats.stdev(_m2v), 4),
+                round(_stats.mean(_m2t), 4), round(_stats.stdev(_m2t), 4),
+                _m2j["params"], _m2j["mac_per_token_approx"],
+                bool(_m2j["within_target_params"] and _m2j["within_target_mac"])) ==
+               (2.5053, 0.0013, 2.3944, 0.0020, 289363, 293475, True),
+               (round(_stats.mean(_m2v), 4), round(_stats.stdev(_m2v), 4),
+                round(_stats.mean(_m2t), 4), round(_stats.stdev(_m2t), 4),
+                _m2j["params"], _m2j["mac_per_token_approx"]),
+               (2.5053, 0.0013, 2.3944, 0.0020, 289363, 293475)))
+
+_tie3 = load("mm_confirm_v1_Tied_M1_K3_D273_lr3e-3.json")
+checks.append(("mm tied-matrix control lr3e-3 vs independent M2",
+               (round(_tie3["val_bpc"], 4), round(_tie3["test_bpc"], 4), _tie3["params"],
+                _tie3["mac_per_token_approx"],
+                round(_m2j["val_bpc"] - _tie3["val_bpc"], 4),
+                round(_m2j["test_bpc"] - _tie3["test_bpc"], 4)) ==
+               (2.6035, 2.4829, 214834, 293475, -0.0983, -0.0898),
+               (round(_tie3["val_bpc"], 4), round(_tie3["test_bpc"], 4),
+                round(_m2j["val_bpc"] - _tie3["val_bpc"], 4),
+                round(_m2j["test_bpc"] - _tie3["test_bpc"], 4)),
+               (2.6035, 2.4829, -0.0983, -0.0898)))
+
+_tie1 = load("mm_lr_v2_Tied_M1_K3_D273_lr1e-3.json")
+_m2_1 = load("mm_lr_v2_K3_M2_D273_lr1e-3.json")
+checks.append(("mm tied-matrix control lr1e-3 vs M2",
+               (round(_tie1["val_bpc"], 4), round(_tie1["test_bpc"], 4),
+                round(_m2_1["val_bpc"], 4), round(_m2_1["test_bpc"], 4)) ==
+               (2.7318, 2.6297, 2.5987, 2.4846),
+               (round(_tie1["val_bpc"], 4), round(_tie1["test_bpc"], 4),
+                round(_m2_1["val_bpc"], 4), round(_m2_1["test_bpc"], 4)),
+               (2.7318, 2.6297, 2.5987, 2.4846)))
+
+# LR sweep at fixed K3_M3_D240 shape
+_lr_files = {
+    "mm_lr_v2_K3_M3_D240_lr1e-3.json": (2.5936, 2.4738),
+    "mm_lr_v2_K3_M3_D240_lr1.5e-3.json": (2.5481, 2.4398),
+    "mm_lr_v2_K3_M3_D240_lr2e-3.json": (2.5296, 2.4069),
+    "mm_lr_v3_K3_M3_D240_lr2.5e-3.json": (2.5200, 2.4070),
+    "mm_lr_v3_K3_M3_D240_lr3e-3.json": (2.5139, 2.3924),
+    "mm_lr_v5_K3_M3_D240_lr4e-3.json": (2.5145, 2.3994),
+    "mm_lr_v5_K3_M3_D240_lr6e-3.json": (2.5332, 2.4246),
+}
+_lr_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4))
+           for f, exp in _lr_files.items()
+           if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4)) != exp]
+checks.append(("mm LR sweep values lr1e-3..6e-3", not _lr_bad, _lr_bad, []))
+
+# Long horizon runs (K3_M3_D240, seed0)
+for _sfx, _exp in (("5k", (2.3773, 2.2592)), ("10k", (2.3063, 2.1949)),
+                   ("20k", (2.2489, 2.1267)), ("40k", (2.2018, 2.0870))):
+    _fj = load(f"mm_long_v1_K3_M3_D240_lr3e-3_{_sfx}.json")
+    checks.append((f"mm long {_sfx} values/budget",
+                   (round(_fj["val_bpc"], 4), round(_fj["test_bpc"], 4), _fj["params"],
+                    _fj["mac_per_token_approx"], _fj["seed"], _fj["trainer"]) ==
+                   (_exp[0], _exp[1], 296176, 234240, 0, "cuda_graph_v1"),
+                   (round(_fj["val_bpc"], 4), round(_fj["test_bpc"], 4), _fj["params"]),
+                   (_exp[0], _exp[1], 296176)))
+
+# Controls and optimizer micro-sweep
+_ctrl_expected = {
+    "mm_controls_v1_K4_M3_D240.json": (2.5244, 2.4103),
+    "mm_controls_v1_swish.json": (2.5278, 2.4168),
+    "mm_controls_v1_feedback2.json": (2.5206, 2.4105),
+    "mm_controls_v1_residual.json": (3.3235, 3.2390),
+    "mm_opt_v1_beta2_0.95_lr3e-3.json": (2.5220, 2.4114),
+    "mm_opt_v1_beta2_0.99_lr3e-3.json": (2.5146, 2.3991),
+    "mm_opt_v1_beta1_0.95_lr3e-3.json": (2.5319, 2.4220),
+    "mm_opt_v1_min0_lr3e-3.json": (2.5190, 2.4036),
+    "mm_opt_v1_min1.5e-4_lr3e-3.json": (2.5123, 2.3925),
+    "mm_lr_v3_K3_M3_D240_lr2e-3_min4e-4.json": (2.5374, 2.4169),
+    "mm_lr_v4_K3_M3_D240_lr3e-3_min6e-4.json": (2.5264, 2.4053),
+    "mm_lr_v3_K3_M3_D240_lr2e-3_warmup100.json": (2.5269, 2.4166),
+    "mm_bottleneck_v1_K3_M3_D258_e62.json": (2.5773, 2.4558),
+    "mm_bottleneck_v2_K3_M3_D258_e62_lr2e-3.json": (2.5169, 2.4047),
+    "mm_lr_v4_K3_M3_D258_e62_lr3e-3.json": (2.5163, 2.4055),
+    "mm_bottleneck_v2_K3_M3_D240_e113_lr2e-3.json": (2.5298, 2.4222),
+    "mm_diagonal_v1_K3_M3_D240.json": (2.7244, 2.6184),
+    "mm_sweep_v1_pair_inner3_D273.json": (2.7366, 2.6385),
+}
+_ctrl_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4))
+             for f, exp in _ctrl_expected.items()
+             if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4)) != exp]
+checks.append(("mm controls/opt/bottleneck values", not _ctrl_bad, _ctrl_bad, []))
+
+# Preserved failure JSONs from CUDA illegal memory access (do not fabricate)
+_err = load("mm_sweep_v1_triple_inner5_D218.json")
+checks.append(("mm failed config preserved as error",
+               (_err["val_bpc"] is None and isinstance(_err["error"], str)
+                and "illegal memory access" in _err["error"]) is True,
+               (_err["val_bpc"], (_err["error"] or "")[:48]),
+               (None, "illegal memory access")))
+
+# Same-batch TF bytes d384 baseline runs
+_tf_new = {
+    "tf_bytes_d384_L2_ff1024_ctx64_2000_b16_lr0p0003_s0.json": (2.7932, 2.7091),
+    "tf_bytes_d384_L2_ff1024_ctx64_2000_b16_lr0p001_s0.json": (2.6323, 2.5353),
+    "tf_bytes_d384_L2_ff1024_ctx64_2000_b16_lr0p003_s0.json": (2.8356, 2.7688),
+    "tf_bytes_d384_L2_ff1024_ctx64_5000_b16_lr0p0003_s0.json": (2.4854, 2.3827),
+    "tf_bytes_d384_L2_ff1024_ctx64_5000_b16_lr0p001_s0.json": (2.3977, 2.2901),
+    "tf_bytes_d384_L2_ff1024_ctx64_5000_b16_lr0p003_s0.json": (2.5472, 2.4580),
+    "tf_bytes_d384_L2_ff1024_ctx64_5k_b32_lr0p001_s0.json": (2.2824, 2.1554),
+}
+_tf_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4), load(f)["params"])
+           for f, exp in _tf_new.items()
+           if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4)) != exp
+           or load(f)["params"] != 2983680]
+checks.append(("TF bytes d384 b16/b32 runs", not _tf_bad, _tf_bad, []))
+
+# Dynamic consistency + budget check over all new derived-architecture results
+_glob_pats = ["mm_*_v*.json", "lr_transfer_v1_*.json", "oneside_inner2_v1_*.json",
+              "both_inner2_v1_*.json", "dense_variants_v1_*.json"]
+_n_ok = 0
+_bad_study = []
+for _pat in _glob_pats:
+    for _f in sorted(R.glob(_pat)):
+        if _f.name.endswith("_summary.json"):
+            continue
+        _jj = json.loads(_f.read_text(encoding="utf-8"))
+        if _jj.get("error") is not None or _jj.get("val_bpc") is None:
+            continue
+        _cv = abs(_jj["val_bpc"] - _jj["val_ce"] / math.log(2.0)) < 1e-9
+        _ct = abs(_jj["test_bpc"] - _jj["test_ce"] / math.log(2.0)) < 1e-9
+        _bud = (_jj["params"] <= 298368 and _jj["mac_per_token_approx"] <= 294912
+                and _jj.get("within_target_params") is True
+                and _jj.get("within_target_mac") is True)
+        if _cv and _ct and _bud:
+            _n_ok += 1
+        else:
+            _bad_study.append(_f.name)
+checks.append(("all new derived study JSONs consistent + within budget",
+               _n_ok >= 60 and not _bad_study, (_n_ok, _bad_study[:3]), (">=60", [])))
+
+# Speed benchmark JSON (accounting + internally consistent speedup ratios)
+_sp = load("inference_speed_mm_v1.json")
+checks.append(("mm speed bench accounting",
+               (_sp["mm_params"], _sp["mm_mac_per_token"], _sp["tf_params"],
+                _sp["batch"], _sp["seq"]) == (296176, 234240, 2983680, 1, 64),
+               (_sp["mm_params"], _sp["mm_mac_per_token"], _sp["tf_params"]),
+               (296176, 234240, 2983680)))
+for _mode in ("eager", "graph"):
+    if f"mm_{_mode}_seconds_per_batch" in _sp and f"tf_{_mode}_seconds_per_batch" in _sp:
+        _ratio = _sp[f"tf_{_mode}_seconds_per_batch"] / _sp[f"mm_{_mode}_seconds_per_batch"]
+        checks.append((f"mm speed bench {_mode} ratio consistent",
+                       abs(_sp[f"speedup_mm_over_tf_{_mode}"] - _ratio) < 1e-9,
+                       round(_ratio, 4), round(_sp[f"speedup_mm_over_tf_{_mode}"], 4)))
+_ratio_e = _sp["tf_eager_seconds_per_batch"] / _sp["mm_eager_seconds_per_batch"]
+checks.append(("mm speed eager ratio matches", abs(_sp["speedup_mm_over_tf_eager"] - _ratio_e) < 1e-9,
+               round(_ratio_e, 5), round(_sp["speedup_mm_over_tf_eager"], 5)))
+checks.append(("mm speed: CUDA graph faster than eager but speed>=3x NOT met",
+               (_sp["mm_graph_seconds_per_batch"] < _sp["mm_eager_seconds_per_batch"]
+                and _sp["mm_graph_seconds_per_batch"] > _sp["tf_eager_seconds_per_batch"]
+                and _sp["speedup_mm_over_tf_eager"] < 1.0 / 3.0
+                and "tf_graph_error" in _sp) is True,
+               (round(_sp["mm_eager_seconds_per_batch"], 5),
+                round(_sp["mm_graph_seconds_per_batch"], 5),
+                round(_sp["tf_eager_seconds_per_batch"], 5),
+                round(_sp["speedup_mm_over_tf_eager"], 5)), "graph<eager, graph>tf_eager, speedup<1/3"))
+
+# Docs mention the headline derived-architecture results + limits
+_mm_log = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["K3_M3_D240", "K3_M2_D273", "296,176", "234,240", "289,363", "293,475",
+                "2.5139", "2.3924", "2.5052", "2.3931", "2.3773", "2.2592",
+                "2.3063", "2.1949", "2.2489", "2.1267", "2.2018", "2.0870",
+                "2.6035", "2.4829", "3.3235", "0.15397", "0.00221", "69.7x",
+                "Original ARC ではない", "single seed", "NOT_VERIFIED"]:
+    checks.append((f"HP_ARCH log contains {_needle}", _needle in _mm_log, _needle in _mm_log, True))
+_mm_readme = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["HP_ARCH_EXPLORATION_LOG.md", "2.5073", "2.3989", "2.5053", "2.3944",
+                "2.2018/2.0870", "69.7x", "NOT_VERIFIED"]:
+    checks.append((f"README contains derived summary {_needle}", _needle in _mm_readme, _needle in _mm_readme, True))
+_explog = (ROOT / "EXPERIMENT_LIST.md").read_text(encoding="utf-8")
+_expdt = (ROOT / "MAIN_TASK_CHECKLIST.md").read_text(encoding="utf-8")
+checks.append(("EXPERIMENT_LIST derived section", "Phase 7" in _explog and "2.2018/2.0870" in _explog and "0.15397" in _explog, True, True))
+checks.append(("MAIN_TASK_CHECKLIST derived row", "V76" in _expdt and "2.5073" in _expdt and "0.15397" in _expdt, True, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

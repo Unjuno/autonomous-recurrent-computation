@@ -1,0 +1,21 @@
+{
+  "study": "hp_sweep_v1",
+  "name": "swish",
+  "tag": "hp_sweep_v1_w512_swish",
+  "width": 512,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "config": {
+    "activation": "swish"
+  },
+  "params": 524544,
+  "val_bpc": 2.6483626840754293,
+  "test_bpc": 2.543158322177344,
+  "wall_seconds": 407.3943500518799,
+  "device": "cuda"
+}

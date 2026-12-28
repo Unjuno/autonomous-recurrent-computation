@@ -56,6 +56,20 @@
 | E6-4 | H13 KV-cache-free 文脈処理の実測 | 🔲 未実行 | accounting 検証済み、実測なし |
 | E6-5 | H15 Looped Transformer 比較 | 🔲 未実行 | minimal pilots のみ |
 
+## Phase 7: 派生アーキ探索 (2026-12-28 追加、詳細は `HP_ARCH_EXPLORATION_LOG.md`)
+
+すべて derived architecture（Original ARC ではない）。特に注記なければ 2000 step, batch16, seq64, seed0 の短期比較。
+
+| # | 実験 | 状態 | 結果 |
+|---|---|---|---|
+| E7-1 | CUDA graph trainer (`fast_graph_train_v1.py`) | ✅ 完了 | eager と重み差 1e-5 / 最終 loss 差 2.4e-6、D325 2000step 2.8176/2.7311 完全再現、2000step+eval 568s→30s (~19x) |
+| E7-2 | multi-matrix cycled dense inner (独立 W_i を inner step で巡回) | ✅ 完了 | lr3e-3 3-seed K3_M3_D240 **2.5073±0.0057 / 2.3989±0.0094** (296,176 params / 234,240 MAC)、K3_M2_D273 **2.5053±0.0013 / 2.3944±0.0020** (289,363 / 293,475)。TF d384 比 params ~0.099x / MAC 0.079-0.0995x |
+| E7-3 | LR sweep on K3_M3_D240 | ✅ 完了 | 5e-4 2.7244 → 1e-3 2.5936 → 2e-3 2.5296 → **3e-3 2.5139** → 4e-3 2.5145 → 6e-3 2.5332。10% floor 最良、warmup 効果なし、β変更悪化 |
+| E7-4 | 長 horizon (K3_M3_D240 lr3e-3, seed0) | ✅ 完了 | 5k **2.3773/2.2592**、10k **2.3063/2.1949**、20k **2.2489/2.1267**、40k **2.2018/2.0870** (40.96M tokens; 同一トークンの TF 20k lr3e-4 2.1419/1.9978 が上) |
+| E7-5 | TF d384 L2 ff1024 ctx64 同一条件参照 | ✅ 完了 | b16 2k lr1e-3 2.6323/2.5353、b16 5k lr1e-3 2.3977/2.2901、b32 5k lr1e-3 2.2824/2.1554、b32 20k lr3e-4 2.1419/1.9978。同 step/batch では本モデルが上、同トークンでは lr 調整済み TF がやや上 |
+| E7-6 | アーキ対照 | ✅ 完了 | 行列 tie M1 2.6035/2.4829 vs 独立 M2 2.5052/2.3931 (-0.098/-0.090); residual **3.3235/3.2390**; swish 2.5278/2.4168; feedback2 2.5206/2.4105; K4 2.5244/2.4103; K5 2.6101/2.5001 (lr1e-3); bottleneck head 高 LR で不利; norm none/Layer/relu2 悪化 |
+| E7-7 | 速度・目標達成 | ✅ 計測済み（未達） | params≤1/10・MAC≤1/10 は派生モデルで満たす。GPU batch1 seq64 random-weight: mm eager 0.15397 s/batch vs TF d384 0.00221 s/batch (TF 69.7x 速い)、mm CUDA graph 0.00497 s/batch でも TF eager より 2.25x 遅い（TF graph は capture 失敗を JSON に保存）。推論速度≥3x は未達、累積再利用・自律形成 NOT_VERIFIED。`inference_speed_mm_v1.json` |
+
 ## 優先順位
 
 1. **E1-2**: w1024 40k（教師モデル品質上限）

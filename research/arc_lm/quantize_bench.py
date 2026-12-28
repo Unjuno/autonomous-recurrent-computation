@@ -15,7 +15,8 @@ import torch.nn.functional as F
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from arc_lm_v1 import batched, bpc, evaluate, load_bytes  # noqa: E402
+from arc_lm_v1 import batched, bpc, evaluate  # noqa: E402
+from arc_step_lm_bytes_v1 import load_bytes  # noqa: E402
 from arc_step_lm_v1 import ARCStepLM  # noqa: E402
 
 
@@ -54,7 +55,7 @@ def main():
     results = {}
     # fp32
     m = base
-    t = bench(m, x, 2, args.iters)
+    t = bench(m, x, args.iters)
     va = evaluate(m, data["val"], 4, args.seq, dev, batches=4)
     results["fp32"] = {"dtype": "float32", "val_bpc": bpc(va), "seconds_per_batch": t,
                        "params": m.params()}
@@ -64,8 +65,7 @@ def main():
         m16.load_state_dict(torch.load(args.ckpt, map_location=dev))
         m16 = m16.half()
         m16.eval()
-        x16 = x.half() if dev.type == "cuda" else x  # keep fp32 input on cpu for safety
-        t16 = bench(m16, x16 if dev.type == "cuda" else x, 2, args.iters)
+        t16 = bench(m16, x, args.iters)
         va16 = evaluate(m16, data["val"], 4, args.seq, dev, batches=4)
         results["fp16"] = {"dtype": "float16", "val_bpc": bpc(va16), "seconds_per_batch": t16,
                            "params": m16.params()}
@@ -76,7 +76,7 @@ def main():
         try:
             mint8 = torch.quantization.quantize_dynamic(base, {torch.nn.Linear}, dtype=torch.qint8)
             mint8.eval()
-            t8 = bench(mint8, x, 2, args.iters)
+            t8 = bench(mint8, x, args.iters)
             va8 = evaluate(mint8, data["val"], 4, args.seq, dev, batches=4)
             results["int8_dynamic"] = {"dtype": "qint8", "val_bpc": bpc(va8), "seconds_per_batch": t8,
                                        "params": mint8.params() if hasattr(mint8, "params") else None}

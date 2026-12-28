@@ -1,0 +1,21 @@
+{
+  "study": "opt_sweep_v1",
+  "name": "orth_e10",
+  "tag": "opt_sweep_v1_orth_e10",
+  "width": 512,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "optimizer": "adam",
+  "orth_every": 10,
+  "params": 524544,
+  "val_bpc": 2.9472773668836787,
+  "test_bpc": 2.8616987084485617,
+  "wall_seconds": 734.7344827651978,
+  "device": "cuda",
+  "error": null
+}

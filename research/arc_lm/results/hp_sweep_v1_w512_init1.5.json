@@ -1,0 +1,21 @@
+{
+  "study": "hp_sweep_v1",
+  "name": "init1.5",
+  "tag": "hp_sweep_v1_w512_init1.5",
+  "width": 512,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "config": {
+    "init_scale": 1.5
+  },
+  "params": 524544,
+  "val_bpc": 2.6977444388297163,
+  "test_bpc": 2.5911008347434277,
+  "wall_seconds": 578.3465201854706,
+  "device": "cuda"
+}

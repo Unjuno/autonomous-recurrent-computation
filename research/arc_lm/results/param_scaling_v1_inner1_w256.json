@@ -1,0 +1,18 @@
+{
+  "width": 256,
+  "inner": 1,
+  "feedback": 1.0,
+  "params": 196864,
+  "mac_per_token_approx": 65536,
+  "val_bpc": 2.9978939570711605,
+  "test_bpc": 2.9110740783469353,
+  "wall_seconds": 300.7811942100525,
+  "device": "cuda",
+  "name": "inner1_w256",
+  "kind": "inner_scaling",
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "seed": 0,
+  "tag": "param_scaling_v1_inner1_w256"
+}

@@ -1,0 +1,20 @@
+{
+  "study": "opt_sweep_v1",
+  "name": "adam_control",
+  "tag": "opt_sweep_v1_adam_control",
+  "width": 512,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "optimizer": "adam",
+  "params": 524544,
+  "val_bpc": 2.6463454243210496,
+  "test_bpc": 2.541518440729078,
+  "wall_seconds": 694.9146959781647,
+  "device": "cuda",
+  "error": null
+}

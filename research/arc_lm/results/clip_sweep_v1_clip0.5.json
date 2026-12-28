@@ -1,0 +1,19 @@
+{
+  "study": "clip_sweep_v1",
+  "name": "clip0.5",
+  "tag": "clip_sweep_v1_clip0.5",
+  "width": 256,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "clip": 0.5,
+  "seed": 0,
+  "params": 196864,
+  "val_bpc": 2.9816377699506433,
+  "test_bpc": 2.886835762566622,
+  "wall_seconds": 608.823650598526,
+  "device": "cuda"
+}

@@ -1,0 +1,19 @@
+{
+  "study": "hp_sweep_v1",
+  "name": "baseline",
+  "tag": "hp_sweep_v1_w512_baseline",
+  "width": 512,
+  "inner": 2,
+  "steps": 2000,
+  "seq": 64,
+  "batch": 16,
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "seed": 0,
+  "config": {},
+  "params": 524544,
+  "val_bpc": 2.6463454243210496,
+  "test_bpc": 2.541518440729078,
+  "wall_seconds": 373.89282512664795,
+  "device": "cuda"
+}
