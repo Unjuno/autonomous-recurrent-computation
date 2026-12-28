@@ -61,6 +61,9 @@ cos20_1024 = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_s0.json")
 cos20_2048 = load("stepLM_bytes_cos_20m_w2048_in2_20k_lr0005_s0.json")
 cosagg1024 = load("stepLM_bytes_cos_20m_w1024_in2_20k_lr0005_3seed_aggregate.json")
 cos40_2048 = load("stepLM_bytes_cos_20m_w2048_in2_40k_lr0005_s0.json")
+cos40_1024 = load("stepLM_bytes_cos_20m_w1024_in2_40k_lr0005_s0.json")
+distill512 = load("stepLM_bytes_distill_t2048_s512_20k_s0.json")
+distill320 = load("stepLM_bytes_distill_t2048_s320_20k_s0.json")
 cosagg2048 = load("stepLM_bytes_cos_20m_w2048_in2_20k_lr0005_3seed_aggregate.json")
 assert step_params(1024)["params"] == s20_1024["params"] == cos20_1024["params"] == cosagg1024["params"]
 assert step_params(2048)["params"] == s20_2048["params"] == cos20_2048["params"]
@@ -169,12 +172,23 @@ out = {
         },
     },
     "step_lm_bytes_cosine_40k": {
+        "w1024": {"val_bpc": cos40_1024["val_bpc"], "test_bpc": cos40_1024["test_bpc"],
+                  "wall_seconds": cos40_1024["wall_seconds"], "steps": cos40_1024["steps"],
+                  "params": cos40_1024["params"], "mac_per_token": step_params(1024)["mac_per_token_matmul"],
+                  "schedule": "cosine", "lr": cos40_1024["lr"], "lr_min": cos40_1024["lr_min"]},
         "w2048": {"val_bpc": cos40_2048["val_bpc"], "test_bpc": cos40_2048["test_bpc"],
                   "wall_seconds": cos40_2048["wall_seconds"], "steps": cos40_2048["steps"],
                   "params": cos40_2048["params"], "mac_per_token": step_params(2048)["mac_per_token_matmul"],
                   "schedule": "cosine", "lr": cos40_2048["lr"], "lr_min": cos40_2048["lr_min"]},
     },
     "ratios_stepLM_over_TF_bytes_cosine_40k": {
+        "w1024": {
+            "params": cos40_1024["params"] / tf["params"],
+            "mac_per_token": step_params(1024)["mac_per_token_matmul"] / tf["mac_per_token_at_ctx64"],
+            "val_bpc_difference": cos40_1024["val_bpc"] - tf20["val_bpc"],
+            "test_bpc_difference": cos40_1024["test_bpc"] - tf20["test_bpc"],
+            "wall_ratio": cos40_1024["wall_seconds"] / tf20["wall_seconds"],
+        },
         "w2048": {
             "params": cos40_2048["params"] / tf["params"],
             "mac_per_token": step_params(2048)["mac_per_token_matmul"] / tf["mac_per_token_at_ctx64"],
@@ -184,10 +198,6 @@ out = {
         },
     },
     "step_lm_bytes_cosine_40k": {
-        "w2048": {"val_bpc": cos40_2048["val_bpc"], "test_bpc": cos40_2048["test_bpc"],
-                  "wall_seconds": cos40_2048["wall_seconds"], "steps": cos40_2048["steps"],
-                  "params": cos40_2048["params"], "mac_per_token": step_params(2048)["mac_per_token_matmul"],
-                  "schedule": "cosine", "lr": cos40_2048["lr"], "lr_min": cos40_2048["lr_min"]},
     },
     "ratios_stepLM_over_TF_bytes_cosine_40k": {
         "w2048": {
@@ -197,6 +207,18 @@ out = {
             "test_bpc_difference": cos40_2048["test_bpc"] - tf20["test_bpc"],
             "wall_ratio": cos40_2048["wall_seconds"] / tf20["wall_seconds"],
         },
+    },
+    "distillation_20k": {
+        "w512": {"val_bpc": distill512["val_bpc"], "test_bpc": distill512["test_bpc"],
+                 "wall_seconds": distill512["wall_seconds"], "steps": distill512["steps"],
+                 "params": distill512["params"], "mac_per_token": step_params(512)["mac_per_token_matmul"],
+                 "temperature": distill512["temperature"], "alpha": distill512["alpha"],
+                 "teacher": "w2048 40k cosine (1.9923/1.8291)", "schedule": "cosine"},
+        "w320": {"val_bpc": distill320["val_bpc"], "test_bpc": distill320["test_bpc"],
+                 "wall_seconds": distill320["wall_seconds"], "steps": distill320["steps"],
+                 "params": distill320["params"], "mac_per_token": step_params(320)["mac_per_token_matmul"],
+                 "temperature": distill320["temperature"], "alpha": distill320["alpha"],
+                 "teacher": "w2048 40k cosine (1.9923/1.8291)", "schedule": "cosine"},
     },
     "narrow_widths_5k": {
         str(w): {
@@ -274,7 +296,10 @@ out = {
                 "to 1 at w1024 cosine 20k gives 2.1047/1.9454 bpb (+0.0159/+0.0111 worse than inner=2) but halves "
                 "MAC to 0.400x and wall to 2106.9s (3.93x slower than TF bytes 20k). Cosine schedule on narrow "
                 "target-compliant widths: w320 2.3971/2.2679 bpb (+0.0173/+0.0086 vs TF bytes 5k; +0.2551/+0.2701 vs "
-                "TF bytes 20k) and w512 2.2372/2.0951 (+0.0953/+0.0973 vs TF bytes 20k). Final targets "
+                "TF bytes 20k) and w512 2.2372/2.0951 (+0.0953/+0.0973 vs TF bytes 20k). Distillation (soft KD, "
+                "T=2.0, alpha=0.5, 20k steps): w512 2.2966/2.1546 (WORSE than direct cosine 20k 2.2372/2.0951 by "
+                "+0.0594/+0.0595), w320 2.4857/2.3344 (WORSE than direct cosine 20k 2.3971/2.2679 by "
+                "+0.0886/+0.0665). Distillation did NOT transfer knowledge effectively. Final targets "
                 "(params<=0.1x, MAC<=0.1x, speed>=3x) remain unachieved."),
 
     "limits": ("One seed per arm; derived byte-level models; params/MAC formula accounting; wall times "

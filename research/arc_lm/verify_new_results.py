@@ -123,8 +123,14 @@ for fn, (v, t, steps, params, wall) in {
                    (j["vocab"], j["params"], j["steps"], j["d"], j["layers"], j["ff"], j["ctx"]), (256, params, steps, 384, 2, 1024, 64)))
     checks.append((f"{fn} rounded val/test/wall", (round(j["val_bpc"], 4), round(j["test_bpc"], 4), round(j["wall_seconds"], 3)) == (v, t, wall),
                    (round(j["val_bpc"], 4), round(j["test_bpc"], 4), round(j["wall_seconds"], 3)), (v, t, wall)))
+d512 = load("stepLM_bytes_distill_t2048_s512_20k_s0.json")
+d320 = load("stepLM_bytes_distill_t2048_s320_20k_s0.json")
 ba = load("bytes_accounting.json")
 r5w2048 = ba["ratios_stepLM_over_TF_bytes_5k"]["w2048"]
+checks.append(("distill w512 20k config/rounded", (d512["steps"], d512["temperature"], d512["alpha"], d512["student_width"], d512["params"], round(d512["val_bpc"], 4), round(d512["test_bpc"], 4)) == (20000, 2.0, 0.5, 512, 528640, 2.2966, 2.1546),
+               (d512["steps"], d512["temperature"], d512["alpha"], d512["student_width"], d512["params"], round(d512["val_bpc"], 4), round(d512["test_bpc"], 4)), (20000, 2.0, 0.5, 512, 528640, 2.2966, 2.1546)))
+checks.append(("distill w320 20k config/rounded", (d320["steps"], d320["temperature"], d320["alpha"], d320["student_width"], d320["params"], round(d320["val_bpc"], 4), round(d320["test_bpc"], 4)) == (20000, 2.0, 0.5, 320, 269056, 2.4857, 2.3344),
+               (d320["steps"], d320["temperature"], d320["alpha"], d320["student_width"], d320["params"], round(d320["val_bpc"], 4), round(d320["test_bpc"], 4)), (20000, 2.0, 0.5, 320, 269056, 2.4857, 2.3344)))
 r5w1024 = ba["ratios_stepLM_over_TF_bytes_5k"]["w1024"]
 checks.append(("bytes accounting w2048 ratios", (round(r5w2048["params"], 3), round(r5w2048["mac_per_token"], 3), round(r5w2048["val_bpc_difference"], 4), round(r5w2048["test_bpc_difference"], 4), round(r5w2048["wall_ratio"], 2)) == (1.763, 3.022, -0.1277, -0.1425, 13.90),
                (round(r5w2048["params"], 3), round(r5w2048["mac_per_token"], 3), round(r5w2048["val_bpc_difference"], 4), round(r5w2048["test_bpc_difference"], 4), round(r5w2048["wall_ratio"], 2)), (1.763, 3.022, -0.1277, -0.1425, 13.90)))
@@ -280,6 +286,7 @@ for needle in ["2.340", "2.287", "2.267", "2.172", "2.111", "2.101", "15,534,796
                "2.3798", "2.2593", "2.1419", "1.9978", "2,983,680", "2,949,120", "1.763", "3.022", "0.530", "0.800",
                "2.2051", "2.0704", "2.1762", "2.0376", "2.5559", "2.4372", "2.4112", "2.2854",
                "2.0888", "1.9343", "2.0105", "1.8601", "9.99x", "10.16x", "7.28x", "7.47x",
+               "2.2966", "2.1546", "2.4857", "2.3344",
                "widths 448 and 896", "204,288", "809,984"]:
     checks.append((f"README contains {needle}", needle in readme, needle in readme, True))
 

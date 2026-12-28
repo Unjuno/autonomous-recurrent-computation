@@ -1,0 +1,27 @@
+{
+  "study": "mechanism_discovery_arclm",
+  "model": "checkpoints/arc_w1024_ce.pt",
+  "width": 1024,
+  "vocab": 65,
+  "seq_len": 32,
+  "top_k": 128,
+  "batch": 4,
+  "baseline_loss": 1.2964611053466797,
+  "pruned_loss": 1.2964611053466797,
+  "random_pruned_loss": 1.2964611053466797,
+  "loss_increase_pruned": 0.0,
+  "loss_increase_random": 0.0,
+  "pruned_vs_random_ratio": Infinity,
+  "mean_overlap_intersection": 0.21428571428571427,
+  "mean_overlap_jaccard": 0.0008436576211512273,
+  "importance_stats": {
+    "mean": 0.0006581454072147608,
+    "std": 0.0009699417860247195,
+    "max": 0.02735910750925541,
+    "min": 1.9372237147763371e-10,
+    "median": 0.00034724653232842684,
+    "top1pct_threshold": 0.004691014066338539,
+    "fraction_above_median": 0.5
+  },
+  "limits": "Gradient attribution + causal verification on fixed test batch; ARCLM architecture (no feedback); single model; directional diagnostic only."
+}
