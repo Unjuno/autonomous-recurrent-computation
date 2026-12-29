@@ -157,7 +157,7 @@ class MultiMatrixStepLM(nn.Module):
     def forward(self, tokens):
         b, t = tokens.shape
         dev = tokens.device
-        h = torch.zeros(b, self.D, device=dev)
+        h = torch.zeros(b, self.D, device=dev, dtype=self.W.dtype)
         logits = []
         for step_tok in range(t):
             if self.e_in:
@@ -166,7 +166,7 @@ class MultiMatrixStepLM(nn.Module):
                 tok_add = self.emb_scale * self.emb(tokens[:, step_tok])
             if not self.inject_each_inner:
                 h = h + tok_add
-            fb_vec = torch.zeros(b, self.D, device=dev)
+            fb_vec = torch.zeros(b, self.D, device=dev, dtype=self.W.dtype)
             phase = step_tok * self.inner if self.cycle_continuous else 0
             for i in range(self.inner):
                 if self.inject_each_inner:
@@ -227,7 +227,7 @@ class MultiMatrixStepLM(nn.Module):
                             - h[:, 13:13 + 2 * self.fb_k:2]) / math.sqrt(2.0)
                 else:
                     bits = h[:, :self.fb_k]
-                fb_vec = torch.zeros(b, self.D, device=dev)
+                fb_vec = torch.zeros(b, self.D, device=dev, dtype=self.W.dtype)
                 fb_vec[:, :self.fb_k] = bits
             if self.readout_tok_skip_learnable or self.readout_tok_skip != 0.0:
                 skip_val = self.readout_skip if self.readout_tok_skip_learnable else self.readout_tok_skip

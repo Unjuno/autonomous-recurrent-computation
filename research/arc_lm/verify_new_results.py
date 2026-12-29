@@ -1545,6 +1545,134 @@ for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
                                            "23.40", "5.9917", "0.0329", "0.954", "2.2942")),
                    True, True))
 
+# --- Wave 31: hybrid fixed-window attention new best + diagnostics ---
+_h31_exp = {
+    "dense_D310": (290238, 281480, 2.4757, 2.3643),
+    "hybrid_w8": (296734, 288218, 2.4665, 2.3611),
+    "hybrid_w16": (296734, 288428, 2.4559, 2.3467),
+    "hybrid_w32": (296734, 288752, 2.4490, 2.3437),
+    "hybrid_w64": (296734, 289016, 2.4565, 2.3421),
+}
+_h31_bad = []
+for k, exp in _h31_exp.items():
+    j = load(f"hybrid_attn_v1_{k}.json")
+    got = (j["params"], j["mac_per_token_approx"], round(j["val_bpc"], 4),
+           round(j["test_bpc"], 4))
+    if got != exp:
+        _h31_bad.append((k, got))
+checks.append(("Wave 31 hybrid sweep values", not _h31_bad, _h31_bad, []))
+_h32s = [load("hybrid_attn_v1_hybrid_w32.json"),
+         load("hybrid_attn_v1_w32_s1_2k.json"),
+         load("hybrid_attn_v1_w32_s2_2k.json")]
+_hv = [j["val_bpc"] for j in _h32s]; _ht = [j["test_bpc"] for j in _h32s]
+checks.append(("Wave 31 hybrid_w32 3-seed stats",
+               (round(statistics.mean(_hv), 4), round(statistics.stdev(_hv), 4),
+                round(statistics.mean(_ht), 4), round(statistics.stdev(_ht), 4))
+               == (2.4522, 0.0029, 2.3449, 0.0049)
+               and all(j["params"] == 296734 and j["mac_per_token_approx"] == 288752
+                       for j in _h32s),
+               (round(statistics.mean(_hv), 4), round(statistics.stdev(_hv), 4),
+                round(statistics.mean(_ht), 4), round(statistics.stdev(_ht), 4)),
+               (2.4522, 0.0029, 2.3449, 0.0049)))
+_k2_3v, _k2_3t = 2.4582, 2.3563
+checks.append(("Wave 31 hybrid_w32 beats K2 3-seed mean",
+               statistics.mean(_hv) < _k2_3v - 0.004
+               and statistics.mean(_ht) < _k2_3t - 0.008, True, True))
+_h10 = load("hybrid_attn_v1_w32_s0_10k.json")
+checks.append(("Wave 31 hybrid_w32 10k values",
+               (round(_h10["val_bpc"], 4), round(_h10["test_bpc"], 4),
+                _h10["steps"]) == (2.2508, 2.1482, 10000)
+               and _h10["val_bpc"] < 2.2597 and _h10["test_bpc"] < 2.1532,
+               (round(_h10["val_bpc"], 4), round(_h10["test_bpc"], 4)), (2.2508, 2.1482)))
+_hctx = load("eval_hybrid_10k_context_v1.json")
+_hctx_exp = {"64": (2.2774, 2.1236), "128": (2.2496, 2.0743),
+             "256": (2.1927, 2.0969), "512": (2.1634, 2.0598),
+             "1024": (2.2205, 2.0338)}
+checks.append(("Wave 31 hybrid 10k context values",
+               all((round(_hctx["results"][k]["val_bpc"], 4),
+                    round(_hctx["results"][k]["test_bpc"], 4)) == exp
+                   for k, exp in _hctx_exp.items())
+               and _hctx["params"] == 296734 and _hctx["mac_per_token"] == 288752,
+               {k: (round(v["val_bpc"], 4), round(v["test_bpc"], 4))
+                for k, v in _hctx["results"].items()}, _hctx_exp))
+_syn_exp = {
+    "copy32_hybrid_w32": (0.1021, 296734),
+    "recall8_k2": (0.0698, 297933),
+    "recall8_hybrid_w32": (0.2366, 296734),
+    "recall8_tf128": (0.3787, 339200),
+}
+_syn_bad = []
+for k, exp in _syn_exp.items():
+    j = load(f"synthetic_tasks_v1_{k}.json")
+    if (round(j["accuracy"], 4), j["params"]) != exp:
+        _syn_bad.append((k, round(j["accuracy"], 4), j["params"]))
+checks.append(("Wave 31 synthetic copy/recall diagnostics", not _syn_bad, _syn_bad, []))
+_tf31_exp = {
+    "d96_lr0.001": (3.2615, 3.2188, 0.001),
+    "d192_lr0.001": (2.8728, 2.7986, 0.001),
+    "d384_lr0.0003": (2.9547, 2.8900, 0.0003),
+}
+_tf31_bad = []
+for k, exp in _tf31_exp.items():
+    j = load(f"scaling_tf_tuned_v1_{k}.json")
+    got = (round(j["val_bpc"], 4), round(j["test_bpc"], 4), j["lr"])
+    if got != exp:
+        _tf31_bad.append((k, got))
+checks.append(("Wave 31 TF lr sweep extras", not _tf31_bad, _tf31_bad, []))
+_q = load("quant_robustness_v1.json")["models"]
+checks.append(("Wave 31 bf16/fp16 robustness",
+               (round(_q["K2_M2_D315_10k"]["fp32_val_bpc"], 4),
+                round(_q["K2_M2_D315_10k"]["bf16_val_bpc"], 4),
+                round(_q["K2_M2_D315_10k"]["fp16_val_bpc"], 4)) == (2.2757, 2.2755, 2.2757)
+               and (round(_q["K3_M3_D266_60k"]["fp32_val_bpc"], 4),
+                    round(_q["K3_M3_D266_60k"]["bf16_val_bpc"], 4),
+                    round(_q["K3_M3_D266_60k"]["fp16_val_bpc"], 4)) == (2.1724, 2.1726, 2.1724)
+               and _q["K2_M2_D315_10k"]["bf16_weight_bytes"] == 297933 * 2,
+               (round(_q["K2_M2_D315_10k"]["bf16_val_bpc"], 4),
+                round(_q["K3_M3_D266_60k"]["bf16_val_bpc"], 4)), (2.2755, 2.1726)))
+_ls = load("long_stream_64k_v1.json")["models"]
+checks.append(("Wave 31 64k stream and cross-episode results",
+               (round(_ls["K2_M2_D315_10k"]["continuous_bpc"], 4),
+                round(_ls["K2_M2_D315_10k"]["reset64_bpc"], 4),
+                round(_ls["K2_M2_D315_10k"]["delta_continuous_minus_reset64"], 4),
+                round(_ls["K2_M2_D315_10k"]["cross_episode"]["delta_carry_minus_reset"], 4))
+               == (2.2102, 2.2856, -0.0755, 0.0431)
+               and (round(_ls["K3_M3_D266_60k"]["continuous_bpc"], 4),
+                    round(_ls["K3_M3_D266_60k"]["reset64_bpc"], 4),
+                    round(_ls["K3_M3_D266_60k"]["delta_continuous_minus_reset64"], 4),
+                    round(_ls["K3_M3_D266_60k"]["cross_episode"]["delta_carry_minus_reset"], 4))
+               == (2.0961, 2.1738, -0.0777, 0.0567),
+               (round(_ls["K2_M2_D315_10k"]["delta_continuous_minus_reset64"], 4),
+                round(_ls["K3_M3_D266_60k"]["delta_continuous_minus_reset64"], 4)),
+               (-0.0755, -0.0777)))
+_mem = load("memory_scaling_v1.json")["results"]
+checks.append(("Wave 31 memory scaling",
+               ([round(_mem[str(T)]["our_k2"]["peak_allocated_mb"], 2)
+                 for T in (64, 256, 512, 1024)] == [26.49, 26.69, 26.95, 27.48])
+               and ([round(_mem[str(T)]["tf_d384_ctx1024"]["peak_allocated_mb"], 2)
+                     for T in (64, 256, 512, 1024)] == [27.22, 31.59, 46.34, 96.68]),
+               ([round(_mem[str(T)]["our_k2"]["peak_allocated_mb"], 2) for T in (64, 1024)],
+                [round(_mem[str(T)]["tf_d384_ctx1024"]["peak_allocated_mb"], 2) for T in (64, 1024)]),
+               ([26.49, 27.48], [27.22, 96.68])))
+_w31rep = (ROOT / "WAVE31_REPORT.md").read_text(encoding="utf-8")
+for _needle in ["2.4522", "2.3449", "2.2508", "2.1482", "2.4490", "2.3437",
+                "0.1021", "0.2366", "2.2102", "-0.0755", "26.49", "96.68", "296,734"]:
+    checks.append((f"WAVE31_REPORT contains {_needle}", _needle in _w31rep, _needle in _w31rep, True))
+_log31 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 31", "2.4522", "2.2508", "2.4490", "2.3437", "2.2102",
+                "-0.0755", "0.1021", "26.49"]:
+    checks.append((f"HP_ARCH log Wave31 contains {_needle}", _needle in _log31, _needle in _log31, True))
+_readme31 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["Wave 31", "2.4522", "2.2508", "2.4490", "2.3437", "2.2102",
+                "-0.0755", "0.1021", "26.49"]:
+    checks.append((f"README Wave31 contains {_needle}", _needle in _readme31, _needle in _readme31, True))
+for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _t31 = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave31 values",
+                   all(x in _t31 for x in ("Wave 31", "2.4522", "2.2508", "2.4490",
+                                           "2.3437", "2.2102", "-0.0755", "0.1021",
+                                           "26.49")), True, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

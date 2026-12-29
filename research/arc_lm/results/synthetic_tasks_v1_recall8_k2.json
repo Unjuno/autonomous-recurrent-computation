@@ -1,0 +1,13 @@
+{
+  "study": "synthetic_tasks_v1",
+  "name": "recall8_k2",
+  "task": "recall8",
+  "model": "k2",
+  "params": 297933,
+  "steps": 2000,
+  "accuracy": 0.06982421875,
+  "wall_seconds": 56.671427965164185,
+  "error": null,
+  "eval": "greedy accuracy on answer positions, 32 held-out batches of 16",
+  "limits": "Single seed synthetic diagnostic; teacher forcing; TF AdamW lr1e-3 const vs graph models cosine+EMA; derived, NOT Original ARC."
+}

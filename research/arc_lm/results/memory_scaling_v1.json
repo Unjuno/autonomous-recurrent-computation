@@ -1,0 +1,50 @@
+{
+  "study": "memory_scaling_v1",
+  "batch": 1,
+  "our_params": 297933,
+  "our_state_floats": 315,
+  "tf_params_ctx1024": 3352320,
+  "results": {
+    "64": {
+      "our_k2": {
+        "peak_allocated_mb": 26.48832,
+        "peak_delta_over_idle_mb": 10.69056
+      },
+      "tf_d384_ctx1024": {
+        "peak_allocated_mb": 27.221504,
+        "peak_delta_over_idle_mb": 1.855488
+      }
+    },
+    "256": {
+      "our_k2": {
+        "peak_allocated_mb": 26.686464,
+        "peak_delta_over_idle_mb": 1.318912
+      },
+      "tf_d384_ctx1024": {
+        "peak_allocated_mb": 31.593472,
+        "peak_delta_over_idle_mb": 6.22592
+      }
+    },
+    "512": {
+      "our_k2": {
+        "peak_allocated_mb": 26.950656,
+        "peak_delta_over_idle_mb": 1.581056
+      },
+      "tf_d384_ctx1024": {
+        "peak_allocated_mb": 46.34112,
+        "peak_delta_over_idle_mb": 20.97152
+      }
+    },
+    "1024": {
+      "our_k2": {
+        "peak_allocated_mb": 27.47904,
+        "peak_delta_over_idle_mb": 2.105344
+      },
+      "tf_d384_ctx1024": {
+        "peak_allocated_mb": 96.676864,
+        "peak_delta_over_idle_mb": 71.303168
+      }
+    }
+  },
+  "limits": "Peak allocated CUDA memory during one batch1 full forward (no KV cache), trained K2 10k checkpoint vs random TFTeacher d384 ctx1024; derived, NOT Original ARC."
+}

@@ -1,0 +1,34 @@
+{
+  "study": "eval_hybrid_10k_context_v1",
+  "train_steps": 10000,
+  "params": 296734,
+  "mac_per_token": 288752,
+  "state_floats": 310,
+  "attn_window": 32,
+  "eval_batch": 16,
+  "eval_batches": 16,
+  "eval_seed": 1234,
+  "results": {
+    "64": {
+      "val_bpc": 2.277373366833232,
+      "test_bpc": 2.1235899630803887
+    },
+    "128": {
+      "val_bpc": 2.2495980397319006,
+      "test_bpc": 2.0742806345199463
+    },
+    "256": {
+      "val_bpc": 2.192743187343166,
+      "test_bpc": 2.09693932727329
+    },
+    "512": {
+      "val_bpc": 2.1634122019223705,
+      "test_bpc": 2.059769523110987
+    },
+    "1024": {
+      "val_bpc": 2.2205372283066946,
+      "test_bpc": 2.0338147828538577
+    }
+  },
+  "limits": "Hybrid fixed-window attention (window32) + dense recurrence 10k checkpoint trained seq64; same eval protocol as K2 10k context eval (batch16 batches16 seed1234); derived, NOT Original ARC."
+}

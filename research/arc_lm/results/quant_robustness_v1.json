@@ -1,0 +1,32 @@
+{
+  "study": "quant_robustness_v1",
+  "eval_seq": 64,
+  "batch": 16,
+  "batches": 16,
+  "seed": 1234,
+  "models": {
+    "K2_M2_D315_10k": {
+      "params": 297933,
+      "fp32_val_bpc": 2.275689398707309,
+      "fp32_weight_bytes": 1191732,
+      "bf16_weight_bytes": 595866,
+      "int8_weight_bytes": 297933,
+      "bf16_val_bpc": 2.2754680570356487,
+      "bf16_delta_bpc": -0.00022134167166010243,
+      "fp16_val_bpc": 2.2757291266996584,
+      "fp16_delta_bpc": 3.972799234963631e-05
+    },
+    "K3_M3_D266_60k": {
+      "params": 297590,
+      "fp32_val_bpc": 2.1723721003224425,
+      "fp32_weight_bytes": 1190360,
+      "bf16_weight_bytes": 595180,
+      "int8_weight_bytes": 297590,
+      "bf16_val_bpc": 2.1725513384913886,
+      "bf16_delta_bpc": 0.00017923816894604983,
+      "fp16_val_bpc": 2.172397757984168,
+      "fp16_delta_bpc": 2.5657661725464465e-05
+    }
+  },
+  "limits": "Full-model cast (weights+activations) evaluated on val windows, fp32 baseline; derived, NOT Original ARC."
+}

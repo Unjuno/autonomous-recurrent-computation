@@ -1441,6 +1441,60 @@ copy 32 symbols in seq64 (first32 random [0,32), next32 repeat), copy 区間の 
 → 固定 feedback の dense recurrence は attention が容易に解く in-context copy/induction を
   この学習予算では獲得できない (機構面の明確な弱点)。
 
+## Wave 31: 固定窓 causal attention ハイブリッドが新ベスト + 機構/堅牢性/長期検証
+すべて derived / NOT Original ARC。詳細は `WAVE31_REPORT.md`。
+
+### 31a. hybrid fixed-window attention + dense recurrence (`hybrid_attn_step_lm_v1.py`)
+32-d bottleneck embedding から rank16 の q/k/v を作り、固定窓 `window` の causal
+attention context を input 射影の前に連結。KV は伸びず固定窓 (32 token x 32 dim)。
+D=310, e_in=32, M=2, I=2: params **296,734** (0.09945×), MAC **288,752** (0.09791×;
+窓32 定常最悪 289,000) で予算内。
+| variant | val_bpc | test_bpc |
+|---|---:|---:|
+| dense D310 | 2.4757 | 2.3643 |
+| hybrid w8 | 2.4665 | 2.3611 |
+| hybrid w16 | 2.4559 | 2.3467 |
+| **hybrid w32 (new best)** | **2.4490** | **2.3437** |
+| hybrid w64 | 2.4565 | 2.3421 |
+- **2k 3seed**: val 2.4490/2.4548/2.4526, test 2.3437/2.3408/2.3503 →
+  **mean 2.4522 ± 0.0029 / 2.3449 ± 0.0049**。K2_M2_D315 3seed
+  2.4582±0.0044/2.3563±0.0040 を **-0.0060 / -0.0114** 上回る。
+- **10k seed0**: **2.2508 / 2.1482** (K2 10k 2.2597/2.1532 から -0.0089/-0.0050)。
+- **context eval (10k, seq64学習)**: seq64 2.2774/2.1236, 128 2.2496/2.0743,
+  256 2.1927/2.0969, 512 2.1634/2.0598, 1024 2.2205/2.0338。K2 10k より全長で良い。
+
+### 31b. 合成機構診断 (`synthetic_tasks_v1_*`)
+| task | model | acc (2k) |
+|---|---|---:|
+| copy32 | K2 | 0.0329 (10k でも 0.03125) |
+| copy32 | hybrid_w32 | 0.1021 (部分改善だが未達) |
+| copy32 | TF d128 | 1.000 |
+| recall8 | K2 | 0.0698 (~chance 0.0625) |
+| recall8 | hybrid_w32 | 0.2366 |
+| recall8 | TF d128 | 0.3787 |
+attention 追加で chance は超えるが copy/recall ゲートは未通過。機構面の課題は残る。
+
+### 31c. TF lr/schedule sweep (2k, L2 ff2d ctx64)
+d96 lr3e-3 cosine+EMA 2.8813/2.8169 (best), lr1e-3 3.2615/3.2188;
+d192 lr3e-3 2.6612/2.5789 (best), lr1e-3 2.8728/2.7986;
+d384 lr1e-3 2.5917/2.4983 (best), lr3e-4 2.9547/2.8900, lr3e-3 3.1279/3.0529。
+TF は scale で最適 lr が大きく変わる。それでも best TF は同 MAC の ours に大差で劣る。
+
+### 31d. 堅牢性・長期・メモリ・cross-episode
+- **bf16/fp16 全モデル cast** (`quant_robustness_v1.json`): K2 10k fp32 2.2757,
+  bf16 2.2755 (-0.0002), fp16 2.2757 (0.0000); K3 60k fp32 2.1724, bf16 2.1726 (+0.0002),
+  fp16 2.1724 (0.0000)。weights fp32 1.19MB→bf16 0.60MB。
+- **64k no-reset stream** (`long_stream_64k_v1.json`): K2 continuous 2.2102 vs reset64
+  2.2856 (**-0.0755**); K3 60k 2.0961 vs 2.1738 (**-0.0777**)。
+- **cross-episode state carry** (64 separated 128-token episodes, unrelated carry vs reset):
+  K2 **+0.0431 bpc worse**, K3 **+0.0567 bpc worse** → cross-episode cumulative reuse
+  の恩恵なし (むしろ汚染)。A7 は未達を示す負の証拠。
+- **peak CUDA memory** (`memory_scaling_v1.json`, batch1 full forward): ours 26.49/26.69/
+  26.95/27.48 MB at T=64/256/512/1024 (+0.99MB) vs TF ctx1024 27.22/31.59/46.34/96.68MB
+  (+69.46MB) → 固定状態・固定窓のメモリ優位。
+- 追記: forward の h/fb_vec 初期化 dtype を W.dtype に合わせ bf16/fp16 eval 可能化
+  (fp32 の数値結果は不変)。
+
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 
 ### 新規スクリプト

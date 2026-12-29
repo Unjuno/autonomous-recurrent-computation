@@ -1,0 +1,58 @@
+{
+  "study": "long_stream_64k_v1",
+  "stream_tokens": 65536,
+  "chunk": 256,
+  "models": {
+    "K2_M2_D315_10k": {
+      "continuous_bpc": 2.210158023933871,
+      "reset64_bpc": 2.2856311846900725,
+      "delta_continuous_minus_reset64": -0.07547316075620136,
+      "state_norms_first_last_max": [
+        13.630325317382812,
+        12.078680038452148,
+        19.648818969726562
+      ],
+      "chunk_bpc_first_last": [
+        2.469266653060913,
+        2.3948304653167725
+      ],
+      "cross_episode": {
+        "carry_across_episodes": {
+          "bpc": 2.095513371416673,
+          "first16_bpc": 2.6538585389929072
+        },
+        "reset_per_episode": {
+          "bpc": 2.0524132668617767,
+          "first16_bpc": 2.309165172060163
+        },
+        "delta_carry_minus_reset": 0.04310010455489621
+      }
+    },
+    "K3_M3_D266_60k": {
+      "continuous_bpc": 2.0960645512917244,
+      "reset64_bpc": 2.1737686431359124,
+      "delta_continuous_minus_reset64": -0.07770409184418803,
+      "state_norms_first_last_max": [
+        10.319845199584961,
+        9.554815292358398,
+        17.608646392822266
+      ],
+      "chunk_bpc_first_last": [
+        2.1688520908355713,
+        2.24644136428833
+      ],
+      "cross_episode": {
+        "carry_across_episodes": {
+          "bpc": 1.992447254365199,
+          "first16_bpc": 2.662427295604194
+        },
+        "reset_per_episode": {
+          "bpc": 1.935791188392187,
+          "first16_bpc": 2.2109290654892555
+        },
+        "delta_carry_minus_reset": 0.05665606597301198
+      }
+    }
+  },
+  "limits": "65,536-token test stream, 256-token chunks, no reset; cross-episode = 64 well-separated 128-token episodes from test: carry state across unrelated episodes vs reset each episode. Derived checkpoints, NOT Original ARC."
+}
