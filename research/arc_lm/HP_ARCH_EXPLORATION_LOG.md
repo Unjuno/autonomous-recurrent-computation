@@ -134,6 +134,10 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
   (`inference_speed_mm_kernel_v2.json`)。interleaved 7-round 比較 (`inference_speed_compare_v1.json`)
   では v1 min 1.500 ms vs TF eager min 2.978 ms = **1.985x**、v2 は min 1.902x で、最良でも
   **1.985x で ≥3x 未達** (batch32 は v1 1.198x min / 1.666x med)。
+- **アーキテクチャ横断 (Wave 25, 2k, 同予算)**: dense multi-matrix 2.4750 が最良。
+  GRU2 D160 2.7173、GRU1 D256 2.7333、LSTM1 D224 2.8751、small TF d112 L2 3.0102、
+  gated diagonal (StateHead 風) 2.9288-3.0138、linear attention 3.1155 (delta は NaN)。
+  GRU は学習 7-10s/2k と速いが品質は大きく劣る (学習効率と実行/パラメータ効率の trade-off)。
 - **追加の負の結果 (Wave 20/21)**: 1-bit feedback を 2/4/8/16 チャネルに増やすと全悪化
   (2.4780-2.4894 vs 2.4750)、embedding を各 inner step に毎回注入すると悪化 (2.4968)。
   readout に raw token embedding を足す shortcut (λ=0.25..2, learnable) も全悪化
@@ -1156,6 +1160,38 @@ MAC 288,876=0.0980x)。80k モデルの seq512/1024 held-out 評価 (`eval_80k_c
 | 1024 | 2.1146 | 1.9092 |
 (60k の 2.0743/1.9546, 2.1294/1.9290 から更に改善。test は 1.9092。ただし eval protocol は
 batch16/batches16/seed1234、seq ごとに窓が異なり、訓練 tokens 81.92M、分布内長文脈。)
+
+## Wave 25: 同予算 (~300k params, MAC<=295k) アーキテクチャ横断比較 (2k, seed0)
+大半は batch16 seq64, Adam cosine lr3e-3→3e-4, EMA0.99, CUDA-graph trainer、TF 小モデルのみ
+AdamW lr1e-3 constant, eager (baseline 流儀)。すべて derived、NOT Original ARC。
+
+| family / config | params | MAC | val_bpc | test_bpc |
+|---|---:|---:|---:|---:|
+| **dense multi-matrix M3 K3 D266 e_in32** (best) | 297,590 | 288,876 | **2.4750** | **2.3615** |
+| GRU 2L D160 e32 | 297,088 | 209,920 | 2.7173 | 2.6341 |
+| GRU 1L D256 e32 | 296,704 | 286,720 | 2.7333 | 2.6501 |
+| GRU 1L D240 e32 | 267,168 | 257,280 | 2.7447 | 2.6674 |
+| GRU 3L D120 e32 | 268,848 | 171,840 | 2.8634 | 2.7964 |
+| LSTM 1L D224 e32 | 296,960 | 286,720 | 2.8751 | 2.7976 |
+| LSTM 1L D216 e32 | 279,744 | 269,568 | 2.9067 | 2.8406 |
+| LSTM 2L D136 e32 | 284,800 | 200,192 | 3.0527 | 2.9809 |
+| LSTM 3L D104 e32 | 267,200 | 169,728 | 3.5381 | 3.5098 |
+| TF small d112 L2 ff224 ctx64 | 268,160 | 258,048 | 3.0102 | 2.9390 |
+| TF small d128 L1 ff320 ctx64 | 223,168 | 196,608 | 3.0691 | 3.0070 |
+| TF small d128 L1 ff256 ctx64 | 206,720 | 180,224 | 3.0904 | 3.0270 |
+| TF small d96 L2 ff192 ctx64 | 205,312 | 196,608 | 3.0906 | 3.0297 |
+| gated diagonal D900 e32 noout | 298,248 | 288,000 | 3.0138 | 2.9487 |
+| gated diagonal D512 e32 out+norm | 190,720 | 180,224 | 2.9288 | 2.8590 |
+| linear attention H8 dk64 dv64 gate+norm | 206,088 | 262,144 | 3.1155 | 3.0367 |
+| delta-rule H4 dk96 dv96 gate+norm | 156,680 | 258,048 | NaN | NaN (lr3e-3 で発散) |
+
+- 同予算では **dense multi-matrix が 2位 GRU2 (2.7173/2.6341) に val -0.24 の大差**。
+  GRU は training が 2k step 7-10s (cuDNN) と非常に速い vs dense multi-matrix ~100s
+  (Python inner loop) で、**学習効率は GRU、品質/パラメータ再利用は dense multi-matrix** の対照。
+- linear attention / delta は H8 3.1155、delta は lr3e-3 で NaN (低 lr 未探索)。
+- gated diagonal (StateHead 風) は 2.93-3.01、small TF は 3.01-3.09、GRU/LSTM は 2.72-3.54。
+- 途中停止 (JSON なし): gated diag 残り D768/D810/D600、linear attn H4_112/H8_nogate/nodecay
+  (H8_delta は予算ちょうどまで計算したがクラッシュ前に未完)。負の結果として記録。
 
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 

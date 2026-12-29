@@ -971,6 +971,48 @@ for _fn in ("HP_ARCH_EXPLORATION_LOG.md", "README.md", "EXPERIMENT_LIST.md", "MA
     for _needle in ("2.1427", "2.0253", "2.0588", "1.9370", "2.1146", "1.9092"):
         checks.append((f"{_fn} Wave24 contains {_needle}", _needle in _t24, _needle in _t24, True))
 
+# --- Wave 25: same-budget architecture survey ---
+_w25 = {
+    "gated_diag_v1_D512_e32_out_norm.json": (2.9288, 2.8590),
+    "gated_diag_v1_D900_e32_noout.json": (3.0138, 2.9487),
+    "linear_attn_v1_lin_H8_dk64_dv64_gate_norm.json": (3.1155, 3.0367),
+    "tf_small_budget_v1_tf_d112_L2_ff224.json": (3.0102, 2.9390),
+    "tf_small_budget_v1_tf_d128_L1_ff256.json": (3.0904, 3.0270),
+    "tf_small_budget_v1_tf_d128_L1_ff320.json": (3.0691, 3.0070),
+    "tf_small_budget_v1_tf_d96_L2_ff192.json": (3.0906, 3.0297),
+    "rnn_budget_v1_gru_D256_e32.json": (2.7333, 2.6501),
+    "rnn_budget_v1_gru_D240_e32.json": (2.7447, 2.6674),
+    "rnn_budget_v1_lstm_D216_e32.json": (2.9067, 2.8406),
+    "rnn_budget_v1_lstm_D224_e32.json": (2.8751, 2.7976),
+    "rnn_budget_v1_gru2_D160_e32.json": (2.7173, 2.6341),
+    "rnn_budget_v1_lstm2_D136_e32.json": (3.0527, 2.9809),
+    "rnn_budget_v1_gru3_D120_e32.json": (2.8634, 2.7964),
+    "rnn_budget_v1_lstm3_D104_e32.json": (3.5381, 3.5098),
+}
+_w25_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4))
+            for f, exp in _w25.items()
+            if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4)) != exp]
+checks.append(("Wave 25 architecture survey values", not _w25_bad, _w25_bad, []))
+_ld = load("linear_attn_v1_lin_H4_dk96_dv96_delta_gate_norm.json")
+checks.append(("Wave 25 delta-rule NaN preserved",
+               (not math.isfinite(_ld["val_bpc"]) and not math.isfinite(_ld["test_bpc"])
+                and _ld["params"] == 156680 and _ld["mac_per_token_approx"] == 258048) is True,
+               (_ld["val_bpc"], _ld["test_bpc"], _ld["params"]), ("NaN", "NaN", 156680)))
+_base25 = load("mm_arch_v2_in32_D266.json")
+checks.append(("Wave 25 dense multi-matrix dominates all other families",
+               all(load(f)["val_bpc"] > _base25["val_bpc"] for f in _w25),
+               (round(_base25["val_bpc"], 4), round(min(load(f)["val_bpc"] for f in _w25), 4)),
+               (2.4750, "all > 2.4750")))
+_log25 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 25", "2.7173", "3.0102", "2.9288", "3.1155", "NaN"]:
+    checks.append((f"HP_ARCH log Wave25 contains {_needle}", _needle in _log25, _needle in _log25, True))
+_readme25 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["Wave 25", "2.7173/2.6341", "3.0102/2.9390", "2.9288-3.0138", "3.1155/3.0367"]:
+    checks.append((f"README Wave25 contains {_needle}", _needle in _readme25, _needle in _readme25, True))
+for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _t25 = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave25 values", "2.7173" in _t25 and "3.0102" in _t25 and "3.1155" in _t25, True, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])
