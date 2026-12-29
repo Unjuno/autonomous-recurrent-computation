@@ -132,6 +132,11 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
   (`inference_speed_mm_kernel_v2.json`)。interleaved 7-round 比較 (`inference_speed_compare_v1.json`)
   では v1 min 1.500 ms vs TF eager min 2.978 ms = **1.985x**、v2 は min 1.902x で、最良でも
   **1.985x で ≥3x 未達** (batch32 は v1 1.198x min / 1.666x med)。
+- **データ以上の汎化の兆候 (Wave 19)**: 64 token 学習のまま 512 token へ無再学習で状態継続可能。
+  同一 512-token 窓・位置 64..511 で連続状態は 64 リセットより val -0.0662 / test -0.0717 bpc 良く、
+  最初の 64 位置の logits は完全一致 (max diff 0.0)。par 297,590 / MAC 288,876 / 状態 266 floats のまま。
+  低データ (train 1MB のみ 5k step) では ours 2.5098/2.3860 vs TF d384 2.5780/2.4552 (-0.0682/-0.0692)。
+  ただし分布内言語での文脈外挿と小データ学習の話であり、真の未知データ生成・frontier 主張ではない。
 - 同等品質 frontier 主張: **NO** (TF は 10x 予算、LR/トークン数/step が不一致、single seed 中心)。
 - 累積計算再利用・自律形成: **NOT_VERIFIED**。
 - すべて derived architecture であり Original ARC の主張ではない。
@@ -966,6 +971,41 @@ params = 3D² + (e_in+257)D + 256e_in + 256 <= 298,368; MAC = 3D² + (e_in+256)D
   0.25 = 2.5035/2.3928 (改善なし)。gauss_init と z_bias/post_bias/step_gamma は
   途中停止 (JSON なし、結果なし)。input bottleneck の e_in は 32-44 が plateau で、
   小さすぎ (4/8) も大きすぎ (64/96) も悪化。head bottleneck 併用は悪化。
+
+## Wave 19: 文脈長外挿と低データ効率 (2026-12-29, input-bottleneck e32 D266)
+
+### 文脈長外挿 (`inference_context_extrapolation_v1.py`, `context_extrapolation_fair_v1.py`)
+10k steps の e32 D266 EMA0.99 チェックポイントを seq=64 で学習したまま、無再学習・位置埋め込みなし・
+固定状態 (266 floats)・同一 per-token MAC (288,876) で評価系列長を伸ばす:
+| eval seq | val_bpc | test_bpc |
+|---|---|---|
+| 16 | 2.5018 | 2.3144 |
+| 32 | 2.3960 | 2.1734 |
+| 64 (train length) | 2.2714 | 2.1590 |
+| 128 | 2.2632 | 2.0983 |
+| 256 | 2.2321 | 2.1015 |
+| 512 | 2.2123 | 2.0602 |
+
+- 生の評価は seq ごとにサンプル窓が変わるため、**同一 512-token 窓**で連続状態 vs 64 ごとリセットを
+  比較 (`context_extrapolation_fair_v1.json`, 16 batches × 16 = 114,688 tail tokens):
+  - 位置 0..63 の logits は完全一致 (max diff 0.0) — 学習時と同じ演算。
+  - 位置 64..511 の bpc: val **2.2390 (連続) vs 2.3052 (リセット)** = **-0.0662**、
+    test **2.1040 vs 2.1758** = **-0.0717**。学習長 64 を超えて状態が有効に働く。
+- 比較: TF d384 (ctx=64, 学習絶対位置埋め込み) に seq=128 を入力すると position index out of range で
+  `CUDA error: device-side assert triggered` (JSON に記録)。注意: これは分布内言語での文脈長外挿であり、
+  未知データ生成能力の証明ではない。KV キャッシュは不要で状態は 266 floats 固定のまま。
+
+### 低データ効率 (`run_data_efficiency_v1.py`)
+20MB enwik8 の train 先頭 **1,000,000 bytes** だけで 5,000 step (batch16 seq64, 5.12M tokens) 学習し、
+フル val/test (それぞれ ~1MB) で評価 (seed0):
+| model | params | MAC/token | val_bpc | test_bpc |
+|---|---|---|---|---|
+| e32 D266 M3 K3 EMA0.99 (cosine lr3e-3→3e-4) | 297,590 (0.0997x) | 288,876 (0.0980x) | **2.5098** | **2.3860** |
+| TF d384 L2 ff1024 ctx64 (AdamW const lr1e-3) | 2,983,680 | 2,949,120 | 2.5780 | 2.4552 |
+→ 同じ 5k step / トークン数で、ours が **-0.0682 / -0.0692 bpc** 良い。フル train (18MB) 5k では
+ours 2.3403/2.2290 vs TF b16 5k lr1e-3 2.3977/2.2901 (-0.0574/-0.0611) だったので、低データ側で
+優位が縮まず僅かに拡大。※ TF は subset 上で lr 未調整・constant AdamW、ours は cosine tuned、
+single seed であり厳密な同条件比較ではない。held-out 全体評価なので 1MB 学習データ外への汎化を見ている。
 
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 

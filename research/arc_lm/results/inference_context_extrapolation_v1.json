@@ -1,0 +1,56 @@
+{
+  "study": "inference_context_extrapolation_v1",
+  "trained_seq": 64,
+  "train_steps": 10000,
+  "train_wall_seconds": 199.11330389976501,
+  "checkpoint": "C:\\Users\\junny\\AppData\\Local\\Temp\\opencode\\mm_inbot_ckpt_e32_D266_10k.pt",
+  "params": 297590,
+  "mac_per_token_approx": 288876,
+  "fixed_state_floats": 266,
+  "context_eval": {
+    "16": {
+      "val_bpc": 2.501842344144667,
+      "test_bpc": 2.3143893056420493,
+      "val_ce": 1.7341449670493603,
+      "test_ce": 1.6042124219238758,
+      "eval_wall_seconds": 2.02518367767334
+    },
+    "32": {
+      "val_bpc": 2.3959939233424743,
+      "test_bpc": 2.1733890337369943,
+      "val_ce": 1.6607764326035976,
+      "test_ce": 1.5064784809947014,
+      "eval_wall_seconds": 4.251974582672119
+    },
+    "64": {
+      "val_bpc": 2.271404676688291,
+      "test_bpc": 2.15902271022223,
+      "val_ce": 1.5744177475571632,
+      "test_ce": 1.4965205043554306,
+      "eval_wall_seconds": 8.27593445777893
+    },
+    "128": {
+      "val_bpc": 2.2632416706499074,
+      "test_bpc": 2.098342324117824,
+      "val_ce": 1.5687595829367638,
+      "test_ce": 1.4544600658118725,
+      "eval_wall_seconds": 15.684615135192871
+    },
+    "256": {
+      "val_bpc": 2.2321210391386916,
+      "test_bpc": 2.1015134692214206,
+      "val_ce": 1.5471884049475193,
+      "test_ce": 1.456658136099577,
+      "eval_wall_seconds": 28.664641857147217
+    },
+    "512": {
+      "val_bpc": 2.212272876116832,
+      "test_bpc": 2.0602087560523747,
+      "val_ce": 1.5334307067096233,
+      "test_ce": 1.4280278906226158,
+      "eval_wall_seconds": 45.33025074005127
+    }
+  },
+  "tf_ctx64_seq128_error": "RuntimeError('CUDA error: device-side assert triggered\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n')",
+  "limits": "Derived recurrent architecture trained/evaluated on 20MB enwik8 byte split, single seed. Longer-context evaluation uses the same fixed state size and per-token MAC (no KV cache/positional embeddings). TF baseline has learned absolute positions up to ctx=64 and fails on seq>64 without modification."
+}

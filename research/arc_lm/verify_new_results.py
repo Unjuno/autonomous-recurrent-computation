@@ -751,6 +751,60 @@ for _fn in ("README.md", "EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
     _txt18 = (ROOT / _fn).read_text(encoding="utf-8")
     checks.append((f"{_fn} Wave18 20k values", "2.2214" in _txt18 and "2.1012" in _txt18, True, True))
 
+# --- Wave 19: context-length extrapolation + low-data efficiency ---
+_cx = load("inference_context_extrapolation_v1.json")
+_cx_exp = {"16": (2.5018, 2.3144), "32": (2.3960, 2.1734), "64": (2.2714, 2.1590),
+           "128": (2.2632, 2.0983), "256": (2.2321, 2.1015), "512": (2.2123, 2.0602)}
+_cx_bad = [(k, round(v["val_bpc"], 4), round(v["test_bpc"], 4))
+           for k, v in _cx["context_eval"].items()
+           if (round(v["val_bpc"], 4), round(v["test_bpc"], 4)) != _cx_exp[k]]
+checks.append(("context extrapolation seq16..512 values", not _cx_bad, _cx_bad, []))
+checks.append(("context extrapolation config + TF failure",
+               (_cx["trained_seq"], _cx["train_steps"], _cx["params"],
+                _cx["mac_per_token_approx"], _cx["fixed_state_floats"]) == (64, 10000, 297590, 288876, 266)
+               and "device-side assert" in (_cx["tf_ctx64_seq128_error"] or ""),
+               (_cx["trained_seq"], _cx["params"], (_cx["tf_ctx64_seq128_error"] or "")[:45]),
+               (64, 297590, "device-side assert")))
+_cf = load("context_extrapolation_fair_v1.json")
+_cw = _cf["windows"]
+checks.append(("matched-window context tail gain",
+               (_cf["trained_seq"], _cf["eval_seq"], _cf["state_floats"]) == (64, 512, 266)
+               and _cw["val"]["tail_tokens"] == 114688
+               and round(_cw["val"]["continuous_val_bpc"], 4) == 2.2390
+               and round(_cw["val"]["reset64_val_bpc"], 4) == 2.3052
+               and round(_cw["val"]["delta_continuous_minus_reset64_bpc"], 4) == -0.0662
+               and round(_cw["test"]["continuous_val_bpc"], 4) == 2.1040
+               and round(_cw["test"]["reset64_val_bpc"], 4) == 2.1758
+               and round(_cw["test"]["delta_continuous_minus_reset64_bpc"], 4) == -0.0717
+               and _cw["val"]["first64_max_abs_logit_diff"] == 0.0
+               and _cw["test"]["first64_max_abs_logit_diff"] == 0.0,
+               (round(_cw["val"]["delta_continuous_minus_reset64_bpc"], 4),
+                round(_cw["test"]["delta_continuous_minus_reset64_bpc"], 4)),
+               (-0.0662, -0.0717)))
+_dmm = load("data_eff_v1_mm_sub1000000_st5000_s0.json")
+_dtf = load("data_eff_v1_tf_sub1000000_st5000_s0.json")
+checks.append(("low-data 1MB 5k ours vs TF",
+               (round(_dmm["val_bpc"], 4), round(_dmm["test_bpc"], 4),
+                round(_dtf["val_bpc"], 4), round(_dtf["test_bpc"], 4),
+                _dmm["params"], _dtf["params"], _dmm["mac_per_token_approx"],
+                _dtf["mac_per_token_approx"], _dmm["subset_bytes"],
+                _dmm["steps"], _dtf["steps"]) ==
+               (2.5098, 2.3860, 2.5780, 2.4552, 297590, 2983680, 288876, 2949120,
+                1000000, 5000, 5000)
+               and round(_dmm["val_bpc"] - _dtf["val_bpc"], 4) == -0.0682
+               and round(_dmm["test_bpc"] - _dtf["test_bpc"], 4) == -0.0692,
+               (round(_dmm["val_bpc"] - _dtf["val_bpc"], 4),
+                round(_dmm["test_bpc"] - _dtf["test_bpc"], 4)),
+               (-0.0682, -0.0692)))
+_log19 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 19", "2.2123", "2.0602", "-0.0662", "-0.0717", "2.5098", "2.3860",
+                "2.5780", "2.4552"]:
+    checks.append((f"HP_ARCH log Wave19 contains {_needle}", _needle in _log19, _needle in _log19, True))
+_readme19 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["Context-length extrapolation", "2.2123/2.0602", "-0.0662", "-0.0717",
+                "2.5098/2.3860", "2.5780/2.4552"]:
+    checks.append((f"README Wave19 contains {_needle}", _needle in _readme19, _needle in _readme19, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

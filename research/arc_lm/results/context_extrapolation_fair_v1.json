@@ -1,0 +1,29 @@
+{
+  "study": "context_extrapolation_fair_v1",
+  "trained_seq": 64,
+  "eval_seq": 512,
+  "batch": 16,
+  "batches": 16,
+  "params": 297590,
+  "mac_per_token": 288876,
+  "state_floats": 266,
+  "windows": {
+    "val": {
+      "tail_positions": "64..511",
+      "tail_tokens": 114688,
+      "continuous_val_bpc": 2.239022697543358,
+      "reset64_val_bpc": 2.3051845461750315,
+      "delta_continuous_minus_reset64_bpc": -0.06616184863167351,
+      "first64_max_abs_logit_diff": 0.0
+    },
+    "test": {
+      "tail_positions": "64..511",
+      "tail_tokens": 114688,
+      "continuous_val_bpc": 2.104017434503284,
+      "reset64_val_bpc": 2.1757588302855737,
+      "delta_continuous_minus_reset64_bpc": -0.07174139578228989,
+      "first64_max_abs_logit_diff": 0.0
+    }
+  },
+  "limits": "Matched 512-token windows from held-out split; model trained only with seq=64. Continuous vs reset-every-64 on same tokens isolates context beyond training length. Single checkpoint/seed; derived architecture, NOT Original ARC."
+}
