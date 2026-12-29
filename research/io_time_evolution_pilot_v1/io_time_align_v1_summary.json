@@ -1,0 +1,48 @@
+{
+  "study": "io_time_input_alignment_pilot_v1",
+  "description": "Input placed in raw coord0 vs differential readout/representation r*u; fixed ARC W/phi/readout; task u^2@t2,u^4@t4 width28 horizon6.",
+  "updates": 6000,
+  "arms": [
+    "coord0",
+    "readout_pair"
+  ],
+  "seeds": [
+    9901,
+    9902,
+    9903,
+    9904,
+    9905,
+    9906,
+    9907,
+    9908
+  ],
+  "summary": {
+    "coord0": {
+      "n": 8,
+      "pass_val_001": 8,
+      "pass_test_001": 8,
+      "median_val_max_nmse": 0.0006131374243474091,
+      "median_test_max_nmse": 0.0006053442139462878,
+      "gate_001_median": 1150.0,
+      "gate_001_reached": 8,
+      "gate_01_median": 800.0,
+      "gate_01_reached": 8,
+      "paired_test_wins_vs_coord0": 0,
+      "median_wall_seconds": 1.8295413499981805
+    },
+    "readout_pair": {
+      "n": 8,
+      "pass_val_001": 8,
+      "pass_test_001": 8,
+      "median_val_max_nmse": 0.00012960914695796764,
+      "median_test_max_nmse": 0.00011666658385457654,
+      "gate_001_median": 900.0,
+      "gate_001_reached": 8,
+      "gate_01_median": 450.0,
+      "gate_01_reached": 8,
+      "paired_test_wins_vs_coord0": 5,
+      "median_wall_seconds": 1.8339601999978186
+    }
+  },
+  "limits": "Derived input-alignment pilot only; scalar analytic task, width28, CPU NumPy, 8 seeds; not a general ARC/Transformer claim."
+}

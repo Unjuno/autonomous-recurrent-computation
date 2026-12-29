@@ -1,0 +1,164 @@
+{
+  "study": "io_time_evolution_pilot_v2",
+  "description": "Harder PS02 groups with fine checkpoints; input coords 0..2 clamped for first D updates vs D=0 one-shot; Original ARC core unchanged.",
+  "updates": 6000,
+  "checkpoint_every": 100,
+  "groups": [
+    "common",
+    "heterogeneous"
+  ],
+  "clamps": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ],
+  "seeds": [
+    9801,
+    9802,
+    9803,
+    9804,
+    9805,
+    9806,
+    9807,
+    9808
+  ],
+  "summary": {
+    "common": {
+      "D0": {
+        "n": 8,
+        "pass_val_001": 8,
+        "pass_test_001": 8,
+        "median_val_max_nmse": 0.001375567306104278,
+        "median_test_max_nmse": 0.00126067239566698,
+        "gate_001_median": 700.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 400.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 0,
+        "median_wall_seconds": 2.4393434499979776
+      },
+      "D2": {
+        "n": 8,
+        "pass_val_001": 8,
+        "pass_test_001": 8,
+        "median_val_max_nmse": 0.0006737624227144943,
+        "median_test_max_nmse": 0.0007667086400855196,
+        "gate_001_median": 700.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 400.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 5,
+        "median_wall_seconds": 2.3785542500008887
+      },
+      "D4": {
+        "n": 8,
+        "pass_val_001": 8,
+        "pass_test_001": 8,
+        "median_val_max_nmse": 0.0007665004316810463,
+        "median_test_max_nmse": 0.0007331045523841842,
+        "gate_001_median": 700.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 400.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 5,
+        "median_wall_seconds": 2.625128899995616
+      },
+      "D6": {
+        "n": 8,
+        "pass_val_001": 8,
+        "pass_test_001": 8,
+        "median_val_max_nmse": 0.0006639812315406102,
+        "median_test_max_nmse": 0.0007125876875166438,
+        "gate_001_median": 650.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 400.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 5,
+        "median_wall_seconds": 2.8523983000013686
+      },
+      "D8": {
+        "n": 8,
+        "pass_val_001": 8,
+        "pass_test_001": 8,
+        "median_val_max_nmse": 0.0006639812315406102,
+        "median_test_max_nmse": 0.0007125876875166438,
+        "gate_001_median": 650.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 400.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 5,
+        "median_wall_seconds": 2.6579969999984314
+      }
+    },
+    "heterogeneous": {
+      "D0": {
+        "n": 8,
+        "pass_val_001": 5,
+        "pass_test_001": 5,
+        "median_val_max_nmse": 0.008760639566263584,
+        "median_test_max_nmse": 0.008105209407272902,
+        "gate_001_median": 1900.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 900.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 0,
+        "median_wall_seconds": 2.262541449999844
+      },
+      "D2": {
+        "n": 8,
+        "pass_val_001": 8,
+        "pass_test_001": 8,
+        "median_val_max_nmse": 0.002519262652721531,
+        "median_test_max_nmse": 0.0025440250060266806,
+        "gate_001_median": 2050.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 850.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 6,
+        "median_wall_seconds": 2.4324645000015153
+      },
+      "D4": {
+        "n": 8,
+        "pass_val_001": 4,
+        "pass_test_001": 4,
+        "median_val_max_nmse": 0.009476697556298295,
+        "median_test_max_nmse": 0.008662525415555004,
+        "gate_001_median": 2150.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 800.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 4,
+        "median_wall_seconds": 2.5618820000017877
+      },
+      "D6": {
+        "n": 8,
+        "pass_val_001": 6,
+        "pass_test_001": 6,
+        "median_val_max_nmse": 0.0086733403467227,
+        "median_test_max_nmse": 0.008684824999321418,
+        "gate_001_median": 1850.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 750.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 3,
+        "median_wall_seconds": 2.5917274999992514
+      },
+      "D8": {
+        "n": 8,
+        "pass_val_001": 6,
+        "pass_test_001": 6,
+        "median_val_max_nmse": 0.0086733403467227,
+        "median_test_max_nmse": 0.008684824999321418,
+        "gate_001_median": 1850.0,
+        "gate_001_reached": 8,
+        "gate_01_median": 750.0,
+        "gate_01_reached": 8,
+        "paired_test_wins_vs_D0": 3,
+        "median_wall_seconds": 2.62691310000082
+      }
+    }
+  },
+  "limits": "Derived input-delivery pilot only; width28, three synthetic task families, CPU NumPy; clamped input is not in frozen arc/core.py."
+}
