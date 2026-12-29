@@ -1193,6 +1193,91 @@ AdamW lr1e-3 constant, eager (baseline 流儀)。すべて derived、NOT Origina
 - 途中停止 (JSON なし): gated diag 残り D768/D810/D600、linear attn H4_112/H8_nogate/nodecay
   (H8_delta は予算ちょうどまで計算したがクラッシュ前に未完)。負の結果として記録。
 
+## Wave 26: 新ベスト K2_M2_D315 発見 (frontier topology sweep) + 負の結果 (preact/norm位置, low-rank遷移)
+すべて derived / NOT Original ARC、2k steps seed0 (3seed validation あり)、batch16 seq64、
+Adam cosine lr3e-3→3e-4, EMA0.99, CUDA-graph trainer。
+
+### 26a. preactivation residual / norm 位置 (K3_M3_D266 e_in32, `mm_inbot_resnorm_v1_*`)
+| variant | val_bpc | test_bpc |
+|---|---:|---:|
+| base (RMSNorm on z, no residual) | **2.4750** | **2.3615** |
+| preact residual 0.25 (z += 0.25*h) | 2.4817 | 2.3747 |
+| preact residual 0.5 | 2.4854 | 2.3758 |
+| preact residual 1.0 | 2.5012 | 2.3890 |
+| pre-norm on h (before W) | 2.5155 | 2.4046 |
+| pre-norm + res0.5 | 2.5277 | 2.4212 |
+| pre-norm + res1.0 | 2.5517 | 2.4496 |
+→ すべてベースより悪化。preactivation residual / pre-norm は不採用。
+
+### 26b. low-rank dense transition `W_i = U_i V_i` (rank r, larger D, `lowrank_mm_v1_*`)
+| config | params | MAC | val_bpc | test_bpc |
+|---|---:|---:|---:|---:|
+| D384 r76 M3 in3 | 294,528 | 285,696 | **2.6556** | **2.5606** |
+| D432 r60 M3 in3 | 288,816 | 279,936 | 2.6675 | 2.5757 |
+| D384 r64 M2 in3 | 217,728 | 258,048 | 2.6734 | 2.5869 |
+| D448 r59 M3 in3 | 296,512 | 287,616 | 2.6762 | 2.5855 |
+| D384 r64 M3 in3 | 266,880 | 258,048 | 2.6811 | 2.6005 |
+| D320 r64 M4 in4 | 264,768 | 256,000 | 2.7262 | 2.6476 |
+| D512 r44 M3 in3 | 291,584 | 282,624 | 2.7314 | 2.6504 |
+| D360 r64 M2 in4 | 204,648 | 288,000 | 2.7690 | 2.6975 |
+→ 最良 r76 でも dense 2.4750 に +0.18 劣る。rank ボトルネックは容量を失い、D 拡大で補えない。
+
+### 26c. frontier topology sweep: M=I で予算上限まで D を取る (`mm_frontier_v1_*`, e_in32)
+| config | params | MAC | val_bpc | test_bpc | 2k wall |
+|---|---:|---:|---:|---:|---:|
+| K1_M1_D412 | 297,260 | 288,400 | 2.5488 | 2.4445 | 55s |
+| **K2_M2_D315** | **297,933** | **289,170** | **2.4531** | **2.3535** | 78s |
+| K3_M3_D266 (旧ベスト) | 297,590 | 288,876 | 2.4750 | 2.3615 | 94s |
+| K4_M4_D235 | 297,263 | 288,580 | 2.5101 | 2.4034 | 112s |
+| K5_M5_D213 | 296,850 | 288,189 | 2.5625 | 2.4520 | 144s |
+| K6_M6_D197 | 298,235 | 289,590 | 2.6103 | 2.5121 | 174s |
+| K7_M7_D183 | 295,758 | 287,127 | 2.6420 | 2.5449 | 180s |
+- 逆 U 字で **K2_M2_D315 が K3 を val -0.0219 / test -0.0080 上回る**。K1 は最短学習 (55s) だが +0.074 劣る。K4 以降は悪化。
+- K3 anchor 再実行は 2.4750/2.3615 で完全再現 (設定一致確認)。
+
+### 26d. K2_M2_D315 3-seed validation (`mm_k2_validate_v1_*`)
+| seed | val_bpc | test_bpc |
+|---|---:|---:|
+| 0 | 2.4531 | 2.3535 |
+| 1 | 2.4609 | 2.3547 |
+| 2 | 2.4604 | 2.3608 |
+| **mean±sd (ddof=1)** | **2.4582 ± 0.0044** | **2.3563 ± 0.0040** |
+旧ベスト K3_M3_D266 3-seed (2.4768±0.0025 / 2.3666±0.0059) に対し
+**val -0.0186 / test -0.0103 bpc 改善**。params 297,933 (0.09985×), MAC 289,170 (0.09805×),
+state 315 floats, KV なし。seed 差を超えて安定した改善。
+- 10k steps (seed0, cosine lr3e-3→3e-4, EMA0.99, wall 269s): **val 2.2597 / test 2.1532**。
+  旧ベスト K3_M3_D266 10k (2.2714 / 2.1590) より val -0.0117 / test -0.0058 改善。
+  TF d384 b32 5k lr1e-3 (2.2824/2.1554) と比べ val -0.0227 / test -0.0022。
+
+### 26e. K2 M=2,I=2 での input bottleneck e_in と D のトレードオフ (`mm_k2_validate_v1_D318/321/323_*`)
+| config | params | MAC | val_bpc | test_bpc |
+|---|---:|---:|---:|---:|
+| **D315 e_in32 (K2 best)** | 297,933 | 289,170 | **2.4531** | **2.3535** |
+| D318 e_in24 | 298,006 | 291,288 | 2.4770 | 2.3619 |
+| D321 e_in16 | 298,067 | 293,394 | 2.4776 | 2.3724 |
+| D323 e_in8 | 296,557 | 293,930 | 2.4981 | 2.3928 |
+→ D を +3〜8 増やして e_in を削るより e_in32 を維持する方が良い (all worse)。
+
+## Wave 27: 実行効率 (推論) — K3/K2/K1 向け融合カーネル v5/v6/v7
+`fused_mm_inference_v5/v6/v7.py`、random weights, batch1/32 seq64, TF d384/L2/ff1024 eager (KVなし) 比較。
+共有 GPU のため min/median 変動大 (TF eager batch1 min 1.33–2.63ms, median 1.5–3.8ms)。
+- **v5**: 最初の e32 D266 対応 (sb warp-per-output, mb 16-block shared-weight、E2=emb@inp^T 前計算)。
+  正しさ diff ~5e-7。sb はループ未展開で MLP 低く K3 6.6ms/batch1 と遅い。mb K3 2.36ms, K2 1.75ms, K1 1.38ms。
+- **v6**: sb を v1 型 thread-per-output + 4-way ILP (転置 Wt) に変更、mb barrier を tight-spin 化し
+  h/psq 読みを `__ldcg` に。T=8/64 検証 diff ≤1.3e-6。
+  - K3: sb 2.67ms (6.6→2.7), batch32 sb 2.25ms vs TF 2.48ms (min 1.10×); mb 1.70–1.81ms (min 1.55×, med 2.13×; TF 外れ値回)。
+  - K2: mb 1.59ms (min 0.87×, med 0.98×; TF min 1.38ms)。
+  - K1: mb 1.25–1.27ms (min 1.07×, med 1.21×; TF min 1.33ms)。
+- **v7**: barrier counter を別 128B cache line に分離、P/threads/shared 再調整。
+  P=16 設定では v6 と同等かやや悪化 (K3 mb 2.19–2.26ms, K2 1.72ms, K1 1.28ms; noise 大)。
+  P=12 (K2/K3) や P=8 (K1, head L2 読み) は barrier 減より compute 増で悪化。
+  K1 P=8 は RP=52>32 の sq 還元漏れバグ (diff 0.73) を検出し `#if RP>32` で修正、P=16 で再検証 (diff 3.6e-7)。
+  v7 P=16 の最高: K1 mb median 1.28ms vs TF median 2.84ms = **2.21× median / 1.10× min**。
+- **3× 速度目標は NOT ACHIEVED**。batch1 seq64 は 64 step × (grid barrier 2×inner+2 回) の同期律速で、
+  TF eager は系列方向を並列 GEMM するため単純融合カーネルでは 3× に届かない。
+  3× には barrier 削減 (単一 SM 保持/協調 launch/低精度化) や KV-cache decode など別プロトコル検討が必要。
+  KV-cache-aware TF decode 比較は未実施 (今後の課題)。shared-GPU noise のため数値は方向性のみ。
+
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 
 ### 新規スクリプト

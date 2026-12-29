@@ -1,6 +1,7 @@
 """Verify committed 20MB enwik8 step-loop numbers against their JSON artifacts and docs."""
 import json
 import math
+import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -438,7 +439,9 @@ checks.append(("TF bytes d384 b16/b32 runs", not _tf_bad, _tf_bad, []))
 
 # Dynamic consistency + budget check over all new derived-architecture results
 _glob_pats = ["mm_*_v*.json", "lr_transfer_v1_*.json", "oneside_inner2_v1_*.json",
-              "both_inner2_v1_*.json", "dense_variants_v1_*.json"]
+              "both_inner2_v1_*.json", "dense_variants_v1_*.json",
+              "mm_inbot_resnorm_v1_*.json", "lowrank_mm_v1_*.json",
+              "mm_frontier_v1_*.json", "mm_k2_validate_v1_*.json"]
 _n_ok = 0
 _bad_study = []
 for _pat in _glob_pats:
@@ -1012,6 +1015,160 @@ for _needle in ["Wave 25", "2.7173/2.6341", "3.0102/2.9390", "2.9288-3.0138", "3
 for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
     _t25 = (ROOT / _fn).read_text(encoding="utf-8")
     checks.append((f"{_fn} Wave25 values", "2.7173" in _t25 and "3.0102" in _t25 and "3.1155" in _t25, True, True))
+
+# --- Wave 26: resnorm negatives, low-rank negatives, frontier sweep, K2 new best ---
+_base26 = load("mm_arch_v2_in32_D266.json")
+_rs_exp = {
+    "preact0.25": (2.4817, 2.3747), "preact0.5": (2.4854, 2.3758),
+    "preact1.0": (2.5012, 2.3890), "norm_pre": (2.5155, 2.4046),
+    "norm_pre_res0.5": (2.5277, 2.4212), "norm_pre_res1.0": (2.5517, 2.4496),
+}
+_rs_bad = [(k, round(load(f"mm_inbot_resnorm_v1_{k}.json")["val_bpc"], 4),
+            round(load(f"mm_inbot_resnorm_v1_{k}.json")["test_bpc"], 4))
+           for k, exp in _rs_exp.items()
+           if (round(load(f"mm_inbot_resnorm_v1_{k}.json")["val_bpc"], 4),
+               round(load(f"mm_inbot_resnorm_v1_{k}.json")["test_bpc"], 4)) != exp]
+checks.append(("Wave 26 resnorm sweep values", not _rs_bad, _rs_bad, []))
+checks.append(("Wave 26 resnorm all worse than base",
+               all(load(f"mm_inbot_resnorm_v1_{k}.json")["val_bpc"] > _base26["val_bpc"]
+                   and load(f"mm_inbot_resnorm_v1_{k}.json")["test_bpc"] > _base26["test_bpc"]
+                   for k in _rs_exp), True, True))
+
+_lr_exp = {
+    "D384_r64_M3_in3": (2.6811, 2.6005, 266880, 258048),
+    "D384_r76_M3_in3": (2.6556, 2.5606, 294528, 285696),
+    "D384_r64_M2_in3": (2.6734, 2.5869, 217728, 258048),
+    "D432_r60_M3_in3": (2.6675, 2.5757, 288816, 279936),
+    "D448_r59_M3_in3": (2.6762, 2.5855, 296512, 287616),
+    "D512_r44_M3_in3": (2.7314, 2.6504, 291584, 282624),
+    "D360_r64_M2_in4": (2.7690, 2.6975, 204648, 288000),
+    "D320_r64_M4_in4": (2.7262, 2.6476, 264768, 256000),
+}
+_lr_bad = []
+for k, exp in _lr_exp.items():
+    j = load(f"lowrank_mm_v1_{k}.json")
+    if (round(j["val_bpc"], 4), round(j["test_bpc"], 4), j["params"],
+            j["mac_per_token_approx"]) != exp:
+        _lr_bad.append(k)
+checks.append(("Wave 26 low-rank sweep values", not _lr_bad, _lr_bad, []))
+checks.append(("Wave 26 low-rank all worse than dense base",
+               all(load(f"lowrank_mm_v1_{k}.json")["val_bpc"] > _base26["val_bpc"]
+                   for k in _lr_exp), True, True))
+
+_fr_exp = {
+    "K1_M1_D412": (2.5488, 2.4445, 297260, 288400),
+    "K2_M2_D315": (2.4531, 2.3535, 297933, 289170),
+    "K3_M3_D266": (2.4750, 2.3615, 297590, 288876),
+    "K4_M4_D235": (2.5101, 2.4034, 297263, 288580),
+    "K5_M5_D213": (2.5625, 2.4520, 296850, 288189),
+    "K6_M6_D197": (2.6103, 2.5121, 298235, 289590),
+    "K7_M7_D183": (2.6420, 2.5449, 295758, 287127),
+}
+_fr_bad = []
+for k, exp in _fr_exp.items():
+    j = load(f"mm_frontier_v1_{k}.json")
+    if (round(j["val_bpc"], 4), round(j["test_bpc"], 4), j["params"],
+            j["mac_per_token_approx"]) != exp:
+        _fr_bad.append(k)
+checks.append(("Wave 26 frontier sweep values", not _fr_bad, _fr_bad, []))
+_k2_rows = [load("mm_frontier_v1_K2_M2_D315.json")] + [
+    load(f"mm_k2_validate_v1_D315_M2_I2_e32_s{s}.json") for s in (1, 2)]
+_k2_vals = [r["val_bpc"] for r in _k2_rows]
+_k2_tests = [r["test_bpc"] for r in _k2_rows]
+_k2_vmean, _k2_vsd = statistics.mean(_k2_vals), statistics.stdev(_k2_vals)
+_k2_tmean, _k2_tsd = statistics.mean(_k2_tests), statistics.stdev(_k2_tests)
+checks.append(("Wave 26 K2_M2_D315 3-seed validation stats",
+               (round(_k2_vmean, 4), round(_k2_vsd, 4), round(_k2_tmean, 4),
+                round(_k2_tsd, 4)) == (2.4582, 0.0044, 2.3563, 0.0040),
+               (round(_k2_vmean, 4), round(_k2_vsd, 4), round(_k2_tmean, 4),
+                round(_k2_tsd, 4)),
+               (2.4582, 0.0044, 2.3563, 0.0040)))
+checks.append(("Wave 26 K2 beats K3 3-seed mean",
+               _k2_vmean < 2.4768 - 0.01 and _k2_tmean < 2.3666 - 0.005
+               and all(r["params"] == 297933 and r["mac_per_token_approx"] == 289170
+                       for r in _k2_rows),
+               (round(_k2_vmean, 4), round(_k2_tmean, 4)),
+               ("<2.4668", "<2.3616")))
+checks.append(("Wave 26 K2 is frontier val minimum",
+               all(load(f"mm_frontier_v1_{k}.json")["val_bpc"] > _k2_rows[0]["val_bpc"]
+                   for k in _fr_exp if k != "K2_M2_D315"), True, True))
+_k2_extra = {
+    "D318_M2_I2_e24_s0": (2.4770, 2.3619, 298006, 291288),
+    "D321_M2_I2_e16_s0": (2.4776, 2.3724, 298067, 293394),
+    "D323_M2_I2_e8_s0": (2.4981, 2.3928, 296557, 293930),
+}
+_k2_x_bad = []
+for k, exp in _k2_extra.items():
+    j = load(f"mm_k2_validate_v1_{k}.json")
+    if (round(j["val_bpc"], 4), round(j["test_bpc"], 4), j["params"],
+            j["mac_per_token_approx"]) != exp:
+        _k2_x_bad.append(k)
+checks.append(("Wave 26 K2 e_in/D tradeoff values", not _k2_x_bad, _k2_x_bad, []))
+checks.append(("Wave 26 K2 e_in tradeoff all worse than e32 D315",
+               all(load(f"mm_k2_validate_v1_{k}.json")["val_bpc"]
+                   > _k2_rows[0]["val_bpc"] for k in _k2_extra), True, True))
+_k2_10k = load("mm_k2_validate_v1_D315_M2_I2_e32_10k_s0.json")
+checks.append(("Wave 26 K2 10k values/budget/beats K3 10k",
+               (round(_k2_10k["val_bpc"], 4), round(_k2_10k["test_bpc"], 4),
+                _k2_10k["params"], _k2_10k["mac_per_token_approx"], _k2_10k["steps"])
+               == (2.2597, 2.1532, 297933, 289170, 10000)
+               and _k2_10k["val_bpc"] < 2.2714 and _k2_10k["test_bpc"] < 2.1590,
+               (round(_k2_10k["val_bpc"], 4), round(_k2_10k["test_bpc"], 4)),
+               (2.2597, 2.1532)))
+_log26 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 26", "Wave 27", "2.4582", "2.3563", "2.4531", "2.6556",
+                "2.5488", "2.6420", "2.2597", "2.4981", "NOT ACHIEVED",
+                "3× 速度目標は NOT ACHIEVED"]:
+    checks.append((f"HP_ARCH log Wave26/27 contains {_needle}", _needle in _log26, _needle in _log26, True))
+
+# --- Wave 27: fused inference kernels v5/v6/v7 (3x NOT achieved) ---
+_s5 = load("inference_speed_mm_kernel_v5.json")
+_s6 = load("inference_speed_mm_kernel_v6.json")
+_s7 = load("inference_speed_mm_kernel_v7.json")
+checks.append(("Wave 27 kernel JSON studies/models",
+               _s5["study"] == "inference_speed_mm_kernel_v5"
+               and _s6["study"] == "inference_speed_mm_kernel_v6"
+               and _s7["study"] == "inference_speed_mm_kernel_v7"
+               and set(_s6["models"]) == {"K1_M1_D412", "K2_M2_D315", "K3_M3_D266"}
+               and set(_s7["models"]) == {"K1_M1_D412", "K2_M2_D315", "K3_M3_D266"},
+               (list(_s6["models"]), list(_s7["models"])), "3 models each"))
+_diff_bad = []
+for _s, _tag in ((_s6, "v6"), (_s7, "v7")):
+    for _mn, _mr in _s["models"].items():
+        for _k, _v in _mr["kernel_max_abs_diff"].items():
+            if not (_v < 2e-6):
+                _diff_bad.append((_tag, _mn, _k, _v))
+checks.append(("Wave 27 v6/v7 kernel correctness < 2e-6", not _diff_bad, _diff_bad[:3], []))
+_ratio_bad = []
+_max_min = 0.0
+_max_med = 0.0
+for _s in (_s5, _s6, _s7):
+    for _mn, _mr in _s["models"].items():
+        _b1 = _mr["batch1_seq64"]
+        _tf_min = _b1["tf_eager"]["min_seconds"]
+        _tf_med = _b1["tf_eager"]["median_seconds"]
+        for _name, _st in _b1.items():
+            r_min = _tf_min / _st["min_seconds"]
+            r_med = _tf_med / _st["median_seconds"]
+            if abs(r_min - _st["speedup_vs_tf_eager_min"]) > 1e-6 or \
+               abs(r_med - _st["speedup_vs_tf_eager_median"]) > 1e-6:
+                _ratio_bad.append((_mn, _name))
+            if _name.startswith("mm_v"):
+                _max_min = max(_max_min, r_min)
+                _max_med = max(_max_med, r_med)
+checks.append(("Wave 27 kernel speedup ratios consistent", not _ratio_bad, _ratio_bad[:3], []))
+checks.append(("Wave 27 3x target not achieved (max measured < 3x)",
+               _max_min < 3.0 and _max_med < 3.0 and _max_med > 2.0,
+               (round(_max_min, 3), round(_max_med, 3)), "< 3.0"))
+for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _t26 = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave26/27 values",
+                   "2.4531" in _t26 and "2.4582" in _t26 and "2.6556" in _t26
+                   and "2.5488" in _t26 and "1.55" in _t26, True, True))
+_readme26 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["Wave 26", "Wave 27", "2.4582", "2.3563", "2.4531", "2.6556",
+                "2.5488", "2.2597", "2.4981", "NOT ACHIEVED"]:
+    checks.append((f"README Wave26/27 contains {_needle}", _needle in _readme26, _needle in _readme26, True))
 
 bad = [c for c in checks if not c[1]]
 for c in checks:

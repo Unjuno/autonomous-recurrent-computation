@@ -43,6 +43,7 @@ class MultiMatrixStepLM(nn.Module):
                  inject_each_inner: bool = False,
                  readout_tok_skip: float = 0.0,
                  readout_tok_skip_learnable: bool = False,
+                 norm_pos: str = "z", preact_residual: float = 0.0,
                  n_mats_override=None):
         super().__init__()
         self.D, self.inner, self.n_mats = int(D), int(inner_steps), int(n_mats)
@@ -67,6 +68,8 @@ class MultiMatrixStepLM(nn.Module):
         self.inject_each_inner = bool(inject_each_inner)
         self.readout_tok_skip = float(readout_tok_skip)
         self.readout_tok_skip_learnable = bool(readout_tok_skip_learnable)
+        self.norm_pos = norm_pos
+        self.preact_residual = float(preact_residual)
         if self.fb_k < 1 or self.D < 12 + 2 * self.fb_k:
             raise ValueError("invalid fb_k")
         if activation == "gelu":
@@ -170,20 +173,40 @@ class MultiMatrixStepLM(nn.Module):
                     h = h + tok_add
                 prev_h = h
                 Wi = self.W[(phase + i) % self.n_mats]
-                z = h @ Wi.T
-                z = z + self.feedback * fb_vec
-                if self.z_bias:
-                    z = z + self.zb
                 if self.norm_kind in ("rms", "layer"):
                     gamma_i = self.gamma[i] if self.step_gamma else self.gamma
-                if self.norm_kind == "rms":
-                    z = z * torch.rsqrt(z.pow(2).mean(dim=-1, keepdim=True) + 1e-5) * gamma_i
-                elif self.norm_kind == "layer":
-                    mu = z.mean(dim=-1, keepdim=True)
-                    var = z.var(dim=-1, keepdim=True, unbiased=False)
-                    z = (z - mu) * torch.rsqrt(var + 1e-5) * gamma_i
-                if self.post_bias:
-                    z = z + self.pb
+                if self.norm_pos == "pre":
+                    if self.norm_kind == "rms":
+                        hn = prev_h * torch.rsqrt(prev_h.pow(2).mean(dim=-1, keepdim=True) + 1e-5) * gamma_i
+                    elif self.norm_kind == "layer":
+                        mu = prev_h.mean(dim=-1, keepdim=True)
+                        var = prev_h.var(dim=-1, keepdim=True, unbiased=False)
+                        hn = (prev_h - mu) * torch.rsqrt(var + 1e-5) * gamma_i
+                    else:
+                        hn = prev_h
+                    z = hn @ Wi.T
+                    if self.preact_residual != 0.0:
+                        z = z + self.preact_residual * prev_h
+                    z = z + self.feedback * fb_vec
+                    if self.z_bias:
+                        z = z + self.zb
+                    if self.post_bias:
+                        z = z + self.pb
+                else:
+                    z = h @ Wi.T
+                    if self.preact_residual != 0.0:
+                        z = z + self.preact_residual * prev_h
+                    z = z + self.feedback * fb_vec
+                    if self.z_bias:
+                        z = z + self.zb
+                    if self.norm_kind == "rms":
+                        z = z * torch.rsqrt(z.pow(2).mean(dim=-1, keepdim=True) + 1e-5) * gamma_i
+                    elif self.norm_kind == "layer":
+                        mu = z.mean(dim=-1, keepdim=True)
+                        var = z.var(dim=-1, keepdim=True, unbiased=False)
+                        z = (z - mu) * torch.rsqrt(var + 1e-5) * gamma_i
+                    if self.post_bias:
+                        z = z + self.pb
                 a = self.act(z)
                 if self.residual:
                     h = h + a
