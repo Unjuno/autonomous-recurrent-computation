@@ -61,6 +61,7 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
 | **K3_M3_D266 e_in=32 + EMA0.99** | 20,000 | **2.2214** | **2.1012** | 20.48M tokens, wall 381s solo |
 | **K3_M3_D266 e_in=32 + EMA0.99** | 40,000 | **2.1803** | **2.0484** | 40.96M tokens, wall 740s; TF b32 20k lr3e-4 2.1419/1.9978 が +0.0384/+0.0506 上 |
 | **K3_M3_D266 e_in=32 + EMA0.99** | 60,000 | **2.1595** | **2.0436** | 61.44M tokens, wall 1083s; 40k から -0.0208/-0.0048。TF 20k (40.96M tok) 2.1419/1.9978 とはトークン数 1.5x で +0.0176/+0.0458 劣る |
+| **K3_M3_D266 e_in=32 + EMA0.99 (80k warm-restart)** | **80,000** | **2.1427** | **2.0253** | 60k ckpt + 20k steps (lr1e-3→1e-4, wall 437s); 60k から -0.0168/-0.0183。TF 20k 2.1419/1.9978 と val ほぼ並び test +0.0275 (2x tokens; params/MAC 0.0997x/0.0980x) |
 
 ### Transformer d384 比較 (同一 20MB enwik8, vocab256; params 2,983,680, MAC 2,949,120)
 | model / run | tokens | val_bpc | test_bpc |
@@ -138,6 +139,10 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
   readout に raw token embedding を足す shortcut (λ=0.25..2, learnable) も全悪化
   (2.4780-2.5126 vs 2.4750; learnable は λ≈0 へ)。
   seq=128 で 5k step (同一 10.24M tokens、step 半減) 学習は seq64 10k step より全 eval 長で悪化。
+- **80k warm-restart**: 60k ckpt から 20k step (lr1e-3→1e-4) で val **2.1427** / test **2.0253**。
+  標準 seq64 で TF d384 20k lr3e-4 (2.1419/1.9978) と val はほぼ同等、test +0.0275 (2x tokens)。
+  80k model は seq512/1024 の held-out 評価で val **2.0588/2.1146** / test **1.9370/1.9092**
+  (60k の 2.0743/2.1294, 1.9546/1.9290 から改善; eval 窓は seq ごとに異なる)。
 - **データ以上の汎化の兆候 (Wave 19/23)**: 60k EMA モデルでも 64 token 学習のまま 1024 token まで
   無再学習で状態継続可能 (matched-window reposition64..1023 で val -0.0753 / test -0.0816 bpc;
   位置0..63 logits 完全一致)。train 250KB の極低データでは ours 3.1181/2.9860 vs TF 3.5875/3.4363
@@ -1118,6 +1123,39 @@ seq64 7.45ms (外部GPU負荷で以前の interleaved min 1.50ms から悪化) �
 ただし外部プロセスが GPU を使用しており単一 SM カーネルの計測は不安定。TF の full-forward は
 トークン並列性で長文脈に強いため、decode (KV cache あり) を含む公平な速度比較と複数 SM カーネル
 最適化が別途必要。速度 ≥3x は未達のまま。
+
+## Wave 24: 60k モデルのフル長文脈評価と 80k warm-restart 継続学習 (2026-12-29)
+
+### 60k モデルの held-out 長文脈評価 (`eval_60k_context_full_v1.py`)
+同じ eval protocol (batch16, batches16, seed1234) で seq 長を変えてフル評価:
+| eval seq | val_bpc | test_bpc |
+|---:|---:|---:|
+| 64 | 2.1724 | 2.0148 |
+| 128 | 2.1592 | 1.9707 |
+| 256 | 2.1097 | 1.9901 |
+| 512 | 2.0743 | 1.9546 |
+| 1024 | 2.1294 | 1.9290 |
+※ seq ごとにサンプル窓が変わるため val は非単調 (1024 でやや上昇)、test は概ね単調改善。
+評価窓が異なる点に注意。それでも seq512/1024 では test **1.93-1.95**、val **2.07-2.13** に到達し、
+標準 seq64 protocol の TF d384 20k lr3e-4 (2.1419/1.9978) と同水準〜上 (ただし ours 60k は
+61.44M tokens、seq512/1024 は分布内長文脈、TF は 40.96M tokens ctx64)。
+
+### 80k warm-restart 継続学習 (`run_mm_inbot_continue_80k_v1.py`)
+60k EMA チェックポイントから 20,000 step 追加学習 (batch16 seq64, lr 1e-3→1e-4 cosine,
+EMA0.99, wall 437s; 合計 80k step = 81.92M tokens):
+| model | steps | val_bpc | test_bpc |
+|---|---:|---:|---:|
+| 60k single cosine | 60,000 | 2.1595 | 2.0436 |
+| **60k + 20k warm-restart lr1e-3→1e-4** | **80,000** | **2.1427** | **2.0253** |
+→ **-0.0168 / -0.0183** 改善。標準 seq64 で val は TF d384 20k lr3e-4 (2.1419) とほぼ並び、
+test は +0.0275 劣る (TF 40.96M tokens、ours 81.92M tokens; params 297,590=0.0997x、
+MAC 288,876=0.0980x)。80k モデルの seq512/1024 held-out 評価 (`eval_80k_context_full_v1.json`):
+| eval seq | val_bpc | test_bpc |
+|---:|---:|---:|
+| 512 | 2.0588 | 1.9370 |
+| 1024 | 2.1146 | 1.9092 |
+(60k の 2.0743/1.9546, 2.1294/1.9290 から更に改善。test は 1.9092。ただし eval protocol は
+batch16/batches16/seed1234、seq ごとに窓が異なり、訓練 tokens 81.92M、分布内長文脈。)
 
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 

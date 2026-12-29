@@ -1,0 +1,38 @@
+{
+  "study": "eval_60k_context_full_v1",
+  "train_steps": 60000,
+  "params": 297590,
+  "mac_per_token": 288876,
+  "state_floats": 266,
+  "eval_batch": 16,
+  "eval_batches": 16,
+  "eval_seed": 1234,
+  "results": {
+    "64": {
+      "val_bpc": 2.1723721003224425,
+      "test_bpc": 2.014791126158066,
+      "wall_seconds": 7.35921573638916
+    },
+    "128": {
+      "val_bpc": 2.1592065489270866,
+      "test_bpc": 1.970725161661466,
+      "wall_seconds": 15.087462186813354
+    },
+    "256": {
+      "val_bpc": 2.109659497347489,
+      "test_bpc": 1.9901238050296328,
+      "wall_seconds": 24.409642934799194
+    },
+    "512": {
+      "val_bpc": 2.074291114712733,
+      "test_bpc": 1.9545890721758297,
+      "wall_seconds": 46.770169496536255
+    },
+    "1024": {
+      "val_bpc": 2.1293548752818885,
+      "test_bpc": 1.928958572960155,
+      "wall_seconds": 98.39699387550354
+    }
+  },
+  "limits": "60k checkpoint trained seq64, evaluated on held-out windows of length seq (same batch/batches/seed across lengths); single seed; derived, NOT Original ARC."
+}

@@ -1,0 +1,19 @@
+{
+  "study": "mm_inbot_continue_80k_v1",
+  "name": "e32_D266_ema0.99_60k_plus_20k_warmrestart_lr1e-3",
+  "total_steps": 80000,
+  "additional_steps": 20000,
+  "continuation_lr": 0.001,
+  "continuation_lr_min": 0.0001,
+  "params": 297590,
+  "mac_per_token_approx": 288876,
+  "val_ce": 1.4851719476282597,
+  "val_bpc": 2.1426502037106934,
+  "test_ce": 1.4038418717682362,
+  "test_bpc": 2.0253157065923144,
+  "wall_seconds": 436.73099994659424,
+  "device": "cuda",
+  "limits": "Derived architecture; continuation from 60k EMA checkpoint with warm-restart cosine lr1e-3->1e-4 for 20k steps; NOT Original ARC; single seed.",
+  "within_target_params": true,
+  "within_target_mac": true
+}

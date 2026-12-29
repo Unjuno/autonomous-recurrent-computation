@@ -1,0 +1,22 @@
+{
+  "study": "eval_80k_context_full_v1",
+  "total_steps": 80000,
+  "params": 297590,
+  "mac_per_token": 288876,
+  "eval_batch": 16,
+  "eval_batches": 16,
+  "eval_seed": 1234,
+  "results": {
+    "512": {
+      "val_bpc": 2.0588144927018304,
+      "test_bpc": 1.9369943118369002,
+      "wall_seconds": 26.001261234283447
+    },
+    "1024": {
+      "val_bpc": 2.114615252674511,
+      "test_bpc": 1.9091877376376898,
+      "wall_seconds": 46.713181018829346
+    }
+  },
+  "limits": "80k continuation model evaluated on held-out windows of length 512/1024; same eval protocol as eval_60k_context_full_v1; single seed; derived."
+}

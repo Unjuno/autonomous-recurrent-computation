@@ -940,6 +940,37 @@ for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
     _t = (ROOT / _fn).read_text(encoding="utf-8")
     checks.append((f"{_fn} Wave23 values", "3.1181" in _t and "3.5875" in _t and "-0.4694" in _t, True, True))
 
+# --- Wave 24: 60k full context eval + 80k warm-restart continuation ---
+_e60 = load("eval_60k_context_full_v1.json")
+_e60_exp = {"64": (2.1724, 2.0148), "128": (2.1592, 1.9707), "256": (2.1097, 1.9901),
+            "512": (2.0743, 1.9546), "1024": (2.1294, 1.9290)}
+_e60_bad = [(k, round(v["val_bpc"], 4), round(v["test_bpc"], 4))
+            for k, v in _e60["results"].items()
+            if (round(v["val_bpc"], 4), round(v["test_bpc"], 4)) != _e60_exp[k]]
+checks.append(("Wave 24 60k full context eval values",
+               not _e60_bad and _e60["params"] == 297590 and _e60["mac_per_token"] == 288876,
+               _e60_bad, []))
+_c80 = load("mm_inbot_continue_80k_v1.json")
+checks.append(("Wave 24 80k continuation values/budget",
+               (round(_c80["val_bpc"], 4), round(_c80["test_bpc"], 4), _c80["params"],
+                _c80["mac_per_token_approx"], _c80["total_steps"], _c80["additional_steps"],
+                _c80["continuation_lr"], _c80["continuation_lr_min"]) ==
+               (2.1427, 2.0253, 297590, 288876, 80000, 20000, 0.001, 0.0001),
+               (round(_c80["val_bpc"], 4), round(_c80["test_bpc"], 4), _c80["total_steps"]),
+               (2.1427, 2.0253, 80000)))
+_e80 = load("eval_80k_context_full_v1.json")
+checks.append(("Wave 24 80k context 512/1024 values",
+               (round(_e80["results"]["512"]["val_bpc"], 4),
+                round(_e80["results"]["512"]["test_bpc"], 4),
+                round(_e80["results"]["1024"]["val_bpc"], 4),
+                round(_e80["results"]["1024"]["test_bpc"], 4)) == (2.0588, 1.9370, 2.1146, 1.9092),
+               {k: (round(v["val_bpc"], 4), round(v["test_bpc"], 4)) for k, v in _e80["results"].items()},
+               {"512": (2.0588, 1.9370), "1024": (2.1146, 1.9092)}))
+for _fn in ("HP_ARCH_EXPLORATION_LOG.md", "README.md", "EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _t24 = (ROOT / _fn).read_text(encoding="utf-8")
+    for _needle in ("2.1427", "2.0253", "2.0588", "1.9370", "2.1146", "1.9092"):
+        checks.append((f"{_fn} Wave24 contains {_needle}", _needle in _t24, _needle in _t24, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])
