@@ -1170,6 +1170,185 @@ for _needle in ["Wave 26", "Wave 27", "2.4582", "2.3563", "2.4531", "2.6556",
                 "2.5488", "2.2597", "2.4981", "NOT ACHIEVED"]:
     checks.append((f"README Wave26/27 contains {_needle}", _needle in _readme26, _needle in _readme26, True))
 
+# --- Wave 28: scaling measurements (width / topology / tokens / context / TF ref) ---
+_w28_exp = {
+    64: (35136, 26624, 3.1073, 3.0388),
+    128: (78208, 69632, 2.7846, 2.7015),
+    192: (137664, 129024, 2.6099, 2.5105),
+    256: (213504, 204800, 2.5238, 2.4251),
+    315: (297933, 289170, 2.4531, 2.3535),
+    384: (414336, 405504, 2.4266, 2.3204),
+    480: (607968, 599040, 2.3954, 2.2813),
+    640: (1012608, 1003520, 2.3590, 2.2532),
+}
+_w28_files = {}
+_w28_bad = []
+for D, exp in _w28_exp.items():
+    fn = "mm_frontier_v1_K2_M2_D315.json" if D == 315 else f"scaling_width_v1_D{D}.json"
+    _w28_files[D] = fn
+    j = load(fn)
+    got = (j["params"], j["mac_per_token_approx"], round(j["val_bpc"], 4),
+           round(j["test_bpc"], 4))
+    if got != exp:
+        _w28_bad.append((D, got))
+checks.append(("Wave 28 width scaling values", not _w28_bad, _w28_bad, []))
+_w28_pts = [load(_w28_files[D]) for D in sorted(_w28_exp)]
+checks.append(("Wave 28 width monotonic improvement with D",
+               all(_w28_pts[i]["val_bpc"] > _w28_pts[i + 1]["val_bpc"]
+                   and _w28_pts[i]["test_bpc"] > _w28_pts[i + 1]["test_bpc"]
+                   for i in range(len(_w28_pts) - 1)), True, True))
+_s28 = load("scaling_v1_summary.json")
+_wf = _s28["width"]["fit_val_vs_log10_mac"]
+_wsub = _s28["width"]["fit_within_budget_val_vs_log10_mac"]
+checks.append(("Wave 28 width power-law fits",
+               (round(_wf["slope"], 3), round(_wf["r2"], 3),
+                round(_wsub["slope"], 3), round(_wsub["r2"], 3)) == (-0.472, 0.922, -0.633, 0.986),
+               (round(_wf["slope"], 3), round(_wf["r2"], 3),
+                round(_wsub["slope"], 3), round(_wsub["r2"], 3)),
+               (-0.472, 0.922, -0.633, 0.986)))
+_tf_exp = {
+    48: (65920, 61440, 3.5455, 3.5117),
+    64: (104192, 98304, 3.3066, 3.2504),
+    96: (205312, 196608, 3.0906, 3.0297),
+    128: (339200, 327680, 2.9356, 2.8700),
+    192: (705280, 688128, 2.7991, 2.7157),
+    256: (1202432, 1179648, 2.7132, 2.6291),
+    384: (2589952, 2555904, 2.6475, 2.5597),
+}
+_tf_bad = []
+for d, exp in _tf_exp.items():
+    j = load(f"scaling_tf_v1_d{d}.json")
+    got = (j["params"], j["mac_per_token_approx"], round(j["val_bpc"], 4),
+           round(j["test_bpc"], 4))
+    if got != exp:
+        _tf_bad.append((d, got))
+checks.append(("Wave 28 TF reference scaling values", not _tf_bad, _tf_bad, []))
+_tff = _s28["tf_width"]["fit_val_vs_log10_mac"]
+checks.append(("Wave 28 TF scaling fit",
+               (round(_tff["slope"], 3), round(_tff["r2"], 3)) == (-0.546, 0.937),
+               (round(_tff["slope"], 3), round(_tff["r2"], 3)), (-0.546, 0.937)))
+_topo_exp = {
+    ("0.5", "1"): (206, 110418, 101764, 2.7651, 2.6854),
+    ("0.5", "2"): (158, 104038, 95432, 2.6869, 2.5904),
+    ("0.5", "3"): (133, 99952, 91371, 2.7036, 2.6076),
+    ("0.5", "4"): (118, 98246, 89680, 2.7252, 2.6291),
+    ("0.75", "1"): (309, 193230, 184473, 2.6329, 2.5402),
+    ("0.75", "2"): (236, 188044, 179360, 2.5454, 2.4409),
+    ("0.75", "3"): (200, 186248, 177600, 2.5530, 2.4518),
+    ("0.75", "4"): (176, 183216, 174592, 2.5872, 2.4782),
+    ("1.0", "1"): (412, 297260, 288400, 2.5488, 2.4445),
+    ("1.0", "2"): (315, 297933, 289170, 2.4531, 2.3535),
+    ("1.0", "3"): (266, 297590, 288876, 2.4750, 2.3615),
+    ("1.0", "4"): (235, 297263, 288580, 2.5101, 2.4034),
+    ("1.5", "1"): (618, 568974, 559908, 2.4625, 2.3565),
+    ("1.5", "2"): (472, 590424, 581504, 2.3920, 2.2798),
+    ("1.5", "3"): (399, 601362, 592515, 2.4189, 2.2985),
+    ("1.5", "4"): (352, 605792, 596992, 2.4536, 2.3465),
+}
+_topo_bad = []
+_topo_vals = {}
+for (s, K), exp in _topo_exp.items():
+    if s == "1.0":
+        fn = {"1": "mm_frontier_v1_K1_M1_D412.json", "2": "mm_frontier_v1_K2_M2_D315.json",
+              "3": "mm_frontier_v1_K3_M3_D266.json", "4": "mm_frontier_v1_K4_M4_D235.json"}[K]
+    else:
+        fn = f"scaling_topology_v1_s{s}_K{K}_D{exp[0]}.json"
+    j = load(fn)
+    got = (j["D"], j["params"], j["mac_per_token_approx"], round(j["val_bpc"], 4),
+           round(j["test_bpc"], 4))
+    _topo_vals[(s, K)] = (j["val_bpc"], j["test_bpc"])
+    if got != exp:
+        _topo_bad.append(((s, K), got))
+checks.append(("Wave 28 topology x budget values", not _topo_bad, _topo_bad, []))
+checks.append(("Wave 28 K2 best at every scale",
+               all(_topo_vals[(s, "2")][0] < min(_topo_vals[(s, k)][0] for k in ("1", "3", "4"))
+                   for s in ("0.5", "0.75", "1.0", "1.5")), True, True))
+_tok_exp = {
+    1000: (1024000, 2.5958, 2.5001),
+    2000: (2048000, 2.4531, 2.3535),
+    5000: (5120000, 2.3264, 2.2219),
+    10000: (10240000, 2.2597, 2.1532),
+    20000: (20480000, 2.2068, 2.0931),
+}
+_tok_files = {1000: "scaling_tokens_v1_steps1000.json",
+              2000: "mm_frontier_v1_K2_M2_D315.json",
+              5000: "scaling_tokens_v1_steps5000.json",
+              10000: "mm_k2_validate_v1_D315_M2_I2_e32_10k_s0.json",
+              20000: "scaling_tokens_v1_steps20000.json"}
+_tok_bad = []
+_tok_pts = []
+for st, exp in _tok_exp.items():
+    j = load(_tok_files[st])
+    _tok_pts.append(j)
+    got = (st * 16 * 64, round(j["val_bpc"], 4), round(j["test_bpc"], 4))
+    if got != exp or j["params"] != 297933 or j["mac_per_token_approx"] != 289170:
+        _tok_bad.append((st, got))
+checks.append(("Wave 28 token scaling values", not _tok_bad, _tok_bad, []))
+checks.append(("Wave 28 token scaling monotonic",
+               all(_tok_pts[i]["val_bpc"] > _tok_pts[i + 1]["val_bpc"]
+                   and _tok_pts[i]["test_bpc"] > _tok_pts[i + 1]["test_bpc"]
+                   for i in range(len(_tok_pts) - 1)), True, True))
+_tkf = _s28["tokens"]["fit_val_vs_log10_tokens"]
+_tktf = _s28["tokens"]["fit_test_vs_log10_tokens"]
+checks.append(("Wave 28 token scaling fit",
+               (round(_tkf["slope"], 3), round(_tkf["r2"], 3),
+                round(_tktf["slope"], 3)) == (-0.295, 0.967, -0.308),
+               (round(_tkf["slope"], 3), round(_tkf["r2"], 3), round(_tktf["slope"], 3)),
+               (-0.295, 0.967, -0.308)))
+_c28 = load("eval_k2_10k_context_v1.json")
+_ctx_exp = {"64": (2.2757, 2.1237), "128": (2.2640, 2.0912),
+            "256": (2.2125, 2.1164), "512": (2.1915, 2.0841),
+            "1024": (2.2451, 2.0544)}
+_ctx_bad = []
+for k, exp in _ctx_exp.items():
+    r = _c28["results"][k]
+    got = (round(r["val_bpc"], 4), round(r["test_bpc"], 4))
+    if got != exp:
+        _ctx_bad.append((k, got))
+checks.append(("Wave 28 K2 10k context eval values",
+               not _ctx_bad and _c28["params"] == 297933
+               and _c28["mac_per_token"] == 289170 and _c28["train_steps"] == 10000,
+               _ctx_bad, []))
+_ch1024 = _c28["results"]["1024"]["test_chunks64_bpc"]
+checks.append(("Wave 28 K2 10k seq1024 chunks trend",
+               len(_ch1024) == 16 and _ch1024[-1] < _ch1024[0] - 0.15
+               and len(_c28["results"]["1024"]["val_chunks64_bpc"]) == 16,
+               (round(_ch1024[0], 4), round(_ch1024[-1], 4)), "last << first"))
+_cf28 = load("context_extrapolation_k2_10k_fair_v1.json")
+_cf_bad = []
+for seq, split, exp in (("512", "val", -0.0713), ("512", "test", -0.0719),
+                        ("1024", "val", -0.0702), ("1024", "test", -0.0765)):
+    r = _cf28["windows"][seq][split]
+    if round(r["delta_continuous_minus_reset64_bpc"], 4) != exp or \
+       r["first64_max_abs_logit_diff"] != 0.0:
+        _cf_bad.append((seq, split, r["delta_continuous_minus_reset64_bpc"],
+                        r["first64_max_abs_logit_diff"]))
+checks.append(("Wave 28 K2 10k fair context control",
+               not _cf_bad and _cf28["params"] == 297933
+               and _cf28["mac_per_token"] == 289170 and _cf28["state_floats"] == 315,
+               _cf_bad, []))
+checks.append(("Wave 28 summary JSON and report exist",
+               all(k in _s28 for k in ("width", "tf_width", "topology", "tokens",
+                                       "context_k2_10k", "context_k2_10k_fair"))
+               and (ROOT / "SCALING_REPORT.md").exists(), True, True))
+_log28 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 28", "3.1073", "2.3590", "-0.472", "2.6869", "2.3920",
+                "2.5958", "2.2068", "-0.295", "-0.0713"]:
+    checks.append((f"HP_ARCH log Wave28 contains {_needle}", _needle in _log28, _needle in _log28, True))
+_readme28 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["Wave 28", "3.1073", "2.3590", "-0.472", "2.6869", "2.3920",
+                "2.5958", "2.2068", "-0.295", "2.2757", "-0.0713"]:
+    checks.append((f"README Wave28 contains {_needle}", _needle in _readme28, _needle in _readme28, True))
+for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _t28 = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave28 values",
+                   "3.1073" in _t28 and "2.3590" in _t28 and "-0.472" in _t28
+                   and "2.5958" in _t28 and "-0.0713" in _t28, True, True))
+_rep28 = (ROOT / "SCALING_REPORT.md").read_text(encoding="utf-8")
+for _needle in ["3.1073", "2.3590", "3.5455", "2.6475", "2.6869", "2.3920",
+                "2.5958", "2.2068", "-0.0713", "-0.0765"]:
+    checks.append((f"SCALING_REPORT contains {_needle}", _needle in _rep28, _needle in _rep28, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

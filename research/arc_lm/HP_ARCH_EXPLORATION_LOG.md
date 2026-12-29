@@ -1278,6 +1278,82 @@ state 315 floats, KV なし。seed 差を超えて安定した改善。
   3× には barrier 削減 (単一 SM 保持/協調 launch/低精度化) や KV-cache decode など別プロトコル検討が必要。
   KV-cache-aware TF decode 比較は未実施 (今後の課題)。shared-GPU noise のため数値は方向性のみ。
 
+## Wave 28: scaling 測定 (width / topology x budget / tokens / context / TF reference)
+すべて derived / NOT Original ARC、seed0、特記なければ 2k steps / batch16 / seq64 /
+Adam cosine lr3e-3→3e-4 / EMA0.99。`run_scaling_width_v1.py`, `run_scaling_topology_v1.py`,
+`run_scaling_tokens_v1.py`, `run_scaling_tf_v1.py`, `eval_k2_10k_context_v1.py`,
+`context_extrapolation_k2_10k_fair_v1.py`, 統合 `summarize_scaling_v1.py` →
+`SCALING_REPORT.md`, `results/scaling_v1_summary.json`。D>315 や scale s>1 は目標予算外の
+scaling 診断であり target 主張ではない。
+
+### 28a. width scaling (K2_M2_I2 e_in32, D=64..640)
+| D | params | MAC | val_bpc | test_bpc | wall(s) |
+|---:|---:|---:|---:|---:|---:|
+| 64 | 35,136 | 26,624 | 3.1073 | 3.0388 | 67.8 |
+| 128 | 78,208 | 69,632 | 2.7846 | 2.7015 | 56.4 |
+| 192 | 137,664 | 129,024 | 2.6099 | 2.5105 | 60.1 |
+| 256 | 213,504 | 204,800 | 2.5238 | 2.4251 | 63.1 |
+| 315 | 297,933 | 289,170 | 2.4531 | 2.3535 | 77.7 |
+| 384 | 414,336 | 405,504 | 2.4266 | 2.3204 | 79.1 |
+| 480 | 607,968 | 599,040 | 2.3954 | 2.2813 | 99.0 |
+| 640 | 1,012,608 | 1,003,520 | 2.3590 | 2.2532 | 121.4 |
+- 単調改善 (D64→640 で val -0.748 / test -0.786)。log10 MAC フィット: val **-0.472 bpc/decade** (R²=0.922),
+  test -0.498 (R²=0.922)。目標予算内 D≤315 のみ: val **-0.633** (R²=0.986)。
+- local slope は -0.77/decade (D64→128) → -0.16 (D480→640) と減衰 (固定 2k tokens での当然の収穫逓減;
+  large D は未学習気味の可能性)。
+
+### 28b. Transformer reference scaling (L2, ff=2d, ctx64, AdamW lr1e-3 const, 2k)
+| d | params | MAC | val_bpc | test_bpc |
+|---:|---:|---:|---:|---:|
+| 48 | 65,920 | 61,440 | 3.5455 | 3.5117 |
+| 64 | 104,192 | 98,304 | 3.3066 | 3.2504 |
+| 96 | 205,312 | 196,608 | 3.0906 | 3.0297 |
+| 128 | 339,200 | 327,680 | 2.9356 | 2.8700 |
+| 192 | 705,280 | 688,128 | 2.7991 | 2.7157 |
+| 256 | 1,202,432 | 1,179,648 | 2.7132 | 2.6291 |
+| 384 | 2,589,952 | 2,555,904 | 2.6475 | 2.5597 |
+- TF も滑らかに改善: val slope **-0.546 bpc/decade** (R²=0.937)。ただし同予算比較では ours が大幅に下:
+  K2 D256 (213k/205k) 2.5238 vs TF d96 (205k/197k) 3.0906 (-0.567);
+  K2 D315 (298k/289k) 2.4531 vs TF d128 (339k/328k) 2.9356 (-0.483);
+  K2 D640 (1.01M/1.00M) 2.3590 vs TF d256 (1.20M/1.18M) 2.7132 (-0.354)。
+  ※ TF は lr1e-3 constant の既存 baseline 流儀で、ours の cosine+EMA と学習処方は異なる。
+
+### 28c. topology × budget scaling (M=I=K, D=s*baseD; base K1..K4 D=412,315,266,235)
+各 scale で K1..K4 の params/MAC はほぼ等しい (s=0.5 ~90-110k, s=0.75 ~175-193k,
+s=1.0 ~289k, s=1.5 ~560-606k; MAC 約 6.4× 範囲)。
+| s | K1 val/test | K2 val/test | K3 val/test | K4 val/test | best |
+|---:|---|---|---|---|---|
+| 0.5 | 2.7651/2.6854 | **2.6869/2.5904** | 2.7036/2.6076 | 2.7252/2.6291 | K2 |
+| 0.75 | 2.6329/2.5402 | **2.5454/2.4409** | 2.5530/2.4518 | 2.5872/2.4782 | K2 |
+| 1.0 | 2.5488/2.4445 | **2.4531/2.3535** | 2.4750/2.3615 | 2.5101/2.4034 | K2 |
+| 1.5 | 2.4625/2.3565 | **2.3920/2.2798** | 2.4189/2.2985 | 2.4536/2.3465 | K2 |
+- **全 scale で K2 (M=I=2) が最良**。K2 の K3 に対する margin は val -0.008〜-0.027 で安定。
+  budget が 6× 変わっても最適 topology は K2 のまま (scaling しても崩れない)。
+
+### 28d. token/step scaling (K2_M2_D315, seed0)
+| steps | tokens | val_bpc | test_bpc | wall(s) |
+|---:|---:|---:|---:|---:|
+| 1,000 | 1,024,000 | 2.5958 | 2.5001 | 40.8 |
+| 2,000 | 2,048,000 | 2.4531 | 2.3535 | 77.7 |
+| 5,000 | 5,120,000 | 2.3264 | 2.2219 | 165.3 |
+| 10,000 | 10,240,000 | 2.2597 | 2.1532 | 269.0 |
+| 20,000 | 20,480,000 | 2.2068 | 2.0931 | 463.9 |
+- log10 tokens fit: val **-0.295 bpc/decade** (R²=0.967), test -0.308 (R²=0.970)。
+  local slope は -0.47 (1k→2k) → -0.18 (10k→20k) と収穫逓減だが単調改善は継続。
+
+### 28e. context-length scaling & fair control (K2_M2_D315 10k checkpoint, trained seq64)
+- full held-out eval (batch16, batches16, seed1234; 60k K3 と同じ protocol):
+  seq64 2.2757/2.1237, 128 2.2640/2.0912, 256 2.2125/2.1164, 512 **2.1915**/2.0841,
+  1024 2.2451/**2.0544** (val は 512 最良、test は 1024 最良; 窓サンプル差で val は ±0.05 程度揺れる)。
+- matched-window fair control (連続状態 vs 64 毎 reset; 先頭64 logits 差 0.0):
+  seq512 val 2.2493 vs 2.3206 (**-0.0713**), test 2.1171 vs 2.1889 (**-0.0719**);
+  seq1024 val 2.2114 vs 2.2815 (**-0.0702**), test 2.1384 vs 2.2149 (**-0.0765**)。
+  10k でも 60k K3 (-0.075〜-0.082) と同程度の状態再利用 gain を確認。
+- seq1024 の 64-token chunk 別 bpc (test): 2.219 → 1.999 と後半ほど低下
+  (val chunks はサンプル noise で非単調)。長文脈で状態が実際に働くことを再確認。
+- 限界: 単一 seed・enwik8 20MB bytes のみ・width/topology は 2k steps 固定 (large D は未学習気味)、
+  TF reference は別学習処方、over-budget 点は診断のみ。frontier / 3× 等の最終目標は引き続き NOT ACHIEVED。
+
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 
 ### 新規スクリプト
