@@ -1,0 +1,71 @@
+{
+  "study": "io_time_evolution_pilot_v1",
+  "description": "Input-side IO clamped/time-evolved for first D updates vs one-shot D=0; Original ARC W/phi/readout unchanged.",
+  "task": "PS02 joint quadratic: u^2@t2, v^2@t4, w^2@t6; width28 horizon8, Gaussian init, Adam lr3e-3 clip1, batch32",
+  "updates": 6000,
+  "clamps": [
+    0,
+    1,
+    2,
+    4,
+    6
+  ],
+  "seeds": [
+    9701,
+    9702,
+    9703,
+    9704,
+    9705,
+    9706,
+    9707,
+    9708
+  ],
+  "summary": {
+    "D0": {
+      "n": 8,
+      "pass_val_001": 8,
+      "pass_test_001": 8,
+      "median_val_max_nmse": 0.001995449633378084,
+      "median_test_max_nmse": 0.0019840999073105557,
+      "gate_001_median": 1000.0,
+      "median_wall_seconds": 2.3502208499994595
+    },
+    "D1": {
+      "n": 8,
+      "pass_val_001": 8,
+      "pass_test_001": 8,
+      "median_val_max_nmse": 0.002003291135208601,
+      "median_test_max_nmse": 0.00190686489803326,
+      "gate_001_median": 1000.0,
+      "median_wall_seconds": 2.348598700002185
+    },
+    "D2": {
+      "n": 8,
+      "pass_val_001": 8,
+      "pass_test_001": 8,
+      "median_val_max_nmse": 0.001637863871825481,
+      "median_test_max_nmse": 0.0017461254651180242,
+      "gate_001_median": 1000.0,
+      "median_wall_seconds": 2.3680694499962556
+    },
+    "D4": {
+      "n": 8,
+      "pass_val_001": 8,
+      "pass_test_001": 8,
+      "median_val_max_nmse": 0.0013959051479560266,
+      "median_test_max_nmse": 0.0014236604882886922,
+      "gate_001_median": 1000.0,
+      "median_wall_seconds": 2.5391133000048285
+    },
+    "D6": {
+      "n": 8,
+      "pass_val_001": 8,
+      "pass_test_001": 8,
+      "median_val_max_nmse": 0.001342270673393368,
+      "median_test_max_nmse": 0.0013280680225593463,
+      "gate_001_median": 1000.0,
+      "median_wall_seconds": 2.5754769500017574
+    }
+  },
+  "limits": "Pilot only: width28, one synthetic task family, 8 seeds, CPU NumPy, clamped-input IO is a derived delivery variant not present in frozen arc/core.py; no Transformer comparison."
+}
