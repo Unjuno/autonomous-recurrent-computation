@@ -1,0 +1,22 @@
+{
+  "study": "data_efficiency_v1",
+  "model": "tf",
+  "subset_bytes": 250000,
+  "train_tokens_seen": 250000,
+  "steps": 5000,
+  "tokens_processed": 5120000,
+  "seed": 0,
+  "lr": 0.001,
+  "batch": 16,
+  "seq": 64,
+  "optimizer": "AdamW wd0.01 const-lr",
+  "params": 2983680,
+  "mac_per_token_approx": 2949120,
+  "val_ce": 2.4866852462291718,
+  "val_bpc": 3.5875284729865773,
+  "test_ce": 2.3818295672535896,
+  "test_bpc": 3.4362537049194595,
+  "wall_seconds": 105.40997982025146,
+  "device": "cuda",
+  "limits": "Derived vs TF baseline on reduced 20MB enwik8 train slice; single seed; not equal-quality efficiency proof."
+}

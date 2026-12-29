@@ -1,0 +1,43 @@
+{
+  "study": "inference_speed_context_scaling_v1",
+  "random_weights": true,
+  "mm_params": 296176,
+  "mm_mac_per_token": 234240,
+  "tf_params": 3155712,
+  "tf_ctx": 512,
+  "results": {
+    "64": {
+      "mm_min_s": 0.0074550650000674065,
+      "mm_median_s": 0.007503064999946218,
+      "tf_min_s": 0.0021671150001566276,
+      "tf_median_s": 0.0023455950000425218,
+      "speedup_min": 0.2906902891037212,
+      "speedup_median": 0.3126182433524613
+    },
+    "128": {
+      "mm_min_s": 0.014175059999979566,
+      "mm_median_s": 0.015562379999937547,
+      "tf_min_s": 0.0022706699999616832,
+      "tf_median_s": 0.003289164999841887,
+      "speedup_min": 0.16018768174279024,
+      "speedup_median": 0.21135359757666158
+    },
+    "256": {
+      "mm_min_s": 0.0092738700001064,
+      "mm_median_s": 0.014719239999976708,
+      "tf_min_s": 0.0017294299999775832,
+      "tf_median_s": 0.003159849999792641,
+      "speedup_min": 0.1864841754259809,
+      "speedup_median": 0.21467480656593965
+    },
+    "512": {
+      "mm_min_s": 0.018543119999958436,
+      "mm_median_s": 0.018578440000055707,
+      "tf_min_s": 0.0023395500000333415,
+      "tf_median_s": 0.003373719999945024,
+      "speedup_min": 0.12616808822024478,
+      "speedup_median": 0.1815932876998773
+    }
+  },
+  "limits": "Random weights, batch1; TF uses ctx=512 (learned pos table larger than ctx64 baseline); derived fused kernel K3_M3_D240 (not final input-bottleneck model). Directional scaling test."
+}

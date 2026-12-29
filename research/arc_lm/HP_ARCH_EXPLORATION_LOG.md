@@ -138,6 +138,10 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
   readout に raw token embedding を足す shortcut (λ=0.25..2, learnable) も全悪化
   (2.4780-2.5126 vs 2.4750; learnable は λ≈0 へ)。
   seq=128 で 5k step (同一 10.24M tokens、step 半減) 学習は seq64 10k step より全 eval 長で悪化。
+- **データ以上の汎化の兆候 (Wave 19/23)**: 60k EMA モデルでも 64 token 学習のまま 1024 token まで
+  無再学習で状態継続可能 (matched-window reposition64..1023 で val -0.0753 / test -0.0816 bpc;
+  位置0..63 logits 完全一致)。train 250KB の極低データでは ours 3.1181/2.9860 vs TF 3.5875/3.4363
+  (-0.469/-0.450; single seed, TF subset lr 未調整)。batch32/64 は wall 短縮するが品質は batch16 未満。
 - **データ以上の汎化の兆候 (Wave 19)**: 64 token 学習のまま 512 token へ無再学習で状態継続可能。
   同一 512-token 窓・位置 64..511 で連続状態は 64 リセットより val -0.0662 / test -0.0717 bpc 良く、
   最初の 64 位置の logits は完全一致 (max diff 0.0)。par 297,590 / MAC 288,876 / 状態 266 floats のまま。
@@ -1075,6 +1079,45 @@ h_read = h_final + lambda * tok_add を head 入力のみに適用 (状態 h の
   TF b32 20k lr3e-4 (40.96M tokens) 2.1419/1.9978 に対し 60k (1.5x tokens) で
   val +0.0176 / test +0.0458 とまだ劣る。params 297,590 / MAC 288,876 は変わらない。
 - 60k チェックポイントを保存: `C:\Users\junny\AppData\Local\Temp\opencode\mm_inbot_ckpt_e32_D266_60k.pt`。
+
+## Wave 23: batch 学習効率・250KB 低データ・60k 文脈外挿 (2026-12-29)
+
+### batch size 比較 (e32 D266, EMA0.99, 全て 40.96M tokens, lr3e-3→3e-4)
+| config | steps | batch | val_bpc | test_bpc | wall |
+|---|---:|---:|---:|---:|---:|
+| **b16** | 40,000 | 16 | **2.1803** | **2.0484** | 740s |
+| b32 | 20,000 | 32 | 2.1828 | 2.0649 | 721s |
+| b64 | 10,000 | 64 | 2.1919 | 2.0733 | 532s |
+→ 大 batch は wall を約 1.4x 短縮 (b64) できるが test が +0.016〜0.025 悪化。batch16 が品質最良
+(b32 は val 同等・test +0.017)。学習スループットだけなら b64 が有利というトレードオフ。
+
+### さらに低データ: train 250KB のみ 5k step (5.12M tokens)
+| model | params | MAC | val_bpc | test_bpc |
+|---|---:|---:|---:|---:|
+| e32 D266 M3 K3 EMA0.99 | 297,590 (0.0997x) | 288,876 (0.0980x) | **3.1181** | **2.9860** |
+| TF d384 ctx64 | 2,983,680 | 2,949,120 | 3.5875 | 3.4363 |
+→ **-0.4694 / -0.4503 bpc**。1MB では -0.0682/-0.0692、full 18MB では -0.0574/-0.0611 だったので、
+データが減るほど ours の相対優位が大きくなる (TF 3M params が 250KB で過学習しやすい)。
+※ single seed、TF は constant AdamW lr1e-3 で subset 未調整、ours は cosine tuned の注意付き。
+
+### 60k チェックポイントでの文脈外挿 (matched windows; 初出64位置 logits max diff 0.0)
+| eval seq | split | continuous bpc | reset-every-64 bpc | delta |
+|---:|---|---:|---:|---:|
+| 512 | val | 2.1302 | 2.2076 | **-0.0774** |
+| 512 | test | 1.9834 | 2.0638 | **-0.0804** |
+| 1024 | val | 2.1030 | 2.1783 | **-0.0753** |
+| 1024 | test | 2.0092 | 2.0907 | **-0.0816** |
+→ 60k モデルでも seq=64 学習のまま 1024 token (16x) まで状態継続が有効。tail tokens val/test
+各 57,344 (512) / 122,880 (1024)。params 297,590 / MAC 288,876 / state 266 floats 固定。
+（raw eval seq64 の 2.1595/2.0436 と比べ、seq1024 continuous は 2.1030/2.0092 とさらに低い）
+
+### 速度の文脈スケーリング (inconclusive / shared GPU noise)
+`inference_speed_context_scaling_v1.py` を共有 GPU で測定したところ、TF eager (ctx=512) は
+seq64 2.17ms → seq512 2.34ms と全トークン並列でほぼ伸びない一方、単一block融合カーネル v1 は
+seq64 7.45ms (外部GPU負荷で以前の interleaved min 1.50ms から悪化) → seq512 18.54ms と線形増加。
+ただし外部プロセスが GPU を使用しており単一 SM カーネルの計測は不安定。TF の full-forward は
+トークン並列性で長文脈に強いため、decode (KV cache あり) を含む公平な速度比較と複数 SM カーネル
+最適化が別途必要。速度 ≥3x は未達のまま。
 
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 

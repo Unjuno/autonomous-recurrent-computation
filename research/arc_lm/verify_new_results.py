@@ -879,6 +879,67 @@ for _fn in ("HP_ARCH_EXPLORATION_LOG.md", "README.md", "EXPERIMENT_LIST.md", "MA
                    ("Wave 22" in _txt22 or _fn != "HP_ARCH_EXPLORATION_LOG.md")
                    and "2.1595" in _txt22 and "2.0436" in _txt22, True, True))
 
+# --- Wave 23: batch training efficiency, 250KB low-data, 60k context extrapolation ---
+_w23_b = {
+    "mm_inbot_batch_v1_b32_20k.json": (2.1828, 2.0649),
+    "mm_inbot_batch_v1_b64_10k.json": (2.1919, 2.0733),
+}
+_w23b_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4))
+             for f, exp in _w23_b.items()
+             if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4)) != exp
+             or load(f)["params"] != 297590 or load(f)["mac_per_token_approx"] != 288876
+             or load(f)["tokens_processed"] != 40960000]
+checks.append(("Wave 23 batch-size training values", not _w23b_bad, _w23b_bad, []))
+_d250m = load("data_eff_v1_mm_sub250000_st5000_s0.json")
+_d250t = load("data_eff_v1_tf_sub250000_st5000_s0.json")
+checks.append(("Wave 23 250KB low-data ours vs TF",
+               (round(_d250m["val_bpc"], 4), round(_d250m["test_bpc"], 4),
+                round(_d250t["val_bpc"], 4), round(_d250t["test_bpc"], 4),
+                round(_d250m["val_bpc"] - _d250t["val_bpc"], 4),
+                round(_d250m["test_bpc"] - _d250t["test_bpc"], 4),
+                _d250m["params"], _d250t["params"]) ==
+               (3.1181, 2.9860, 3.5875, 3.4363, -0.4694, -0.4503, 297590, 2983680),
+               (round(_d250m["val_bpc"], 4), round(_d250t["val_bpc"], 4)),
+               (3.1181, 3.5875)))
+_c60 = load("context_extrapolation_60k_fair_v1.json")
+_c60w = _c60["windows"]
+checks.append(("Wave 23 60k context 512/1024 matched windows",
+               _c60["train_steps"] == 60000 and _c60["state_floats"] == 266
+               and round(_c60w["512"]["val"]["continuous_val_bpc"], 4) == 2.1302
+               and round(_c60w["512"]["val"]["reset64_val_bpc"], 4) == 2.2076
+               and round(_c60w["512"]["val"]["delta_continuous_minus_reset64_bpc"], 4) == -0.0774
+               and round(_c60w["512"]["test"]["continuous_val_bpc"], 4) == 1.9834
+               and round(_c60w["512"]["test"]["reset64_val_bpc"], 4) == 2.0638
+               and round(_c60w["512"]["test"]["delta_continuous_minus_reset64_bpc"], 4) == -0.0804
+               and round(_c60w["1024"]["val"]["continuous_val_bpc"], 4) == 2.1030
+               and round(_c60w["1024"]["val"]["reset64_val_bpc"], 4) == 2.1783
+               and round(_c60w["1024"]["val"]["delta_continuous_minus_reset64_bpc"], 4) == -0.0753
+               and round(_c60w["1024"]["test"]["continuous_val_bpc"], 4) == 2.0092
+               and round(_c60w["1024"]["test"]["reset64_val_bpc"], 4) == 2.0907
+               and round(_c60w["1024"]["test"]["delta_continuous_minus_reset64_bpc"], 4) == -0.0816
+               and _c60w["512"]["val"]["first64_max_abs_logit_diff"] == 0.0
+               and _c60w["1024"]["test"]["first64_max_abs_logit_diff"] == 0.0,
+               (round(_c60w["512"]["val"]["delta_continuous_minus_reset64_bpc"], 4),
+                round(_c60w["1024"]["test"]["delta_continuous_minus_reset64_bpc"], 4)),
+               (-0.0774, -0.0816)))
+_cs = load("inference_speed_context_scaling_v1.json")
+checks.append(("Wave 23 context speed scaling recorded (inconclusive)",
+               _cs["mm_params"] == 296176 and _cs["mm_mac_per_token"] == 234240
+               and _cs["results"]["64"]["mm_min_s"] > 0
+               and _cs["results"]["512"]["tf_min_s"] > 0,
+               (round(_cs["results"]["64"]["tf_min_s"] * 1000, 2),
+                round(_cs["results"]["512"]["tf_min_s"] * 1000, 2)),
+               ("recorded", "recorded")))
+_log23 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 23", "3.1181", "3.5875", "-0.4694", "2.1030", "2.0092", "-0.0774", "-0.0816"]:
+    checks.append((f"HP_ARCH log Wave23 contains {_needle}", _needle in _log23, _needle in _log23, True))
+_readme23 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["Wave 23", "3.1181/2.9860", "3.5875/3.4363", "-0.4694", "2.1302", "2.1030", "2.1783"]:
+    checks.append((f"README Wave23 contains {_needle}", _needle in _readme23, _needle in _readme23, True))
+for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _t = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave23 values", "3.1181" in _t and "3.5875" in _t and "-0.4694" in _t, True, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

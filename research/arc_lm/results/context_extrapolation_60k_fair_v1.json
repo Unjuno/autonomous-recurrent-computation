@@ -1,0 +1,45 @@
+{
+  "study": "context_extrapolation_60k_fair_v1",
+  "trained_seq": 64,
+  "train_steps": 60000,
+  "params": 297590,
+  "mac_per_token": 288876,
+  "state_floats": 266,
+  "batch": 16,
+  "batches": 8,
+  "windows": {
+    "512": {
+      "val": {
+        "tail_tokens": 57344,
+        "continuous_val_bpc": 2.1302308950185678,
+        "reset64_val_bpc": 2.2076133340336326,
+        "delta_continuous_minus_reset64_bpc": -0.07738243901506481,
+        "first64_max_abs_logit_diff": 0.0
+      },
+      "test": {
+        "tail_tokens": 57344,
+        "continuous_val_bpc": 1.983366040055821,
+        "reset64_val_bpc": 2.0638068956890794,
+        "delta_continuous_minus_reset64_bpc": -0.08044085563325831,
+        "first64_max_abs_logit_diff": 0.0
+      }
+    },
+    "1024": {
+      "val": {
+        "tail_tokens": 122880,
+        "continuous_val_bpc": 2.103023965255065,
+        "reset64_val_bpc": 2.178335787205432,
+        "delta_continuous_minus_reset64_bpc": -0.07531182195036701,
+        "first64_max_abs_logit_diff": 0.0
+      },
+      "test": {
+        "tail_tokens": 122880,
+        "continuous_val_bpc": 2.009155880276184,
+        "reset64_val_bpc": 2.090749288290745,
+        "delta_continuous_minus_reset64_bpc": -0.08159340801456061,
+        "first64_max_abs_logit_diff": 0.0
+      }
+    }
+  },
+  "limits": "60k EMA0.99 checkpoint trained/evaluated on seq64; matched windows; continuous state vs reset every 64 tokens; positions 0..63 logits identical; single seed."
+}
