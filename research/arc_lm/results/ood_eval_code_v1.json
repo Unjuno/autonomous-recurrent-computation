@@ -1,0 +1,26 @@
+{
+  "study": "ood_eval_code_v1",
+  "ood_source": "research/**/*.py bytes",
+  "ood_bytes": 1000000,
+  "seq": 64,
+  "batch": 16,
+  "batches": 16,
+  "seed": 1234,
+  "models": {
+    "K2_M2_D315_10k": {
+      "params": 297933,
+      "mac_per_token": 289170,
+      "enwik8_test_bpc": 2.123719175795765,
+      "code_ood_bpc": 5.991658986907154,
+      "ood_gap_bpc": 3.8679398111113894
+    },
+    "K3_M3_D266_60k": {
+      "params": 297590,
+      "mac_per_token": 288876,
+      "enwik8_test_bpc": 2.014791126158066,
+      "code_ood_bpc": 6.297248552871534,
+      "ood_gap_bpc": 4.282457426713468
+    }
+  },
+  "limits": "OOD = repository Python source bytes (distribution shift from enwik8); small fixed 1MB cap; window protocol batches16 seed1234; single seed; derived, NOT Original ARC."
+}

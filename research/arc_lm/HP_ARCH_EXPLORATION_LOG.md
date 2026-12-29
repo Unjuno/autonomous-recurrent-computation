@@ -1354,6 +1354,93 @@ s=1.0 ~289k, s=1.5 ~560-606k; MAC 約 6.4× 範囲)。
 - 限界: 単一 seed・enwik8 20MB bytes のみ・width/topology は 2k steps 固定 (large D は未学習気味)、
   TF reference は別学習処方、over-budget 点は診断のみ。frontier / 3× 等の最終目標は引き続き NOT ACHIEVED。
 
+## Wave 29: 追加アーキテクチャレバー + scaling extras
+すべて derived / NOT Original ARC。特記なければ seed0, 2k steps, batch16 seq64,
+Adam cosine lr3e-3→3e-4, EMA0.99。`mm_extra_step_lm_v1.py`, `run_mm_extra_sweep_v1.py`,
+`run_scaling_extra_v1.py`, `run_scaling_tf_tuned_v1.py`。詳細は `WAVE29_30_REPORT.md`。
+
+### 29a. 追加アーキテクチャレバー (K2_M2_D315 baseline 2.4531/2.3535; 予算内チェック済み)
+| variant | params | MAC | val_bpc | test_bpc |
+|---|---:|---:|---:|---:|
+| tanh activation | 297,933 | 289,170 | 2.6158 | 2.5340 |
+| symmetric W | 297,933 | 289,170 | 2.5368 | 2.4328 |
+| skew-symmetric W | 297,933 | 289,170 | 2.5424 | 2.4430 |
+| row-normalized W | 297,933 | 289,170 | 2.4619 | 2.3557 |
+| circulant W | 100,113 | 289,170 | 3.0010 | 2.9400 |
+| learned feedback readout | 298,248 | 289,800 | 2.4557 | 2.3551 |
+| causal depthwise conv k=4 | 298,061 | 289,266 | 2.4575 | 2.3558 |
+| causal depthwise conv k=8 | 298,189 | 289,394 | 2.4566 | 2.3563 |
+| dense D305 (cond baseline) | 282,643 | 273,890 | 2.4750 | 2.3717 |
+| input-cond rank8 D305 | 287,587 | 283,714 | 2.4644 | 2.3608 |
+| input-cond r6 D315 e_in24 | 297,193 | 294,258 | 2.4716 | 2.3552 |
+- 新レバーで K2 D315 ベースを上回るものは無し。input-cond rank8 は dense D305 を
+  -0.0106/-0.0109 改善したが D315 ベースには届かない。conv/learned-fb/row-norm はほぼ中立〜微悪。
+  tanh/sym/skew/circulant は明確に悪化 (circulant は 1/3 params で大きく悪化)。
+
+### 29b. scaling extras
+- **D640 lr scaling (2k)**: lr1e-3 2.3699/2.2571, lr1.5e-3 2.3577/2.2403,
+  **lr2e-3 2.3507/2.2337 (best)**, lr3e-3 2.3590/2.2532。D240-315 の lr3e-3 は D640 では最適でなく、
+  scale 別 lr 調整が必要。
+- **D640 token scaling**: 5k steps lr3e-3 **2.2232/2.1166** (2k 2.3590/2.2532 から -0.136/-0.137)。
+  large D は 2k では未学習気味; 5k でもまだ改善中。
+- **multi-seed**: D128 3seed mean **2.7814±0.0028 / 2.6943±0.0065**;
+  D640 3seed mean **2.3582±0.0011 / 2.2524±0.0047** (seed ばらつきは小さく、topology 差より十分小さい)。
+- **K2 extra inner step D315 (I=3)**: 2.4721/2.3581 (params 297,933 同一, MAC 388,395 で予算外)。
+  同一 params なら I=2 の方が良い。
+- **TF tuned schedule (L2 ff2d ctx64, 2k)**: cosine lr3e-3+EMA: d96 2.8813/2.8169,
+  d192 2.6612/2.5789, d384 3.1279/3.0529 (lr 高すぎ); d384 lr1e-3 cosine+EMA は 2.5917/2.4983。
+  TF は schedule/lr で大きく変わるが、それでも同 MAC では K2 が大幅に低い。
+
+## Wave 30: 実行・長期・形成・データ診断
+### 30a. KV-cache decode benchmark (`kv_decode_bench_v1.py`, `kv_decode_bench_v1.json`)
+context64 = prompt32 + decode32, batch1, random weights。K2 D315 persistent mb kernel
+(prefill T=32 reset=1, decode T=1 reset=0, 重みは decode 毎 launch で shared 再ロード) vs
+TF d384 L2 ff1024 ctx64 eager + 検証済み手動 KV cache。
+- 正しさ: ours prefill diff 6.0e-7, decode 5.8e-7; TF cached prefill 1.1e-4, decode 1.4e-4。
+- ours prefill 0.884ms, 32 decode steps 1.979ms; TF prefill 1.855ms median/1.423ms min,
+  32 decode steps 46.345ms median/36.798ms min。
+- **pipeline total 14.46× median / 12.94× min; decode only 23.40× median / 18.59× min**。
+  ※ random weights / TF eager KV cache / shared GPU noise の方向性 benchmark; full-forward batch1 seq64 の
+  3× target とは別プロトコル。
+
+### 30b. inference speed scaling (`inference_speed_scaling_v1.py`, JSON)
+- context sweep (K2 D315 sb kernel vs TF d384 ctx=1024 eager, batch1 full forward):
+  T=64..1024 で ours median 3.29/6.58/13.64/27.27/32.21ms, TF median 1.06/2.02/1.29/2.38/4.61ms;
+  speedup median 0.32/0.31/0.09/0.09/0.14× (negative; 単一ブロック sb kernel は L2/latency 律速で
+  TF の並列 GEMM に絶対速度で負ける。TF ctx1024 は pos テーブル増のため完全同条件ではない)。
+- width sweep batch1 seq64: ours D128 0.409ms, D192 0.696, D315 1.504, D480 3.207, D640 5.638;
+  TF d96 1.522, d192 2.048, d384 1.864 (noisy)。小 width では kernel が速いが大 width では TF に遅れる。
+
+### 30c. long-stream no-reset eval (`streaming_eval_v1.py`, JSON)
+16,384-token test stream, 256-token chunks 間で状態を持ち越し (resetなし) vs reset64:
+- K2 10k: continuous **2.2942** vs reset64 2.3661 (**-0.0719**); state norm first/last/max 13.6/11.5/19.1
+- K3 60k: continuous **2.1859** vs reset64 2.2568 (**-0.0709**); norm 10.3/8.1/17.6
+→ 16k token 連続ストリームでも状態ドリフトなく -0.07 bpc の状態再利用が持続。
+
+### 30d. formation / probing (`analyze_formation_v1.py`, JSON)
+- K2 10k: W stable rank [18.1, 30.5] (D=315), W0-W1 cosine 0.013, gamma mean 1.33;
+  state effective rank 16.8; ridge probe test acc: current token 0.954, previous 0.747,
+  lag8 0.113 (majority 0.125), pos mod16 0.070 (.0625), pos mod64 0.024 (.0156)。
+- K3 60k: W stable ranks [21.7,20.4,25.2], pairwise cosine 0.008-0.021, gamma mean1.24;
+  state effrank17.8; current0.924, prev0.642, lag8 0.119, pos16 0.071。
+→ 行列は互いにほぼ直交的に分化し低実効ランク構造を形成; 状態は現トークン・前トークンを強く線形保持するが
+  raw lag8 や絶対位置は持たない。最終 checkpoint の snapshot 分析 (training dynamics ではない)。
+
+### 30e. OOD code eval (`eval_ood_code_v1.py`, JSON)
+repo 内 Python source bytes (1MB cap) を OOD として評価 (seq64 batch16 seed1234):
+- K2 10k: enwik8 2.1237 → code **5.9917** (gap +3.8679)
+- K3 60k: enwik8 2.0148 → code **6.2972** (gap +4.2825)
+→ ドメインシフトで大幅悪化。コード/別ドメイン汎化は未達の課題。
+
+### 30f. synthetic copy diagnostic (`run_synthetic_copy_v1.py`, JSON)
+copy 32 symbols in seq64 (first32 random [0,32), next32 repeat), copy 区間の greedy accuracy:
+- K2 D315 2k steps: **0.0329** (ほぼ 1/32=chance; loss ~3.46 nats = uniform over 32)
+- TF d128 L2 ff256 2k steps: **1.000** (perfect)
+- K2 10k steps 追試 (`synthetic_copy_v1_k2_10k.json`): **0.03125** (chance のまま, loss ~3.465, wall 135.5s)。
+  ステップを 5 倍にしても copy を学習できない。TF は 1.000 のまま。
+→ 固定 feedback の dense recurrence は attention が容易に解く in-context copy/induction を
+  この学習予算では獲得できない (機構面の明確な弱点)。
+
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 
 ### 新規スクリプト

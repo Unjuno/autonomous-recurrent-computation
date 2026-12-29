@@ -1,0 +1,103 @@
+{
+  "study": "kv_decode_bench_v1",
+  "device": "cuda",
+  "random_weights": true,
+  "context_tokens": 64,
+  "prompt_tokens": 32,
+  "decode_tokens": 32,
+  "our_model": "derived K2_M2_D315",
+  "our_params": 297933,
+  "our_mac_per_token": 289170,
+  "tf_model": "TFTeacher d384 L2 ff1024 ctx64",
+  "tf_params": 2983680,
+  "tf_mac_per_token": 2949120,
+  "correctness": {
+    "our_prefill_max_diff": 5.960464477539062e-07,
+    "our_decode_max_diff": 5.811452865600586e-07,
+    "tf_prefill_max_diff": 0.00010943412780761719,
+    "tf_decode_max_diff": 0.0001379251480102539
+  },
+  "our_prefill": {
+    "min_seconds": 0.0008835299999918789,
+    "median_seconds": 0.0008840480000071693,
+    "rounds": [
+      0.0008846880000055535,
+      0.0008851599999616155,
+      0.0008841280000342522,
+      0.0008839559999614721,
+      0.0008835299999918789,
+      0.0008835820000240346,
+      0.0008840480000071693
+    ]
+  },
+  "our_decode_32_steps": {
+    "min_seconds": 0.001979399999981979,
+    "median_seconds": 0.0019801999998890095,
+    "rounds": [
+      0.001989740000135498,
+      0.001984739999898011,
+      0.0019801999998890095,
+      0.0019795199998043243,
+      0.001981309999973746,
+      0.0019799100002273915,
+      0.001979399999981979
+    ]
+  },
+  "our_pipeline_total": {
+    "min_seconds": 0.002864670000053593,
+    "median_seconds": 0.002865820000079111,
+    "rounds": [
+      0.002867350000087754,
+      0.002867179999884684,
+      0.002868220000164001,
+      0.002865820000079111,
+      0.0028657999999268215,
+      0.002864670000053593,
+      0.0028649600000790086
+    ]
+  },
+  "tf_prefill": {
+    "min_seconds": 0.0014231200000358513,
+    "median_seconds": 0.001855409999989206,
+    "rounds": [
+      0.0019111500000144588,
+      0.0014231200000358513,
+      0.0021538699999655363,
+      0.0018255939999653492,
+      0.001855409999989206,
+      0.002301053999981377,
+      0.0015083279999817023
+    ]
+  },
+  "tf_decode_32_steps": {
+    "min_seconds": 0.03679790000023786,
+    "median_seconds": 0.04634487000002992,
+    "rounds": [
+      0.04116318999986106,
+      0.04251132000026701,
+      0.04634487000002992,
+      0.05361154000020178,
+      0.03679790000023786,
+      0.04908802999998443,
+      0.051032370000029914
+    ]
+  },
+  "tf_pipeline_total": {
+    "min_seconds": 0.03708191000005172,
+    "median_seconds": 0.041451490000326885,
+    "rounds": [
+      0.03996999999981199,
+      0.03708191000005172,
+      0.04693885000015143,
+      0.041451490000326885,
+      0.04438793000008445,
+      0.041040190000057916,
+      0.04554950999990979
+    ]
+  },
+  "speedup_total_min": 12.944566040541487,
+  "speedup_total_median": 14.464094046095923,
+  "speedup_decode_min": 18.5904314441613,
+  "speedup_decode_median": 23.40413594719097,
+  "limits": "Random initial weights; TF KV cache implemented manually from TFTeacher weights and verified against full forward; our persistent mb kernel reloads weights into shared memory per decode launch (realistic token-by-token decode). Shared/noisy GPU: min/median across interleaved rounds. Directional decode benchmark, derived architecture, NOT ARC."
+}

@@ -1349,6 +1349,202 @@ for _needle in ["3.1073", "2.3590", "3.5455", "2.6475", "2.6869", "2.3920",
                 "2.5958", "2.2068", "-0.0713", "-0.0765"]:
     checks.append((f"SCALING_REPORT contains {_needle}", _needle in _rep28, _needle in _rep28, True))
 
+# --- Wave 29: extra architecture levers + scaling extras ---
+_x28_exp = {
+    "tanh_act": (297933, 289170, 2.6158, 2.5340),
+    "sym_W": (297933, 289170, 2.5368, 2.4328),
+    "skew_W": (297933, 289170, 2.5424, 2.4430),
+    "row_norm_W": (297933, 289170, 2.4619, 2.3557),
+    "circulant_W": (100113, 289170, 3.0010, 2.9400),
+    "learned_fb": (298248, 289800, 2.4557, 2.3551),
+    "conv4": (298061, 289266, 2.4575, 2.3558),
+    "conv8": (298189, 289394, 2.4566, 2.3563),
+    "dense_D305": (282643, 273890, 2.4750, 2.3717),
+    "cond_r8_D305": (287587, 283714, 2.4644, 2.3608),
+    "cond_r6_D315_e24": (297193, 294258, 2.4716, 2.3552),
+}
+_x29_bad = []
+for k, exp in _x28_exp.items():
+    j = load(f"mm_extra_v1_{k}.json")
+    got = (j["params"], j["mac_per_token_approx"], round(j["val_bpc"], 4),
+           round(j["test_bpc"], 4))
+    if got != exp:
+        _x29_bad.append((k, got))
+checks.append(("Wave 29 extra architecture lever values", not _x29_bad, _x29_bad, []))
+checks.append(("Wave 29 all extra levers worse than K2 D315 base",
+               all(load(f"mm_extra_v1_{k}.json")["val_bpc"] > 2.4531 for k in _x28_exp), True, True))
+checks.append(("Wave 29 input-cond improves its dense D305 baseline",
+               load("mm_extra_v1_cond_r8_D305.json")["val_bpc"] < load("mm_extra_v1_dense_D305.json")["val_bpc"]
+               and load("mm_extra_v1_cond_r8_D305.json")["test_bpc"] < load("mm_extra_v1_dense_D305.json")["test_bpc"],
+               True, True))
+_se29_exp = {
+    "D640_lr1e-3": (2.3699, 2.2571, 0.001, 2000, 0),
+    "D640_lr1p5e-3": (2.3577, 2.2403, 0.0015, 2000, 0),
+    "D640_lr2e-3": (2.3507, 2.2337, 0.002, 2000, 0),
+    "D640_5k_lr3e-3": (2.2232, 2.1166, 0.003, 5000, 0),
+    "D640_s1": (2.3587, 2.2474, 0.003, 2000, 1),
+    "D640_s2": (2.3569, 2.2567, 0.003, 2000, 2),
+    "D128_s1": (2.7802, 2.6921, 0.003, 2000, 1),
+    "D128_s2": (2.7795, 2.6892, 0.003, 2000, 2),
+    "K2_I3_D315": (2.4721, 2.3581, 0.003, 2000, 0),
+}
+_se29_bad = []
+for k, exp in _se29_exp.items():
+    j = load(f"scaling_extra_v1_{k}.json")
+    got = (round(j["val_bpc"], 4), round(j["test_bpc"], 4), j["lr"], j["steps"], j["seed"])
+    if got != exp:
+        _se29_bad.append((k, got))
+checks.append(("Wave 29 scaling extras values", not _se29_bad, _se29_bad, []))
+checklist_valid = (
+    (round(load("scaling_extra_v1_D640_lr2e-3.json")["val_bpc"], 4), 2.3507)
+    and load("scaling_extra_v1_D640_lr2e-3.json")["val_bpc"] < load("scaling_extra_v1_D640_lr1e-3.json")["val_bpc"]
+    and load("scaling_extra_v1_D640_lr2e-3.json")["val_bpc"] < load("scaling_width_v1_D640.json")["val_bpc"]
+    and load("scaling_extra_v1_D640_5k_lr3e-3.json")["val_bpc"] < load("scaling_width_v1_D640.json")["val_bpc"]
+    and load("scaling_extra_v1_K2_I3_D315.json")["mac_per_token_approx"] == 388395
+    and load("scaling_extra_v1_K2_I3_D315.json")["val_bpc"] > 2.4531)
+checks.append(("Wave 29 scaling extras relations", checklist_valid, True, True))
+_d128v = [load(f)["val_bpc"] for f in ("scaling_width_v1_D128.json", "scaling_extra_v1_D128_s1.json", "scaling_extra_v1_D128_s2.json")]
+_d128t = [load(f)["test_bpc"] for f in ("scaling_width_v1_D128.json", "scaling_extra_v1_D128_s1.json", "scaling_extra_v1_D128_s2.json")]
+_d640v = [load(f)["val_bpc"] for f in ("scaling_width_v1_D640.json", "scaling_extra_v1_D640_s1.json", "scaling_extra_v1_D640_s2.json")]
+_d640t = [load(f)["test_bpc"] for f in ("scaling_width_v1_D640.json", "scaling_extra_v1_D640_s1.json", "scaling_extra_v1_D640_s2.json")]
+checks.append(("Wave 29 multi-seed endpoint stats",
+               (round(statistics.mean(_d128v), 4), round(statistics.stdev(_d128v), 4),
+                round(statistics.mean(_d128t), 4), round(statistics.stdev(_d128t), 4))
+               == (2.7814, 0.0028, 2.6943, 0.0065)
+               and (round(statistics.mean(_d640v), 4), round(statistics.stdev(_d640v), 4),
+                    round(statistics.mean(_d640t), 4), round(statistics.stdev(_d640t), 4))
+               == (2.3582, 0.0011, 2.2524, 0.0047),
+               (round(statistics.mean(_d128v), 4), round(statistics.stdev(_d128v), 4),
+                round(statistics.mean(_d640v), 4), round(statistics.stdev(_d640v), 4)),
+               (2.7814, 0.0028, 2.3582, 0.0011)))
+_tf29_exp = {
+    "d96": (205312, 196608, 0.003, 2.8813, 2.8169),
+    "d192": (705280, 688128, 0.003, 2.6612, 2.5789),
+    "d384": (2589952, 2555904, 0.003, 3.1279, 3.0529),
+    "d384_lr0.001": (2589952, 2555904, 0.001, 2.5917, 2.4983),
+}
+_tf29_bad = []
+for k, exp in _tf29_exp.items():
+    j = load(f"scaling_tf_tuned_v1_{k}.json")
+    got = (j["params"], j["mac_per_token_approx"], j["lr"],
+           round(j["val_bpc"], 4), round(j["test_bpc"], 4))
+    if got != exp:
+        _tf29_bad.append((k, got))
+checks.append(("Wave 29 TF tuned schedule values", not _tf29_bad, _tf29_bad, []))
+
+# --- Wave 30: KV decode, speed scaling, streaming, formation, OOD, synthetic copy ---
+_kv = load("kv_decode_bench_v1.json")
+_kvok = (abs(_kv["speedup_total_min"] - _kv["tf_pipeline_total"]["min_seconds"] /
+             _kv["our_pipeline_total"]["min_seconds"]) < 1e-9
+         and abs(_kv["speedup_total_median"] - _kv["tf_pipeline_total"]["median_seconds"] /
+                 _kv["our_pipeline_total"]["median_seconds"]) < 1e-9
+         and abs(_kv["speedup_decode_min"] - _kv["tf_decode_32_steps"]["min_seconds"] /
+                 _kv["our_decode_32_steps"]["min_seconds"]) < 1e-9
+         and abs(_kv["speedup_decode_median"] - _kv["tf_decode_32_steps"]["median_seconds"] /
+                 _kv["our_decode_32_steps"]["median_seconds"]) < 1e-9)
+_corr = _kv["correctness"]
+checks.append(("Wave 30 KV decode correctness and speedups",
+               _kvok and _corr["our_prefill_max_diff"] < 2e-6
+               and _corr["our_decode_max_diff"] < 2e-6
+               and _corr["tf_prefill_max_diff"] < 2e-4
+               and _corr["tf_decode_max_diff"] < 2e-4
+               and _kv["speedup_total_median"] > 14.0
+               and _kv["speedup_decode_median"] > 23.0
+               and _kv["our_params"] == 297933,
+               (round(_kv["speedup_total_median"], 2), round(_kv["speedup_decode_median"], 2)),
+               (">14", ">23")))
+_isp = load("inference_speed_scaling_v1.json")
+_ctx_keys = [str(t) for t in (64, 128, 256, 512, 1024)]
+_width_ok = ([round(_isp["width_scaling"]["our"][str(D)]["median_seconds"] * 1000, 3)
+              for D in (128, 192, 315, 480, 640)] == [0.409, 0.696, 1.504, 3.207, 5.638]
+             if set(_isp["width_scaling"]["our"]) == {"128", "192", "315", "480", "640"} else False)
+checks.append(("Wave 30 inference speed scaling recorded (negative context/width)",
+               all(k in _isp["context_scaling"] for k in _ctx_keys)
+               and all(_isp["context_scaling"][k]["speedup_median"] < 1.0 for k in _ctx_keys)
+               and _width_ok
+               and all(k in _isp["width_scaling"]["tf"] for k in ("96", "192", "384")),
+               (round(max(_isp["context_scaling"][k]["speedup_median"] for k in _ctx_keys), 2),
+                _width_ok), ("<1", True)))
+_st = load("streaming_eval_v1.json")
+_st_k2 = _st["models"]["K2_M2_D315_10k"]
+_st_k3 = _st["models"]["K3_M3_D266_60k"]
+checks.append(("Wave 30 streaming eval values",
+               (round(_st_k2["summary"]["continuous_bpc"], 4),
+                round(_st_k2["summary"]["reset64_bpc"], 4),
+                round(_st_k2["delta_continuous_minus_reset64"], 4))
+               == (2.2942, 2.3661, -0.0719)
+               and (round(_st_k3["summary"]["continuous_bpc"], 4),
+                    round(_st_k3["summary"]["reset64_bpc"], 4),
+                    round(_st_k3["delta_continuous_minus_reset64"], 4))
+               == (2.1859, 2.2568, -0.0709)
+               and _st_k2["forward_stream_check_diff"] == 0.0
+               and _st_k3["forward_stream_check_diff"] == 0.0,
+               (round(_st_k2["delta_continuous_minus_reset64"], 4),
+                round(_st_k3["delta_continuous_minus_reset64"], 4)),
+               (-0.0719, -0.0709)))
+_fm = load("formation_analysis_v1.json")
+_fk2 = _fm["models"]["K2_M2_D315_10k"]
+_fk3 = _fm["models"]["K3_M3_D266_60k"]
+checks.append(("Wave 30 formation/probing values",
+               [round(x, 2) for x in _fk2["weight_stats"]["stable_rank"]] == [18.11, 30.52]
+               and [round(x, 2) for x in _fk3["weight_stats"]["stable_rank"]] == [21.66, 20.38, 25.16]
+               and round(_fk2["weight_stats"]["pairwise"]["0-1"]["cosine"], 4) == 0.0131
+               and round(_fk2["state_stats"]["effective_rank_stable"], 1) == 16.8
+               and round(_fk3["state_stats"]["effective_rank_stable"], 1) == 17.8
+               and round(_fk2["probes"]["current_token"]["test_acc"], 3) == 0.954
+               and round(_fk2["probes"]["previous_token"]["test_acc"], 3) == 0.747
+               and round(_fk2["probes"]["token_lag8"]["test_acc"], 3) == 0.113
+               and round(_fk2["probes"]["pos_mod16"]["test_acc"], 3) == 0.070
+               and round(_fk3["probes"]["current_token"]["test_acc"], 3) == 0.924
+               and round(_fk3["probes"]["previous_token"]["test_acc"], 3) == 0.642,
+               (round(_fk2["probes"]["current_token"]["test_acc"], 3),
+                round(_fk2["probes"]["previous_token"]["test_acc"], 3)),
+               (0.954, 0.747)))
+_ood = load("ood_eval_code_v1.json")
+_ok2 = _ood["models"]["K2_M2_D315_10k"]
+_ok3 = _ood["models"]["K3_M3_D266_60k"]
+checks.append(("Wave 30 OOD code eval values",
+               (round(_ok2["enwik8_test_bpc"], 4), round(_ok2["code_ood_bpc"], 4),
+                round(_ok2["ood_gap_bpc"], 4)) == (2.1237, 5.9917, 3.8679)
+               and (round(_ok3["enwik8_test_bpc"], 4), round(_ok3["code_ood_bpc"], 4),
+                    round(_ok3["ood_gap_bpc"], 4)) == (2.0148, 6.2972, 4.2825),
+               (round(_ok2["code_ood_bpc"], 4), round(_ok3["code_ood_bpc"], 4)),
+               (5.9917, 6.2972)))
+_cp = load("synthetic_copy_v1.json")
+checks.append(("Wave 30 synthetic copy 2k values",
+               round(_cp["k2_m2_d315"]["copy_accuracy"], 4) == 0.0329
+               and round(_cp["tf_d128_L2_ff256"]["copy_accuracy"], 4) == 1.0
+               and _cp["k2_m2_d315"]["params"] == 297933
+               and _cp["tf_d128_L2_ff256"]["params"] == 339200
+               and _cp.get("k2_steps", 2000) == 2000,
+               (round(_cp["k2_m2_d315"]["copy_accuracy"], 4),
+                round(_cp["tf_d128_L2_ff256"]["copy_accuracy"], 4)), (0.0329, 1.0)))
+_cp10 = load("synthetic_copy_v1_k2_10k.json")
+checks.append(("Wave 30 synthetic copy K2 10k still chance",
+               _cp10["k2_steps"] == 10000
+               and round(_cp10["k2_m2_d315"]["copy_accuracy"], 5) == 0.03125
+               and round(_cp10["tf_d128_L2_ff256"]["copy_accuracy"], 4) == 1.0,
+               (round(_cp10["k2_m2_d315"]["copy_accuracy"], 5), _cp10["k2_steps"]),
+               (0.03125, 10000)))
+_w2930 = (ROOT / "WAVE29_30_REPORT.md").read_text(encoding="utf-8")
+for _needle in ["2.3507", "2.2232", "3.0010", "14.46", "23.40", "5.9917",
+                "0.0329", "0.954", "2.2942", "2.3582", "2.7814"]:
+    checks.append((f"WAVE29_30_REPORT contains {_needle}", _needle in _w2930, _needle in _w2930, True))
+_log29 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 29", "Wave 30", "2.3507", "2.2232", "3.0010", "14.46",
+                "23.40", "5.9917", "0.0329", "0.954", "2.2942"]:
+    checks.append((f"HP_ARCH log Wave29/30 contains {_needle}", _needle in _log29, _needle in _log29, True))
+_readme29 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["Wave 29", "Wave 30", "2.3507", "2.2232", "3.0010", "14.46",
+                "23.40", "5.9917", "0.0329", "0.954", "2.2942"]:
+    checks.append((f"README Wave29/30 contains {_needle}", _needle in _readme29, _needle in _readme29, True))
+for _fn in ("EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _t29 = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave29/30 values",
+                   all(x in _t29 for x in ("2.3507", "2.2232", "3.0010", "14.46",
+                                           "23.40", "5.9917", "0.0329", "0.954", "2.2942")),
+                   True, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

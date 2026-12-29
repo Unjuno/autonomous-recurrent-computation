@@ -1,0 +1,18 @@
+{
+  "study": "synthetic_copy_v1",
+  "task": "copy 32 symbols in seq64",
+  "k2_steps": 10000,
+  "eval": "greedy accuracy on copy segment positions 31..62 (32 held-out batches of 16)",
+  "k2_m2_d315": {
+    "params": 297933,
+    "mac_per_token": 289170,
+    "copy_accuracy": 0.03125,
+    "wall_seconds": 135.5044882297516
+  },
+  "tf_d128_L2_ff256": {
+    "params": 339200,
+    "copy_accuracy": 1.0,
+    "wall_seconds": 12.959567308425903
+  },
+  "limits": "Single seed synthetic diagnostic; teacher forcing; TF AdamW lr1e-3 constant vs K2 cosine+EMA; derived, NOT Original ARC."
+}
