@@ -838,6 +838,47 @@ _readme20 = (ROOT / "README.md").read_text(encoding="utf-8")
 for _needle in ["Wave 20", "2.4780", "2.4968", "seq=128", "2.3067/2.1499"]:
     checks.append((f"README Wave20 contains {_needle}", _needle in _readme20, _needle in _readme20, True))
 
+# --- Wave 21: readout token-embedding shortcut (all negative) ---
+_w21 = {
+    "mm_inbot_readskip_v1_skip0.25.json": (2.4780, 2.3650, 297590),
+    "mm_inbot_readskip_v1_skip0.5.json": (2.4903, 2.3772, 297590),
+    "mm_inbot_readskip_v1_skip1.0.json": (2.4953, 2.3879, 297590),
+    "mm_inbot_readskip_v1_skip2.0.json": (2.5126, 2.3969, 297590),
+    "mm_inbot_readskip_v1_learn0.json": (2.4785, 2.3635, 297591),
+    "mm_inbot_readskip_v1_learn1.json": (2.4963, 2.3862, 297591),
+}
+_w21_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4), load(f)["params"])
+            for f, exp in _w21.items()
+            if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4), load(f)["params"]) != exp]
+checks.append(("Wave 21 readout-skip values/params", not _w21_bad, _w21_bad, []))
+checks.append(("Wave 21 learned lambdas recorded",
+               round(load("mm_inbot_readskip_v1_learn0.json")["learned_readout_skip"], 4) == -0.0611
+               and round(load("mm_inbot_readskip_v1_learn1.json")["learned_readout_skip"], 4) == 0.4310,
+               (round(load("mm_inbot_readskip_v1_learn0.json")["learned_readout_skip"], 4),
+                round(load("mm_inbot_readskip_v1_learn1.json")["learned_readout_skip"], 4)),
+               (-0.0611, 0.4310)))
+_log21 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 21", "2.4780", "2.5126", "0.4310", "readout token-embedding shortcut"]:
+    checks.append((f"HP_ARCH log Wave21 contains {_needle}", _needle in _log21, _needle in _log21, True))
+_readme21 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["Wave 20/21", "readout token-embedding shortcut", "2.4780-2.5126"]:
+    checks.append((f"README Wave21 contains {_needle}", _needle in _readme21, _needle in _readme21, True))
+
+# --- Wave 22: 60k input-bottleneck EMA run ---
+_j60 = load("mm_inbot_long_60k_v1_e32_D266_ema0.99_60k.json")
+checks.append(("Wave 22 60k EMA values/budget",
+               (round(_j60["val_bpc"], 4), round(_j60["test_bpc"], 4), _j60["params"],
+                _j60["mac_per_token_approx"], _j60["steps"]) ==
+               (2.1595, 2.0436, 297590, 288876, 60000),
+               (round(_j60["val_bpc"], 4), round(_j60["test_bpc"], 4),
+                _j60["params"], _j60["steps"]),
+               (2.1595, 2.0436, 297590, 60000)))
+for _fn in ("HP_ARCH_EXPLORATION_LOG.md", "README.md", "EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _txt22 = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave22 60k values",
+                   ("Wave 22" in _txt22 or _fn != "HP_ARCH_EXPLORATION_LOG.md")
+                   and "2.1595" in _txt22 and "2.0436" in _txt22, True, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

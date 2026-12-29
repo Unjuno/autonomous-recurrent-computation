@@ -40,7 +40,10 @@ class MultiMatrixStepLM(nn.Module):
                  step_gamma: bool = False, residual_mix: float = 0.0,
                  w_init: str = "orth", gate_mode: str = "none",
                  gate_init: float = 0.95, fb_k: int = 1,
-                 inject_each_inner: bool = False, n_mats_override=None):
+                 inject_each_inner: bool = False,
+                 readout_tok_skip: float = 0.0,
+                 readout_tok_skip_learnable: bool = False,
+                 n_mats_override=None):
         super().__init__()
         self.D, self.inner, self.n_mats = int(D), int(inner_steps), int(n_mats)
         self.feedback = float(feedback)
@@ -62,6 +65,8 @@ class MultiMatrixStepLM(nn.Module):
         self.gate_init = float(gate_init)
         self.fb_k = int(fb_k)
         self.inject_each_inner = bool(inject_each_inner)
+        self.readout_tok_skip = float(readout_tok_skip)
+        self.readout_tok_skip_learnable = bool(readout_tok_skip_learnable)
         if self.fb_k < 1 or self.D < 12 + 2 * self.fb_k:
             raise ValueError("invalid fb_k")
         if activation == "gelu":
@@ -113,6 +118,8 @@ class MultiMatrixStepLM(nn.Module):
                 self.gate_v = nn.Parameter(torch.zeros(self.D))
             elif self.gate_mode != "static":
                 raise ValueError(self.gate_mode)
+        if self.readout_tok_skip_learnable:
+            self.readout_skip = nn.Parameter(torch.tensor(self.readout_tok_skip))
         u = torch.zeros(self.D)
         u[0] = 1.0
         self.register_buffer("u", u)
@@ -129,6 +136,8 @@ class MultiMatrixStepLM(nn.Module):
             base += self.D
         if self.gate_mode != "none":
             base += self.D * (2 if self.gate_mode in ("h", "a") else 1)
+        if self.readout_tok_skip_learnable:
+            base += 1
         if self.bottleneck_head:
             base += self.D * self.e + 256 * self.e + 256
         elif self.tie_io:
@@ -197,13 +206,18 @@ class MultiMatrixStepLM(nn.Module):
                     bits = h[:, :self.fb_k]
                 fb_vec = torch.zeros(b, self.D, device=dev)
                 fb_vec[:, :self.fb_k] = bits
+            if self.readout_tok_skip_learnable or self.readout_tok_skip != 0.0:
+                skip_val = self.readout_skip if self.readout_tok_skip_learnable else self.readout_tok_skip
+                h_read = h + skip_val * tok_add
+            else:
+                h_read = h
             if self.bottleneck_head:
-                y = self.head_down(h)
+                y = self.head_down(h_read)
                 if self.head_nonlin:
                     y = self.act(y)
                 logits.append(self.head_out(y))
             else:
-                logits.append(self.head(h))
+                logits.append(self.head(h_read))
         return torch.stack(logits, dim=1)
 
 

@@ -60,6 +60,7 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
 | **K3_M3_D266 e_in=32 + EMA0.99** | 10,000 | **2.2714** | **2.1590** | 10.24M tokens; TF b32 5k lr1e-3 2.2824/2.1554 とほぼ同等 (val -0.0110, test +0.0036) |
 | **K3_M3_D266 e_in=32 + EMA0.99** | 20,000 | **2.2214** | **2.1012** | 20.48M tokens, wall 381s solo |
 | **K3_M3_D266 e_in=32 + EMA0.99** | 40,000 | **2.1803** | **2.0484** | 40.96M tokens, wall 740s; TF b32 20k lr3e-4 2.1419/1.9978 が +0.0384/+0.0506 上 |
+| **K3_M3_D266 e_in=32 + EMA0.99** | 60,000 | **2.1595** | **2.0436** | 61.44M tokens, wall 1083s; 40k から -0.0208/-0.0048。TF 20k (40.96M tok) 2.1419/1.9978 とはトークン数 1.5x で +0.0176/+0.0458 劣る |
 
 ### Transformer d384 比較 (同一 20MB enwik8, vocab256; params 2,983,680, MAC 2,949,120)
 | model / run | tokens | val_bpc | test_bpc |
@@ -132,8 +133,10 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
   (`inference_speed_mm_kernel_v2.json`)。interleaved 7-round 比較 (`inference_speed_compare_v1.json`)
   では v1 min 1.500 ms vs TF eager min 2.978 ms = **1.985x**、v2 は min 1.902x で、最良でも
   **1.985x で ≥3x 未達** (batch32 は v1 1.198x min / 1.666x med)。
-- **追加の負の結果 (Wave 20)**: 1-bit feedback を 2/4/8/16 チャネルに増やすと全悪化
+- **追加の負の結果 (Wave 20/21)**: 1-bit feedback を 2/4/8/16 チャネルに増やすと全悪化
   (2.4780-2.4894 vs 2.4750)、embedding を各 inner step に毎回注入すると悪化 (2.4968)。
+  readout に raw token embedding を足す shortcut (λ=0.25..2, learnable) も全悪化
+  (2.4780-2.5126 vs 2.4750; learnable は λ≈0 へ)。
   seq=128 で 5k step (同一 10.24M tokens、step 半減) 学習は seq64 10k step より全 eval 長で悪化。
 - **データ以上の汎化の兆候 (Wave 19)**: 64 token 学習のまま 512 token へ無再学習で状態継続可能。
   同一 512-token 窓・位置 64..511 で連続状態は 64 リセットより val -0.0662 / test -0.0717 bpc 良く、
@@ -1038,6 +1041,40 @@ seq64 は 10,000 step × batch16 × seq64、seq128 は 5,000 step × batch16 × 
 → seq128 学習は全評価長で悪化 (optimizer step 半減の影響が大きく、系列長延長の利得なし)。
 seq64 学習でも eval seq128/256 で性能が改善する文脈外挿は前 Wave 19 のチェックポイントで確認済み
 (評価時状態継続のみで学習不要)。
+
+## Wave 21: readout token-embedding shortcut (2026-12-29, 2k EMA0.99)
+
+h_read = h_final + lambda * tok_add を head 入力のみに適用 (状態 h の遷移には使わない)。
+固定 lambda は 0 params、learnable scalar は +1 param (297,591 <= 298,368)、MAC 不変。
+
+| config | val_bpc | test_bpc | learned λ |
+|---|---|---|---|
+| baseline (lambda=0) | **2.4750** | **2.3615** | - |
+| skip 0.25 | 2.4780 | 2.3650 | - |
+| skip 0.5 | 2.4903 | 2.3772 | - |
+| skip 1.0 | 2.4953 | 2.3879 | - |
+| skip 2.0 | 2.5126 | 2.3969 | - |
+| learnable init 0 | 2.4785 | 2.3635 | -0.0611 |
+| learnable init 1 | 2.4963 | 2.3862 | +0.4310 |
+
+→ 全 config で悪化。head は再帰状態 h だけを読む方が良く、raw token embedding の直接ショートカットは
+学習を阻害する (learnable もほぼ 0 付近へ後退)。負の結果として保存。
+
+## Wave 22: 60k step 学習スケーリング (e32 D266 EMA0.99, seed0)
+
+`run_mm_inbot_long_60k_v1.py`: 60,000 step × batch16 × seq64 = 61.44M tokens、lr3e-3→3e-4 cosine、EMA0.99。
+| steps | tokens | val_bpc | test_bpc | wall |
+|---|---|---|---|---|
+| 5,000 | 5.12M | 2.3403 | 2.2290 | - |
+| 10,000 | 10.24M | 2.2714 | 2.1590 | - |
+| 20,000 | 20.48M | 2.2214 | 2.1012 | 381s |
+| 40,000 | 40.96M | 2.1803 | 2.0484 | 740s |
+| **60,000** | **61.44M** | **2.1595** | **2.0436** | **1083s** |
+
+- 40k→60k で val -0.0208 / test -0.0048 (test の改善は減速)。同一トークン数の比較ではないが、
+  TF b32 20k lr3e-4 (40.96M tokens) 2.1419/1.9978 に対し 60k (1.5x tokens) で
+  val +0.0176 / test +0.0458 とまだ劣る。params 297,590 / MAC 288,876 は変わらない。
+- 60k チェックポイントを保存: `C:\Users\junny\AppData\Local\Temp\opencode\mm_inbot_ckpt_e32_D266_60k.pt`。
 
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 
