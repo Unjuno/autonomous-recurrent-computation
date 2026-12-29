@@ -706,6 +706,51 @@ checks.append(("speed compare batch32 v1 min > tf favorable",
                 round(_b32["mm_v1_sb_kernel"]["speedup_vs_tf_eager_median"], 3)),
                (1.198, 1.666)))
 
+# --- Wave 18: retune on input-bottleneck winner e32 D266 (all null/negative vs baseline) ---
+_w18 = {
+    "mm_inbot_lr_v1_lr2e-3.json": (2.4912, 2.3784),
+    "mm_inbot_lr_v1_lr2.5e-3.json": (2.4830, 2.3744),
+    "mm_inbot_lr_v1_lr3.5e-3.json": (2.4812, 2.3627),
+    "mm_inbot_lr_v1_lr4e-3.json": (2.4820, 2.3676),
+    "mm_inbot_lr_v1_wd0.01.json": (2.4751, 2.3608),
+    "mm_inbot_lr_v1_lrmin1.5e-4.json": (2.4792, 2.3674),
+    "mm_inbot_arch_v1_z_bias.json": (2.4807, 2.3698),
+    "mm_inbot_arch_v1_post_bias.json": (2.4797, 2.3683),
+    "mm_inbot_arch_v1_step_gamma.json": (2.4787, 2.3706),
+    "mm_inbot_arch_v1_gauss_init.json": (2.4884, 2.3752),
+    "mm_inbot_arch_v1_ema0.995.json": (2.4783, 2.3656),
+    "mm_inbot_arch_v1_ema0.98.json": (2.4756, 2.3622),
+    "mm_inbot_arch_v1_clip2.json": (2.4779, 2.3714),
+    "mm_inbot_gate_v1_gate_h_0.95.json": (2.4854, 2.3704),
+    "mm_inbot_gate_v1_gate_a_0.95.json": (2.4826, 2.3691),
+    "mm_inbot_gate_v1_gate_static_0.95.json": (2.4864, 2.3680),
+    "mm_inbot_gate_v1_gate_h_0.5.json": (2.5175, 2.4142),
+    "mm_inbot_gate_v1_gate_a_0.5.json": (2.5139, 2.4122),
+    "mm_inbot_gate_v1_gate_static_0.5.json": (2.5238, 2.4182),
+}
+_w18_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4))
+            for f, exp in _w18.items()
+            if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4)) != exp]
+checks.append(("Wave 18 retune/gate sweep values", not _w18_bad, _w18_bad, []))
+_base = load("mm_arch_v2_in32_D266.json")
+checks.append(("Wave 18 baseline still best among retunes",
+               all(round(load(f)["val_bpc"], 4) >= round(_base["val_bpc"], 4) - 1e-9 for f in _w18),
+               (round(_base["val_bpc"], 4), min(round(load(f)["val_bpc"], 4) for f in _w18)),
+               (2.4750, ">=2.4750")))
+_log18 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 18", "2.4912", "2.5238", "Kronecker Embeddings", "StateHead",
+                "Gated carry", "2.2214", "2.1012"]:
+    checks.append((f"HP_ARCH log Wave18 contains {_needle}", _needle in _log18, _needle in _log18, True))
+_j20 = load("mm_inbot_long_v3_e32_D266_ema0.99_20k.json")
+checks.append(("input-bottleneck e32 20k EMA values/budget",
+               (round(_j20["val_bpc"], 4), round(_j20["test_bpc"], 4), _j20["params"],
+                _j20["mac_per_token_approx"], _j20["steps"]) == (2.2214, 2.1012, 297590, 288876, 20000),
+               (round(_j20["val_bpc"], 4), round(_j20["test_bpc"], 4), _j20["params"], _j20["steps"]),
+               (2.2214, 2.1012, 297590, 20000)))
+for _fn in ("README.md", "EXPERIMENT_LIST.md", "MAIN_TASK_CHECKLIST.md"):
+    _txt18 = (ROOT / _fn).read_text(encoding="utf-8")
+    checks.append((f"{_fn} Wave18 20k values", "2.2214" in _txt18 and "2.1012" in _txt18, True, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])

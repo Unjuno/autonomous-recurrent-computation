@@ -38,7 +38,8 @@ class MultiMatrixStepLM(nn.Module):
                  emb_scale: float = 1.0, cycle_continuous: bool = False,
                  e_in: int = 0, z_bias: bool = False, post_bias: bool = False,
                  step_gamma: bool = False, residual_mix: float = 0.0,
-                 w_init: str = "orth", n_mats_override=None):
+                 w_init: str = "orth", gate_mode: str = "none",
+                 gate_init: float = 0.95, n_mats_override=None):
         super().__init__()
         self.D, self.inner, self.n_mats = int(D), int(inner_steps), int(n_mats)
         self.feedback = float(feedback)
@@ -56,6 +57,8 @@ class MultiMatrixStepLM(nn.Module):
         self.step_gamma = bool(step_gamma)
         self.residual_mix = float(residual_mix)
         self.w_init = w_init
+        self.gate_mode = gate_mode
+        self.gate_init = float(gate_init)
         if activation == "gelu":
             self.act = F.gelu
         elif activation == "swish":
@@ -97,6 +100,14 @@ class MultiMatrixStepLM(nn.Module):
             self.zb = nn.Parameter(torch.zeros(self.D))
         if self.post_bias:
             self.pb = nn.Parameter(torch.zeros(self.D))
+        if self.gate_mode != "none":
+            gi = min(max(self.gate_init, 1e-4), 1 - 1e-4)
+            b0 = math.log(gi / (1.0 - gi))
+            self.gate_b = nn.Parameter(torch.full((self.D,), b0))
+            if self.gate_mode in ("h", "a"):
+                self.gate_v = nn.Parameter(torch.zeros(self.D))
+            elif self.gate_mode != "static":
+                raise ValueError(self.gate_mode)
         u = torch.zeros(self.D)
         u[0] = 1.0
         self.register_buffer("u", u)
@@ -111,6 +122,8 @@ class MultiMatrixStepLM(nn.Module):
             base += self.D
         if self.post_bias:
             base += self.D
+        if self.gate_mode != "none":
+            base += self.D * (2 if self.gate_mode in ("h", "a") else 1)
         if self.bottleneck_head:
             base += self.D * self.e + 256 * self.e + 256
         elif self.tie_io:
@@ -156,6 +169,14 @@ class MultiMatrixStepLM(nn.Module):
                 a = self.act(z)
                 if self.residual:
                     h = h + a
+                elif self.gate_mode != "none":
+                    if self.gate_mode == "static":
+                        gate = torch.sigmoid(self.gate_b)
+                    elif self.gate_mode == "h":
+                        gate = torch.sigmoid(prev_h * self.gate_v + self.gate_b)
+                    else:
+                        gate = torch.sigmoid(a * self.gate_v + self.gate_b)
+                    h = gate * a + (1.0 - gate) * prev_h
                 elif self.residual_mix != 0.0:
                     h = a + self.residual_mix * prev_h
                 else:

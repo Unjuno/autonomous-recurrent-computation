@@ -58,6 +58,7 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
 | **K3_M2_D273 + EMA0.99** | 40,000 | **2.2052** | **2.0875** | wall 692s solo; TF b32 20k lr3e-4 (40.96M tok) 2.1419/1.9978 が +0.0633/+0.0897 上 |
 | **K3_M3_D266 e_in=32 + EMA0.99** | 5,000 | **2.3403** | **2.2290** | seed0, input-bottleneck new best |
 | **K3_M3_D266 e_in=32 + EMA0.99** | 10,000 | **2.2714** | **2.1590** | 10.24M tokens; TF b32 5k lr1e-3 2.2824/2.1554 とほぼ同等 (val -0.0110, test +0.0036) |
+| **K3_M3_D266 e_in=32 + EMA0.99** | 20,000 | **2.2214** | **2.1012** | 20.48M tokens, wall 381s solo |
 | **K3_M3_D266 e_in=32 + EMA0.99** | 40,000 | **2.1803** | **2.0484** | 40.96M tokens, wall 740s; TF b32 20k lr3e-4 2.1419/1.9978 が +0.0384/+0.0506 上 |
 
 ### Transformer d384 比較 (同一 20MB enwik8, vocab256; params 2,983,680, MAC 2,949,120)
@@ -864,6 +865,60 @@ PyTorch 同梱の `nvrtc64_120_0.dll` を ctypes で呼び CUDA C を PTX にコ
     256 blocks 必要で deadlock するため未実行。
   - 結果は `inference_speed_compare_v1.json`。共有 GPU 負荷の変動が大きく median は
     外部負荷の影響を受けやすい。fp16/cooperative 最適化は未実施。
+
+## Wave 18: input-bottleneck 新ベスト上での HP/アーキ再チューニング (2k, EMA0.99)
+
+基準: e_in=32 D266, lr3e-3→3e-4 cosine, EMA0.99, orth init, full head, gate なし = 2.4750/2.3615 (seed0)。
+
+### LR / optimizer sweep
+| config | val_bpc | test_bpc | 備考 |
+|---|---|---|---|
+| lr2e-3 | 2.4912 | 2.3784 | 低すぎ |
+| lr2.5e-3 | 2.4830 | 2.3744 | 低すぎ |
+| **lr3e-3 (baseline)** | **2.4750** | **2.3615** | 最良 |
+| lr3.5e-3 | 2.4812 | 2.3627 | val 悪化 |
+| lr4e-3 | 2.4820 | 2.3676 | 悪化 |
+| lr3e-3 wd0.01 | 2.4751 | 2.3608 | baseline と同等 (test -0.0007) |
+| lr3e-3 min1.5e-4 | 2.4792 | 2.3674 | 悪化 |
+
+### Architecture / EMA sweep
+| config | val_bpc | test_bpc | params | 備考 |
+|---|---|---|---|---|
+| z_bias | 2.4807 | 2.3698 | 297,856 | 悪化 |
+| post_bias | 2.4797 | 2.3683 | 297,856 | 悪化 |
+| step_gamma | 2.4787 | 2.3706 | 298,122 | 悪化 |
+| gauss_init | 2.4884 | 2.3752 | 297,590 | orth init が良い |
+| EMA0.995 | 2.4783 | 2.3656 | 297,590 | 0.99 より悪い |
+| EMA0.98 | 2.4756 | 2.3622 | 297,590 | 0.99 とほぼ同等 |
+| clip2 | 2.4779 | 2.3714 | 297,590 | 悪化 |
+
+### Gated carry (StateHead/Reverb に触発; h_new = g*a + (1-g)*prev_h)
+| config | val_bpc | test_bpc | params | 備考 |
+|---|---|---|---|---|
+| gate_h_0.95 | 2.4854 | 2.3704 | 298,122 | 悪化 |
+| gate_a_0.95 | 2.4826 | 2.3691 | 298,122 | 悪化 |
+| gate_static_0.95 | 2.4864 | 2.3680 | 297,856 | 悪化 |
+| gate_h_0.5 | 2.5175 | 2.4142 | 298,122 | 大幅悪化 |
+| gate_a_0.5 | 2.5139 | 2.4122 | 298,122 | 大幅悪化 |
+| gate_static_0.5 | 2.5238 | 2.4182 | 297,856 | 大幅悪化 |
+
+**結論**: 新形状 e32 D266 でも lr3e-3 / EMA0.99 / orth init / gateなし / biasなし が最良で、
+追加した bias/step_gamma/gauss/ゲートはすべて改善なし (負の結果として保存)。wd0.01 は seed0 で
+2.4751/2.3608 と同等。長 horizon の中間点 20k step (EMA0.99) は **2.2214/2.1012**
+(wall 381s solo) で、5k 2.3403/2.2290 → 10k 2.2714/2.1590 → 20k 2.2214/2.1012 →
+40k 2.1803/2.0484 と単調に改善。
+
+### 文献メモ (2026-12-29)
+- Kronecker Embeddings (arXiv:2605.29459), EmByte (EMNLP 2025 findings): 入力側 embedding の構造化・
+  低ランク圧縮で入力パラメータを削減する方向。本探索の input bottleneck (256×e_in→e_in×D) は
+  その最も単純な低ランク版で、削減分を W の幅 D に回して 2k/5k/10k で実益を確認した。
+- Kathleen/Reverb (arXiv:2608.04678), StateHead (BabyLM 2026), Streaming Recurrent Memory
+  (arXiv:2610.34833): 内容依存の減衰ゲート・多時間スケール状態・固定状態 recurrent LM。
+  ゲート付きキャリーは本研究の dense 遷移モデルでは 2k で悪化 (上表)。固定長状態の長距離想起の
+  弱さは文献と整合的で、本研究でも context は 64 固定の short-horizon 評価。
+- 非線形 GELU 遷移は parallel scan 不可のため、Reverb/StateHead の fast scan は直接応用できない。
+  線形遷移に戻すと scan で推論高速化できるが、既存メモリ容量 sim / 低ランク実験では dense 非線形が
+  予測性能で優位だった。
 
 ## Wave 16: input bottleneck による幅拡大 (2k/5k/10k で大幅改善)
 
