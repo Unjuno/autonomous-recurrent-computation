@@ -39,7 +39,8 @@ class MultiMatrixStepLM(nn.Module):
                  e_in: int = 0, z_bias: bool = False, post_bias: bool = False,
                  step_gamma: bool = False, residual_mix: float = 0.0,
                  w_init: str = "orth", gate_mode: str = "none",
-                 gate_init: float = 0.95, n_mats_override=None):
+                 gate_init: float = 0.95, fb_k: int = 1,
+                 inject_each_inner: bool = False, n_mats_override=None):
         super().__init__()
         self.D, self.inner, self.n_mats = int(D), int(inner_steps), int(n_mats)
         self.feedback = float(feedback)
@@ -59,6 +60,10 @@ class MultiMatrixStepLM(nn.Module):
         self.w_init = w_init
         self.gate_mode = gate_mode
         self.gate_init = float(gate_init)
+        self.fb_k = int(fb_k)
+        self.inject_each_inner = bool(inject_each_inner)
+        if self.fb_k < 1 or self.D < 12 + 2 * self.fb_k:
+            raise ValueError("invalid fb_k")
         if activation == "gelu":
             self.act = F.gelu
         elif activation == "swish":
@@ -144,16 +149,20 @@ class MultiMatrixStepLM(nn.Module):
         logits = []
         for step_tok in range(t):
             if self.e_in:
-                h = h + self.emb_scale * self.inp(self.emb(tokens[:, step_tok]))
+                tok_add = self.emb_scale * self.inp(self.emb(tokens[:, step_tok]))
             else:
-                h = h + self.emb_scale * self.emb(tokens[:, step_tok])
-            bit = torch.zeros(b, device=dev)
+                tok_add = self.emb_scale * self.emb(tokens[:, step_tok])
+            if not self.inject_each_inner:
+                h = h + tok_add
+            fb_vec = torch.zeros(b, self.D, device=dev)
             phase = step_tok * self.inner if self.cycle_continuous else 0
             for i in range(self.inner):
+                if self.inject_each_inner:
+                    h = h + tok_add
                 prev_h = h
                 Wi = self.W[(phase + i) % self.n_mats]
                 z = h @ Wi.T
-                z = z + self.feedback * bit[:, None] * self.u[None, :]
+                z = z + self.feedback * fb_vec
                 if self.z_bias:
                     z = z + self.zb
                 if self.norm_kind in ("rms", "layer"):
@@ -182,9 +191,12 @@ class MultiMatrixStepLM(nn.Module):
                 else:
                     h = a
                 if self.D > 13:
-                    bit = (h[:, 12] - h[:, 13]) / math.sqrt(2.0)
+                    bits = (h[:, 12:12 + 2 * self.fb_k:2]
+                            - h[:, 13:13 + 2 * self.fb_k:2]) / math.sqrt(2.0)
                 else:
-                    bit = h[:, 0]
+                    bits = h[:, :self.fb_k]
+                fb_vec = torch.zeros(b, self.D, device=dev)
+                fb_vec[:, :self.fb_k] = bits
             if self.bottleneck_head:
                 y = self.head_down(h)
                 if self.head_nonlin:

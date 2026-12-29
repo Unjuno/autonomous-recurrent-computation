@@ -1,0 +1,59 @@
+{
+  "study": "mm_inbot_seqlength_v1",
+  "params": 297590,
+  "mac_per_token": 288876,
+  "train_tokens": 10240000,
+  "seq128_train_wall_seconds": 181.10651755332947,
+  "eval_batch": 16,
+  "eval_batches": 16,
+  "eval_seed": 1234,
+  "results": {
+    "seq64_10k": {
+      "64": {
+        "val_bpc": 2.2866985026391586,
+        "test_bpc": 2.1259854771775095,
+        "val_ce": 1.5850186198949814,
+        "test_ce": 1.4736208394169807,
+        "wall_seconds": 6.174628019332886
+      },
+      "128": {
+        "val_bpc": 2.275280122993918,
+        "test_bpc": 2.0960684071293207,
+        "val_ce": 1.57710400223732,
+        "test_ce": 1.4528839066624641,
+        "wall_seconds": 12.199153900146484
+      },
+      "256": {
+        "val_bpc": 2.227896204703379,
+        "test_bpc": 2.1290666323590424,
+        "val_ce": 1.5442599728703499,
+        "test_ce": 1.4757565334439278,
+        "wall_seconds": 23.072561264038086
+      }
+    },
+    "seq128_5k": {
+      "64": {
+        "val_bpc": 2.306734578204917,
+        "test_bpc": 2.1498954834517843,
+        "val_ce": 1.5989065691828728,
+        "test_ce": 1.4901939928531647,
+        "wall_seconds": 5.370923757553101
+      },
+      "128": {
+        "val_bpc": 2.2899149651712576,
+        "test_bpc": 2.11204605759785,
+        "val_ce": 1.5872481018304825,
+        "test_ce": 1.4639587700366974,
+        "wall_seconds": 9.948472738265991
+      },
+      "256": {
+        "val_bpc": 2.234425268069409,
+        "test_bpc": 2.1393056624738223,
+        "val_ce": 1.548785574734211,
+        "test_ce": 1.482853688299656,
+        "wall_seconds": 13.931840181350708
+      }
+    }
+  },
+  "limits": "Same 10.24M training tokens; seq64 run uses 10k steps x batch16, seq128 run uses 5k steps x batch16 (half optimizer steps, double seq) with identical LR schedule shape; single seed; eval uses identical fixed sampling."
+}

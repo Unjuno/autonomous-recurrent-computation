@@ -132,6 +132,9 @@ EMA0.99 併用の長 horizon (seed0; K3_M2_D273 は 5k のみ 3-seed):
   (`inference_speed_mm_kernel_v2.json`)。interleaved 7-round 比較 (`inference_speed_compare_v1.json`)
   では v1 min 1.500 ms vs TF eager min 2.978 ms = **1.985x**、v2 は min 1.902x で、最良でも
   **1.985x で ≥3x 未達** (batch32 は v1 1.198x min / 1.666x med)。
+- **追加の負の結果 (Wave 20)**: 1-bit feedback を 2/4/8/16 チャネルに増やすと全悪化
+  (2.4780-2.4894 vs 2.4750)、embedding を各 inner step に毎回注入すると悪化 (2.4968)。
+  seq=128 で 5k step (同一 10.24M tokens、step 半減) 学習は seq64 10k step より全 eval 長で悪化。
 - **データ以上の汎化の兆候 (Wave 19)**: 64 token 学習のまま 512 token へ無再学習で状態継続可能。
   同一 512-token 窓・位置 64..511 で連続状態は 64 リセットより val -0.0662 / test -0.0717 bpc 良く、
   最初の 64 位置の logits は完全一致 (max diff 0.0)。par 297,590 / MAC 288,876 / 状態 266 floats のまま。
@@ -1006,6 +1009,35 @@ params = 3D² + (e_in+257)D + 256e_in + 256 <= 298,368; MAC = 3D² + (e_in+256)D
 ours 2.3403/2.2290 vs TF b16 5k lr1e-3 2.3977/2.2901 (-0.0574/-0.0611) だったので、低データ側で
 優位が縮まず僅かに拡大。※ TF は subset 上で lr 未調整・constant AdamW、ours は cosine tuned、
 single seed であり厳密な同条件比較ではない。held-out 全体評価なので 1MB 学習データ外への汎化を見ている。
+
+## Wave 20: feedback 多チャネル・内側注入・学習系列長 (2026-12-29)
+
+基準 e32 D266 M3 K3 EMA0.99 lr3e-3 (2k) = 2.4750/2.3615。
+
+### feedback 幅 / inner injection (params/MAC 不変, 2k)
+| config | val_bpc | test_bpc | 備考 |
+|---|---|---|---|
+| **fb_k=1 (baseline)** | **2.4750** | **2.3615** | 最良 |
+| fb_k=2 | 2.4831 | 2.3675 | 悪化 |
+| fb_k=4 | 2.4894 | 2.3750 | 悪化 |
+| fb_k=8 | 2.4789 | 2.3740 | 悪化 |
+| fb_k=16 | 2.4780 | 2.3724 | 悪化 |
+| inject_each_inner | 2.4968 | 2.3907 | 悪化 |
+| fb_k=4 + inject_each | 2.4928 | 2.3860 | 悪化 |
+→ 1-bit feedback + token embedding 1 回注入が最良。feedback を増やすと inner step 間の状態が
+不安定化する (もしくは 1 bit の固定読み出し制約が正則化として効いている)。
+
+### 学習系列長 seq=128 vs seq=64 (同一 10.24M tokens, 同一評価サンプリング)
+seq64 は 10,000 step × batch16 × seq64、seq128 は 5,000 step × batch16 × seq128
+(どちらも 10.24M tokens; seq128 は optimizer step 半減)、EMA0.99、lr3e-3→3e-4。
+評価は evaluate(batch16, batches16, seed1234) で両者同一窓:
+| trained seq | eval seq64 | eval seq128 | eval seq256 |
+|---|---|---|---|
+| **seq64 (10k steps)** | **2.2867 / 2.1260** | **2.2753 / 2.0961** | **2.2279 / 2.1291** |
+| seq128 (5k steps) | 2.3067 / 2.1499 | 2.2899 / 2.1120 | 2.2344 / 2.1393 |
+→ seq128 学習は全評価長で悪化 (optimizer step 半減の影響が大きく、系列長延長の利得なし)。
+seq64 学習でも eval seq128/256 で性能が改善する文脈外挿は前 Wave 19 のチェックポイントで確認済み
+(評価時状態継続のみで学習不要)。
 
 ## 実行ファイル追記 (Wave 9-14) と失敗・途中停止の記録
 

@@ -805,6 +805,39 @@ for _needle in ["Context-length extrapolation", "2.2123/2.0602", "-0.0662", "-0.
                 "2.5098/2.3860", "2.5780/2.4552"]:
     checks.append((f"README Wave19 contains {_needle}", _needle in _readme19, _needle in _readme19, True))
 
+# --- Wave 20: feedback width / inner injection / seq-length training (all negative) ---
+_w20 = {
+    "mm_inbot_fb_v1_fb2.json": (2.4831, 2.3675),
+    "mm_inbot_fb_v1_fb4.json": (2.4894, 2.3750),
+    "mm_inbot_fb_v1_fb8.json": (2.4789, 2.3740),
+    "mm_inbot_fb_v1_fb16.json": (2.4780, 2.3724),
+    "mm_inbot_fb_v1_inject_each.json": (2.4968, 2.3907),
+    "mm_inbot_fb_v1_fb4_inject_each.json": (2.4928, 2.3860),
+}
+_w20_bad = [(f, round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4))
+            for f, exp in _w20.items()
+            if (round(load(f)["val_bpc"], 4), round(load(f)["test_bpc"], 4)) != exp
+            or load(f)["params"] != 297590 or load(f)["mac_per_token_approx"] != 288876]
+checks.append(("Wave 20 feedback/injection values + budget", not _w20_bad, _w20_bad, []))
+_sl = load("mm_inbot_seqlength_v1.json")
+_sl_exp = {
+    "seq64_10k": {"64": (2.2867, 2.1260), "128": (2.2753, 2.0961), "256": (2.2279, 2.1291)},
+    "seq128_5k": {"64": (2.3067, 2.1499), "128": (2.2899, 2.1120), "256": (2.2344, 2.1393)},
+}
+_sl_bad = [(mn, seq, round(v["val_bpc"], 4), round(v["test_bpc"], 4))
+           for mn, d in _sl["results"].items() for seq, v in d.items()
+           if (round(v["val_bpc"], 4), round(v["test_bpc"], 4)) != _sl_exp[mn][seq]]
+checks.append(("Wave 20 seq-length training values",
+               not _sl_bad and _sl["params"] == 297590 and _sl["mac_per_token"] == 288876
+               and _sl["train_tokens"] == 10240000,
+               _sl_bad, []))
+_log20 = (ROOT / "HP_ARCH_EXPLORATION_LOG.md").read_text(encoding="utf-8")
+for _needle in ["Wave 20", "fb_k=16", "2.4780", "2.4968", "seq128 (5k steps)", "2.3067", "2.1499"]:
+    checks.append((f"HP_ARCH log Wave20 contains {_needle}", _needle in _log20, _needle in _log20, True))
+_readme20 = (ROOT / "README.md").read_text(encoding="utf-8")
+for _needle in ["Wave 20", "2.4780", "2.4968", "seq=128", "2.3067/2.1499"]:
+    checks.append((f"README Wave20 contains {_needle}", _needle in _readme20, _needle in _readme20, True))
+
 bad = [c for c in checks if not c[1]]
 for c in checks:
     print(("PASS" if c[1] else "FAIL"), c[0], c[2], "expected", c[3])
