@@ -1,0 +1,365 @@
+{
+  "study": "arc_scale_baselines_v1",
+  "description": "Fixed Original ARC N56/N112 horizon16 (from arc_scale_v1) vs CUDA-graph PyTorch LoopedTransformer/SSM/RWKV-like baselines matched by analytic MAC/ex, 2 seeds, 6000 updates.",
+  "updates": 6000,
+  "seeds": [
+    9801,
+    9802,
+    9803
+  ],
+  "groups": [
+    "common_long",
+    "heterogeneous_long"
+  ],
+  "scales": [
+    56,
+    112
+  ],
+  "baselines": [
+    "LT",
+    "LT_PARAM",
+    "RNN_TANH",
+    "RNN_TANH_FIXED",
+    "GRU",
+    "MLP"
+  ],
+  "summary": {
+    "ARC_N112": {
+      "common_long": {
+        "n": 3,
+        "params": 12544,
+        "mac_per_example": 200704,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 2.5496482333350565e-05,
+        "median_test_max_nmse": 2.0414153757680106e-05,
+        "gate_001_median": 2000.0,
+        "gate_01_median": 1000.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 12544,
+        "mac_per_example": 200704,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.00010469058624083782,
+        "median_test_max_nmse": 8.851268646953316e-05,
+        "gate_001_median": 4000.0,
+        "gate_01_median": 2000.0
+      }
+    },
+    "ARC_N56": {
+      "common_long": {
+        "n": 3,
+        "params": 3136,
+        "mac_per_example": 50176,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 1.889440196120952e-05,
+        "median_test_max_nmse": 1.591457234262912e-05,
+        "gate_001_median": 2000.0,
+        "gate_01_median": 1000.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 3136,
+        "mac_per_example": 50176,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.00019522196163383358,
+        "median_test_max_nmse": 0.00016629857950632116,
+        "gate_001_median": 4000.0,
+        "gate_01_median": 1000.0
+      }
+    },
+    "GRU_N112": {
+      "common_long": {
+        "n": 3,
+        "params": 12525,
+        "mac_per_example": 185256,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 6.913093238836154e-05,
+        "median_test_max_nmse": 7.00228993082419e-05,
+        "gate_001_median": 1000.0,
+        "gate_01_median": 500.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 12525,
+        "mac_per_example": 185256,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.0007103331154212356,
+        "median_test_max_nmse": 0.0007226289599202573,
+        "gate_001_median": 4000.0,
+        "gate_01_median": 2000.0
+      }
+    },
+    "GRU_N56": {
+      "common_long": {
+        "n": 3,
+        "params": 3181,
+        "mac_per_example": 43560,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.00023738073650747538,
+        "median_test_max_nmse": 0.00021421749261207879,
+        "gate_001_median": 1500.0,
+        "gate_01_median": 1000.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 3181,
+        "mac_per_example": 43560,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.0018890995997935534,
+        "median_test_max_nmse": 0.00197261618450284,
+        "gate_001_median": 4500.0,
+        "gate_01_median": 2000.0
+      }
+    },
+    "LT_N112": {
+      "common_long": {
+        "n": 3,
+        "params": 4422,
+        "mac_per_example": 199746,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.00012975258869118989,
+        "median_test_max_nmse": 0.00014128003385849297,
+        "gate_001_median": 3500.0,
+        "gate_01_median": 1000.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 4422,
+        "mac_per_example": 199746,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.002628395101055503,
+        "median_test_max_nmse": 0.002712464891374111,
+        "gate_001_median": 4000.0,
+        "gate_01_median": 3500.0
+      }
+    },
+    "LT_N56": {
+      "common_long": {
+        "n": 3,
+        "params": 1107,
+        "mac_per_example": 47304,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.0008237796719186008,
+        "median_test_max_nmse": 0.0007983478135429323,
+        "gate_001_median": 3500.0,
+        "gate_01_median": 1500.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 1107,
+        "mac_per_example": 47304,
+        "pass_val_001": 2,
+        "pass_test_001": 2,
+        "median_val_max_nmse": 0.007866425439715385,
+        "median_test_max_nmse": 0.007282817270606756,
+        "gate_001_median": 5000.0,
+        "gate_01_median": 3000.0
+      }
+    },
+    "LT_PARAM_N112": {
+      "common_long": {
+        "n": 3,
+        "params": 12532,
+        "mac_per_example": 580860,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 8.399414946325123e-05,
+        "median_test_max_nmse": 8.259355672635138e-05,
+        "gate_001_median": 3000.0,
+        "gate_01_median": 1000.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 12532,
+        "mac_per_example": 580860,
+        "pass_val_001": 2,
+        "pass_test_001": 2,
+        "median_val_max_nmse": 0.0008576569962315261,
+        "median_test_max_nmse": 0.0009617139585316181,
+        "gate_001_median": 4500.0,
+        "gate_01_median": 3000.0
+      }
+    },
+    "LT_PARAM_N56": {
+      "common_long": {
+        "n": 3,
+        "params": 3134,
+        "mac_per_example": 140562,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.00016597184003330767,
+        "median_test_max_nmse": 0.00014729308895766735,
+        "gate_001_median": 2000.0,
+        "gate_01_median": 1000.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 3134,
+        "mac_per_example": 140562,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.002250508638098836,
+        "median_test_max_nmse": 0.002588877687230706,
+        "gate_001_median": 5000.0,
+        "gate_01_median": 3000.0
+      }
+    },
+    "MLP_N112": {
+      "common_long": {
+        "n": 3,
+        "params": 12547,
+        "mac_per_example": 10752,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.0003179557097610086,
+        "median_test_max_nmse": 0.00035613516229204834,
+        "gate_001_median": 4000.0,
+        "gate_01_median": 3000.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 12547,
+        "mac_per_example": 10752,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 0.14300833642482758,
+        "median_test_max_nmse": 0.14061692357063293,
+        "gate_001_median": null,
+        "gate_01_median": 5500.0
+      }
+    },
+    "MLP_N56": {
+      "common_long": {
+        "n": 3,
+        "params": 3139,
+        "mac_per_example": 2688,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.00014319080219138414,
+        "median_test_max_nmse": 0.0001454165467293933,
+        "gate_001_median": 3500.0,
+        "gate_01_median": 1500.0
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 3139,
+        "mac_per_example": 2688,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 0.10988875478506088,
+        "median_test_max_nmse": 0.10932613164186478,
+        "gate_001_median": null,
+        "gate_01_median": null
+      }
+    },
+    "RNN_TANH_FIXED_N112": {
+      "common_long": {
+        "n": 3,
+        "params": 12544,
+        "mac_per_example": 200704,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 3.627809762954712,
+        "median_test_max_nmse": 3.472909450531006,
+        "gate_001_median": null,
+        "gate_01_median": null
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 12544,
+        "mac_per_example": 200704,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 2.3172216415405273,
+        "median_test_max_nmse": 2.1526389122009277,
+        "gate_001_median": null,
+        "gate_01_median": null
+      }
+    },
+    "RNN_TANH_FIXED_N56": {
+      "common_long": {
+        "n": 3,
+        "params": 3136,
+        "mac_per_example": 50176,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 3.623945951461792,
+        "median_test_max_nmse": 3.4767203330993652,
+        "gate_001_median": null,
+        "gate_01_median": null
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 3136,
+        "mac_per_example": 50176,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 2.3175714015960693,
+        "median_test_max_nmse": 2.152801275253296,
+        "gate_001_median": null,
+        "gate_01_median": null
+      }
+    },
+    "RNN_TANH_N112": {
+      "common_long": {
+        "n": 3,
+        "params": 12657,
+        "mac_per_example": 201040,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 2.025378465652466,
+        "median_test_max_nmse": 1.8638348579406738,
+        "gate_001_median": null,
+        "gate_01_median": null
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 12657,
+        "mac_per_example": 201040,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 2.0453288555145264,
+        "median_test_max_nmse": 1.942572832107544,
+        "gate_001_median": null,
+        "gate_01_median": null
+      }
+    },
+    "RNN_TANH_N56": {
+      "common_long": {
+        "n": 3,
+        "params": 3193,
+        "mac_per_example": 50344,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 2.0254716873168945,
+        "median_test_max_nmse": 1.863773226737976,
+        "gate_001_median": null,
+        "gate_01_median": null
+      },
+      "heterogeneous_long": {
+        "n": 3,
+        "params": 3193,
+        "mac_per_example": 50344,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 2.0182738304138184,
+        "median_test_max_nmse": 1.9638218879699707,
+        "gate_001_median": null,
+        "gate_01_median": null
+      }
+    }
+  },
+  "limits": "Pilot only: 3 baseline seeds, horizon16 synthetic scalar tasks, ARC CPU NumPy vs PyTorch GPU (wall not compared), baseline lr recipe AdamW+cosine not exhaustively tuned; no frontier-scale language claim."
+}

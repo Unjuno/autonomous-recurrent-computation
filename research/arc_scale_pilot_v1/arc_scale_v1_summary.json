@@ -1,0 +1,104 @@
+{
+  "study": "arc_scale_pilot_v1",
+  "description": "Fixed Original ARC scaling width28/56/112, horizon16, two task groups, AdamW+cosine 6000 updates, 3 seeds.",
+  "widths": [
+    28,
+    56,
+    112
+  ],
+  "groups": [
+    "common_long",
+    "heterogeneous_long"
+  ],
+  "seeds": [
+    9801,
+    9802,
+    9803
+  ],
+  "updates": 6000,
+  "horizon": 16,
+  "times_zero_based": [
+    3,
+    7,
+    11
+  ],
+  "summary": {
+    "common_long": {
+      "28": {
+        "n": 3,
+        "params": 784,
+        "mac_per_example": 12544,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 7.76651527792494e-05,
+        "median_test_max_nmse": 8.793898717866016e-05,
+        "gate_001_median": 2000.0,
+        "gate_01_median": 1000.0,
+        "median_wall_seconds": 9.995991700008744
+      },
+      "56": {
+        "n": 3,
+        "params": 3136,
+        "mac_per_example": 50176,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 1.889440196120952e-05,
+        "median_test_max_nmse": 1.591457234262912e-05,
+        "gate_001_median": 2000.0,
+        "gate_01_median": 1000.0,
+        "median_wall_seconds": 15.444374400001834
+      },
+      "112": {
+        "n": 3,
+        "params": 12544,
+        "mac_per_example": 200704,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 2.5496482333350565e-05,
+        "median_test_max_nmse": 2.0414153757680106e-05,
+        "gate_001_median": 2000.0,
+        "gate_01_median": 1000.0,
+        "median_wall_seconds": 34.99025230000552
+      }
+    },
+    "heterogeneous_long": {
+      "28": {
+        "n": 3,
+        "params": 784,
+        "mac_per_example": 12544,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.0003159076724823384,
+        "median_test_max_nmse": 0.0003041073524881935,
+        "gate_001_median": 3000.0,
+        "gate_01_median": 1000.0,
+        "median_wall_seconds": 9.870075999991968
+      },
+      "56": {
+        "n": 3,
+        "params": 3136,
+        "mac_per_example": 50176,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.00019522196163383358,
+        "median_test_max_nmse": 0.00016629857950632116,
+        "gate_001_median": 4000.0,
+        "gate_01_median": 1000.0,
+        "median_wall_seconds": 13.628502099993057
+      },
+      "112": {
+        "n": 3,
+        "params": 12544,
+        "mac_per_example": 200704,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.00010469058624083782,
+        "median_test_max_nmse": 8.851268646953316e-05,
+        "gate_001_median": 4000.0,
+        "gate_01_median": 2000.0,
+        "median_wall_seconds": 31.630807900000946
+      }
+    }
+  },
+  "limits": "Derived scaling pilot only; synthetic scalar tasks, CPU NumPy, 3 seeds, fixed AdamW+cosine recipe; not frontier/language claim."
+}
