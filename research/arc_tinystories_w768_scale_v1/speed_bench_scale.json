@@ -1,0 +1,121 @@
+{
+  "study": "arc_tinystories_w768_scale_speed_v1",
+  "protocol": "CUDA RTX3080 Laptop GPU FP32, same GPU both; deterministic test windows; median 50 synchronized reps after 5 warmups; e2e encode+forward+decode; batch512 and batch1.",
+  "arc": [
+    {
+      "model": "w768_scale_arc",
+      "seed": 2,
+      "batch": 1,
+      "width": 768,
+      "codebook": "simplex15",
+      "horizon": 19,
+      "e2e_ms_median": 7.977499997650739,
+      "e2e_ms_min": 7.660700008273125,
+      "e2e_ms_max": 12.394899997161701,
+      "e2e_ms_per_window_median": 7.977499997650739,
+      "decode_checksum": 0
+    },
+    {
+      "model": "w768_scale_arc",
+      "seed": 2,
+      "batch": 512,
+      "width": 768,
+      "codebook": "simplex15",
+      "horizon": 19,
+      "e2e_ms_median": 11.061949997383635,
+      "e2e_ms_min": 10.050899989437312,
+      "e2e_ms_max": 13.629099994432181,
+      "e2e_ms_per_window_median": 0.021605371088639913,
+      "decode_checksum": 4
+    }
+  ],
+  "transformer": [
+    {
+      "model": "TF_match_H19_w768",
+      "tag": "w768_scale_tf_match",
+      "seed": 2,
+      "batch": 1,
+      "e2e_ms_median": 0.9887999985949136,
+      "e2e_ms_min": 0.9299999946961179,
+      "e2e_ms_max": 2.051399991614744,
+      "e2e_ms_per_window_median": 0.9887999985949136,
+      "decode_checksum": 0
+    },
+    {
+      "model": "TF_strong_H19_w768",
+      "tag": "w768_tf_strong",
+      "seed": 0,
+      "batch": 1,
+      "e2e_ms_median": 0.9865500032901764,
+      "e2e_ms_min": 0.89490000391379,
+      "e2e_ms_max": 1.5750000020489097,
+      "e2e_ms_per_window_median": 0.9865500032901764,
+      "decode_checksum": 0
+    },
+    {
+      "model": "TF_match_H19_w768",
+      "tag": "w768_scale_tf_match",
+      "seed": 2,
+      "batch": 512,
+      "e2e_ms_median": 7.1269499967456795,
+      "e2e_ms_min": 7.1090999990701675,
+      "e2e_ms_max": 7.315900002140552,
+      "e2e_ms_per_window_median": 0.013919824212393905,
+      "decode_checksum": 5
+    },
+    {
+      "model": "TF_strong_H19_w768",
+      "tag": "w768_tf_strong",
+      "seed": 0,
+      "batch": 512,
+      "e2e_ms_median": 7.64175000222167,
+      "e2e_ms_min": 7.622400007676333,
+      "e2e_ms_max": 7.73990000016056,
+      "e2e_ms_per_window_median": 0.0149252929730892,
+      "decode_checksum": 5
+    }
+  ],
+  "pairs": [
+    {
+      "batch": 1,
+      "arc": "ARC768_simplex15_H19_sigma0.5 (seed2 weights)",
+      "tf": "TF_match_H19_w768 (seed2 weights)",
+      "arc_ms": 7.977499997650739,
+      "tf_ms": 0.9887999985949136,
+      "tf_speedup_vs_arc": 8.06786004145103,
+      "arc_speedup_vs_tf": 0.12394860531320605,
+      "note": "matched params/MAC at width768 (588892 vs589824, 11227632 vs11206656)"
+    },
+    {
+      "batch": 1,
+      "arc": "ARC768_simplex15_H19_sigma0.5 (seed2 weights)",
+      "tf": "TF_strong_H19_w768 (1.5x budget, seed0)",
+      "arc_ms": 7.977499997650739,
+      "tf_ms": 0.9865500032901764,
+      "tf_speedup_vs_arc": 8.086260170336542,
+      "arc_speedup_vs_tf": 0.12366656265505502,
+      "note": "stronger-than-width768 reference (884520 params/16853760 MAC)"
+    },
+    {
+      "batch": 512,
+      "arc": "ARC768_simplex15_H19_sigma0.5 (seed2 weights)",
+      "tf": "TF_match_H19_w768 (seed2 weights)",
+      "arc_ms": 11.061949997383635,
+      "tf_ms": 7.1269499967456795,
+      "tf_speedup_vs_arc": 1.552129592944354,
+      "arc_speedup_vs_tf": 0.6442760994608854,
+      "note": "matched params/MAC at width768 (588892 vs589824, 11227632 vs11206656)"
+    },
+    {
+      "batch": 512,
+      "arc": "ARC768_simplex15_H19_sigma0.5 (seed2 weights)",
+      "tf": "TF_strong_H19_w768 (1.5x budget, seed0)",
+      "arc_ms": 11.061949997383635,
+      "tf_ms": 7.64175000222167,
+      "tf_speedup_vs_arc": 1.4475676375395188,
+      "arc_speedup_vs_tf": 0.6908140069363079,
+      "note": "stronger-than-width768 reference (884520 params/16853760 MAC)"
+    }
+  ],
+  "limits": "GPU latency includes Python/launch overhead; single GPU; new seed2/strong seed0 weights; not equal-quality speed claim."
+}
