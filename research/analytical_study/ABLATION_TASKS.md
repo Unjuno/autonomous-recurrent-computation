@@ -28,3 +28,8 @@ Teacher feasibility vs random-init acquisition; causal intervention with matched
 ## P0 priority extension: sequential context formation
 
 - [ ] SC-00 and SC-AB01–10: [Sequential context research and execution plan](SEQUENTIAL_CONTEXT_RESEARCH.md). Execute inventory and prefix correctness first, then matched-budget experiments. Preserve all AB-01–17. This extension takes priority over unrelated P1/P2 tasks.
+
+
+## Learning potential (LP-01–15) execution entry point
+- [ ] LP-AB68–72 (P0): integrated dense acquisition, causal identification, retention/reuse, matched-budget algorithm comparison, replication. See [LP-15](learning_potential/LP_15_autonomous_function_formation.md).
+- [ ] LP-AB01–67: execute detailed protocols in the LP-01–14 documents under [learning_potential](learning_potential/). Prioritize feasibility vs dense acquisition, finite-budget depth curriculum failure, and matched-budget RL comparisons. Audit proofs and task IDs before execution; no claim of completed experiments. Preserve Original; derived variants separate. Record all failures and raw results.
