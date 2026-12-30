@@ -109,14 +109,14 @@ def manual_adamw_step(params, ms, vs, step_t, b1p, b2p, lr_t,
 
 
 def train_one(model_name, seed, device, updates, lr_hi, lr_lo, wd, ckpt_every,
-              save_weights, tag):
+              save_weights, tag, batch=BATCH):
     d = get_data()
     cfg = CONFIGS[model_name]
     x_tr = d["train"]["x_ids"].astype(np.int64)
     y_tr = d["train"]["y_ids"].astype(np.int64)
     ntr = len(y_tr)
     rng = np.random.default_rng(seed + 1)
-    idx_np = np.stack([rng.integers(0, ntr, BATCH) for _ in range(updates)])
+    idx_np = np.stack([rng.integers(0, ntr, batch) for _ in range(updates)])
     bx = torch.tensor(x_tr[idx_np], dtype=torch.long).to(device)
     by = torch.tensor(y_tr[idx_np], dtype=torch.long).to(device)
     torch.manual_seed(seed + 3000)
@@ -132,8 +132,8 @@ def train_one(model_name, seed, device, updates, lr_hi, lr_lo, wd, ckpt_every,
     b2p = torch.ones((), device=device)
     lr_t = torch.zeros((), device=device)
     clip_t = torch.tensor(1.0, device=device)
-    sx = torch.zeros((BATCH, CTX), dtype=torch.long, device=device)
-    sy = torch.zeros((BATCH,), dtype=torch.long, device=device)
+    sx = torch.zeros((batch, CTX), dtype=torch.long, device=device)
+    sy = torch.zeros((batch,), dtype=torch.long, device=device)
 
     def zero_grads():
         for p in params:
@@ -218,7 +218,7 @@ def train_one(model_name, seed, device, updates, lr_hi, lr_lo, wd, ckpt_every,
         torch.save(net.state_dict(), wdir / f"{tag}_{model_name}_s{seed}.pt")
     return {
         "model": model_name, "arc_width_match": cfg["arc_width"], "seed": seed,
-        "updates": updates, "lr_hi": lr_hi, "lr_lo": lr_lo, "wd": wd, "batch": BATCH,
+        "updates": updates, "lr_hi": lr_hi, "lr_lo": lr_lo, "wd": wd, "batch": batch,
         "d_model": cfg["d"], "heads": cfg["heads"], "layers": cfg["layers"],
         "dim_ff": cfg["ff"], "params": actual, "mac_per_prediction": mac,
         "val_ce": vce, "val_token_acc": vtok, "val_bpc": vce / math.log(2.0),
@@ -232,6 +232,7 @@ def main():
     ap.add_argument("--models", default=",".join(CONFIGS))
     ap.add_argument("--seeds", default="0,1,2")
     ap.add_argument("--updates", type=int, default=20000)
+    ap.add_argument("--batch", type=int, default=BATCH)
     ap.add_argument("--lr-hi", type=float, default=0.003)
     ap.add_argument("--lr-lo", type=float, default=0.0003)
     ap.add_argument("--lr-hi-by-model", default="")
@@ -260,7 +261,7 @@ def main():
         for seed in seeds:
             row, curve = train_one(name, seed, device, args.updates, lr_hi_map[name],
                                    lr_lo_map[name], args.wd, args.checkpoint_every,
-                                   args.save_weights, args.tag)
+                                   args.save_weights, args.tag, args.batch)
             rows.append(row)
             curves.append({"model": name, "seed": seed, "curve": curve})
             print(f"{name} s{seed}: val_tok={row['val_token_acc']:.4f} "
@@ -289,7 +290,7 @@ def main():
         "description": f"GPT-style causal Transformer baselines on context8 16-symbol TinyShakespeare; matched configs for ARC widths64/128/256/512 at horizon8 plus 3.05x-budget strong d128L4; updates={args.updates}, batch={BATCH}, seeds={seeds}.",
         "models": models, "seeds": seeds, "updates": args.updates,
         "lr_hi_by_model": lr_hi_map, "lr_lo_by_model": lr_lo_map, "wd": args.wd,
-        "batch": BATCH, "context": CTX, "vocab": VOCAB, "summary": summary,
+        "batch": args.batch, "context": CTX, "vocab": VOCAB, "summary": summary,
         "limits": "Derived Transformer baseline; compact GPT blocks, not literal TinyStories; GPU training wall not compared to ARC wall here; synthetic quasi-language; 3 seeds.",
     }
     (HERE / f"arc_{args.tag}_summary.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")

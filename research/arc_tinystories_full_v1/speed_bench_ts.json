@@ -1,0 +1,299 @@
+{
+  "study": "arc_tinystories_full_epoch_speed_v1",
+  "protocol": "CUDA RTX3080 Laptop GPU FP32, same GPU both; deterministic test windows; median 50 synchronized reps after 5 warmups; e2e encode+forward+decode; batch512 and batch1.",
+  "arc": [
+    {
+      "model": "ts_arc_bin4",
+      "seed": 0,
+      "batch": 1,
+      "codebook": "binary4",
+      "horizon": 8,
+      "e2e_ms_median": 12.561249997816049,
+      "e2e_ms_min": 11.817399994470179,
+      "e2e_ms_max": 15.860500003327616,
+      "e2e_ms_per_window_median": 12.561249997816049,
+      "decode_checksum": 7
+    },
+    {
+      "model": "ts_arc_bin4",
+      "seed": 1,
+      "batch": 1,
+      "codebook": "binary4",
+      "horizon": 8,
+      "e2e_ms_median": 13.68065000133356,
+      "e2e_ms_min": 11.922999998205341,
+      "e2e_ms_max": 21.790400001918897,
+      "e2e_ms_per_window_median": 13.68065000133356,
+      "decode_checksum": 3
+    },
+    {
+      "model": "ts_arc_bin4",
+      "seed": 2,
+      "batch": 1,
+      "codebook": "binary4",
+      "horizon": 8,
+      "e2e_ms_median": 16.031549996114336,
+      "e2e_ms_min": 12.605599986272864,
+      "e2e_ms_max": 18.800399993779138,
+      "e2e_ms_per_window_median": 16.031549996114336,
+      "decode_checksum": 3
+    },
+    {
+      "model": "ts_arc_ecc8",
+      "seed": 0,
+      "batch": 1,
+      "codebook": "ecc8",
+      "horizon": 12,
+      "e2e_ms_median": 22.067199992306996,
+      "e2e_ms_min": 17.732500011334196,
+      "e2e_ms_max": 24.524200009182096,
+      "e2e_ms_per_window_median": 22.067199992306996,
+      "decode_checksum": 3
+    },
+    {
+      "model": "ts_arc_ecc8",
+      "seed": 1,
+      "batch": 1,
+      "codebook": "ecc8",
+      "horizon": 12,
+      "e2e_ms_median": 22.118950008007232,
+      "e2e_ms_min": 18.799699988448992,
+      "e2e_ms_max": 25.409199995920062,
+      "e2e_ms_per_window_median": 22.118950008007232,
+      "decode_checksum": 3
+    },
+    {
+      "model": "ts_arc_ecc8",
+      "seed": 2,
+      "batch": 1,
+      "codebook": "ecc8",
+      "horizon": 12,
+      "e2e_ms_median": 21.09605000441661,
+      "e2e_ms_min": 16.67490000545513,
+      "e2e_ms_max": 23.43670000846032,
+      "e2e_ms_per_window_median": 21.09605000441661,
+      "decode_checksum": 3
+    },
+    {
+      "model": "ts_arc_bin4",
+      "seed": 0,
+      "batch": 512,
+      "codebook": "binary4",
+      "horizon": 8,
+      "e2e_ms_median": 14.157900004647672,
+      "e2e_ms_min": 12.552499989396892,
+      "e2e_ms_max": 15.782400005264208,
+      "e2e_ms_per_window_median": 0.027652148446577485,
+      "decode_checksum": 7
+    },
+    {
+      "model": "ts_arc_bin4",
+      "seed": 1,
+      "batch": 512,
+      "codebook": "binary4",
+      "horizon": 8,
+      "e2e_ms_median": 14.538449999236036,
+      "e2e_ms_min": 9.096499998122454,
+      "e2e_ms_max": 15.942700003506616,
+      "e2e_ms_per_window_median": 0.028395410154757883,
+      "decode_checksum": 3
+    },
+    {
+      "model": "ts_arc_bin4",
+      "seed": 2,
+      "batch": 512,
+      "codebook": "binary4",
+      "horizon": 8,
+      "e2e_ms_median": 15.635700008715503,
+      "e2e_ms_min": 13.598399993497878,
+      "e2e_ms_max": 17.51019999210257,
+      "e2e_ms_per_window_median": 0.030538476579522467,
+      "decode_checksum": 7
+    },
+    {
+      "model": "ts_arc_ecc8",
+      "seed": 0,
+      "batch": 512,
+      "codebook": "ecc8",
+      "horizon": 12,
+      "e2e_ms_median": 18.537099997047335,
+      "e2e_ms_min": 16.966399998636916,
+      "e2e_ms_max": 23.578899999847636,
+      "e2e_ms_per_window_median": 0.036205273431733076,
+      "decode_checksum": 0
+    },
+    {
+      "model": "ts_arc_ecc8",
+      "seed": 1,
+      "batch": 512,
+      "codebook": "ecc8",
+      "horizon": 12,
+      "e2e_ms_median": 19.298649996926542,
+      "e2e_ms_min": 13.860799997928552,
+      "e2e_ms_max": 22.07289999932982,
+      "e2e_ms_per_window_median": 0.03769267577524715,
+      "decode_checksum": 8
+    },
+    {
+      "model": "ts_arc_ecc8",
+      "seed": 2,
+      "batch": 512,
+      "codebook": "ecc8",
+      "horizon": 12,
+      "e2e_ms_median": 18.94065000669798,
+      "e2e_ms_min": 15.086900006281212,
+      "e2e_ms_max": 21.380600010161288,
+      "e2e_ms_per_window_median": 0.03699345704433199,
+      "decode_checksum": 2
+    }
+  ],
+  "transformer": [
+    {
+      "model": "TF_match_H12",
+      "tag": "ts_tf_match",
+      "seed": 0,
+      "batch": 1,
+      "e2e_ms_median": 7.270350004546344,
+      "e2e_ms_min": 6.809600003180094,
+      "e2e_ms_max": 7.997099994099699,
+      "e2e_ms_per_window_median": 7.270350004546344,
+      "decode_checksum": 3
+    },
+    {
+      "model": "TF_match_H12",
+      "tag": "ts_tf_match",
+      "seed": 1,
+      "batch": 1,
+      "e2e_ms_median": 7.315449991438072,
+      "e2e_ms_min": 3.1641999958083034,
+      "e2e_ms_max": 8.03240000095684,
+      "e2e_ms_per_window_median": 7.315449991438072,
+      "decode_checksum": 15
+    },
+    {
+      "model": "TF_match_H12",
+      "tag": "ts_tf_match",
+      "seed": 2,
+      "batch": 1,
+      "e2e_ms_median": 7.8027999988989905,
+      "e2e_ms_min": 4.080500002601184,
+      "e2e_ms_max": 10.171199988690205,
+      "e2e_ms_per_window_median": 7.8027999988989905,
+      "decode_checksum": 15
+    },
+    {
+      "model": "TF_strong_H12",
+      "tag": "ts_tf_strong",
+      "seed": 0,
+      "batch": 1,
+      "e2e_ms_median": 8.783150005911011,
+      "e2e_ms_min": 7.91919999755919,
+      "e2e_ms_max": 9.59270000748802,
+      "e2e_ms_per_window_median": 8.783150005911011,
+      "decode_checksum": 3
+    },
+    {
+      "model": "TF_match_H12",
+      "tag": "ts_tf_match",
+      "seed": 0,
+      "batch": 512,
+      "e2e_ms_median": 8.22580000385642,
+      "e2e_ms_min": 6.673900003079325,
+      "e2e_ms_max": 8.882499998435378,
+      "e2e_ms_per_window_median": 0.01606601563253207,
+      "decode_checksum": 14
+    },
+    {
+      "model": "TF_match_H12",
+      "tag": "ts_tf_match",
+      "seed": 1,
+      "batch": 512,
+      "e2e_ms_median": 7.7263499988475814,
+      "e2e_ms_min": 4.695299998275004,
+      "e2e_ms_max": 9.263999992981553,
+      "e2e_ms_per_window_median": 0.015090527341499183,
+      "decode_checksum": 13
+    },
+    {
+      "model": "TF_match_H12",
+      "tag": "ts_tf_match",
+      "seed": 2,
+      "batch": 512,
+      "e2e_ms_median": 7.3928500059992075,
+      "e2e_ms_min": 5.302899997332133,
+      "e2e_ms_max": 9.045500002685003,
+      "e2e_ms_per_window_median": 0.014439160167967202,
+      "decode_checksum": 9
+    },
+    {
+      "model": "TF_strong_H12",
+      "tag": "ts_tf_strong",
+      "seed": 0,
+      "batch": 512,
+      "e2e_ms_median": 8.745699997234624,
+      "e2e_ms_min": 7.546300010289997,
+      "e2e_ms_max": 10.013899998739362,
+      "e2e_ms_per_window_median": 0.017081445307098875,
+      "decode_checksum": 4
+    }
+  ],
+  "pairs": [
+    {
+      "batch": 1,
+      "arc": "ARC256_ECC8_H12",
+      "tf": "TF_match_H12",
+      "arc_ms": 22.067199992306996,
+      "tf_ms": 7.315449991438072,
+      "tf_speedup_vs_arc": 3.016519833794807,
+      "arc_speedup_vs_tf": 0.33150784848047615
+    },
+    {
+      "batch": 1,
+      "arc": "ARC256_ECC8_H12",
+      "tf": "TF_strong_H12 (3x, n1)",
+      "arc_ms": 22.067199992306996,
+      "tf_ms": 8.783150005911011,
+      "tf_speedup_vs_arc": 2.5124471263107075,
+      "arc_speedup_vs_tf": 0.3980183262476874
+    },
+    {
+      "batch": 1,
+      "arc": "ARC256_ECC8_H12",
+      "tf": "ARC256_bin4_H8 (self speed cost)",
+      "arc_ms": 22.067199992306996,
+      "tf_ms": 13.68065000133356,
+      "tf_speedup_vs_arc": 1.6130227723211932,
+      "arc_speedup_vs_tf": 0.6199540497255144,
+      "note": "ARC binary baseline vs ECC8 horizon12: ratio = H12/H8 cost"
+    },
+    {
+      "batch": 512,
+      "arc": "ARC256_ECC8_H12",
+      "tf": "TF_match_H12",
+      "arc_ms": 18.94065000669798,
+      "tf_ms": 7.7263499988475814,
+      "tf_speedup_vs_arc": 2.4514356726686026,
+      "arc_speedup_vs_tf": 0.40792422626020297
+    },
+    {
+      "batch": 512,
+      "arc": "ARC256_ECC8_H12",
+      "tf": "TF_strong_H12 (3x, n1)",
+      "arc_ms": 18.94065000669798,
+      "tf_ms": 8.745699997234624,
+      "tf_speedup_vs_arc": 2.1657100075107745,
+      "arc_speedup_vs_tf": 0.46174233693890565
+    },
+    {
+      "batch": 512,
+      "arc": "ARC256_ECC8_H12",
+      "tf": "ARC256_bin4_H8 (self speed cost)",
+      "arc_ms": 18.94065000669798,
+      "tf_ms": 14.538449999236036,
+      "tf_speedup_vs_arc": 1.302797066241124,
+      "arc_speedup_vs_tf": 0.7675792538320917,
+      "note": "ARC binary baseline vs ECC8 horizon12: ratio = H12/H8 cost"
+    }
+  ],
+  "limits": "GPU latency includes Python/launch overhead; single GPU; not equal-quality speed claim."
+}
