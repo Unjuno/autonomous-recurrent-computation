@@ -1,0 +1,8 @@
+{
+  "file": "research/arc_lm/data/tinystories_v2_train_prefix128m.txt",
+  "source": "roneneldan/TinyStories TinyStoriesV2-GPT4-train.txt",
+  "remote_full_bytes": 2227753162,
+  "downloaded_prefix_bytes": 134217728,
+  "prefix_sha256": "7fdce72ef72919e8db78cc2580e100b4d0d17702fd70b261978480e8bad1a618",
+  "note": "Downloaded for future larger-corpus training; not used in arc_tinystories_w1024_full_v1."
+}
