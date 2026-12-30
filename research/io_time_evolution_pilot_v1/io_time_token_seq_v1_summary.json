@@ -1,0 +1,56 @@
+{
+  "study": "io_time_token_seq_v1",
+  "description": "Six-symbol reversal discrete token task; oneshot initial placement vs time-evolved input on coord0 or readout pair; Original ARC W/phi/readout fixed.",
+  "task": "6 symbols, reversed 6 outputs at columns 6..11, unique seqs train4096/val512/test2048, width28 horizon12, orth init, Adam lr1e-3 2000 updates",
+  "updates": 2000,
+  "arms": [
+    "oneshot",
+    "time_coord0",
+    "time_readout"
+  ],
+  "seeds": [
+    2101,
+    2102,
+    2103,
+    2104
+  ],
+  "summary": {
+    "oneshot": {
+      "n": 4,
+      "median_test_mse": 0.00042075466339370305,
+      "median_test_pos_acc": 0.9999186197916667,
+      "median_test_exact_acc": 0.999755859375,
+      "median_val_mse_final": 0.00040763309051703627,
+      "gate_pos095_reached": 4,
+      "gate_pos095_median": 450.0,
+      "gate_exact095_reached": 4,
+      "gate_exact095_median": 650.0,
+      "median_wall_seconds": 1.3225058499956504
+    },
+    "time_coord0": {
+      "n": 4,
+      "median_test_mse": 0.029781059816622032,
+      "median_test_pos_acc": 0.6522216796875,
+      "median_test_exact_acc": 0.099609375,
+      "median_val_mse_final": 0.03105634248539737,
+      "gate_pos095_reached": 0,
+      "gate_pos095_median": null,
+      "gate_exact095_reached": 0,
+      "gate_exact095_median": null,
+      "median_wall_seconds": 1.8219003500053077
+    },
+    "time_readout": {
+      "n": 4,
+      "median_test_mse": 0.06231057040143054,
+      "median_test_pos_acc": 0.5004475911458334,
+      "median_test_exact_acc": 0.0244140625,
+      "median_val_mse_final": 0.06250227928147337,
+      "gate_pos095_reached": 0,
+      "gate_pos095_median": null,
+      "gate_exact095_reached": 0,
+      "gate_exact095_median": null,
+      "median_wall_seconds": 1.8484082499999204
+    }
+  },
+  "limits": "Derived input-IO pilot only; synthetic reversal, width28, 4 seeds, CPU NumPy; time-evolved input is not in frozen arc/core.py."
+}

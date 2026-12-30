@@ -74,7 +74,48 @@ Placing input in the same representation as the output path lowers median test N
 5.2x and speeds both gates (800->450, 1150->900) within the same params/MAC/architecture;
 paired wins 5/8 (not universal across seeds).
 
-## Limits (v2/align)
-Small synthetic tasks, width28, CPU FP64, 8 seeds, single seed variance still noisy;
-clamped-input and readout-pair input placement are derived IO pilots not present in
-frozen `arc/core.py`; no broad language/Transformer comparison.
+## Token-sequence input pilot (`pilot_token_seq_v1.py`)
+Six-symbol reversal, fixed scalar codes, unique sequences train4096/val512/test2048,
+width28 horizon12, outputs at columns6..11, orthogonal init, Adam lr1e-3, 4 seeds
+2101-2104, 2000 updates (and 6000-update follow-up for time-evolved arms).
+- `oneshot`: h0[:6]=all six token codes (standard ARC parallel initial placement)
+- `time_coord0`: first 6 updates clamp coord0 to tokens sequentially
+- `time_readout`: first 6 updates clamp readout pair (12,13) to r*token sequentially
+
+| arm | test exact acc (median) | test pos acc | test MSE |
+|---|---:|---:|---:|
+| **oneshot** | **0.9998** | 0.9999 | 0.000421 |
+| time_coord0 2k | 0.0996 | 0.652 | 0.02978 |
+| time_readout 2k | 0.0244 | 0.500 | 0.06231 |
+| time_coord0 6k | 0.4187 | 0.852 | 0.01141 |
+| time_readout 6k | 0.2419 | 0.772 | 0.01729 |
+
+Input-side time evolution **fails badly** versus one-shot parallel initial placement on
+the discrete sequence-memory/reversal task; even 3x updates (6k) remains far below the
+oneshot 2k baseline (exact 0.42 vs 1.00). Oneshot D0 BPTT matches arc.core exactly (0.0).
+
+## Input alignment replication v2 (`pilot_align_v2.py`)
+Same scalar task (u^2@t2,u^4@t4), fresh seeds 9911-9918, widths14/28, plus generic
+hidden-coordinate control `coord5` (h0[5]=u) besides `coord0` and `readout_pair` r*u.
+
+| width | arm | pass test | median val NMSE | median test NMSE | gate<=.01 med | wins vs coord0 |
+|---:|---|---:|---:|---:|---:|---:|
+|14| coord0 |7/8|0.002161|0.001764|600|-|
+|14| coord5 |6/8|0.001837|0.001805|650|3/8|
+|14| readout_pair |7/8|0.001693|0.001851|500|4/8|
+|28| coord0 |7/8|0.001660|0.001845|600|-|
+|28| coord5 |8/8|0.001402|0.001371|650|6/8|
+|28| readout_pair |7/8|0.001605|0.001470|550|6/8|
+
+**The large 5.2x alignment gain from pilot_align_v1 did not robustly replicate on fresh
+seeds**: N14 readout_pair test NMSE is slightly worse than coord0, and N28 coord5
+control is even lower than readout_pair. Modest N28 effect (~20% median) is not
+specific to output representation. Treat pilot_align_v1's 5.2x as seed/task-specific
+until larger confirmation.
+
+## Limits (v2/align/token)
+Small synthetic tasks, CPU FP64, 4-8 seeds, single seed variance still noisy; clamped/
+time-evolved input and readout-pair placement are derived IO pilots not present in
+frozen `arc/core.py`; no broad language/Transformer comparison. Positive clamp-D2
+results on PS02 groups remain pilot-level; sequence reversal and alignment replication
+are negative/mixed and preserved as such.

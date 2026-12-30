@@ -1,0 +1,97 @@
+{
+  "study": "io_time_input_alignment_pilot_v2",
+  "description": "Scalar input alignment control: coord0 vs coord5 vs readout_pair r*u across widths14/28; fixed ARC; u^2@t2,u^4@t4 width, horizon6, fresh seeds.",
+  "updates": 6000,
+  "widths": [
+    14,
+    28
+  ],
+  "arms": [
+    "coord0",
+    "coord5",
+    "readout_pair"
+  ],
+  "seeds": [
+    9911,
+    9912,
+    9913,
+    9914,
+    9915,
+    9916,
+    9917,
+    9918
+  ],
+  "summary": {
+    "14": {
+      "coord0": {
+        "n": 8,
+        "pass_val_001": 7,
+        "pass_test_001": 7,
+        "median_val_max_nmse": 0.002160890340674372,
+        "median_test_max_nmse": 0.0017639268510241972,
+        "gate_001_median": 1200.0,
+        "gate_01_median": 600.0,
+        "paired_test_wins_vs_coord0": 0,
+        "median_wall_seconds": 1.6221895500057144
+      },
+      "coord5": {
+        "n": 8,
+        "pass_val_001": 6,
+        "pass_test_001": 6,
+        "median_val_max_nmse": 0.001837338718777357,
+        "median_test_max_nmse": 0.001805087974424652,
+        "gate_001_median": 1300.0,
+        "gate_01_median": 650.0,
+        "paired_test_wins_vs_coord0": 3,
+        "median_wall_seconds": 1.703416450000077
+      },
+      "readout_pair": {
+        "n": 8,
+        "pass_val_001": 7,
+        "pass_test_001": 7,
+        "median_val_max_nmse": 0.0016927755584609776,
+        "median_test_max_nmse": 0.0018507683771692538,
+        "gate_001_median": 1300.0,
+        "gate_01_median": 500.0,
+        "paired_test_wins_vs_coord0": 4,
+        "median_wall_seconds": 1.6847978500009049
+      }
+    },
+    "28": {
+      "coord0": {
+        "n": 8,
+        "pass_val_001": 7,
+        "pass_test_001": 7,
+        "median_val_max_nmse": 0.001660487031879891,
+        "median_test_max_nmse": 0.001844504006197007,
+        "gate_001_median": 1000.0,
+        "gate_01_median": 600.0,
+        "paired_test_wins_vs_coord0": 0,
+        "median_wall_seconds": 2.0713054500010912
+      },
+      "coord5": {
+        "n": 8,
+        "pass_val_001": 8,
+        "pass_test_001": 8,
+        "median_val_max_nmse": 0.0014021922198452356,
+        "median_test_max_nmse": 0.001371198066400528,
+        "gate_001_median": 1250.0,
+        "gate_01_median": 650.0,
+        "paired_test_wins_vs_coord0": 6,
+        "median_wall_seconds": 2.0154145999986213
+      },
+      "readout_pair": {
+        "n": 8,
+        "pass_val_001": 7,
+        "pass_test_001": 7,
+        "median_val_max_nmse": 0.0016051554563662686,
+        "median_test_max_nmse": 0.0014698125261955628,
+        "gate_001_median": 1000.0,
+        "gate_01_median": 550.0,
+        "paired_test_wins_vs_coord0": 6,
+        "median_wall_seconds": 2.0043356500027585
+      }
+    }
+  },
+  "limits": "Derived input-alignment pilot only; synthetic scalar task, CPU NumPy, 8 seeds; not general ARC/Transformer claim."
+}
