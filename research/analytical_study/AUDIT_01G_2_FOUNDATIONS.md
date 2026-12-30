@@ -45,3 +45,6 @@ Python regression source commit 0521f6363f40ed2acab728283c21def19bca194d verifie
 }
 ```
 Coverage: five newly scripted IDs I-01, II-02, II-05, III-04, III-05; I-02 and II-01 already covered. Total 11/87 IDs with selected scripts, Python execution pending for new script. No CI or architecture change. Remaining I–III IDs pending.
+
+## Python execution follow-up
+CPython 3.13.5 local execution returned exit 0, all eight groups passed, 1376 conditions. Executed Git blobs match main: foundations ea9447e374437a4991942904a0545771225b9e4d, core 903ddff3cbd3044048d68f691e7a2a73e6a20db8. All group counts and maximum errors match preceding JS results. Selected executable coverage now 11/87 IDs, remaining 11 IDs in I–III pending. No CI or architecture change.
