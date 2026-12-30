@@ -1,5 +1,5 @@
 # ARC-AN-II-02: Periodic orbits and period bounds
-Status: PASS (analytic self-review only). Source: ../../../docs/architecture.md, current default branch read. Prior II-01, I-03. All quantities dimensionless. N width, p positive integer least period, t time, W real N-by-N, h state, Phi official activation, F(h)=Phi(Wh), alpha reciprocal maximum phi(z)/z from II-01 (approximately 0.7974; exact expression (11+sqrt(33))/32 divided by (1-3/(3+sqrt(33))) authoritative). 
+Status: PASS (analytic self-review only). Source: ../../../docs/architecture.md, current default branch read. Prior II-01, I-03. All quantities dimensionless. N width, p positive integer least period, t time, W real N-by-N, h state, Phi official activation, F(h)=Phi(Wh), alpha reciprocal maximum phi(z)/z from II-01 (approximately 0.7965351654; exact expression (11+sqrt(33))/32 divided by (1-3/(3+sqrt(33))) authoritative). 
 ## T1 Exclusion
 ||F(h)||_2 <= ||W||_2 ||h||_2/alpha. Iterate p times and use F^p(h)=h!=0 to obtain ||W||_2>=alpha. Below threshold all trajectories converge exponentially to zero. No sufficiency claim.
 ## T2 Prescribed orbit
