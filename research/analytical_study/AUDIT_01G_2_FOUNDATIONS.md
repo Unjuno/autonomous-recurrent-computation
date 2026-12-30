@@ -1,0 +1,47 @@
+# AUDIT-01G-2
+Python regression source commit 0521f6363f40ed2acab728283c21def19bca194d verified by readback. Equivalent JavaScript binary64 arithmetic checks executed; Python file itself not executed in this turn. Selected scalar/decoded checks only, not full dense witnesses. Results:
+```json
+{
+  "I-01": {
+    "count": 401,
+    "max": 5.1514348342607263e-14,
+    "pass": true
+  },
+  "I-02": {
+    "count": 2,
+    "max": 0,
+    "pass": true
+  },
+  "II-01": {
+    "count": 2,
+    "max": 1.1102230246251565e-16,
+    "pass": true
+  },
+  "II-02": {
+    "count": 28,
+    "max": 0,
+    "pass": true
+  },
+  "II-05": {
+    "count": 101,
+    "max": 6.661338147750939e-16,
+    "pass": true
+  },
+  "III-04 preservation": {
+    "count": 201,
+    "max": 0,
+    "pass": true
+  },
+  "III-04 nonclosure": {
+    "count": 200,
+    "max": 0,
+    "pass": true
+  },
+  "III-05": {
+    "count": 441,
+    "max": 8.326672684688674e-17,
+    "pass": true
+  }
+}
+```
+Coverage: five newly scripted IDs I-01, II-02, II-05, III-04, III-05; I-02 and II-01 already covered. Total 11/87 IDs with selected scripts, Python execution pending for new script. No CI or architecture change. Remaining I–III IDs pending.
