@@ -1,0 +1,234 @@
+{
+  "study": "arc_sequence_scale_transformer_baseline_v1",
+  "description": "Compact Transformer encoder-decoder baseline on arc_sequence_scale_v1 tasks/splits/updates.",
+  "scales": [
+    56,
+    112
+  ],
+  "tasks": [
+    "copy",
+    "reverse",
+    "swap_pairs"
+  ],
+  "lengths": [
+    6,
+    10
+  ],
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "updates": 2000,
+  "summary": {
+    "56": {
+      "copy": {
+        "6": {
+          "n": 3,
+          "params": 3510,
+          "mac_per_example": 20304,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.0003847724001388997,
+          "gate_val_099_median": 500.0,
+          "median_wall_seconds": 5.555941400001757
+        },
+        "10": {
+          "n": 3,
+          "params": 3606,
+          "mac_per_example": 36720,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00038172336644493043,
+          "gate_val_099_median": 500.0,
+          "median_wall_seconds": 5.684104599989951
+        }
+      },
+      "reverse": {
+        "6": {
+          "n": 3,
+          "params": 3510,
+          "mac_per_example": 20304,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00037235941272228956,
+          "gate_val_099_median": 500.0,
+          "median_wall_seconds": 3.6417204000026686
+        },
+        "10": {
+          "n": 3,
+          "params": 3606,
+          "mac_per_example": 36720,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00036889605689793825,
+          "gate_val_099_median": 500.0,
+          "median_wall_seconds": 5.171604200004367
+        }
+      },
+      "swap_pairs": {
+        "6": {
+          "n": 3,
+          "params": 3510,
+          "mac_per_example": 20304,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00039357575587928295,
+          "gate_val_099_median": 500.0,
+          "median_wall_seconds": 5.416982700000517
+        },
+        "10": {
+          "n": 3,
+          "params": 3606,
+          "mac_per_example": 36720,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00037329416954889894,
+          "gate_val_099_median": 500.0,
+          "median_wall_seconds": 5.6179912999941735
+        }
+      }
+    },
+    "112": {
+      "copy": {
+        "6": {
+          "n": 3,
+          "params": 12774,
+          "mac_per_example": 75168,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00014909403398633003,
+          "gate_val_099_median": 250.0,
+          "median_wall_seconds": 5.798657099992852
+        },
+        "10": {
+          "n": 3,
+          "params": 12966,
+          "mac_per_example": 131040,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.0001625849399715662,
+          "gate_val_099_median": 250.0,
+          "median_wall_seconds": 5.742456299994956
+        }
+      },
+      "reverse": {
+        "6": {
+          "n": 3,
+          "params": 12774,
+          "mac_per_example": 75168,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00015108399384189397,
+          "gate_val_099_median": 250.0,
+          "median_wall_seconds": 5.49420650000684
+        },
+        "10": {
+          "n": 3,
+          "params": 12966,
+          "mac_per_example": 131040,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00016431811673101038,
+          "gate_val_099_median": 250.0,
+          "median_wall_seconds": 5.481917199998861
+        }
+      },
+      "swap_pairs": {
+        "6": {
+          "n": 3,
+          "params": 12774,
+          "mac_per_example": 75168,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00014891433238517493,
+          "gate_val_099_median": 250.0,
+          "median_wall_seconds": 5.7549223999958485
+        },
+        "10": {
+          "n": 3,
+          "params": 12966,
+          "mac_per_example": 131040,
+          "pass_val_exact_099": 3,
+          "pass_test_exact_099": 3,
+          "pass_test_exact_100": 3,
+          "median_val_exact_acc": 1.0,
+          "median_test_exact_acc": 1.0,
+          "min_test_exact_acc": 1.0,
+          "max_test_exact_acc": 1.0,
+          "median_test_token_acc": 1.0,
+          "median_test_ce": 0.00015574181452393532,
+          "gate_val_099_median": 250.0,
+          "median_wall_seconds": 5.796774099988397
+        }
+      }
+    }
+  },
+  "limits": "Compact 1-layer Transformer baselines (not frontier-scale), GPU PyTorch vs CPU ARC (wall not compared), synthetic 6-symbol sequence permutation tasks; derived benchmark pilot only."
+}
