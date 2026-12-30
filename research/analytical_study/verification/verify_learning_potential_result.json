@@ -1,0 +1,77 @@
+{
+  "results": {
+    "LP-01": {
+      "count": 41,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-02": {
+      "count": 1681,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-05": {
+      "count": 2,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-06": {
+      "count": 20,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-07": {
+      "count": 12,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-08": {
+      "count": 2,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-09": {
+      "count": 18,
+      "max_error": 1.955380302121057e-13,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-10": {
+      "count": 126,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-11": {
+      "count": 28,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-13": {
+      "count": 792,
+      "max_error": 2.7755575615628914e-17,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-14": {
+      "count": 4,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "LP-15": {
+      "count": 1331,
+      "max_error": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    }
+  },
+  "passed": true
+}
