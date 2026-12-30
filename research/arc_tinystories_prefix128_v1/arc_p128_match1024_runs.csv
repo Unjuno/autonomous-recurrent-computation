@@ -1,0 +1,2 @@
+model,target_budget,seed,batch,updates,epoch_windows,full_epoch,lr_hi,lr_lo,wd,bf16,L_padded,pad_prefix,d_model,heads,layers,dim_ff,params,mac_per_prediction,val_ce,val_token_acc,val_bpc,test_ce,test_token_acc,test_bpc,wall_seconds
+TF_match_H19_w1024,ARC1024_H19,0,4096,4096,16777216,True,0.003,0.0003,0.01,True,19,11,208,8,2,824,1048112,19965504,0.8898831903934479,0.6986083984375,1.2838300657510766,0.8705469965934753,0.7049560546875,1.2559338348461881,293.60854879999533
