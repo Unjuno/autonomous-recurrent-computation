@@ -1,0 +1,73 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": {
+    "I-03": {
+      "count": 448,
+      "max_error": 6.938893903907228e-18,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "I-04": {
+      "count": 448,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "I-05": {
+      "count": 2240,
+      "max_error": 1.3877787807814457e-17,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "I-06": {
+      "count": 5760,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "II-03": {
+      "count": 256,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "II-04": {
+      "count": 640,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "II-06": {
+      "count": 64,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "III-01": {
+      "count": 2240,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "III-02": {
+      "count": 96,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "III-03": {
+      "count": 192,
+      "max_error": 1.5912160478137594e-11,
+      "tolerance": 1e-8,
+      "pass": true
+    },
+    "III-06": {
+      "count": 64,
+      "max_error": 6.938893903907228e-18,
+      "tolerance": 1e-12,
+      "pass": true
+    }
+  },
+  "pass": true
+}
