@@ -1,0 +1,12 @@
+{
+  "forward_max_abs_diff": 0.0,
+  "nll_loss_abs_diff": 0.0,
+  "nll_grad_max_abs_diff": 8.881784197001252e-16,
+  "pass": true,
+  "config": {
+    "B": 16,
+    "N": 64,
+    "steps": 19,
+    "dtype": "float64"
+  }
+}
