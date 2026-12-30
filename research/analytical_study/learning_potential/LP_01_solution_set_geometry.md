@@ -1,0 +1,23 @@
+# LP-01: Solution-set existence and geometry
+Scope: fixed activation and shared W, docs/architecture.md on main. Distinguish Original ARC from sequential-input derivative. All mathematical variables dimensionless. This is analytic self-review, not an empirical RL convergence claim.
+
+## Definitions
+W in R^(N x N), N>=14, T>=1, F_W(h)=Phi(Wh), fixed unit readout r. M finite supervised observations (x_i,t_i,y_i), t_i>=1. Residual map R(W)_i=r^T F_W^(t_i)(x_i)-y_i, loss L=||R||²/(2M). S_eps={W:L<=eps}. RL extension: fixed environment and policy decoder, expected bounded return J(W), success set {W:J(W)>=J_target}. These are different objectives; supervised geometry is a controlled diagnostic, not a proof about arbitrary RL.
+
+## T1 Existence and compactness
+R is C1 by finite composition; S_eps closed. On compact weight ball ||W||F<=B, continuous loss attains minimum by extreme value theorem. Without compactness, attainment can fail: x=e12, T=1, target sqrt(2), W rows 12 and 13 equal +a e12^T and -a e12^T, respectively. Output tends to sqrt(2) as a->infinity, but every finite W output strictly less than sqrt(2). Thus infimum zero, exact solution absent. This separates approximate feasibility from exact attainment.
+
+## T2 Exact-fit local geometry
+Let P=N² and J=DR(W*) in R^(M x P) at R(W*)=0. If rank J=M, implicit function theorem gives local C1 solution manifold dimension P-M. If rank J<M, rank alone does not determine dimension (scalar residual x² has isolated zero despite zero derivative). At exact fit, gradient L=J^T R/M and differentiability of R and continuity of J give Hessian J^T J/M, even at activation joins. Its rank equals rank J since v^T J^T J v=||Jv||². Nullity P-rank J does not imply global flat directions or learnability. Full row rank gives local PL inequality: continuity yields sigma_min(J(W))>=s>0 in neighborhood, so ||grad L||²>=s²||R||²/M²=2s² L/M. This is local, not global convergence.
+
+## T3 Explicit ARC exact solution manifold
+One input x=e0, T=1, target y=0. Strict monotonicity of phi implies r^T Phi(W e0)=0 iff W[12,0]=W[13,0]. Exact solution set is a hyperplane of dimension N²-1. At W=0 derivative of residual is (delta W[12,0]-delta W[13,0])/sqrt(2), norm 1. For T>=2 at W=0, derivative vanishes: d h_(t+1)=D_t(dW h_t+W d h_t), both terms zero for t>=1. Yet same zero target has many exact solutions, including W=0. For nonzero feasible target, zero initialization is stationary but not exact. Thus horizon changes local geometry without necessarily changing feasibility.
+
+## T4 Positive tolerance and RL continuity
+If L(W*)<eps, continuity yields open neighborhood inside S_eps, hence positive probability under any initialization density positive there. Exact regular solution manifold of positive codimension has Lebesgue measure zero locally; this is not a statement about probability of optimizer reaching it. For finite horizon finite state/action environment with continuous policy probabilities in W, expected return is finite sum of trajectory probabilities times bounded returns, hence continuous. Compact weight domain gives maximum. Deterministic argmax policy can be discontinuous, so continuity/attainment cannot be assumed without separate proof. Example one-step two-action softmax with reward 1 only for action 1 and logits (w,0): supremum 1 but no finite w attains it. Fixed ARC output bounded may change this example; it is a generic policy example, not an ARC-specific impossibility.
+
+## Worker tests
+LP-AB01 compare T=1,2,4,8 exact teacher targets and random init; estimate residual Jacobian singular spectrum, local rank tolerance and loss, compare fixed activation vs existing variants separately. LP-AB02 perturb exact teacher W along row-space and null-space of J; test quadratic loss prediction and finite perturbation departure. LP-AB03 compare finite tolerance success probability under paired initializations, fixed budgets, >=5 pilot seeds then predeclare confirmatory sample size/effect. LP-AB04 distinguish continuous stochastic policy from deterministic decoder, supervised diagnostic vs reward objective; report return, success, environment steps and compute. Preserve baseline; no added gates. H: hyperplane and Hessian prediction. T: binary64 scalar slice of N=14 ARC, grid and finite differences; D tolerance stated below; C singular roots, saturation, rank thresholds, reward discontinuity; U dtype/backend/finite difference step. No trained model, GPU timing, novelty audit or third-party review.
+Next LP-02 solution-set volume and initialization dependence.
+
+Verification: 201 hyperplane scalar slice checks max residual 0; Hessian finite difference h=0.00001, max entry discrepancy 1.2500001034254637e-11, tolerance 1e-8. PASS. Script not separately archived.
