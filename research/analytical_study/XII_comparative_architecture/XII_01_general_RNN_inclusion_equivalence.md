@@ -4,7 +4,7 @@ Status: analytic self-review under explicit comparison classes. Source: docs/arc
 ## T1 Exact inclusion
 Define vanilla RNN h_(t+1)=sigma(A h_t+B u_t+b), y_t=c^T h_t+d. With sigma=Phi (ARC activation elementwise), A=W, B=0, b=0, c=r, d=0, h0=x, this is Original ARC exactly by induction. Thus ARC is a restricted autonomous RNN, not a disjoint mathematical model class. With fixed raw input encoding and same state width, inclusion in the bias-enabled class is strict: ARC F(0)=0 and every output at zero input is zero, whereas A=0,b=e12/4,c=r yields nonzero output at every positive time. Input-driven RNN can distinguish two future input streams with identical h0; ARC cannot, since its trajectory is determined by h0. This comparison assumes no encoding of future stream into h0.
 
-## T2 Exact affine readout emulation with one extra update
+## T2 Exact scaled linear readout emulation with one extra update
 For autonomous RNN with ARC activation, zero bias, arbitrary linear readout c^T h_t, embed N old coordinates away from two new fixed ports (width N+2, permute coordinates as necessary). Shared block matrix on old and port coordinates [[A,0],[L c^T a,0]], L=(1,-1)^T, a>0 scalar. Old trajectory unchanged; at t+1 ports equal E(a c^T h_t)=(phi(a c^T h_t),phi(-a c^T h_t)). If |a c^T h_t|<=.5 then output sqrt2 a c^T h_t. For t>=1, |c^T h_t|<=||c||_1; choose a<=1/(2||c||_1) for c nonzero, and any a if c=0. For t=0 require bounded input domain separately. Exact scaled readout, one-step delay, no feedback. Not same-horizon unscaled equivalence. Nonzero edges <=nnz(A)+2 nnz(c).
 
 ## T3 Exact bias emulation with constant initialized coordinate
