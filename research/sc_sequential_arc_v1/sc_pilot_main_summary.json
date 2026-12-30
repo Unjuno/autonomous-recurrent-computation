@@ -1,0 +1,147 @@
+{
+  "study": "sc_sequential_arc_v1_pilot",
+  "tag": "main",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "updates": 800,
+  "batch": 128,
+  "summary": {
+    "packed_oneshot": {
+      "n": 5,
+      "params": 4096,
+      "mac_per_example": 65536,
+      "val_max_nmse_mean": 0.00017860173029475844,
+      "val_max_nmse_std": 7.746797171208288e-05,
+      "test_max_nmse_mean": 0.00015904710890026763,
+      "test_max_nmse_std": 7.75391620743541e-05,
+      "pass_val_001": 5,
+      "pass_test_001": 5,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_fixed_preact_full": {
+      "n": 5,
+      "params": 4096,
+      "mac_per_example": 65728,
+      "val_max_nmse_mean": 0.0028508723713457584,
+      "val_max_nmse_std": 0.000843360827821386,
+      "test_max_nmse_mean": 0.0029725431464612483,
+      "test_max_nmse_std": 0.0008502315782881235,
+      "pass_val_001": 5,
+      "pass_test_001": 5,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_fixed_prestate_full": {
+      "n": 5,
+      "params": 4096,
+      "mac_per_example": 65728,
+      "val_max_nmse_mean": 0.0003711798402946442,
+      "val_max_nmse_std": 0.0001244518309458139,
+      "test_max_nmse_mean": 0.0003395054838620126,
+      "test_max_nmse_std": 0.0001485361374768857,
+      "pass_val_001": 5,
+      "pass_test_001": 5,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_learned_preact_full": {
+      "n": 5,
+      "params": 4160,
+      "mac_per_example": 65728,
+      "val_max_nmse_mean": 0.0010909253265708684,
+      "val_max_nmse_std": 0.00041859451295692986,
+      "test_max_nmse_mean": 0.0011313729221001268,
+      "test_max_nmse_std": 0.0005018103979075048,
+      "pass_val_001": 5,
+      "pass_test_001": 5,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_learned_prestate_full": {
+      "n": 5,
+      "params": 4160,
+      "mac_per_example": 65728,
+      "val_max_nmse_mean": 0.00034498800232540816,
+      "val_max_nmse_std": 0.00011741813119497121,
+      "test_max_nmse_mean": 0.00032876720069907606,
+      "test_max_nmse_std": 0.00010582389029402391,
+      "pass_val_001": 5,
+      "pass_test_001": 5,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_learned_preact_w63": {
+      "n": 5,
+      "params": 4032,
+      "mac_per_example": 63693,
+      "val_max_nmse_mean": 0.0008651223150081932,
+      "val_max_nmse_std": 0.0002471380500855295,
+      "test_max_nmse_mean": 0.0008530900639016181,
+      "test_max_nmse_std": 0.00023101000781500746,
+      "pass_val_001": 5,
+      "pass_test_001": 5,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_fixed_preact_tbptt8": {
+      "n": 5,
+      "params": 4096,
+      "mac_per_example": 65728,
+      "val_max_nmse_mean": 0.020357592776417733,
+      "val_max_nmse_std": 0.011740253547017522,
+      "test_max_nmse_mean": 0.020817364938557147,
+      "test_max_nmse_std": 0.012230280237311387,
+      "pass_val_001": 1,
+      "pass_test_001": 1,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_fixed_preact_tbptt4": {
+      "n": 5,
+      "params": 4096,
+      "mac_per_example": 65728,
+      "val_max_nmse_mean": 0.021634436305612327,
+      "val_max_nmse_std": 0.026372247717979167,
+      "test_max_nmse_mean": 0.019414970837533473,
+      "test_max_nmse_std": 0.021176184643060918,
+      "pass_val_001": 2,
+      "pass_test_001": 2,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_fixed_preact_tbptt2": {
+      "n": 5,
+      "params": 4096,
+      "mac_per_example": 65728,
+      "val_max_nmse_mean": 0.26725460290908815,
+      "val_max_nmse_std": 0.17179956211703534,
+      "test_max_nmse_mean": 0.25147771239280703,
+      "test_max_nmse_std": 0.15083376409545773,
+      "pass_val_001": 0,
+      "pass_test_001": 0,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_fixed_preact_reset_tokens": {
+      "n": 5,
+      "params": 4096,
+      "mac_per_example": 65728,
+      "val_max_nmse_mean": 1.1722776412963867,
+      "val_max_nmse_std": 0.07645980946343858,
+      "test_max_nmse_mean": 1.1606194496154785,
+      "test_max_nmse_std": 0.11727569292956787,
+      "pass_val_001": 0,
+      "pass_test_001": 0,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    },
+    "seq_fixed_preact_terminal_loss": {
+      "n": 5,
+      "params": 4096,
+      "mac_per_example": 65728,
+      "val_max_nmse_mean": 2.2525625467300414,
+      "val_max_nmse_std": 0.34253242066677886,
+      "test_max_nmse_mean": 2.28668851852417,
+      "test_max_nmse_std": 0.41324784975747775,
+      "pass_val_001": 0,
+      "pass_test_001": 0,
+      "replay_vs_carry_max_abs_diff_max": 0.0
+    }
+  }
+}
