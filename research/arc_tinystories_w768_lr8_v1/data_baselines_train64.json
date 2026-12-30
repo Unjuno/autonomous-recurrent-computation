@@ -1,0 +1,94 @@
+{
+  "text_path": "C:\\Users\\junny\\ARC\\research\\arc_lm\\data\\tinystories_v2_train_prefix64m.txt",
+  "prefix_sha256": "3de351018966076ad64a13c14f26cd55b26f7d165f2d2e3f39ccb5691b396649",
+  "remote_full_bytes": 2227753162,
+  "remote_etag_sha": "02e40cc51c59a4bc6c51bd7bc9acda4316e208745be060558eaf500cd14e9f96",
+  "prefix_bytes": 67108864,
+  "train_chars": 33554440,
+  "val_chars": 16777216,
+  "test_chars": 16777208,
+  "top_chars": [
+    32,
+    101,
+    97,
+    116,
+    111,
+    104,
+    110,
+    100,
+    105,
+    115,
+    114,
+    108,
+    121,
+    109,
+    46
+  ],
+  "n_train_windows": 33554432,
+  "n_val_windows": 16777208,
+  "n_test_windows": 16777200,
+  "n_eval": 8192,
+  "vocab": 16,
+  "context": 8,
+  "input_bits": 4,
+  "epoch_updates": {
+    "batch2048": 16384,
+    "batch4096": 8192,
+    "batch8192": 4096
+  },
+  "codebook_shapes": {
+    "binary4": 4,
+    "gray4": 4,
+    "ecc8": 8,
+    "simplex15": 15,
+    "simplex31": 31,
+    "onehot16": 16,
+    "ecc8_gray4": 12,
+    "ecc8_simplex15": 23
+  },
+  "baselines": {
+    "unigram": {
+      "val_eval": {
+        "token_acc": 0.197021484375,
+        "bpc_smoothed_unigram": 3.608826494088058
+      },
+      "test_eval": {
+        "token_acc": 0.193359375,
+        "bpc_smoothed_unigram": 3.6114934697922663
+      },
+      "mode_token": 0
+    },
+    "context8_majority": {
+      "val_eval": {
+        "n_contexts_seen": 1196057,
+        "token_acc": 0.7220458984375,
+        "seen_fraction": 0.9849853515625,
+        "seen_token_acc": 0.731317387532532
+      },
+      "test_eval": {
+        "n_contexts_seen": 1196057,
+        "token_acc": 0.7266845703125,
+        "seen_fraction": 0.9862060546875,
+        "seen_token_acc": 0.7347443990592896
+      }
+    },
+    "train_counts": [
+      6406426,
+      3160053,
+      2261823,
+      2177057,
+      1726039,
+      1590518,
+      1551660,
+      1474016,
+      1423223,
+      1268273,
+      1139054,
+      1017904,
+      769060,
+      666814,
+      664269,
+      6258243
+    ]
+  }
+}
