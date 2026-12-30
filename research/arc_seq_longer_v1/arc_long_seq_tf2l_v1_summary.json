@@ -1,0 +1,173 @@
+{
+  "study": "arc_long_sequence_transformer2l_v1",
+  "description": "2+2 layer Transformer encoder-decoder matched in params/MAC to ARC widths56/112/224 on length16 sequence tasks; same splits/updates as long_sequence_pilot.",
+  "scales": [
+    56,
+    112,
+    224
+  ],
+  "tasks": [
+    "copy",
+    "reverse",
+    "swap_pairs"
+  ],
+  "seeds": [
+    301,
+    302,
+    303
+  ],
+  "updates": 2000,
+  "summary": {
+    "56": {
+      "copy": {
+        "n": 3,
+        "params": 2822,
+        "mac_per_example": 58112,
+        "pass_val_exact_099": 1,
+        "pass_test_exact_099": 1,
+        "pass_test_exact_100": 1,
+        "median_val_exact_acc": 0.9228515625,
+        "median_test_exact_acc": 0.92529296875,
+        "min_test_exact_acc": 0.90185546875,
+        "max_test_exact_acc": 1.0,
+        "median_test_token_acc": 0.994476318359375,
+        "median_test_ce": 0.028131403028964996,
+        "gate_val_099_median": 1250.0,
+        "median_wall_seconds": 12.232685799986939
+      },
+      "reverse": {
+        "n": 3,
+        "params": 2822,
+        "mac_per_example": 58112,
+        "pass_val_exact_099": 2,
+        "pass_test_exact_099": 2,
+        "pass_test_exact_100": 1,
+        "median_val_exact_acc": 0.9970703125,
+        "median_test_exact_acc": 0.99560546875,
+        "min_test_exact_acc": 0.7880859375,
+        "max_test_exact_acc": 1.0,
+        "median_test_token_acc": 0.999725341796875,
+        "median_test_ce": 0.0050896527245640755,
+        "gate_val_099_median": 1625.0,
+        "median_wall_seconds": 11.96648560000176
+      },
+      "swap_pairs": {
+        "n": 3,
+        "params": 2822,
+        "mac_per_example": 58112,
+        "pass_val_exact_099": 1,
+        "pass_test_exact_099": 1,
+        "pass_test_exact_100": 1,
+        "median_val_exact_acc": 0.958984375,
+        "median_test_exact_acc": 0.962890625,
+        "min_test_exact_acc": 0.54833984375,
+        "max_test_exact_acc": 1.0,
+        "median_test_token_acc": 0.997467041015625,
+        "median_test_ce": 0.018460461869835854,
+        "gate_val_099_median": 1250.0,
+        "median_wall_seconds": 11.960021799997776
+      }
+    },
+    "112": {
+      "copy": {
+        "n": 3,
+        "params": 12638,
+        "mac_per_example": 226816,
+        "pass_val_exact_099": 3,
+        "pass_test_exact_099": 3,
+        "pass_test_exact_100": 3,
+        "median_val_exact_acc": 1.0,
+        "median_test_exact_acc": 1.0,
+        "min_test_exact_acc": 1.0,
+        "max_test_exact_acc": 1.0,
+        "median_test_token_acc": 1.0,
+        "median_test_ce": 0.000243004658841528,
+        "gate_val_099_median": 500.0,
+        "median_wall_seconds": 13.15490029999637
+      },
+      "reverse": {
+        "n": 3,
+        "params": 12638,
+        "mac_per_example": 226816,
+        "pass_val_exact_099": 3,
+        "pass_test_exact_099": 3,
+        "pass_test_exact_100": 3,
+        "median_val_exact_acc": 1.0,
+        "median_test_exact_acc": 1.0,
+        "min_test_exact_acc": 1.0,
+        "max_test_exact_acc": 1.0,
+        "median_test_token_acc": 1.0,
+        "median_test_ce": 0.00024276990734506398,
+        "gate_val_099_median": 500.0,
+        "median_wall_seconds": 13.048849400001927
+      },
+      "swap_pairs": {
+        "n": 3,
+        "params": 12638,
+        "mac_per_example": 226816,
+        "pass_val_exact_099": 3,
+        "pass_test_exact_099": 3,
+        "pass_test_exact_100": 2,
+        "median_val_exact_acc": 1.0,
+        "median_test_exact_acc": 1.0,
+        "min_test_exact_acc": 0.99951171875,
+        "max_test_exact_acc": 1.0,
+        "median_test_token_acc": 1.0,
+        "median_test_ce": 0.0002418224758002907,
+        "gate_val_099_median": 500.0,
+        "median_wall_seconds": 12.69953230000101
+      }
+    },
+    "224": {
+      "copy": {
+        "n": 3,
+        "params": 53526,
+        "mac_per_example": 904192,
+        "pass_val_exact_099": 3,
+        "pass_test_exact_099": 3,
+        "pass_test_exact_100": 3,
+        "median_val_exact_acc": 1.0,
+        "median_test_exact_acc": 1.0,
+        "min_test_exact_acc": 1.0,
+        "max_test_exact_acc": 1.0,
+        "median_test_token_acc": 1.0,
+        "median_test_ce": 0.00010253160144202411,
+        "gate_val_099_median": 500.0,
+        "median_wall_seconds": 14.718004900001688
+      },
+      "reverse": {
+        "n": 3,
+        "params": 53526,
+        "mac_per_example": 904192,
+        "pass_val_exact_099": 3,
+        "pass_test_exact_099": 3,
+        "pass_test_exact_100": 3,
+        "median_val_exact_acc": 1.0,
+        "median_test_exact_acc": 1.0,
+        "min_test_exact_acc": 1.0,
+        "max_test_exact_acc": 1.0,
+        "median_test_token_acc": 1.0,
+        "median_test_ce": 0.0001006431775749661,
+        "gate_val_099_median": 500.0,
+        "median_wall_seconds": 14.036274099998991
+      },
+      "swap_pairs": {
+        "n": 3,
+        "params": 53526,
+        "mac_per_example": 904192,
+        "pass_val_exact_099": 3,
+        "pass_test_exact_099": 3,
+        "pass_test_exact_100": 3,
+        "median_val_exact_acc": 1.0,
+        "median_test_exact_acc": 1.0,
+        "min_test_exact_acc": 1.0,
+        "max_test_exact_acc": 1.0,
+        "median_test_token_acc": 1.0,
+        "median_test_ce": 9.812297503231093e-05,
+        "gate_val_099_median": 500.0,
+        "median_wall_seconds": 13.916475900012301
+      }
+    }
+  },
+  "limits": "Derived longer-sequence pilot; deeper compact Transformer (2+2 layers), GPU PyTorch vs CPU ARC (wall not compared), synthetic 6-symbol permutations, 3 seeds; not frontier-scale."
+}

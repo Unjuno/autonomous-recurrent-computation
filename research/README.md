@@ -14,6 +14,14 @@ These are exploratory studies. Negative results and incomplete comparisons are r
 
 The previous bundle is named `ARC_REWARD_CONTROL_20261214.zip`. Neither bundle is claimed to be downloadable from this repository.
 
+## EMA replication, nonpolynomial rescue, and longer-sequence Transformer (2026-12-30)
+
+[EMA robustness replication (8 seeds, widths 56/112/224)](arc_ema_robust_v1/README.md): fixed Original ARC on 4 H03 families, fresh seeds 9701-9708. Polynomial/recurrent/mixed pass 8/8 everywhere and EMA(0.99) lowers median test NMSE in all 9 passing family-width cells with >=7/8 paired wins (18-44% lower on all six polynomial/mixed cells), beating EMA(0.995) and tail-SWA medians in all 12 cells; nonpolynomial still fails majority (4/8, 2/8, 1/8 pass at N56/112/224; negative preserved).
+
+[Nonpolynomial rescue](arc_nonpoly_rescue_v1/README.md): per-output diagnosis shows sin(pi u) at earliest output is the bottleneck (abs/rational pass). Isolating sin passes 4/4 at h6; moving it to a later interior time (h12 column11) lowers median to 1.2e-5 (w112) / 1.4e-4 (w224); full nonpolynomial at h12 times [3,7,11] passes 4/4 at both widths with median 5.0e-4-8.1e-4 (EMA helps; ~16-19x lower than h6); 12000 updates also helps h6. Cost: horizon12 doubles MAC/ex; no architecture change.
+
+[Longer sequences (L=16) and deeper 2+2L Transformer](arc_seq_longer_v1/README.md): pure ARC widths56/112/224, seeds301-303, input slots exclude readout 12/13. ARC passes >=0.99 3/3 in all 9 cells (N112 exact-100 9/9, N224 8/9, N56 0/9 exact but >=0.9937). A 2+2 layer Transformer matched in params (within 11%) and MAC (within 3%) underperforms ARC at scale56 (pass>=.99 4/9 vs ARC9/9) but matches at N112/224 (exact-100 8/9 and 9/9 vs ARC9/9 and 8/9): no ARC efficiency advantage at larger matched budget (boundary result).
+
 ## Fixed Original ARC scaling and same-budget baselines (2026-12-30)
 
 [Width 28/56/112 horizon-16 scalar scaling and baselines](arc_scale_pilot_v1/README.md): fixed Original ARC (`arc/core.py` unchanged) passes all six width/group cells 3/3; widths 56/112 beat MAC-matched LoopedTransformer (~50x/44x at N56, ~6.9x/31x at N112), parameter-matched LoopedTransformer (~9.3x/16x at N56, ~4.0x/11x at N112 using ~2.9x ARC MAC), and parameter/MAC-matched GRU (~13.5x/11.9x at N56, ~3.4x/8.2x at N112) on the two controlled scalar groups. A same-parameter direct MLP fits common with far fewer MAC but fails heterogeneous 0/3; plain tanh RNN variants fail to train 0/3 (negative preserved). Pilot limits: 3 seeds, synthetic scalar tasks, CPU ARC vs GPU baselines, compact not frontier-scale baselines.

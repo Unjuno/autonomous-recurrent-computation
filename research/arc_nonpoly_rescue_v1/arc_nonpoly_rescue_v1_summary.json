@@ -1,0 +1,296 @@
+{
+  "study": "arc_nonpoly_rescue_v1",
+  "description": "Targeted nonpolynomial failure decomposition/rescue: sin isolated, wider width224, later output depth h12, 12k updates, and sin_last port swap; raw vs EMA0.99.",
+  "seeds": [
+    9701,
+    9702,
+    9703,
+    9704
+  ],
+  "data_seed": 9700,
+  "summary": {
+    "sin_h6_w112": {
+      "n": 4,
+      "kind": "sin",
+      "width": 112,
+      "horizon": 6,
+      "times_zero_based": [
+        1
+      ],
+      "updates": 6000,
+      "params": 12544,
+      "mac_per_example": 75264,
+      "raw": {
+        "median_test_max_nmse": 0.005571170869419329,
+        "min_test": 0.0009592812134862238,
+        "max_test": 0.0093143628293985,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 0
+      },
+      "ema099": {
+        "median_test_max_nmse": 0.005566155872634147,
+        "min_test": 0.0009324880934067087,
+        "max_test": 0.009306634469197878,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 3
+      }
+    },
+    "sin_h12_w112": {
+      "n": 4,
+      "kind": "sin",
+      "width": 112,
+      "horizon": 12,
+      "times_zero_based": [
+        11
+      ],
+      "updates": 6000,
+      "params": 12544,
+      "mac_per_example": 150528,
+      "raw": {
+        "median_test_max_nmse": 1.2213569618797422e-05,
+        "min_test": 8.065421604465539e-06,
+        "max_test": 3.857457376533045e-05,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 0
+      },
+      "ema099": {
+        "median_test_max_nmse": 6.191335806973783e-06,
+        "min_test": 2.177324539638549e-06,
+        "max_test": 2.520678033879749e-05,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 4
+      }
+    },
+    "nonpoly_h12_w112": {
+      "n": 4,
+      "kind": "nonpoly",
+      "width": 112,
+      "horizon": 12,
+      "times_zero_based": [
+        3,
+        7,
+        11
+      ],
+      "updates": 6000,
+      "params": 12544,
+      "mac_per_example": 150528,
+      "raw": {
+        "median_test_max_nmse": 0.000710948858170878,
+        "min_test": 0.0005995999647840125,
+        "max_test": 0.0008189880278599173,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 0,
+        "median_per_output": [
+          0.0005735903730719771,
+          0.0006287031371718364,
+          9.72244098743389e-05
+        ]
+      },
+      "ema099": {
+        "median_test_max_nmse": 0.000503603400332856,
+        "min_test": 0.00032793502325842195,
+        "max_test": 0.0008220942614768516,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 3,
+        "median_per_output": [
+          0.000503603400332856,
+          0.0003648690024148251,
+          2.2794779321641646e-05
+        ]
+      }
+    },
+    "sin_last_w112": {
+      "n": 4,
+      "kind": "sin_last",
+      "width": 112,
+      "horizon": 6,
+      "times_zero_based": [
+        1,
+        3,
+        5
+      ],
+      "updates": 6000,
+      "params": 12544,
+      "mac_per_example": 75264,
+      "raw": {
+        "median_test_max_nmse": 0.006631925042431662,
+        "min_test": 0.006322535835225118,
+        "max_test": 0.008176588876819798,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 0,
+        "median_per_output": [
+          0.006631925042431662,
+          4.889798784946928e-05,
+          4.689173707941078e-05
+        ]
+      },
+      "ema099": {
+        "median_test_max_nmse": 0.006597702814743046,
+        "min_test": 0.006297872087063468,
+        "max_test": 0.007925527352000363,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 3,
+        "median_per_output": [
+          0.006597702814743046,
+          3.523652864999474e-05,
+          2.1707900913154215e-05
+        ]
+      }
+    },
+    "sin_h6_w224": {
+      "n": 4,
+      "kind": "sin",
+      "width": 224,
+      "horizon": 6,
+      "times_zero_based": [
+        1
+      ],
+      "updates": 6000,
+      "params": 50176,
+      "mac_per_example": 301056,
+      "raw": {
+        "median_test_max_nmse": 0.004188775587369284,
+        "min_test": 0.0015376097497087837,
+        "max_test": 0.009503307679192241,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 0
+      },
+      "ema099": {
+        "median_test_max_nmse": 0.004105906282639914,
+        "min_test": 0.0013630412901648392,
+        "max_test": 0.009559250925002743,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 3
+      }
+    },
+    "sin_h12_w224": {
+      "n": 4,
+      "kind": "sin",
+      "width": 224,
+      "horizon": 12,
+      "times_zero_based": [
+        11
+      ],
+      "updates": 6000,
+      "params": 50176,
+      "mac_per_example": 602112,
+      "raw": {
+        "median_test_max_nmse": 0.0001413082289657223,
+        "min_test": 2.1232996534422665e-05,
+        "max_test": 0.00028681745500117045,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 0
+      },
+      "ema099": {
+        "median_test_max_nmse": 9.527997750538197e-05,
+        "min_test": 1.2989422122574471e-05,
+        "max_test": 0.00023663821238268797,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 4
+      }
+    },
+    "nonpoly_h12_w224": {
+      "n": 4,
+      "kind": "nonpoly",
+      "width": 224,
+      "horizon": 12,
+      "times_zero_based": [
+        3,
+        7,
+        11
+      ],
+      "updates": 6000,
+      "params": 50176,
+      "mac_per_example": 602112,
+      "raw": {
+        "median_test_max_nmse": 0.000805018585078521,
+        "min_test": 0.000657945560838876,
+        "max_test": 0.0011320046048334618,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 0,
+        "median_per_output": [
+          0.00044347393670823377,
+          0.000805018585078521,
+          9.776729729482872e-05
+        ]
+      },
+      "ema099": {
+        "median_test_max_nmse": 0.0005253999065858825,
+        "min_test": 0.0003887110958353556,
+        "max_test": 0.001082289686413692,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 4,
+        "median_per_output": [
+          0.0004202813210611459,
+          0.0005253999065858825,
+          2.810844931757884e-05
+        ]
+      }
+    },
+    "sin_last_w224": {
+      "n": 4,
+      "kind": "sin_last",
+      "width": 224,
+      "horizon": 6,
+      "times_zero_based": [
+        1,
+        3,
+        5
+      ],
+      "updates": 6000,
+      "params": 50176,
+      "mac_per_example": 301056,
+      "raw": {
+        "median_test_max_nmse": 0.007358153152156788,
+        "min_test": 0.0063613507653682705,
+        "max_test": 0.007676106413488058,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 0,
+        "median_per_output": [
+          0.007358153152156788,
+          5.743770002881393e-05,
+          0.00019540379190675705
+        ]
+      },
+      "ema099": {
+        "median_test_max_nmse": 0.007230115051713478,
+        "min_test": 0.006240574501076807,
+        "max_test": 0.007730218105935032,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 2,
+        "median_per_output": [
+          0.007230115051713478,
+          4.052061854199375e-05,
+          8.75659377582125e-05
+        ]
+      }
+    },
+    "sin_h6_12k_w112": {
+      "n": 4,
+      "kind": "sin",
+      "width": 112,
+      "horizon": 6,
+      "times_zero_based": [
+        1
+      ],
+      "updates": 12000,
+      "params": 12544,
+      "mac_per_example": 75264,
+      "raw": {
+        "median_test_max_nmse": 0.0006824253259763955,
+        "min_test": 0.00019884637869325143,
+        "max_test": 0.006586726956139264,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 0
+      },
+      "ema099": {
+        "median_test_max_nmse": 0.0006606469500488614,
+        "min_test": 0.00018931672018764926,
+        "max_test": 0.006264179727389022,
+        "pass_test_001": 4,
+        "paired_wins_vs_raw": 3
+      }
+    }
+  },
+  "limits": "Derived rescue pilot; 2-input synthetic targets, FP64 CPU, 4 seeds, fixed AdamW+cosine recipe; no architecture change; no frontier claim."
+}
