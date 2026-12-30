@@ -1,0 +1,102 @@
+{
+  "study": "arc_ablations_v1_ab12",
+  "tag": "main",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "updates": 1000,
+  "batch": 64,
+  "summary": {
+    "additive": {
+      "unique": {
+        "n": 5,
+        "test_mse_mean": 1.3943899631500245,
+        "test_mse_std": 0.08772603189955752,
+        "test_sign_acc_mean": 0.8125,
+        "test_sign_acc_std": 0.03088161777508183,
+        "params": 8,
+        "mac_per_trial": 200
+      },
+      "overwrite": {
+        "n": 5,
+        "test_mse_mean": 2.9384364604949953,
+        "test_mse_std": 0.36785274849839955,
+        "test_sign_acc_mean": 0.728125,
+        "test_sign_acc_std": 0.02714773492795946,
+        "params": 8,
+        "mac_per_trial": 200
+      },
+      "interference": {
+        "n": 5,
+        "test_mse_mean": 1.3468900203704834,
+        "test_mse_std": 0.1357576122612425,
+        "test_sign_acc_mean": 0.8,
+        "test_sign_acc_std": 0.01733776642279074,
+        "params": 8,
+        "mac_per_trial": 200
+      }
+    },
+    "delta": {
+      "unique": {
+        "n": 5,
+        "test_mse_mean": 0.85638267993927,
+        "test_mse_std": 0.08836885181569692,
+        "test_sign_acc_mean": 0.75390625,
+        "test_sign_acc_std": 0.03438831418292775,
+        "params": 8,
+        "mac_per_trial": 296
+      },
+      "overwrite": {
+        "n": 5,
+        "test_mse_mean": 0.3480036914348602,
+        "test_mse_std": 0.0696363330298369,
+        "test_sign_acc_mean": 0.9125,
+        "test_sign_acc_std": 0.028916805505190227,
+        "params": 8,
+        "mac_per_trial": 296
+      },
+      "interference": {
+        "n": 5,
+        "test_mse_mean": 1.252635908126831,
+        "test_mse_std": 0.06613531826815433,
+        "test_sign_acc_mean": 0.61875,
+        "test_sign_acc_std": 0.01781524101717403,
+        "params": 8,
+        "mac_per_trial": 296
+      }
+    },
+    "implicit_arc_streaming": {
+      "unique": {
+        "n": 5,
+        "test_mse_mean": 1.526851725578308,
+        "test_mse_std": 0.09277769350608896,
+        "test_sign_acc_mean": 0.54921875,
+        "test_sign_acc_std": 0.01781524101717403,
+        "params": 4672,
+        "mac_per_trial": 60736
+      },
+      "overwrite": {
+        "n": 5,
+        "test_mse_mean": 1.4981312990188598,
+        "test_mse_std": 0.09111999211031685,
+        "test_sign_acc_mean": 0.55234375,
+        "test_sign_acc_std": 0.02525504668006971,
+        "params": 4672,
+        "mac_per_trial": 60736
+      },
+      "interference": {
+        "n": 5,
+        "test_mse_mean": 1.5375303745269775,
+        "test_mse_std": 0.18603974961834316,
+        "test_sign_acc_mean": 0.5515625,
+        "test_sign_acc_std": 0.041835189798407155,
+        "params": 4672,
+        "mac_per_trial": 60736
+      }
+    }
+  }
+}

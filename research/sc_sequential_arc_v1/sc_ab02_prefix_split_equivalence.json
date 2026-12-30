@@ -1,0 +1,58 @@
+{
+  "study": "sc_sequential_arc_v1_sc_ab02",
+  "description": "Prefix split equivalence correctness control for fixed-W/B sequential ARC interface",
+  "width": 20,
+  "vocab": 7,
+  "sequences": 120,
+  "explicit_test_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "dtype_tolerances": {
+    "fp64": 1e-12,
+    "fp32": 0.0001
+  },
+  "results": {
+    "preact": {
+      "n_sequences": 120,
+      "n_split_comparisons": 661,
+      "fp64_state_max_abs_diff": 0.0,
+      "fp64_output_max_abs_diff": 0.0,
+      "serialization_max_abs_diff": 0.0,
+      "empty_prefix_max_abs_diff": 0.0,
+      "full_prefix_max_abs_diff": 0.0,
+      "batch_independence_max_abs_diff": 0.0,
+      "numpy_vs_torch_fp64_max_abs_diff": 1.6653345369377348e-16,
+      "fp32_state_max_abs_diff": 9.933798894579127e-08,
+      "fp32_output_max_abs_diff": 5.864045937720164e-08,
+      "tolerances": {
+        "fp64": 1e-12,
+        "fp32": 0.0001
+      },
+      "pass": true
+    },
+    "prestate": {
+      "n_sequences": 120,
+      "n_split_comparisons": 661,
+      "fp64_state_max_abs_diff": 0.0,
+      "fp64_output_max_abs_diff": 0.0,
+      "serialization_max_abs_diff": 0.0,
+      "empty_prefix_max_abs_diff": 0.0,
+      "full_prefix_max_abs_diff": 0.0,
+      "batch_independence_max_abs_diff": 0.0,
+      "numpy_vs_torch_fp64_max_abs_diff": 1.3877787807814457e-16,
+      "fp32_state_max_abs_diff": 7.109374700053905e-08,
+      "fp32_output_max_abs_diff": 4.186908733605499e-08,
+      "tolerances": {
+        "fp64": 1e-12,
+        "fp32": 0.0001
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}
