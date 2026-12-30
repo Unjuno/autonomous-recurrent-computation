@@ -1,0 +1,113 @@
+{
+  "results": {
+    "X-01": {
+      "count": 441,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "X-02": {
+      "count": 125,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "X-03": {
+      "count": 125,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "X-04": {
+      "count": 1470,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "X-05": {
+      "count": 441,
+      "max_error": 8.326672684688674e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "X-06": {
+      "count": 424,
+      "max_error": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "XI-01": {
+      "count": 1,
+      "max_error": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "XI-02": {
+      "count": 4,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "XI-03": {
+      "count": 1,
+      "max_error": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "XI-04": {
+      "count": 1000,
+      "max_error": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "XI-05": {
+      "count": 4,
+      "max_error": 1.3877787807814457e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "XI-06": {
+      "count": 2,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "XII-01": {
+      "count": 1,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "XII-02": {
+      "count": 27,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "XII-03": {
+      "count": 64,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "XII-04": {
+      "count": 27,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "XII-05": {
+      "count": 27,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "XII-06": {
+      "count": 126,
+      "max_error": 0,
+      "tolerance": 1e-12,
+      "passed": true
+    }
+  },
+  "passed": true
+}
