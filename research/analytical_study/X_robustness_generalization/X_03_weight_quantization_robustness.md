@@ -1,0 +1,25 @@
+# ARC-AN-X-03: Weight perturbation and quantization robustness
+Status: analytic self-review PASS under stated assumptions. Source: docs/architecture.md on main; I-03, IV-03, VIII-02, X-01--02. All quantities dimensionless. Exact arithmetic except numerical verification.
+
+## T1 Persistent weight perturbation
+Let F_W(h)=Phi(Wh), perturbed W+E, same initial x, e_t=||z_t-h_t||_2, q=1.5||W||_2, delta=||E||_2. Subtract using F_W(z_t) as intermediate: e_(t+1)<=q e_t+1.5 delta||z_t||. Since ||z_t||<=sqrt(N) for t>=1, e_T<=1.5 delta [q^(T-1)||x||+sqrt(N) sum_(j=0)^(T-2)q^j]. Empty sum zero. Unit readout gives same output bound. If q<1, limsup e<=1.5 delta sqrt(N)/(1-q). Alternatively use perturbed norm and nominal states. This bound is sufficient, not necessary.
+
+## T2 Exact trajectory-preserving perturbation space
+Collect nominal states h_0,...,h_(T-1) as columns of X, rank d. Full trajectory equality under W+E iff EX=0: necessity follows from injectivity of Phi at each update; sufficiency by induction. Let P_X be orthogonal projector onto im X. All such E=A(I-P_X), arbitrary N-by-N A. Each row lies in an (N-d)-dimensional orthogonal complement, hence dimension N(N-d). Applies to union of trajectories by concatenation. If d=N only E=0; output-only equality can admit more perturbations. Nearest trajectory-preserving perturbation to proposed E in Frobenius norm is E(I-P_X), by orthogonal decomposition rowwise.
+
+## T3 Quantization certificate
+Assume uniform endpoint quantization of weights in [-A,A], A>0, b>=1 bits, 2^b levels, nearest rounding, no clipping or arithmetic error. Entry error <=A/(2^b-1), hence spectral norm <=Frobenius norm<=NA/(2^b-1). Define H=1.5 N A [q^(T-1)||x||+sqrt(N) sum_(j=0)^(T-2)q^j]. Output error <=H/(2^b-1). For epsilon>0, sufficient b>=max(1,ceil(log2(1+H/epsilon))). This is a worst-case storage quantization certificate, not FP16/BF16 arithmetic analysis. Exact representability or structured error can make it loose.
+
+## T4 Fixed-point persistence
+For fixed point a, J=diag(phi'(Wa))W. If rho(J)<1, I-J invertible; implicit function theorem applied to h-Phi((W+E)h)=0 yields a unique nearby C1 branch a(E), locally stable by continuity of spectral radius. Differentiation in direction E gives da=(I-J)^(-1) diag(phi'(Wa)) E a. Thus ||da||<=1.5||(I-J)^(-1)|| ||E|| ||a||. This is first-order, not finite-radius guarantee. Near-neutral or nonnormal J can be ill-conditioned. The origin remains exactly fixed for every W.
+
+## T5 Neutral memory fragility and exact preservation
+Paired register L=(1,-1)^T,D=(1,-1)/2,W=LD,Ecode(u)=(phi(u),phi(-u)), |u|<=.5. Scale W by 1-delta with 0<delta<1. Starting Ecode(u), central identities imply state Ecode((1-delta)^t u), output sqrt2(1-delta)^t u when pair occupies ports. Nonzero memory tends to zero for arbitrarily small positive delta. Relative loss after T is 1-(1-delta)^T; to keep <=epsilon in (0,1), delta<=1-(1-epsilon)^(1/T). In contrast, any perturbation annihilating span of the entire encoded interval preserves all states exactly. This span is the full pair plane: Ecode(u)-Ecode(-u)=2u L and Ecode(u)+Ecode(-u)=u²(1,1)^T for nonzero central u. Thus exact full-state preservation of all values requires perturbation vanish on both pair columns (including outgoing connections to other coordinates).
+
+## T6 Robust binary memory under persistent weight error
+W=2I, I+=[.5,1], I-=[-1,-.25]. Nominal images [7/8,53/56] and [-63/88,-3/8], common boundary margin 3/56. For h in any product of these intervals, ||h||_infty<=1. If max absolute row sum ||E||_infty<=gamma, and additive per-coordinate disturbance <=eta, then deviation from nominal update <=1.5 gamma+eta. Thus 1.5 gamma+eta<=3/56 guarantees product interval invariance for all updates. In particular gamma<=1/28 without additive noise. Preserves binary labels, not exact fixed-point values. This is a sufficient certificate, not a sharp threshold.
+
+## Verification protocol
+H: persistent error bound, neutral decay, binary invariant boxes and exact nullspace witness hold. T: deterministic binary64 trajectories, N=14, 32 inputs, 16 updates, quantized W=.4I+.1 cyclic shift at b=2,4,8,16 using A=.5; compare output bound. Neutral u=.25, delta=.001,.01,.1, T=1,8,32,128. Binary W=2I plus dense row-normalized perturbation gamma=1/56 and additive eta=3/112; 32 initial sign patterns, 64 updates. Nullspace witness: nominal states supported on ports, perturb only columns outside ports. D: absolute violation <=1e-12. C: clipping, arithmetic rounding, learned weight distributions, basin escape, neutral drift. U: backend, precision, norm bound, horizon, quantizer convention. No trained checkpoint, hardware benchmark, third-party review, or architecture change. Next X-04 extrapolation beyond training horizon.
+
+Numerical verification: JS Number binary64; 2048 quantization bound comparisons (using actual perturbed state norms in recurrence), maximum violation 0; 12 neutral decay comparisons max error 1.1102230246251565e-16; 28672 binary coordinate checks max violation 0; 448 nullspace state comparisons max error 0. PASS. Script not separately archived; no timing benchmark.
