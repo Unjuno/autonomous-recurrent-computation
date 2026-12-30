@@ -2,7 +2,7 @@
   "study": "ARC-AOS",
   "version": "all_work_verification_2026_12_16",
   "kind": "zero_new_learning_repository_and_archive_verification",
-  "generated_utc": "2026-12-30T09:53:42.073366+00:00",
+  "generated_utc": "2026-12-30T11:26:21.729350+00:00",
   "pass": true,
   "checks_passed": 658,
   "checks_total": 658,
@@ -3869,7 +3869,7 @@
     {
       "name": "markdown_links::research/README.md",
       "pass": true,
-      "detail": "links=93 broken=[]"
+      "detail": "links=95 broken=[]"
     }
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "study": "arc_tinystories_train64_transformer_v1",
+  "description": "GPT-style Transformer baseline on 64MiB TinyStories V2 train prefix full epoch (bf16 train, FP32 eval); seed0 reused from published arc_tinystories_train64_v1 (same data/config), seeds1,2 newly trained in arc_tinystories_wide_v1; batch=4096, updates=8192, lr=0.012->0.0012, wd=0.01.",
+  "models": [
+    "TF_match_H19_w384"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "batch": 4096,
+  "updates": 8192,
+  "full_epoch": true,
+  "lr_hi": 0.012,
+  "lr_lo": 0.0012,
+  "wd": 0.01,
+  "context": 8,
+  "vocab": 16,
+  "summary": {
+    "TF_match_H19_w384": {
+      "n": 3,
+      "params": 147170,
+      "mac_per_prediction": 2815800,
+      "target_budget": "ARC384_H19",
+      "L_padded": 19,
+      "batch": 4096,
+      "updates": 8192,
+      "epoch_windows": 33554432,
+      "full_epoch": true,
+      "val_token_acc_mean": 0.6824544270833334,
+      "val_token_acc_std": 0.001574344248222095,
+      "val_token_acc_median": 0.6820068359375,
+      "test_token_acc_mean": 0.6765950520833334,
+      "test_token_acc_std": 0.0012822225957510361,
+      "test_token_acc_median": 0.6766357421875,
+      "val_bpc_mean": 1.384783351527705,
+      "val_bpc_std": 0.006087101362790883,
+      "val_bpc_median": 1.3817344681740125,
+      "test_bpc_mean": 1.3755016055114027,
+      "test_bpc_std": 0.0016289355700526123,
+      "test_bpc_median": 1.3748510560537108,
+      "test_ce_mean": 0.9534250597159067,
+      "test_ce_std": 0.0011290920976957438,
+      "test_ce_median": 0.9529741331934929
+    }
+  },
+  "limits": "Derived GPT-style bf16 baseline; padded prefix positions for ARC horizon budget matching; reduced 16-symbol alphabet; not literal TinyStories/frontier checkpoint."
+}

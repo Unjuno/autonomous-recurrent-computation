@@ -1,0 +1,94 @@
+{
+  "text_path": "C:\\Users\\junny\\ARC\\research\\arc_lm\\data\\tinystories_v2_train_prefix64m.txt",
+  "prefix_sha256": "3de351018966076ad64a13c14f26cd55b26f7d165f2d2e3f39ccb5691b396649",
+  "remote_full_bytes": 2227753162,
+  "remote_etag_sha": "02e40cc51c59a4bc6c51bd7bc9acda4316e208745be060558eaf500cd14e9f96",
+  "prefix_bytes": 67108864,
+  "train_chars": 50331656,
+  "val_chars": 8388608,
+  "test_chars": 8388600,
+  "top_chars": [
+    32,
+    101,
+    97,
+    116,
+    111,
+    104,
+    110,
+    100,
+    105,
+    115,
+    114,
+    108,
+    121,
+    109,
+    46
+  ],
+  "n_train_windows": 50331648,
+  "n_val_windows": 8388600,
+  "n_test_windows": 8388592,
+  "n_eval": 8192,
+  "vocab": 16,
+  "context": 8,
+  "input_bits": 4,
+  "epoch_updates": {
+    "batch2048": 24576,
+    "batch4096": 12288,
+    "batch8192": 6144
+  },
+  "codebook_shapes": {
+    "binary4": 4,
+    "gray4": 4,
+    "ecc8": 8,
+    "simplex15": 15,
+    "simplex31": 31,
+    "onehot16": 16,
+    "ecc8_gray4": 12,
+    "ecc8_simplex15": 23
+  },
+  "baselines": {
+    "unigram": {
+      "val_eval": {
+        "token_acc": 0.189453125,
+        "bpc_smoothed_unigram": 3.6263671828612813
+      },
+      "test_eval": {
+        "token_acc": 0.1888427734375,
+        "bpc_smoothed_unigram": 3.6247485027968227
+      },
+      "mode_token": 0
+    },
+    "context8_majority": {
+      "val_eval": {
+        "n_contexts_seen": 1395068,
+        "token_acc": 0.7275390625,
+        "seen_fraction": 0.990234375,
+        "seen_token_acc": 0.7332347140039448
+      },
+      "test_eval": {
+        "n_contexts_seen": 1395068,
+        "token_acc": 0.72900390625,
+        "seen_fraction": 0.9906005859375,
+        "seen_token_acc": 0.7343191620455946
+      }
+    },
+    "train_counts": [
+      9608583,
+      4738491,
+      3393758,
+      3264361,
+      2590438,
+      2383958,
+      2329715,
+      2211537,
+      2135023,
+      1900433,
+      1708514,
+      1527253,
+      1152338,
+      1001322,
+      996109,
+      9389815
+    ]
+  }
+}
