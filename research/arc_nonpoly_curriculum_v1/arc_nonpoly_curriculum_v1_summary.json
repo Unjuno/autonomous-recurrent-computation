@@ -1,0 +1,587 @@
+{
+  "study": "arc_nonpoly_curriculum_v1",
+  "description": "Original ARC h6 nonpoly baseline vs sin-pretraining curriculum, sin upweighting, 12k updates, and h8/h10 time schedules; raw vs EMA99.",
+  "arms": [
+    "baseline_h6",
+    "pretrain_sin_1000",
+    "pretrain_sin_2000",
+    "sin_weight3",
+    "full_h6_12k",
+    "h8",
+    "h10"
+  ],
+  "widths": [
+    112,
+    224
+  ],
+  "seeds": [
+    9701,
+    9702,
+    9703,
+    9704
+  ],
+  "data_seed": 9700,
+  "summary": {
+    "baseline_h6": {
+      "112": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 6000,
+        "mode": "full",
+        "params": 12544,
+        "mac_per_example": 75264,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.011362071808851952,
+          "min_test": 0.007358790032512704,
+          "max_test": 0.013158411342969798,
+          "pass_test_001": 1,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.011362071808851952,
+            0.0008986606304399389,
+            6.585545533114942e-05
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.011346234351163298,
+          "min_test": 0.0074496521401993055,
+          "max_test": 0.01309002208446521,
+          "pass_test_001": 1,
+          "paired_wins_vs_raw": 2,
+          "median_per_output": [
+            0.011346234351163298,
+            0.0007121753974133774,
+            2.0352219717444757e-05
+          ]
+        }
+      },
+      "224": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 6000,
+        "mode": "full",
+        "params": 50176,
+        "mac_per_example": 301056,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.01326404481934379,
+          "min_test": 0.011494117400688373,
+          "max_test": 0.013813572248135314,
+          "pass_test_001": 0,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.01326404481934379,
+            0.0008057241913159846,
+            6.243491367337987e-05
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.013239088223298862,
+          "min_test": 0.01149278912885173,
+          "max_test": 0.013874029500483975,
+          "pass_test_001": 0,
+          "paired_wins_vs_raw": 2,
+          "median_per_output": [
+            0.013239088223298862,
+            0.0006769861708217013,
+            2.0420572067130826e-05
+          ]
+        }
+      }
+    },
+    "pretrain_sin_1000": {
+      "112": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 6000,
+        "mode": "pretrain_sin",
+        "params": 12544,
+        "mac_per_example": 75264,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.010761324128129928,
+          "min_test": 0.0033700355189680235,
+          "max_test": 0.016720476144444107,
+          "pass_test_001": 2,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.010761324128129928,
+            0.0010053486875597644,
+            0.00020085632296922126
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.010781647044560942,
+          "min_test": 0.0033720584697772096,
+          "max_test": 0.016766674064576614,
+          "pass_test_001": 2,
+          "paired_wins_vs_raw": 1,
+          "median_per_output": [
+            0.010781647044560942,
+            0.0009181746210829302,
+            0.00015866590984658002
+          ]
+        }
+      },
+      "224": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 6000,
+        "mode": "pretrain_sin",
+        "params": 50176,
+        "mac_per_example": 301056,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.012625467927066796,
+          "min_test": 0.008895634728047414,
+          "max_test": 0.018591379157675718,
+          "pass_test_001": 1,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.012625467927066796,
+            0.0037071394445302138,
+            0.0006000499972978353
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.012571676603307932,
+          "min_test": 0.008913077038644369,
+          "max_test": 0.018660931458736076,
+          "pass_test_001": 1,
+          "paired_wins_vs_raw": 1,
+          "median_per_output": [
+            0.012571676603307932,
+            0.00321610247406459,
+            0.0006218565894258915
+          ]
+        }
+      }
+    },
+    "pretrain_sin_2000": {
+      "112": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 6000,
+        "mode": "pretrain_sin",
+        "params": 12544,
+        "mac_per_example": 75264,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.009523079157019313,
+          "min_test": 0.004454672123004577,
+          "max_test": 0.01451169346371115,
+          "pass_test_001": 2,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.00905037095973235,
+            0.0023750529914765436,
+            0.0003967009149719125
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.009050132257716191,
+          "min_test": 0.003585400807045086,
+          "max_test": 0.014474537719047414,
+          "pass_test_001": 2,
+          "paired_wins_vs_raw": 3,
+          "median_per_output": [
+            0.009050132257716191,
+            0.0010663367035709907,
+            0.0003088535492932875
+          ]
+        }
+      },
+      "224": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 6000,
+        "mode": "pretrain_sin",
+        "params": 50176,
+        "mac_per_example": 301056,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.00895507393550098,
+          "min_test": 0.005504926368110325,
+          "max_test": 0.015265346378175752,
+          "pass_test_001": 2,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.008078212382613349,
+            0.006487190739670504,
+            0.0015399852456234732
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.008021950914793366,
+          "min_test": 0.004005612488022376,
+          "max_test": 0.015291503050874428,
+          "pass_test_001": 2,
+          "paired_wins_vs_raw": 3,
+          "median_per_output": [
+            0.008021950914793366,
+            0.004236754358514873,
+            0.0006054381363578164
+          ]
+        }
+      }
+    },
+    "sin_weight3": {
+      "112": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 6000,
+        "mode": "weight3",
+        "params": 12544,
+        "mac_per_example": 75264,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.008134951702616144,
+          "min_test": 0.004264429947582126,
+          "max_test": 0.00998565801069966,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.008134951702616144,
+            0.0007877557888353763,
+            8.40763450801312e-05
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.007994857225939742,
+          "min_test": 0.004186569434554801,
+          "max_test": 0.0098374797073293,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 3,
+          "median_per_output": [
+            0.007994857225939742,
+            0.0006153763783606357,
+            2.2260912279627668e-05
+          ]
+        }
+      },
+      "224": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 6000,
+        "mode": "weight3",
+        "params": 50176,
+        "mac_per_example": 301056,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.007836405543152989,
+          "min_test": 0.0036844469559403834,
+          "max_test": 0.00951154567456414,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.007836405543152989,
+            0.0008791633692150298,
+            7.806175249044293e-05
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.007687237217647009,
+          "min_test": 0.0036065478825345167,
+          "max_test": 0.009543629752753116,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 2,
+          "median_per_output": [
+            0.007687237217647009,
+            0.0006208778792019729,
+            1.8327777777430625e-05
+          ]
+        }
+      }
+    },
+    "full_h6_12k": {
+      "112": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 12000,
+        "mode": "full",
+        "params": 12544,
+        "mac_per_example": 75264,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 2.0,
+        "raw": {
+          "median_test_max_nmse": 0.007085740464949308,
+          "min_test": 0.001909639709913113,
+          "max_test": 0.008055138915322804,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.007085740464949308,
+            0.0010388627029229,
+            7.095702500390683e-05
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.007029898469902692,
+          "min_test": 0.0019037077975851311,
+          "max_test": 0.008066951536216557,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 3,
+          "median_per_output": [
+            0.007029898469902692,
+            0.0003376117806340581,
+            1.1478768488553845e-05
+          ]
+        }
+      },
+      "224": {
+        "n": 4,
+        "horizon": 6,
+        "times": [
+          1,
+          3,
+          5
+        ],
+        "updates": 12000,
+        "mode": "full",
+        "params": 50176,
+        "mac_per_example": 301056,
+        "inference_mac_ratio_vs_h6": 1.0,
+        "training_update_ratio_vs_h6": 2.0,
+        "raw": {
+          "median_test_max_nmse": 0.008639784257403648,
+          "min_test": 0.007777734999847056,
+          "max_test": 0.008879046401677831,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.008639784257403648,
+            0.0004270584550572058,
+            9.757555182372684e-05
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.008594825244158746,
+          "min_test": 0.007633198831125324,
+          "max_test": 0.008784774904247774,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 3,
+          "median_per_output": [
+            0.008594825244158746,
+            0.0002485367462357053,
+            1.0393112050333337e-05
+          ]
+        }
+      }
+    },
+    "h8": {
+      "112": {
+        "n": 4,
+        "horizon": 8,
+        "times": [
+          2,
+          5,
+          7
+        ],
+        "updates": 6000,
+        "mode": "full",
+        "params": 12544,
+        "mac_per_example": 100352,
+        "inference_mac_ratio_vs_h6": 1.3333333333333333,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.002913269416613028,
+          "min_test": 0.001857871409151677,
+          "max_test": 0.0043816023916251655,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.002913269416613028,
+            0.0007216075467142975,
+            9.037020067590836e-05
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.0029360855810689323,
+          "min_test": 0.0018339822878327596,
+          "max_test": 0.004285037368808364,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 2,
+          "median_per_output": [
+            0.0029360855810689323,
+            0.0004285455846485927,
+            2.3648511907745347e-05
+          ]
+        }
+      },
+      "224": {
+        "n": 4,
+        "horizon": 8,
+        "times": [
+          2,
+          5,
+          7
+        ],
+        "updates": 6000,
+        "mode": "full",
+        "params": 50176,
+        "mac_per_example": 401408,
+        "inference_mac_ratio_vs_h6": 1.3333333333333333,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.004996365967749248,
+          "min_test": 0.0034779590193487592,
+          "max_test": 0.005548891986918592,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.004996365967749248,
+            0.0015612254660593698,
+            0.00013905928905963186
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.0049857115365296405,
+          "min_test": 0.003521915246352745,
+          "max_test": 0.005520589807909878,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 2,
+          "median_per_output": [
+            0.0049857115365296405,
+            0.0008509759945283118,
+            3.923980429784322e-05
+          ]
+        }
+      }
+    },
+    "h10": {
+      "112": {
+        "n": 4,
+        "horizon": 10,
+        "times": [
+          3,
+          6,
+          9
+        ],
+        "updates": 6000,
+        "mode": "full",
+        "params": 12544,
+        "mac_per_example": 125440,
+        "inference_mac_ratio_vs_h6": 1.6666666666666667,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.0006772350334124707,
+          "min_test": 0.0005727416851102582,
+          "max_test": 0.0010976296411211591,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.00029526376887310655,
+            0.0006772350334124707,
+            6.27168897356774e-05
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.0005702237586330558,
+          "min_test": 0.0003604138027832314,
+          "max_test": 0.000824050695037968,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 4,
+          "median_per_output": [
+            0.0002745038613633916,
+            0.0005702237586330558,
+            2.2681463044658574e-05
+          ]
+        }
+      },
+      "224": {
+        "n": 4,
+        "horizon": 10,
+        "times": [
+          3,
+          6,
+          9
+        ],
+        "updates": 6000,
+        "mode": "full",
+        "params": 50176,
+        "mac_per_example": 501760,
+        "inference_mac_ratio_vs_h6": 1.6666666666666667,
+        "training_update_ratio_vs_h6": 1.0,
+        "raw": {
+          "median_test_max_nmse": 0.0009141708957552492,
+          "min_test": 0.0004896432673398654,
+          "max_test": 0.002074545249060498,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 0,
+          "median_per_output": [
+            0.0004518069731095125,
+            0.0009141708957552492,
+            0.00010297776909938284
+          ]
+        },
+        "ema099": {
+          "median_test_max_nmse": 0.0006090912070794921,
+          "min_test": 0.0003719942228673375,
+          "max_test": 0.0008161332879747989,
+          "pass_test_001": 4,
+          "paired_wins_vs_raw": 4,
+          "median_per_output": [
+            0.0004337746455179317,
+            0.0006090912070794921,
+            2.8099361880646566e-05
+          ]
+        }
+      }
+    }
+  },
+  "limits": "Derived optimization/horizon pilot; synthetic 2-input targets, 4 seeds, CPU FP64; inference MAC ratio counted; no architecture/frontier claim."
+}

@@ -71,6 +71,26 @@ Findings:
   1750-2000 updates -> N112 750 -> N224 250; N56 exact ~0.996-0.998 -> N112/224
   ~1.000.
 
+## Follow-up: EMA(0.99) on L=16 sequences (`long_sequence_ema_pilot.py`)
+
+Same protocol/data/init/batch streams as above, retrained with raw and EMA(0.99)
+weights evaluated from each identical trajectory (`arc_long_seq_ema_v1_*`).
+Raw final metrics reproduce committed `arc_long_seq_v1_*` exactly (verifier
+check).
+
+- **EMA lowers median test MSE in all 9 task-width cells with 3/3 paired MSE
+  wins in every cell**:
+  - N56: copy `0.00117 -> 0.00112`, reverse `0.00107 -> 0.00100`, swap
+    `0.00113 -> 0.00113`; exact medians `0.9951 -> 0.9961` (copy) and
+    `0.9966 -> 0.9971` (swap), reverse unchanged `0.9980`.
+  - N112: exact medians remain 1.0000; MSE drops e.g. copy `3.32e-4 -> 2.09e-4`,
+    swap `2.97e-4 -> 2.10e-4`.
+  - N224: exact medians remain 1.0000; MSE drops e.g. copy `2.78e-4 -> 6.05e-5`
+    (~4.6x lower), swap `2.55e-4 -> 6.26e-5` (~4.1x lower); copy exact-100
+    seeds improve **2/3 -> 3/3**.
+- No inference cost, parameters, or MAC added; training-side EMA only.
+  `verify_long_sequence_ema.py`: **9/9 PASS**.
+
 ## Verification
 
 `verify_long_sequence.py`: **17/17 PASS** (core hash, 27+27 run matrices,
