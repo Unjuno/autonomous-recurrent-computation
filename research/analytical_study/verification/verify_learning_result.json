@@ -1,0 +1,113 @@
+{
+  "results": {
+    "VII-01": {
+      "count": 441,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "VII-02": {
+      "count": 441,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "VII-03": {
+      "count": 3528,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "VII-04": {
+      "count": 21,
+      "max_error": 4.163336342344337e-17,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "VII-05": {
+      "count": 81,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "VII-06": {
+      "count": 3,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 0
+    },
+    "VIII-01": {
+      "count": 2,
+      "max_error": 1.2500001034254637e-11,
+      "passed": true,
+      "tolerance": 1e-9
+    },
+    "VIII-02": {
+      "count": 32,
+      "max_error": 3.294656214514191e-13,
+      "passed": true,
+      "tolerance": 1e-8
+    },
+    "VIII-03": {
+      "count": 4,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 0
+    },
+    "VIII-04": {
+      "count": 1,
+      "max_error": 1.3877787807814455e-12,
+      "passed": true,
+      "tolerance": 1e-8
+    },
+    "VIII-05": {
+      "count": 2,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "VIII-06": {
+      "count": 3,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 0
+    },
+    "IX-01": {
+      "count": 3,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "IX-02": {
+      "count": 16,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 0
+    },
+    "IX-03": {
+      "count": 32,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "IX-04": {
+      "count": 27,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 0
+    },
+    "IX-05": {
+      "count": 2727,
+      "max_error": 0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "IX-06": {
+      "count": 5,
+      "max_error": 3.333333332689037e-7,
+      "passed": true,
+      "tolerance": 0.000001
+    }
+  },
+  "passed": true
+}
