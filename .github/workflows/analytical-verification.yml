@@ -1,0 +1,35 @@
+name: Analytical verification
+on:
+  push:
+    paths:
+      - 'research/analytical_study/**'
+      - '.github/workflows/analytical-verification.yml'
+  pull_request:
+    paths:
+      - 'research/analytical_study/**'
+      - '.github/workflows/analytical-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Run all regression scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification-results
+          for script in research/analytical_study/verification/verify_*.py; do
+            python "$script" > "verification-results/$(basename "$script" .py).json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: analytical-verification-results
+          path: verification-results/
