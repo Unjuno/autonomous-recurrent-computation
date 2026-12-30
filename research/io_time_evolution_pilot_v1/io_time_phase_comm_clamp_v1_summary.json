@@ -1,0 +1,34 @@
+{
+  "study": "io_time_phase_comm_clamp_v1",
+  "description": "Phase-comm multi-memory task width56 horizon27, cosine lr3e-3->3e-4, 12000 updates; D0 one-shot vs D2 clamp input coords0..7; fixed ARC core.",
+  "updates": 6000,
+  "clamps": [
+    0,
+    2
+  ],
+  "seeds": [
+    7001,
+    7002,
+    7003,
+    7004
+  ],
+  "summary": {
+    "D0": {
+      "n": 4,
+      "pass_val_both_001": 4,
+      "pass_test_both_001": 4,
+      "median_test_max_product_nmse": 0.0038219095078158485,
+      "median_test_max_recall_nmse": 0.0013754045744599802,
+      "median_wall_seconds": 24.874460699997144
+    },
+    "D2": {
+      "n": 4,
+      "pass_val_both_001": 4,
+      "pass_test_both_001": 4,
+      "median_test_max_product_nmse": 0.004630115163213516,
+      "median_test_max_recall_nmse": 0.0018826045980873752,
+      "median_wall_seconds": 25.02228374999686
+    }
+  },
+  "limits": "Derived input-IO pilot; CPU NumPy width56; clamped input not in frozen arc/core.py; no Transformer claim."
+}

@@ -1,0 +1,135 @@
+{
+  "study": "io_time_evolution_pilot_v3",
+  "description": "Clamp-D2 input time evolution across widths14/56 and AdamW+cosine recipe; fixed Original ARC core.",
+  "recipes": [
+    "adam_const"
+  ],
+  "widths": [
+    14,
+    56
+  ],
+  "groups": [
+    "common",
+    "heterogeneous"
+  ],
+  "clamps": [
+    0,
+    2
+  ],
+  "seeds": [
+    9801,
+    9802,
+    9803,
+    9804,
+    9805,
+    9806,
+    9807,
+    9808
+  ],
+  "updates": 6000,
+  "summary": {
+    "adam_const": {
+      "common": {
+        "14": {
+          "D0": {
+            "n": 8,
+            "pass_val_001": 8,
+            "pass_test_001": 8,
+            "median_val_max_nmse": 0.0007739592643482109,
+            "median_test_max_nmse": 0.0007862276022651751,
+            "gate_001_median": 1250.0,
+            "gate_01_median": 500.0,
+            "paired_wins_vs_D0": 0,
+            "median_wall_seconds": 4.6721475000013015
+          },
+          "D2": {
+            "n": 8,
+            "pass_val_001": 8,
+            "pass_test_001": 8,
+            "median_val_max_nmse": 0.0008040362934969539,
+            "median_test_max_nmse": 0.0007976905400202581,
+            "gate_001_median": 1250.0,
+            "gate_01_median": 500.0,
+            "paired_wins_vs_D0": 4,
+            "median_wall_seconds": 4.809335199999623
+          }
+        },
+        "56": {
+          "D0": {
+            "n": 8,
+            "pass_val_001": 8,
+            "pass_test_001": 8,
+            "median_val_max_nmse": 0.0009402406129593983,
+            "median_test_max_nmse": 0.0009834177845026934,
+            "gate_001_median": 750.0,
+            "gate_01_median": 500.0,
+            "paired_wins_vs_D0": 0,
+            "median_wall_seconds": 8.796236400005
+          },
+          "D2": {
+            "n": 8,
+            "pass_val_001": 8,
+            "pass_test_001": 8,
+            "median_val_max_nmse": 0.00237516416454284,
+            "median_test_max_nmse": 0.002257527804329134,
+            "gate_001_median": 750.0,
+            "gate_01_median": 500.0,
+            "paired_wins_vs_D0": 1,
+            "median_wall_seconds": 8.871433200001775
+          }
+        }
+      },
+      "heterogeneous": {
+        "14": {
+          "D0": {
+            "n": 8,
+            "pass_val_001": 4,
+            "pass_test_001": 4,
+            "median_val_max_nmse": 0.011215598600026612,
+            "median_test_max_nmse": 0.010239774887073269,
+            "gate_001_median": 4000.0,
+            "gate_01_median": 1250.0,
+            "paired_wins_vs_D0": 0,
+            "median_wall_seconds": 4.393459200000507
+          },
+          "D2": {
+            "n": 8,
+            "pass_val_001": 2,
+            "pass_test_001": 2,
+            "median_val_max_nmse": 0.016119013491841194,
+            "median_test_max_nmse": 0.015531668773841708,
+            "gate_001_median": 4000.0,
+            "gate_01_median": 1125.0,
+            "paired_wins_vs_D0": 3,
+            "median_wall_seconds": 4.7517614500029595
+          }
+        },
+        "56": {
+          "D0": {
+            "n": 8,
+            "pass_val_001": 5,
+            "pass_test_001": 5,
+            "median_val_max_nmse": 0.00892424115985219,
+            "median_test_max_nmse": 0.00842404021786564,
+            "gate_001_median": 3000.0,
+            "gate_01_median": 875.0,
+            "paired_wins_vs_D0": 0,
+            "median_wall_seconds": 8.700259050005116
+          },
+          "D2": {
+            "n": 8,
+            "pass_val_001": 5,
+            "pass_test_001": 6,
+            "median_val_max_nmse": 0.0071200190229414925,
+            "median_test_max_nmse": 0.00808933348251583,
+            "gate_001_median": 1500.0,
+            "gate_01_median": 750.0,
+            "paired_wins_vs_D0": 3,
+            "median_wall_seconds": 8.791859000004479
+          }
+        }
+      }
+    }
+  },
+  "limits": "Derived input-delivery pilot; CPU NumPy width<=56; clamped input IO variant not in frozen arc/core.py; no broad claim."
+}

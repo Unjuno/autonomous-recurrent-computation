@@ -113,9 +113,46 @@ control is even lower than readout_pair. Modest N28 effect (~20% median) is not
 specific to output representation. Treat pilot_align_v1's 5.2x as seed/task-specific
 until larger confirmation.
 
-## Limits (v2/align/token)
+## Pilot v3: width and training-recipe scaling of clamp-D2 (`pilot_v3.py`)
+Same fixed ARC, PS02 groups common/heterogeneous, seeds 9801-9808, 6000 updates,
+D=0 vs D=2, checkpoint every 250.
+
+### Adam constant lr3e-3, widths 14/56
+| group | width | arm | pass test | median test NMSE | gate<=.01 med | gate<=.001 med | wins vs D0 |
+|---|---:|---|---:|---:|---:|---:|---:|
+| common | 14 | D0 | 8/8 | 0.000786 | 500 | 1250 | - |
+| common | 14 | D2 | 8/8 | 0.000798 | 500 | 1250 | 4/8 |
+| common | 56 | D0 | 8/8 | 0.000983 | 500 | 750 | - |
+| common | 56 | D2 | 8/8 | 0.002258 | 500 | 750 | 1/8 |
+| heterogeneous | 14 | D0 | 4/8 | 0.010240 | 1250 | 4000 | - |
+| heterogeneous | 14 | D2 | 2/8 | 0.015532 | 1125 | 4000 | 3/8 |
+| heterogeneous | 56 | D0 | 5/8 | 0.008424 | 875 | 3000 | - |
+| heterogeneous | 56 | D2 | 6/8 | 0.008089 | 750 | 1500 | 3/8 |
+
+Clamp-D2 does **not** reproduce robustly across widths: worse at common N56 and
+heterogeneous N14, only mixed at heterogeneous N56 (pass 5->6, median -4%, high-threshold
+gate faster). The width28 D2 gain in v2 is width/task sensitive.
+
+### AdamW wd0.01 + cosine lr3e-3->3e-4, width28
+| group | arm | pass test | median val NMSE | median test NMSE | gate<=.001 med | wins vs D0 |
+|---|---|---:|---:|---:|---:|---:|
+| common | D0 | 8/8 | 0.000090 | 0.000093 | 750 | - |
+| common | D2 | 8/8 | 0.000091 | 0.000101 | 750 | 2/8 |
+| heterogeneous | D0 | 8/8 | 0.000370 | 0.000353 | 2125 | - |
+| heterogeneous | D2 | 8/8 | 0.000267 | 0.000272 | 1750 | 5/8 |
+
+AdamW+cosine improves both groups by ~10-15x over Adam constant; D2 is neutral on common
+and modest (-23% median test, wins 5/8, faster gate<=.001) on heterogeneous.
+
+## Phase-comm multi-memory clamp pilot (`pilot_phase_comm_clamp_v1.py`)
+Width56 horizon27, 4 seeds 7001-7004, cosine lr3e-3->3e-4, 6000 updates:
+D0 4/4 pass test both product/recall, median test max product/recall NMSE
+0.003822/0.001375; D2 4/4 pass, 0.004630/0.001883 -> D2 slightly **worse** on this
+long-horizon multi-output task. D0 gradient check vs arc.core exact 0.0.
+
+## Limits (v2/align/token/v3/phase)
 Small synthetic tasks, CPU FP64, 4-8 seeds, single seed variance still noisy; clamped/
 time-evolved input and readout-pair placement are derived IO pilots not present in
 frozen `arc/core.py`; no broad language/Transformer comparison. Positive clamp-D2
-results on PS02 groups remain pilot-level; sequence reversal and alignment replication
-are negative/mixed and preserved as such.
+results on PS02 width28 are width/recipe/task sensitive; sequence reversal, alignment
+replication and phase-comm are negative/mixed and preserved as such.

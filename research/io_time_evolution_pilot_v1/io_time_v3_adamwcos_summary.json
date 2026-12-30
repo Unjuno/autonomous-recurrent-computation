@@ -1,0 +1,86 @@
+{
+  "study": "io_time_evolution_pilot_v3",
+  "description": "Clamp-D2 input time evolution across widths14/56 and AdamW+cosine recipe; fixed Original ARC core.",
+  "recipes": [
+    "adamw_cosine"
+  ],
+  "widths": [
+    28
+  ],
+  "groups": [
+    "common",
+    "heterogeneous"
+  ],
+  "clamps": [
+    0,
+    2
+  ],
+  "seeds": [
+    9801,
+    9802,
+    9803,
+    9804,
+    9805,
+    9806,
+    9807,
+    9808
+  ],
+  "updates": 6000,
+  "summary": {
+    "adamw_cosine": {
+      "common": {
+        "28": {
+          "D0": {
+            "n": 8,
+            "pass_val_001": 8,
+            "pass_test_001": 8,
+            "median_val_max_nmse": 8.965116846297588e-05,
+            "median_test_max_nmse": 9.339260891942361e-05,
+            "gate_001_median": 750.0,
+            "gate_01_median": 500.0,
+            "paired_wins_vs_D0": 0,
+            "median_wall_seconds": 6.166457500003162
+          },
+          "D2": {
+            "n": 8,
+            "pass_val_001": 8,
+            "pass_test_001": 8,
+            "median_val_max_nmse": 9.10037421820807e-05,
+            "median_test_max_nmse": 0.00010144793691242872,
+            "gate_001_median": 750.0,
+            "gate_01_median": 500.0,
+            "paired_wins_vs_D0": 2,
+            "median_wall_seconds": 6.123418450006284
+          }
+        }
+      },
+      "heterogeneous": {
+        "28": {
+          "D0": {
+            "n": 8,
+            "pass_val_001": 8,
+            "pass_test_001": 8,
+            "median_val_max_nmse": 0.00036999435136705135,
+            "median_test_max_nmse": 0.00035303059331887477,
+            "gate_001_median": 2125.0,
+            "gate_01_median": 1000.0,
+            "paired_wins_vs_D0": 0,
+            "median_wall_seconds": 5.815507950006577
+          },
+          "D2": {
+            "n": 8,
+            "pass_val_001": 8,
+            "pass_test_001": 8,
+            "median_val_max_nmse": 0.00026676439386260937,
+            "median_test_max_nmse": 0.00027202987479191384,
+            "gate_001_median": 1750.0,
+            "gate_01_median": 1000.0,
+            "paired_wins_vs_D0": 5,
+            "median_wall_seconds": 5.957403099993826
+          }
+        }
+      }
+    }
+  },
+  "limits": "Derived input-delivery pilot; CPU NumPy width<=56; clamped input IO variant not in frozen arc/core.py; no broad claim."
+}
