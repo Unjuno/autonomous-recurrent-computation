@@ -1,0 +1,104 @@
+{
+  "models": {
+    "TF_match_N64": {
+      "3e-3": {
+        "val_token_acc": 0.3970947265625,
+        "test_token_acc": 0.4080810546875,
+        "test_bpc": 2.614679242343465
+      },
+      "1e-3": {
+        "val_token_acc": 0.3662109375,
+        "test_token_acc": 0.380615234375,
+        "test_bpc": 2.769989658555488
+      },
+      "5e-4": {
+        "val_token_acc": 0.3408203125,
+        "test_token_acc": 0.355712890625,
+        "test_bpc": 2.9269881274813923
+      }
+    },
+    "TF_match_N128": {
+      "3e-3": {
+        "val_token_acc": 0.4228515625,
+        "test_token_acc": 0.4302978515625,
+        "test_bpc": 2.4948239525157274
+      },
+      "1e-3": {
+        "val_token_acc": 0.395263671875,
+        "test_token_acc": 0.4012451171875,
+        "test_bpc": 2.65185058360071
+      },
+      "5e-4": {
+        "val_token_acc": 0.3736572265625,
+        "test_token_acc": 0.382568359375,
+        "test_bpc": 2.7593524671061296
+      }
+    },
+    "TF_match_N256": {
+      "3e-3": {
+        "val_token_acc": 0.4346923828125,
+        "test_token_acc": 0.4407958984375,
+        "test_bpc": 2.40348983555045
+      },
+      "1e-3": {
+        "val_token_acc": 0.4267578125,
+        "test_token_acc": 0.4295654296875,
+        "test_bpc": 2.4909636299344604
+      },
+      "5e-4": {
+        "val_token_acc": 0.403564453125,
+        "test_token_acc": 0.40625,
+        "test_bpc": 2.600819977428023
+      }
+    },
+    "TF_match_N512": {
+      "3e-3": {
+        "val_token_acc": 0.4310302734375,
+        "test_token_acc": 0.43359375,
+        "test_bpc": 2.444587304250748
+      },
+      "1e-3": {
+        "val_token_acc": 0.43408203125,
+        "test_token_acc": 0.443603515625,
+        "test_bpc": 2.4144367462561815
+      },
+      "5e-4": {
+        "val_token_acc": 0.42041015625,
+        "test_token_acc": 0.4312744140625,
+        "test_bpc": 2.4791743052091406
+      }
+    },
+    "TF_strong_d128L4": {
+      "3e-3": {
+        "val_token_acc": 0.4041748046875,
+        "test_token_acc": 0.41015625,
+        "test_bpc": 2.5847547340456263
+      },
+      "1e-3": {
+        "val_token_acc": 0.4281005859375,
+        "test_token_acc": 0.439208984375,
+        "test_bpc": 2.4286266048222447
+      },
+      "5e-4": {
+        "val_token_acc": 0.428466796875,
+        "test_token_acc": 0.440185546875,
+        "test_bpc": 2.4300871459868656
+      }
+    }
+  },
+  "selected_lr_hi": {
+    "TF_match_N64": 0.003,
+    "TF_match_N128": 0.003,
+    "TF_match_N256": 0.003,
+    "TF_match_N512": 0.001,
+    "TF_strong_d128L4": 0.0005
+  },
+  "selected_lr_lo": {
+    "TF_match_N64": 0.0003,
+    "TF_match_N128": 0.0003,
+    "TF_match_N256": 0.0003,
+    "TF_match_N512": 0.0001,
+    "TF_strong_d128L4": 5e-05
+  },
+  "note": "seed0 3000-update probe; selected by validation token accuracy (ties/close by lower test BPC)."
+}

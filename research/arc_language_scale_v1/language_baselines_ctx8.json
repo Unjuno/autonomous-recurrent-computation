@@ -1,0 +1,71 @@
+{
+  "text_path": "C:\\Users\\junny\\ARC\\research\\arc_lm\\data\\tinyshakespeare.txt",
+  "top_chars": [
+    " ",
+    "e",
+    "t",
+    "o",
+    "a",
+    "h",
+    "s",
+    "r",
+    "n",
+    "i",
+    "\n",
+    "l",
+    "d",
+    "u",
+    "m"
+  ],
+  "sizes": {
+    "train_chars": 1003856,
+    "val_chars": 55769,
+    "test_chars": 55769
+  },
+  "n_train_windows": 1003848,
+  "n_val_windows": 55761,
+  "n_test_windows": 55761,
+  "n_eval": 8192,
+  "vocab": 16,
+  "bits": 4,
+  "context": 8,
+  "unigram": {
+    "val_eval": {
+      "token_acc": 0.2451171875,
+      "bpc_smoothed_unigram": 3.578870888502477
+    },
+    "test_eval": {
+      "token_acc": 0.25341796875,
+      "bpc_smoothed_unigram": 3.5855275390670087
+    },
+    "mode_token": 15
+  },
+  "context8_majority": {
+    "n_contexts_seen": 413174,
+    "n_train_windows_used": 1003848,
+    "val_eval": {
+      "token_acc": 0.458251953125,
+      "seen_fraction": 0.7103271484375,
+      "seen_token_acc": 0.563670733803059
+    },
+    "test_eval": {
+      "token_acc": 0.4547119140625,
+      "seen_fraction": 0.6905517578125,
+      "seen_token_acc": 0.5653173059925756
+    }
+  },
+  "context8_majority_matched_320k_seed1": {
+    "n_contexts_seen": 161812,
+    "n_train_windows_used": 320000,
+    "val_eval": {
+      "token_acc": 0.384033203125,
+      "seen_fraction": 0.539306640625,
+      "seen_token_acc": 0.5391579900407424
+    },
+    "test_eval": {
+      "token_acc": 0.3819580078125,
+      "seen_fraction": 0.5225830078125,
+      "seen_token_acc": 0.5430974071478627
+    }
+  }
+}

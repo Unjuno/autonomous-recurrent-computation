@@ -1,0 +1,29 @@
+{
+  "forward_max_abs_diff": 3.885780586188048e-16,
+  "activation_max_abs_diff": 2.220446049250313e-16,
+  "mse_loss_abs_diff": 2.7755575615628914e-17,
+  "mse_grad_max_abs_diff": 1.1102230246251565e-16,
+  "nll_loss_abs_diff": 0.0,
+  "nll_grad_max_abs_diff": 1.3322676295501878e-15,
+  "pass": true,
+  "tolerances": {
+    "forward": 1e-12,
+    "activation": 1e-12,
+    "mse_loss": 1e-12,
+    "mse_grad": 1e-10,
+    "nll_loss": 1e-12,
+    "nll_grad": 1e-10
+  },
+  "config": {
+    "B": 8,
+    "N": 16,
+    "steps": 8,
+    "times": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "dtype": "float64"
+  }
+}
