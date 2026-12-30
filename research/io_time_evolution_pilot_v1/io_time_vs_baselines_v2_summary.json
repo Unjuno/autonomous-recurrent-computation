@@ -1,0 +1,138 @@
+{
+  "study": "io_time_vs_baselines_v2",
+  "description": "Fixed Original ARC N28 AdamW+cosine (pilot_v3 rows) vs CUDA-graph-trained PyTorch LoopedTransformer/MLP baselines on PS02 common/heterogeneous, 4 seeds, 6000 updates.",
+  "updates": 6000,
+  "seeds": [
+    9801,
+    9802,
+    9803,
+    9804
+  ],
+  "groups": [
+    "common",
+    "heterogeneous"
+  ],
+  "summary": {
+    "ARC_N28_D0": {
+      "common": {
+        "n": 4,
+        "params": 784,
+        "mac_per_example": 6272,
+        "pass_val_001": 4,
+        "pass_test_001": 4,
+        "median_val_max_nmse": 0.00013827371876278736,
+        "median_test_max_nmse": 0.00011433087718668585,
+        "gate_001_median": 750.0,
+        "gate_01_median": 500.0
+      },
+      "heterogeneous": {
+        "n": 4,
+        "params": 784,
+        "mac_per_example": 6272,
+        "pass_val_001": 4,
+        "pass_test_001": 4,
+        "median_val_max_nmse": 0.00018110970735227703,
+        "median_test_max_nmse": 0.00020364437485618294,
+        "gate_001_median": 2000.0,
+        "gate_01_median": 1000.0
+      }
+    },
+    "ARC_N28_D2": {
+      "common": {
+        "n": 4,
+        "params": 784,
+        "mac_per_example": 6272,
+        "pass_val_001": 4,
+        "pass_test_001": 4,
+        "median_val_max_nmse": 9.10037421820807e-05,
+        "median_test_max_nmse": 0.00010144793691242872,
+        "gate_001_median": 750.0,
+        "gate_01_median": 500.0
+      },
+      "heterogeneous": {
+        "n": 4,
+        "params": 784,
+        "mac_per_example": 6272,
+        "pass_val_001": 4,
+        "pass_test_001": 4,
+        "median_val_max_nmse": 0.00019729081372054746,
+        "median_test_max_nmse": 0.0002060684451374234,
+        "gate_001_median": 1625.0,
+        "gate_01_median": 1000.0
+      }
+    },
+    "LT_d6_m16": {
+      "common": {
+        "n": 4,
+        "params": 443,
+        "mac_per_example": 6732,
+        "pass_val_001": 4,
+        "pass_test_001": 4,
+        "median_val_max_nmse": 0.0032327817170880735,
+        "median_test_max_nmse": 0.002988452382851392,
+        "gate_001_median": 4000.0,
+        "gate_01_median": 1000.0
+      },
+      "heterogeneous": {
+        "n": 4,
+        "params": 443,
+        "mac_per_example": 6732,
+        "pass_val_001": 3,
+        "pass_test_001": 3,
+        "median_val_max_nmse": 0.007792662363499403,
+        "median_test_max_nmse": 0.007978109642863274,
+        "gate_001_median": 5250.0,
+        "gate_01_median": 3000.0
+      }
+    },
+    "LT_d8_m24": {
+      "common": {
+        "n": 4,
+        "params": 785,
+        "mac_per_example": 12432,
+        "pass_val_001": 4,
+        "pass_test_001": 4,
+        "median_val_max_nmse": 0.0008924653229769319,
+        "median_test_max_nmse": 0.0009649385174270719,
+        "gate_001_median": 2500.0,
+        "gate_01_median": 1000.0
+      },
+      "heterogeneous": {
+        "n": 4,
+        "params": 785,
+        "mac_per_example": 12432,
+        "pass_val_001": 4,
+        "pass_test_001": 4,
+        "median_val_max_nmse": 0.003052620915696025,
+        "median_test_max_nmse": 0.0035233013331890106,
+        "gate_001_median": 4250.0,
+        "gate_01_median": 2000.0
+      }
+    },
+    "MLP_h112": {
+      "common": {
+        "n": 4,
+        "params": 787,
+        "mac_per_example": 672,
+        "pass_val_001": 4,
+        "pass_test_001": 4,
+        "median_val_max_nmse": 0.00029479528893716633,
+        "median_test_max_nmse": 0.0002892237389460206,
+        "gate_001_median": 500.0,
+        "gate_01_median": 500.0
+      },
+      "heterogeneous": {
+        "n": 4,
+        "params": 787,
+        "mac_per_example": 672,
+        "pass_val_001": 0,
+        "pass_test_001": 0,
+        "median_val_max_nmse": 0.09688815474510193,
+        "median_test_max_nmse": 0.09788728505373001,
+        "gate_001_median": null,
+        "gate_01_median": 2750.0
+      }
+    }
+  },
+  "limits": "Pilot only: 4 seeds, two synthetic groups; ARC CPU NumPy vs PyTorch GPU baselines (wall not compared); baseline lr recipe same AdamW+cosine not exhaustively tuned; params/MAC per example as stated; no frontier claim."
+}

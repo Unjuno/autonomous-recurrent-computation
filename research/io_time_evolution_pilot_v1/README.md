@@ -150,9 +150,37 @@ D0 4/4 pass test both product/recall, median test max product/recall NMSE
 0.003822/0.001375; D2 4/4 pass, 0.004630/0.001883 -> D2 slightly **worse** on this
 long-horizon multi-output task. D0 gradient check vs arc.core exact 0.0.
 
-## Limits (v2/align/token/v3/phase)
-Small synthetic tasks, CPU FP64, 4-8 seeds, single seed variance still noisy; clamped/
-time-evolved input and readout-pair placement are derived IO pilots not present in
-frozen `arc/core.py`; no broad language/Transformer comparison. Positive clamp-D2
-results on PS02 width28 are width/recipe/task sensitive; sequence reversal, alignment
-replication and phase-comm are negative/mixed and preserved as such.
+## Same-budget baseline pilot: ARC vs LoopedTransformer / MLP (`pilot_vs_baselines_v2.py`)
+Fixed Original ARC N28 (AdamW wd0.01 + cosine lr3e-3->3e-4, 6000 updates, batch32,
+seeds 9801-9804, rows reused from pilot_v3) vs CUDA-graph-trained PyTorch baselines
+with the same optimizer recipe on PS02 common/heterogeneous (4 seeds):
+- LT_d6_m16: LoopedTransformer n_tokens3 d6 mlp16, params **443**, MAC/ex **6732**
+  (about same MAC as ARC N28 6272, fewer params)
+- LT_d8_m24: params **785** (about same params as ARC N28 784), MAC/ex **12432**
+  (~2x ARC MAC)
+- MLP_h112: direct 3-112-3 GELU, params **787**, MAC/ex **672** (same params,
+  ~9x less MAC, no recurrence)
+
+| model (params / MAC per ex) | common med test NMSE / pass | heterogeneous med test NMSE / pass |
+|---|---:|---:|
+| **ARC_N28_D0 (784 / 6272)** | **0.000114 / 4/4** | **0.000204 / 4/4** |
+| ARC_N28_D2 (784 / 6272) | 0.000101 / 4/4 | 0.000206 / 4/4 |
+| LT_d6_m16 (443 / 6732) | 0.002988 / 4/4 | 0.007978 / 3/4 |
+| LT_d8_m24 (785 / 12432) | 0.000965 / 4/4 | 0.003523 / 4/4 |
+| MLP_h112 (787 / 672) | 0.000289 / 4/4 | 0.097887 / 0/4 |
+
+ARC N28 beats the same-MAC LoopedTransformer by ~26x (common) / ~39x (hetero), beats
+the same-param LoopedTransformer (which uses ~2x MAC) by ~8.5x / ~17x, and beats the
+same-param direct MLP on common by ~2.5x (with ~9x more MAC) while the MLP fails
+heterogeneous completely. D0/D2 are ~equal under AdamW+cosine on this 4-seed subset.
+Pilot caveats: 4 seeds, 2 synthetic groups, ARC CPU NumPy vs PyTorch GPU (wall not
+compared), same AdamW+cosine recipe for baselines (not exhaustively tuned); this is
+evidence for fixed-ARC task efficiency on these synthetic tasks, not yet frontier-scale
+language/Transformer superiority.
+
+## Limits (v2/align/token/v3/phase/baselines)
+Small synthetic tasks, CPU/GPU mixed per above, 4-8 seeds, single seed variance still
+noisy; clamped/time-evolved input and readout-pair placement are derived IO pilots not
+present in frozen `arc/core.py`; positive clamp-D2 results on PS02 width28 are
+width/recipe/task sensitive; sequence reversal, alignment replication and phase-comm
+are negative/mixed and preserved as such.
