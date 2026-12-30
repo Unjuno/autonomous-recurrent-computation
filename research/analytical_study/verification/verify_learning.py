@@ -62,12 +62,12 @@ def run():
     for P,B,S in itertools.product((196,500,1000),(196,1000,10000),(14,20,32)):
         U=min(S,math.isqrt(P),math.isqrt(B))
         best=max(t for n in range(14,U+1) for t in range(1,min(n,B//(n*n))+1))
-        e.append(abs(best-min(U,B//196)))
+        predicted=max(t for t in range(1,U+1) if t*max(14,t)**2<=B)
+        e.append(abs(best-predicted))
     check('IX-04',e,0)
     e=[]
     for M in (10,100,10000):
         for A,G in itertools.product((.5,1,2),repeat=2):
-            d=min(M,max(1,math.sqrt(A/G)*math.sqrt(M)))
             f=lambda x:A/math.sqrt(x)+G/math.sqrt(M/x)
             # correct stationary point for equal exponents: D=(A/G)*sqrt(M)
             d=min(M,max(1,A/G*math.sqrt(M)))
