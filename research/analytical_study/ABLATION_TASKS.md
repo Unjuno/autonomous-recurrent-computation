@@ -24,3 +24,7 @@ Preserve Original ARC and existing results. Audit corresponding analytical proof
 
 ## Cross-cutting acceptance
 Teacher feasibility vs random-init acquisition; causal intervention with matched controls; held-out composition and time extrapolation; robust memory under perturbations; actual runtime and energy where available. Audit all 72 documents, archive reproducible scripts and fix errors before relying on claims. Do not replace Original ARC; implement variants separately. Main receives verified artifacts only. Core hypothesis: preserve fixed W and activation, improve training, output extraction/termination, trajectory-specific stability and structure-aware execution first. No blanket contraction constraint; it can erase memory. Online reinjection is a separate interface extension. No automatic claim of empirical superiority.
+
+## P0 priority extension: sequential context formation
+
+- [ ] SC-00 and SC-AB01–10: [Sequential context research and execution plan](SEQUENTIAL_CONTEXT_RESEARCH.md). Execute inventory and prefix correctness first, then matched-budget experiments. Preserve all AB-01–17. This extension takes priority over unrelated P1/P2 tasks.
