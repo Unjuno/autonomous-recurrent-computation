@@ -122,7 +122,7 @@ def pad_batch(x_ids_np, L):
     return out
 
 
-def train_one(name, seed, device, batch, max_updates, lr_hi, lr_lo, wd, save_weights, tag):
+def train_one(name, seed, device, batch, max_updates, lr_hi, lr_lo, wd, save_weights, tag, bf16=False):
     d = get_data()
     cfg = CONFIGS[name]
     L, pad = cfg["L"], cfg["L"] - CTX
@@ -164,6 +164,10 @@ def train_one(name, seed, device, batch, max_updates, lr_hi, lr_lo, wd, save_wei
             p.grad.mul_(coef)
 
     def loss_fn():
+        if bf16:
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                logits = net(sx)[:, -1, :]
+                return F.cross_entropy(logits, sy)
         return F.cross_entropy(net(sx)[:, -1, :], sy)
 
     saved = copy.deepcopy(net.state_dict())
@@ -233,7 +237,7 @@ def train_one(name, seed, device, batch, max_updates, lr_hi, lr_lo, wd, save_wei
         "model": name, "target_budget": cfg["target"], "seed": seed,
         "batch": batch, "updates": updates, "epoch_windows": updates * batch,
         "full_epoch": bool(updates * batch == len(y_tr)),
-        "lr_hi": lr_hi, "lr_lo": lr_lo, "wd": wd,
+        "lr_hi": lr_hi, "lr_lo": lr_lo, "wd": wd, "bf16": bool(bf16),
         "L_padded": L, "pad_prefix": pad, "d_model": cfg["d"], "heads": cfg["heads"],
         "layers": cfg["layers"], "dim_ff": cfg["ff"], "params": actual,
         "mac_per_prediction": mac,
@@ -253,6 +257,7 @@ def main():
     ap.add_argument("--lr-lo", type=float, default=0.0003)
     ap.add_argument("--wd", type=float, default=0.01)
     ap.add_argument("--save-weights", action="store_true")
+    ap.add_argument("--bf16", action="store_true")
     ap.add_argument("--tag", default="ts_tf")
     args = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -263,7 +268,8 @@ def main():
     for name in models:
         for seed in seeds:
             row, curve = train_one(name, seed, device, args.batch, args.max_updates,
-                                   args.lr_hi, args.lr_lo, args.wd, args.save_weights, args.tag)
+                                   args.lr_hi, args.lr_lo, args.wd, args.save_weights, args.tag,
+                                   bf16=args.bf16)
             rows.append(row)
             curves.append({"model": name, "seed": seed, "curve": curve})
             print(f"{name} s{seed}: tok={row['test_token_acc']:.4f} bpc={row['test_bpc']:.4f} "
