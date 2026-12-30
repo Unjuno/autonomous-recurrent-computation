@@ -1,0 +1,86 @@
+{
+  "text_path": "C:\\Users\\junny\\ARC\\research\\arc_lm\\data\\tinystories_v2_train_next128m.txt",
+  "prefix_sha256": "3cf5e2afa2738c0ff474b24533a6e2fb8022879ab727d41dd3beba6209897ead",
+  "prefix_bytes": 134217728,
+  "chunk_global_offset": 134217728,
+  "train_offset": 0,
+  "val_offset": 33554432,
+  "test_offset": 67108864,
+  "train_chars": 20971528,
+  "val_chars": 33554432,
+  "test_chars": 33554432,
+  "top_chars": [
+    32,
+    101,
+    97,
+    116,
+    111,
+    104,
+    110,
+    100,
+    105,
+    115,
+    114,
+    108,
+    121,
+    109,
+    46
+  ],
+  "n_train_windows": 20971520,
+  "n_val_windows": 33554424,
+  "n_test_windows": 33554424,
+  "n_eval": 8192,
+  "vocab": 16,
+  "context": 8,
+  "input_bits": 4,
+  "epoch_updates": {
+    "batch2048": 10240,
+    "batch4096": 5120,
+    "batch8192": 2560
+  },
+  "baselines": {
+    "unigram": {
+      "val_eval": {
+        "token_acc": 0.194580078125,
+        "bpc_smoothed_unigram": 3.61688793183105
+      },
+      "test_eval": {
+        "token_acc": 0.1898193359375,
+        "bpc_smoothed_unigram": 3.6029144161350115
+      },
+      "mode_token": 0
+    },
+    "context8_majority": {
+      "val_eval": {
+        "n_contexts_seen": 990672,
+        "token_acc": 0.7177734375,
+        "seen_fraction": 0.9781494140625,
+        "seen_token_acc": 0.7296892549606889
+      },
+      "test_eval": {
+        "n_contexts_seen": 990672,
+        "token_acc": 0.725830078125,
+        "seen_fraction": 0.9781494140625,
+        "seen_token_acc": 0.7385498564832148
+      }
+    },
+    "train_counts": [
+      4005279,
+      1971070,
+      1416827,
+      1361255,
+      1080227,
+      993370,
+      969857,
+      920022,
+      890589,
+      790742,
+      712273,
+      637758,
+      480654,
+      418100,
+      415793,
+      3907704
+    ]
+  }
+}

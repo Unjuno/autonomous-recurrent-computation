@@ -1,0 +1,121 @@
+{
+  "study": "arc_tinystories_next128_speed_v1",
+  "protocol": "CUDA RTX3080 Laptop GPU FP32, same GPU both; deterministic test windows; median 50 synchronized reps after 5 warmups; e2e encode+forward+decode; batch512 and batch1.",
+  "arc": [
+    {
+      "model": "n128_arc1024",
+      "seed": 0,
+      "batch": 1,
+      "width": 1024,
+      "codebook": "simplex15",
+      "horizon": 19,
+      "e2e_ms_median": 8.371700008865446,
+      "e2e_ms_min": 7.384900003671646,
+      "e2e_ms_max": 14.416700025321916,
+      "e2e_ms_per_window_median": 8.371700008865446,
+      "decode_checksum": 2
+    },
+    {
+      "model": "n128_arc1024",
+      "seed": 0,
+      "batch": 512,
+      "width": 1024,
+      "codebook": "simplex15",
+      "horizon": 19,
+      "e2e_ms_median": 13.401400006841868,
+      "e2e_ms_min": 12.317700020503253,
+      "e2e_ms_max": 14.699399995151907,
+      "e2e_ms_per_window_median": 0.026174609388363024,
+      "decode_checksum": 2
+    }
+  ],
+  "transformer": [
+    {
+      "model": "TF_match_H19_w1024",
+      "tag": "n128_match1024",
+      "seed": 0,
+      "batch": 1,
+      "e2e_ms_median": 1.0739499994087964,
+      "e2e_ms_min": 0.9736000210978091,
+      "e2e_ms_max": 2.0619999850168824,
+      "e2e_ms_per_window_median": 1.0739499994087964,
+      "decode_checksum": 2
+    },
+    {
+      "model": "TF_strong_H19_w1024",
+      "tag": "n128_strong1024",
+      "seed": 0,
+      "batch": 1,
+      "e2e_ms_median": 1.0695500095607713,
+      "e2e_ms_min": 1.0035000159405172,
+      "e2e_ms_max": 1.6144000110216439,
+      "e2e_ms_per_window_median": 1.0695500095607713,
+      "decode_checksum": 2
+    },
+    {
+      "model": "TF_match_H19_w1024",
+      "tag": "n128_match1024",
+      "seed": 0,
+      "batch": 512,
+      "e2e_ms_median": 10.668700007954612,
+      "e2e_ms_min": 10.636900027748197,
+      "e2e_ms_max": 10.852200008230284,
+      "e2e_ms_per_window_median": 0.020837304703036352,
+      "decode_checksum": 15
+    },
+    {
+      "model": "TF_strong_H19_w1024",
+      "tag": "n128_strong1024",
+      "seed": 0,
+      "batch": 512,
+      "e2e_ms_median": 10.28664999466855,
+      "e2e_ms_min": 10.266700002830476,
+      "e2e_ms_max": 10.362800006987527,
+      "e2e_ms_per_window_median": 0.020091113270837013,
+      "decode_checksum": 10
+    }
+  ],
+  "pairs": [
+    {
+      "batch": 1,
+      "arc": "ARC1024_next128_20MiB",
+      "tf": "TF_match_H19_w1024 (seed0)",
+      "arc_ms": 8.371700008865446,
+      "tf_ms": 1.0739499994087964,
+      "tf_speedup_vs_arc": 7.795241876692603,
+      "arc_speedup_vs_tf": 0.12828338309680315,
+      "note": "fresh next128MiB chunk 20MiB-train width1024 match"
+    },
+    {
+      "batch": 1,
+      "arc": "ARC1024_next128_20MiB",
+      "tf": "TF_strong_H19_w1024 (seed0)",
+      "arc_ms": 8.371700008865446,
+      "tf_ms": 1.0695500095607713,
+      "tf_speedup_vs_arc": 7.827310489486532,
+      "arc_speedup_vs_tf": 0.12775780408138626,
+      "note": "fresh next128MiB chunk 20MiB-train width1024 strong"
+    },
+    {
+      "batch": 512,
+      "arc": "ARC1024_next128_20MiB",
+      "tf": "TF_match_H19_w1024 (seed0)",
+      "arc_ms": 13.401400006841868,
+      "tf_ms": 10.668700007954612,
+      "tf_speedup_vs_arc": 1.2561417976744822,
+      "arc_speedup_vs_tf": 0.796088468556112,
+      "note": "fresh next128MiB chunk 20MiB-train width1024 match"
+    },
+    {
+      "batch": 512,
+      "arc": "ARC1024_next128_20MiB",
+      "tf": "TF_strong_H19_w1024 (seed0)",
+      "arc_ms": 13.401400006841868,
+      "tf_ms": 10.28664999466855,
+      "tf_speedup_vs_arc": 1.3027953720392602,
+      "arc_speedup_vs_tf": 0.7675802520197045,
+      "note": "fresh next128MiB chunk 20MiB-train width1024 strong"
+    }
+  ],
+  "limits": "GPU latency includes Python/launch overhead; single GPU; fresh trained weights from next128MiB 20MiB-train slice; not equal-quality speed claim."
+}
