@@ -22,3 +22,6 @@ Pinned source 99d806f21f71c7fa75841446a107ce8367819410. Reviewed main theorem se
 | IX-06 | Statistical/output floors and conditional cost optimum consistent. |
 Correction receipts: [{"p":"VII_autonomous_function_formation/VII_02_subcircuit_formation_conditions.md","commit":"f023cdac3361006fa8aa42cd9b2080aadc96ed91","match":true}]
 Additional check: 100 central finite differences of closed-form neutral-pair output sqrt(2)*s*alpha^T at alpha=1, step 1e-5, T=1,2,4,8,16, s=(i-10.5)/25, i=1..20. Max absolute derivative discrepancy 3.010775984080283e-8; tolerance 1e-6. This is closed-form arithmetic, not independent dense BPTT. Prior external theorem claims not independently audited. No training, archived script, or architecture changes. Next AUDIT-01E.
+
+## Recovery verification
+Following an interrupted API operation, main was reread. VII-05 includes k>=1 and the two-leaf minimum (blob c73a9dbd6a0df2532f339fc8d164c52da54eab5e). IX-03 open input domain clarification committed f342762e9e9e6281395b8fca45d03018deea2e0f, exact readback verified. Existing report preserved. Main-claim review complete for 18 IDs; secondary claims and independent reproducibility remain pending.
