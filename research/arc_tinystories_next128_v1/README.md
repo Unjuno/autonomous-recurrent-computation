@@ -41,29 +41,36 @@ SHA256 `3cf5e2afa2738c0ff474b24533a6e2fb8022879ab727d41dd3beba6209897ead`.
     (selected: highest val token + lowest val BPC); lr2.5e-3
     val0.583862/1.855386. Full run used lr2e-3->2e-4.
 
-## Full-epoch results (seed0 each; fresh 20MiB train)
+## Full-epoch results (paired seeds0,1; fresh 20MiB train)
 
-| model | test token | test BPC | val token / BPC |
+| model / seed | test token | test BPC | val token / BPC |
 |---|---:|---:|---:|
-| ARC1024 raw | 0.708008 | 1.282000 | 0.696655 / 1.301602 |
-| ARC1024 EMA.99 | 0.712402 | 1.268079 | — |
-| **ARC1024 EMA.995** | **0.712646** | **1.266429** | — |
-| **TF_match_H19_w1024** | **0.716675** | **1.225941** | 0.702515 / 1.257701 |
-| TF_strong_H19_w1024 lr2 | 0.712769 | 1.251943 | 0.696411 / 1.273900 |
+| ARC1024 raw s0 | 0.708008 | 1.282000 | 0.696655 / 1.301602 |
+| ARC1024 raw s1 | 0.712769 | 1.280318 | 0.694092 / 1.295679 |
+| ARC1024 EMA.99 s0 / s1 | 0.712402 / 0.715698 | 1.268079 / 1.268640 | — |
+| **ARC1024 EMA.995 s0 / s1** | **0.712646 / 0.714600** | **1.266429 / 1.267137** | — |
+| **ARC1024 EMA.995 mean±sd (n=2)** | **0.713623 ± 0.001381** | **1.266783 ± 0.000500** | — |
+| **TF_match_H19_w1024 s0 / s1** | **0.716675 / 0.716064** | **1.225941 / 1.226412** | 0.702515 / 1.257701 (s0); 0.702026 / 1.240795 (s1) |
+| **TF_match_H19_w1024 mean (n=2)** | **0.716370 ± 0.000432** | **1.226177 ± 0.000333** | 0.702271 ± 0.000345 / 1.249248 ± 0.011954 |
+| TF_strong_H19_w1024 lr2 s0 / s1 | 0.712769 / 0.709351 | 1.251943 / 1.259641 | 0.696411/1.273900; 0.700928/1.267507 |
+| TF_strong_H19_w1024 lr2 mean (n=2) | 0.711060 ± 0.002417 | 1.255792 ± 0.005443 | 0.698669 ± 0.003194 / 1.270703 ± 0.004520 |
 
-- Matched TF1024 beats ARC1024 EMA.995 on **both** token accuracy and BPC:
-  +0.40pt token / -0.0405 BPC (and beats ARC raw by more).
-- Stabilized strong TF lr2 also beats ARC EMA.995 on both, narrowly on token
-  (+0.012pt) and clearly on BPC (-0.0145), while still losing to matched TF on
-  both (-0.39pt token / +0.0260 BPC). The strong-vs-matched optimization gap
-  persists on fresh data.
+- Matched TF1024 beats ARC1024 EMA.995 on **both** token accuracy and BPC on
+  **both seeds (2/2 each)**; mean margins +0.275pt token / -0.0406 BPC
+  (seed0 +0.40pt/-0.0405; seed1 +0.15pt/-0.0407). It also beats ARC raw by more.
+- Strong TF1024 lr2 vs ARC EMA.995 is a **metric split across seeds**: strong
+  wins BPC on 2/2 seeds (mean -0.0110) but token accuracy only 1/2 (mean ARC
+  +0.256pt; s0 strong +0.012pt, s1 ARC +0.525pt). Matched TF beats strong TF
+  on both metrics on 2/2 seeds (mean +0.531pt / -0.0296 BPC), so the
+  strong-vs-matched optimization gap persists on fresh data.
 - Context8-majority token accuracy `0.725830` remains above every neural model
-  here (ARC EMA.995 `0.712646`, matched TF `0.716675`, strong TF `0.712769`).
+  mean here (ARC EMA.995 mean `0.713623`, matched TF `0.716370`, strong TF
+  `0.711060`).
 - Cross-slice unpaired trend: ARC1024 EMA.995 improves from the earlier fresh16MiB
-  slice `0.702209/1.292193` to fresh20MiB `0.712646/1.266429`
-  (+1.04pt / -0.0258 BPC), but matched TF on the new slice is still ahead by
-  about the same/slightly larger margin; data scaling has not closed the gap.
-  This is a cross-slice trend only (different chunk/data and n=1, not paired).
+  slice `0.702209/1.292193` to fresh20MiB seed0 `0.712646/1.266429`
+  (+1.04pt / -0.0258 BPC), but matched TF on the new slice is still ahead;
+  data scaling has not closed the gap. This is a cross-slice trend only
+  (different chunk/data, not paired).
 
 ## GPU speed (fresh trained weights, RTX3080 Laptop FP32, median synchronized)
 
@@ -79,13 +86,15 @@ No ARC GPU-speed advantage on fresh20MiB models.
 
 ## Verification and limits
 
-`verify_tinystories_next128.py`: **12/12 PASS** (core hash, local fast backend
+`verify_tinystories_next128.py`: **16/16 PASS** (core hash, local fast backend
 equivalence, chunk hash/splits/baselines, validation-only strong LR selection,
-ARC/TF protocol+accounting+summary+curves, matched/strong dominance assertions,
-context8 majority, cross-slice trend, speed JSON/ratio and TF speed assertions).
+seed0/seed1 ARC+TF protocol/accounting/summary/curves, matched/strong dominance
+assertions, 2-seed aggregate/wins, context8 majority, cross-slice trend, speed
+JSON/ratio and TF speed assertions). `aggregate_multiseed.py` produces
+`next128_multiseed_summary.json` from the two seeds' rows.
 `verify_fast_backend.py` PASS; all relevant prior verifiers and all-work pass.
 
-Limits: seed0 only for each full model (n=1; not multi-seed), fresh20MiB train
-slice (not full 128MiB chunk or 2GB corpus), 16-symbol fixed-code interface,
+Limits: n=2 seeds (0,1), fresh20MiB train slice (not full 128MiB chunk or 2GB
+corpus), 16-symbol fixed-code interface, speed measured on seed0 weights only,
 no frontier-scale LM available, cross-slice trend is unpaired, and frontier/
 equal-quality targets remain unmet.

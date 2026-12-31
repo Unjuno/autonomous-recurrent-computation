@@ -114,6 +114,75 @@ def main():
     checks.append(("same-data TF match1024/strong1024 lr2 arms protocol/summary/curves",
                    len(tfs) == 2 and not bad))
 
+    # Seed1 full-epoch replication + combined 2-seed aggregation.
+    s1_arc_rows = list(csv.DictReader((HERE / "arc_n128_s1_arc1024_runs.csv").open(encoding="utf-8")))
+    s1_arc_sum = json.loads((HERE / "arc_n128_s1_arc1024_summary.json").read_text(encoding="utf-8"))
+    s1_arc_curves = json.loads((HERE / "arc_n128_s1_arc1024_curves.json").read_text(encoding="utf-8"))
+    s1a = s1_arc_sum["summary"]["1024"]
+    bad = []
+    if len(s1_arc_rows) != 1 or int(s1_arc_rows[0]["seed"]) != 1:
+        bad.append("rows")
+    r = s1_arc_rows[0]
+    if (int(r["width"]) != 1024 or int(r["batch"]) != BATCH or int(r["updates"]) != UPDATES or
+            r["full_epoch"] != "True" or int(r["epoch_windows"]) != EPOCH or
+            r["codebook"] != "simplex15" or int(r["out_bits"]) != 15 or
+            int(r["prep_steps"]) != 4 or int(r["horizon"]) != 19 or
+            abs(float(r["sigma_scale"]) - 0.5) > 1e-12 or
+            abs(float(r["lr_hi"]) - 6e-4) > 1e-12 or abs(float(r["lr_lo"]) - 6e-5) > 1e-12 or
+            int(r["params"]) != 1024 * 1024 or int(r["mac_per_prediction"]) != 19 * 1024 * 1024):
+        bad.append("protocol")
+    if len(s1_arc_curves) != 1 or len(s1_arc_curves[0]["curve"]) != 6:
+        bad.append("curve")
+    for tg in ("raw", "ema099", "ema0995"):
+        for metric in ("val_token_acc", "test_token_acc", "val_bpc", "test_bpc"):
+            if abs(s1a[f"{tg}_{metric}_mean"] - float(r[f"{tg}_{metric}"])) > 1e-12:
+                bad.append((tg, metric))
+    checks.append(("seed1 ARC1024 fresh20MiB full-epoch protocol/accounting/summary/curve", not bad))
+
+    s1_tfs = {}
+    bad = []
+    for tag, (model, params, mac, lr_hi, lr_lo) in specs.items():
+        s1tag = tag.replace("n128_", "n128_s1_")
+        rows = list(csv.DictReader((HERE / f"arc_{s1tag}_runs.csv").open(encoding="utf-8")))
+        s = json.loads((HERE / f"arc_{s1tag}_summary.json").read_text(encoding="utf-8"))
+        curves = json.loads((HERE / f"arc_{s1tag}_curves.json").read_text(encoding="utf-8"))
+        r = rows[0] if len(rows) == 1 else None
+        st = s["summary"][model]
+        s1_tfs[tag] = st
+        if r is None or int(r["seed"]) != 1 or r["model"] != model or int(r["batch"]) != BATCH or \
+           int(r["updates"]) != UPDATES or r["full_epoch"] != "True" or \
+           int(r["epoch_windows"]) != EPOCH or int(r["params"]) != params or \
+           int(r["mac_per_prediction"]) != mac or r["bf16"] != "True" or \
+           abs(float(r["lr_hi"]) - lr_hi) > 1e-12 or abs(float(r["lr_lo"]) - lr_lo) > 1e-12:
+            bad.append((s1tag, "protocol"))
+        if len(curves) != 1 or len(curves[0]["curve"]) != 6:
+            bad.append((s1tag, "curve"))
+        if abs(st["test_token_acc_mean"] - float(r["test_token_acc"])) > 1e-12 or \
+           abs(st["test_bpc_mean"] - float(r["test_bpc"])) > 1e-12:
+            bad.append((s1tag, "summary"))
+    checks.append(("seed1 same-data TF match1024/strong1024 lr2 protocol/summary/curves",
+                   len(s1_tfs) == 2 and not bad))
+    ms = json.loads((HERE / "next128_multiseed_summary.json").read_text(encoding="utf-8"))
+    checks.append(("multi-seed n=2 aggregate: ARC EMA.995 mean0.713623/1.266783; matched TF "
+                   "mean0.716370/1.226177 wins both metrics on2/2 seeds; strong TF mean "
+                   "0.711060/1.255792 wins BPC2/2 but token1/2 (mean ARC token+0.256pt), "
+                   "matched TF beats strong TF both metrics on2/2 seeds",
+                   ms["models"]["arc1024"]["n"] == 2 and
+                   abs(ms["models"]["arc1024"]["metrics"]["ema0995_test_token_acc"]["mean"] - 0.713623046875) < 1e-12 and
+                   abs(ms["models"]["arc1024"]["metrics"]["ema0995_test_bpc"]["mean"] - 1.266783016410567) < 1e-9 and
+                   abs(ms["models"]["TF_match_H19_w1024"]["metrics"]["tf_test_token_acc"]["mean"] - 0.71636962890625) < 1e-12 and
+                   abs(ms["models"]["TF_match_H19_w1024"]["metrics"]["tf_test_bpc"]["mean"] - 1.2261767731567956) < 1e-9 and
+                   abs(ms["models"]["TF_strong_H19_w1024_lr2"]["metrics"]["tf_test_token_acc"]["mean"] - 0.7110595703125) < 1e-12 and
+                   abs(ms["models"]["TF_strong_H19_w1024_lr2"]["metrics"]["tf_test_bpc"]["mean"] - 1.2557921050185037) < 1e-9 and
+                   ms["comparisons"]["TF_match_H19_w1024_vs_ARC_EMA995"]["other_test_token_wins_of_2"] == 2 and
+                   ms["comparisons"]["TF_match_H19_w1024_vs_ARC_EMA995"]["other_test_bpc_wins_of_2"] == 2 and
+                   ms["comparisons"]["TF_strong_H19_w1024_lr2_vs_ARC_EMA995"]["other_test_token_wins_of_2"] == 1 and
+                   ms["comparisons"]["TF_strong_H19_w1024_lr2_vs_ARC_EMA995"]["other_test_bpc_wins_of_2"] == 2 and
+                   ms["comparisons"]["TF_match_H19_w1024_vs_ARC_EMA995"]["other_token_mean"] >
+                   ms["comparisons"]["TF_match_H19_w1024_vs_ARC_EMA995"]["arc_ema995_token_mean"] and
+                   ms["comparisons"]["TF_match_H19_w1024_vs_ARC_EMA995"]["other_bpc_mean"] <
+                   ms["comparisons"]["TF_match_H19_w1024_vs_ARC_EMA995"]["arc_ema995_bpc_mean"]))
+
     arc_raw_t = ast["raw_test_token_acc_mean"]; arc_raw_b = ast["raw_test_bpc_mean"]
     arc_ema_t = ast["ema0995_test_token_acc_mean"]; arc_ema_b = ast["ema0995_test_bpc_mean"]
     m = tfs["n128_match1024"]; s = tfs["n128_strong1024"]
@@ -138,6 +207,21 @@ def main():
                    s["test_bpc_mean"] < arc_ema_b - 0.01 and
                    m["test_token_acc_mean"] > s["test_token_acc_mean"] and
                    m["test_bpc_mean"] < s["test_bpc_mean"]))
+    checks.append(("seed1 ARC1024 raw0.712769/1.280318 EMA.995 0.714600/1.267137; matched TF "
+                   "0.716064/1.226412 wins both; strong TF 0.709351/1.259641 wins BPC but loses token "
+                   "-> seed1 split, BPC2/2 vs ARC",
+                   abs(s1a["raw_test_token_acc_mean"] - 0.7127685546875) < 1e-12 and
+                   abs(s1a["raw_test_bpc_mean"] - 1.2803176210768428) < 1e-9 and
+                   abs(s1a["ema0995_test_token_acc_mean"] - 0.714599609375) < 1e-12 and
+                   abs(s1a["ema0995_test_bpc_mean"] - 1.2671366987320662) < 1e-9 and
+                   abs(s1_tfs["n128_match1024"]["test_token_acc_mean"] - 0.716064453125) < 1e-12 and
+                   abs(s1_tfs["n128_match1024"]["test_bpc_mean"] - 1.2264122926482366) < 1e-9 and
+                   abs(s1_tfs["n128_strong1024"]["test_token_acc_mean"] - 0.7093505859375) < 1e-12 and
+                   abs(s1_tfs["n128_strong1024"]["test_bpc_mean"] - 1.2596409208855361) < 1e-9 and
+                   s1_tfs["n128_match1024"]["test_token_acc_mean"] > s1a["ema0995_test_token_acc_mean"] and
+                   s1_tfs["n128_match1024"]["test_bpc_mean"] < s1a["ema0995_test_bpc_mean"] and
+                   s1_tfs["n128_strong1024"]["test_token_acc_mean"] < s1a["ema0995_test_token_acc_mean"] and
+                   s1_tfs["n128_strong1024"]["test_bpc_mean"] < s1a["ema0995_test_bpc_mean"]))
     checks.append(("context8 majority test0.72583 exceeds all neural models on fresh20MiB data",
                    all(x < base["baselines"]["context8_majority"]["test_eval"]["token_acc"]
                        for x in (arc_raw_t, arc_ema_t, m["test_token_acc_mean"],

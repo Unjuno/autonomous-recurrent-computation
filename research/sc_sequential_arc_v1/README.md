@@ -101,3 +101,80 @@ and same readouts. Pass criterion max per-target normalized MSE <=0.01.
 - **Horizontal not yet done**: SC-AB04, SC-AB05, SC-AB07 (language/enwik8),
   SC-AB08 (runtime/cache), SC-AB10. This pilot is one synthetic shared task and
   does not establish language superiority or frontier performance.
+
+## SC-AB04 autonomous steps T and branch-vs-commit (`run_sc_ab04.py`)
+
+Derived sequential prestate fixed-B width64 interface, tokens u,v,w at steps
+0..2, target y=uv read after T autonomous F steps; 5 paired seeds, 800 updates
+batch128, `verify_sc_ab04_ab08.py` PASS. T=0 reads immediately after w; T=1..8
+adds autonomous compute. Same-W vs separate-W control at T=4 uses 2 matrices
+(2x params, same transition MAC).
+
+| variant | test NMSE mean | pass/5 | params / MAC | state drift ratio | next-input rel diff | next-input readout diff |
+|---|---:|---:|---:|---:|---:|---:|
+| T0 same W | 0.000443 | 5 | 4,096 / 12,480 | 0.0 | 0.0 | 0.0 |
+| T1 same W | 0.000163 | 5 | 4,096 / 16,576 | 1.631 | 1.461 | 0.0784 |
+| T2 same W | 0.000114 | 5 | 4,096 / 20,672 | 1.896 | 1.549 | 0.0723 |
+| T4 same W | 8.8e-5 | 5 | 4,096 / 28,864 | 2.247 | 1.835 | 0.0626 |
+| T8 same W | **4.6e-5** | 5 | 4,096 / 45,248 | 1.883 | 1.530 | 0.0505 |
+| T4 separate W | **4.6e-5** | 5 | 8,192 / 28,864 | 1.688 | 1.493 | 0.0945 |
+
+- More autonomous T monotonically lowers error T0>T1>T2>T4>T8 (T4 beats T0
+  5/5, T8 beats T4 5/5); extra compute helps this task.
+- Separate autonomous W at T=4 roughly halves error (4/5 paired wins vs tied
+  T4) but doubles parameters; T8 tied matches its error at lower param budget.
+- Branch vs commit: for T>=1, keeping prefix state for next token vs committing
+  F^T(h) gives state drift ratio1.63-2.25, next-input relative state difference
+  1.46-1.83, and readout difference0.05-0.08; branch/commit choice materially
+  changes future-token behavior. T0 is exactly identical (0.0).
+
+## SC-AB05 focused memory/order length/width pilot (`run_sc_ab05.py`, partial)
+
+Derived fixed-B prestate sequential ARC, scalar tokens u~U[-0.4,0.4], 5 tasks,
+train at L=8 + T=4 autonomous steps, evaluate seen L=8 and held-out L=4,16;
+widths32/64, 5 paired seeds, 800 updates batch128; `verify_sc_ab05.py` 7/7 PASS.
+Tasks: delayed_first (u0 across 7 distractors), last_token (recency control),
+pos1 (early position/permutation), alternating_order (sum (-1)^t u_t/sqrt(L)),
+mean_all (permutation-invariant control).
+
+| task | w32 L8 | w64 L8 | w32 L16 | w64 L16 | pass L8 | pass L16 |
+|---|---:|---:|---:|---:|---:|---:|
+| delayed_first | 0.000235 | 3.9e-5 | 3.602 | 2.699 | 5/5 | 0/5 |
+| last_token | 0.000197 | 4.3e-5 | 0.0218 | 0.0226 | 5/5 | 1/5 |
+| pos1 | 0.000228 | 4.0e-5 | 3.265 | 2.177 | 5/5 | 0/5 |
+| alternating_order | 0.000104 | 4.0e-5 | 0.497 | 0.157 | 5/5 | 0/5 |
+| mean_all | 3.3e-5 | 1.1e-5 | 0.413 | 0.339 | 5/5 | 0/5 |
+
+- At seen L=8 all tasks/widths pass5/5; width64 lowers mean L8 NMSE on every
+  task (roughly4-5x).
+- **Held-out length generalization fails broadly**: at L=16 only last_token
+  passes1/5; all other tasks0/5. delayed_first jumps from3.9e-5 to2.699
+  (~69,000x) at w64, pos1 to2.177, alternating to0.157 (w64) vs0.497 (w32,
+  width helps ~3.2x but still fails). At L=4 recency last_token succeeds
+  (1.9e-5), while delayed_first/pos1/mean_all fail(0.52-1.01) and alternating
+  is partial0.085.
+- Partial pilot only: key-value associative retrieval, overwrite, distractors,
+  repeated-symbol collisions, lengths64/256/1024 not yet measured.
+
+## SC-AB08 runtime/cache (`run_sc_ab08.py`)
+
+Fixed derived sequential transition preact `phi(hW^T+xB^T)` with W1024 QR-orthogonal,
+fixed B[1024,4], prefix L=8, extension m=8, inference no_grad on RTX3080,
+5 warmups +50 synchronized reps, median/min/max. Cached extension starts from
+stored h_L; full prefill replays all16 tokens. `verify_sc_ab04_ab08.py` 10/10.
+
+| dtype | batch | cached extension median ms | full prefill median ms | full/cached ratio | state bytes/seq | analytic tape full vs cached/seq |
+|---|---:|---:|---:|---:|---:|---:|
+| FP32 | 1 | 3.233 | 6.534 | **2.02x** | 4,096 | 131,072 vs 65,536 |
+| FP32 | 512 | 5.216 | 11.070 | **2.12x** | 4,096 (batch2,097,152) | 131,072 vs 65,536 |
+| BF16 | 1 | 3.282 | 6.781 | **2.07x** | 2,048 | 65,536 vs 32,768 |
+| BF16 | 512 | 3.895 | 8.039 | **2.06x** | 2,048 (batch1,048,576) | 65,536 vs 32,768 |
+
+- Cached prefix extension is ~2.02-2.12x faster than full16-token replay with
+  exact state equality (max abs diff0.0 all rows); MAC saved50% (8,421,376 vs
+  16,842,752).
+- BF16 halves state/tape bytes but is only marginally faster at batch1/512 here
+  (not a large speed win). Analytic tape counts state+derivative snapshots
+  `2*T*N*itemsize`, not full autograd allocator. No matched cached Transformer
+  or GRU was compared because interface/params were not matched; this is a
+  carry-vs-replay timing result, not an ARC-vs-TF speed claim.
