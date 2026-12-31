@@ -1,0 +1,25 @@
+{
+  "study": "sc_seq_next128_v1",
+  "tag": "w1024",
+  "seeds": [
+    0,
+    1
+  ],
+  "updates_requested": 0,
+  "batch": 4096,
+  "summary": {
+    "seq_sep_w1024": {
+      "n": 2,
+      "width": 1024,
+      "params": 2097152,
+      "mac_per_prediction": 28344320,
+      "val_token_acc_mean": 0.32110595703125,
+      "val_bpc_mean": 3.164083130489053,
+      "test_token_acc_mean": 0.32476806640625,
+      "test_token_acc_std": 0.006301122439772701,
+      "test_bpc_mean": 3.147259712339243,
+      "test_bpc_std": 0.0044554747888158495,
+      "wall_seconds_mean": 1008.7153898000106
+    }
+  }
+}
