@@ -178,3 +178,62 @@ stored h_L; full prefill replays all16 tokens. `verify_sc_ab04_ab08.py` 10/10.
   `2*T*N*itemsize`, not full autograd allocator. No matched cached Transformer
   or GRU was compared because interface/params were not matched; this is a
   carry-vs-replay timing result, not an ARC-vs-TF speed claim.
+
+## SC-AB10 selective carry/gate/extra matrices/stability (`run_sc_ab10.py`)
+
+Follows the failed sequential primary (`SC-AB01/03/07`). Same shared 5-seed
+regression protocol as SC-AB03 (width64, horizon16, readout times[7,11,15],
+800 updates batch128); reference from `sc_pilot_main_runs.csv`: sequential
+fixed-prestate `0.000340` pass5/5, packed one-shot `0.000159` pass5/5.
+`verify_sc_ab10.py` PASS.
+
+| variant | test NMSE mean | pass/5 | wins vs seq prestate | wins vs packed | params | MAC |
+|---|---:|---:|---:|---:|---:|---:|
+| AB10 separate ingestion/autonomous W | **0.000132** | 5 | **5/5** | **3/5** | 8,192 | 65,728 |
+| AB10 periodic2 W | 0.000199 | 5 | 5/5 | 2/5 | 8,192 | 65,728 |
+| AB10 selective per-unit gate | 0.200642 | 0 | 0/5 | 0/5 | 4,224 | 67,776 |
+| AB10 orthogonality regularization1e-3 | 0.000336 | 5 | 3/5 | 0/5 | 4,096 | 65,728 |
+
+- **Extra matrices help**: using a separate W for ingestion (steps0-2) vs
+  autonomous steps (3-15) lowers error2.57x vs sequential fixed-prestate (5/5
+  paired wins) and has lower mean than packed one-shot (3/5 wins, not robust)
+  at2x params and same MAC. Periodic2 also improves seq5/5 (1.71x lower) but
+  packed only2/5. This is a promising derived-architecture direction, not
+  Original ARC and not yet language-tested.
+- **Selective gate fails0/5** (0.2006, ~591x worse) at +128 params/+2048 MAC;
+  **orthogonality regularization neutral** (0.000336, 3/5 vs seq, 0/5 vs packed).
+  Negative/mixed results preserved; cause isolation points to phase/role
+  specialization of W rather than gating or orthogonality in this task.
+
+## SC-AB05 extended key-value/overwrite/distractor/long-length (`run_sc_ab05_kv.py`)
+
+Derived fixed-W/phi/B prestate sequential ARC, width64, 2D input channels (key
+code ch0, value code ch1), fixed B identity first2 coords, T=4 autonomous steps,
+scalar value regression; 5 paired seeds, 800 updates batch128;
+`verify_sc_ab05_kv.py` 6/6 PASS.
+
+| task | sequence length(s) | test NMSE mean | pass/5 | note |
+|---|---|---:|---:|---|
+| assoc2 (2 key-value pairs + query) | L=5 | 0.1414 | 0 | flexible multi-key association fails |
+| assoc3 (3 pairs + query) | L=7 | 0.6510 | 0 | fails |
+| overwrite2 (2 keys written twice, query latest) | L=9 | **0.000284** | **5** | repeated-key overwrite works |
+| distractor (mem key-value + K distractors + query) | L5/L11 seen K2/K8 | 0.000576 / 0.002065 | **5/5** | trained K in {2,4,8} |
+| distractor held-out lengths | L33/64/256/1024 | 1.590 / 6.139 / 4.632 / 4.380 | **0/5** | severe long-range failure |
+
+- **Overwrite/repeated-key** is learnable at width64 (5/5 pass, raw MSE1.5e-5),
+  while flexible 2/3-key associative retrieval fails0/5 (means0.14/0.65).
+- **Distractor memory** works at trained short lengths L5/L11 (5/5 each) but
+  collapses at held-out L>=33: raw MSE jumps ~3.1e-5 (L5)/1.1e-4 (L11) to
+  0.328 at L64 and ~0.23 at L1024; all long lengths0/5. No long-context
+  retention at this width/training protocol.
+- This plus the scalar SC-AB05 pilot covers delayed recall/recency/position/
+  alternating order/mean, associative retrieval, repeated-key overwrite,
+  distractors, width32/64, and held-out lengths up to L1024 (distractor eval);
+  long lengths are evaluation extrapolation, not trained long-sequence models.
+
+## SC-AB07 language pointer
+
+Enwik8 byte-level 5-seed language pilot lives in separate study
+`research/sc_ab07_enwik8_v1/README.md` (packed vs sequential fixed-prestate;
+mixed/negative: seq lower mean test BPB non-robustly2/5, packed token5/5; both
+fail unigram/context8-majority baselines).

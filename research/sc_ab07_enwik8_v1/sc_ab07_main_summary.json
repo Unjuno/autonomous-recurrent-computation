@@ -1,0 +1,79 @@
+{
+  "study": "sc_ab07_enwik8_v1",
+  "tag": "main",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "updates": 1000,
+  "batch": 64,
+  "width": 128,
+  "sigma2": 0.5,
+  "baselines": {
+    "data_path": "C:\\Users\\junny\\ARC\\research\\arc_lm\\data\\enwik8_20m.txt",
+    "data_bytes": 20000000,
+    "split": {
+      "train": 18000000,
+      "val": 1000000,
+      "test": 1000000,
+      "n_val": 1000000,
+      "n_test": 1000000
+    },
+    "n_eval": 8192,
+    "vocab": 256,
+    "context": 8,
+    "unigram": {
+      "mode_token": 32,
+      "val_token_acc": 0.1336669921875,
+      "val_bits_per_byte_smoothed": 5.0756427304219605,
+      "test_token_acc": 0.1373291015625,
+      "test_bits_per_byte_smoothed": 5.134319016331355
+    },
+    "context8_majority_matched_64k_seed1": {
+      "train_windows_sampled": 64000,
+      "val": {
+        "token_acc": 0.2147216796875,
+        "n_contexts_seen": 55000
+      },
+      "test": {
+        "token_acc": 0.2452392578125,
+        "n_contexts_seen": 55000
+      }
+    }
+  },
+  "summary": {
+    "packed": {
+      "n": 5,
+      "params": 16384,
+      "mac_per_prediction": 262144,
+      "val_bits_per_byte_mean": 5.370761768912209,
+      "val_bits_per_byte_std": 0.0856829705042661,
+      "test_bits_per_byte_mean": 5.344913924471724,
+      "test_bits_per_byte_std": 0.07968665677028122,
+      "test_nats_per_token_mean": 3.704812017083168,
+      "test_token_acc_mean": 0.1342041015625,
+      "test_token_acc_std": 0.003392368905353388,
+      "test_bit_mse_mean": 0.6573633350431919,
+      "test_bit_sign_acc_mean": 0.7495758056640625,
+      "wall_seconds_mean": 14.409802660008427
+    },
+    "seq": {
+      "n": 5,
+      "params": 16384,
+      "mac_per_prediction": 270336,
+      "val_bits_per_byte_mean": 5.339570758875586,
+      "val_bits_per_byte_std": 0.02049616224640537,
+      "test_bits_per_byte_mean": 5.328767883639952,
+      "test_bits_per_byte_std": 0.019437590809336137,
+      "test_nats_per_token_mean": 3.6936204344034196,
+      "test_token_acc_mean": 0.118017578125,
+      "test_token_acc_std": 0.009456471252878558,
+      "test_bit_mse_mean": 0.6573947295546532,
+      "test_bit_sign_acc_mean": 0.7485809326171875,
+      "wall_seconds_mean": 12.068105579999974
+    }
+  }
+}
