@@ -1,0 +1,27 @@
+{
+  "study": "sc_seq_next128_v1",
+  "tag": "sw_o_lr6",
+  "seeds": [
+    0
+  ],
+  "updates_requested": 400,
+  "batch": 4096,
+  "lr_hi": 0.0006,
+  "lr_lo": 6e-05,
+  "init": "orth",
+  "summary": {
+    "seq_sep_w724": {
+      "n": 1,
+      "width": 724,
+      "params": 1048352,
+      "mac_per_prediction": 14175920,
+      "val_token_acc_mean": 0.6304931640625,
+      "val_bpc_mean": 1.676195241030458,
+      "test_token_acc_mean": 0.6419677734375,
+      "test_token_acc_std": 0.0,
+      "test_bpc_mean": 1.6338954846136409,
+      "test_bpc_std": 0.0,
+      "wall_seconds_mean": 49.94143579999218
+    }
+  }
+}

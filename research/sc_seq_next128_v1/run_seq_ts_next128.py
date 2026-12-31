@@ -74,15 +74,25 @@ class PackedTS(nn.Module):
 
 
 class SeqTS(nn.Module):
-    def __init__(self, width, separate, init_seed, device):
+    def __init__(self, width, separate, init_seed, device, init="normal"):
         super().__init__()
         self.N = width
         self.separate = bool(separate)
+        self.init = init
         g = torch.Generator(device="cpu")
         g.manual_seed(int(init_seed))
-        self.W = nn.Parameter(torch.randn(width, width, generator=g) / math.sqrt(width))
+
+        def make_w():
+            if init == "orth":
+                q, _ = torch.linalg.qr(torch.randn(width, width, generator=g))
+                return q
+            if init == "normal":
+                return torch.randn(width, width, generator=g) / math.sqrt(width)
+            raise ValueError(init)
+
+        self.W = nn.Parameter(make_w())
         if separate:
-            self.W_auto = nn.Parameter(torch.randn(width, width, generator=g) / math.sqrt(width))
+            self.W_auto = nn.Parameter(make_w())
         else:
             self.W_auto = None
         B = torch.zeros(width, 4)
@@ -130,7 +140,8 @@ def evaluate(model, x_np, y_np, codes, device):
     return total_ce / n, (total_ce / n) / math.log(2.0), correct / n
 
 
-def train_one(variant, cfg, seed, updates, batch, device, d, codes):
+def train_one(variant, cfg, seed, updates, batch, device, d, codes,
+              lr_hi=1e-3, lr_lo=1e-4, init="normal"):
     ytr = torch.from_numpy(d["train"]["y_ids"].astype(np.int64)).to(device)
     xtr = torch.from_numpy(d["train"]["x_ids"].astype(np.int8)).to(device)
     batches, total = full_epoch_batches(seed, batch, updates if updates > 0 else None)
@@ -138,8 +149,8 @@ def train_one(variant, cfg, seed, updates, batch, device, d, codes):
     if cfg["kind"] == "packed":
         model = PackedTS(cfg["width"], 9000 + seed, device)
     else:
-        model = SeqTS(cfg["width"], cfg["separate"], 9000 + seed, device)
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
+        model = SeqTS(cfg["width"], cfg["separate"], 9000 + seed, device, init=init)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr_hi, weight_decay=0.01)
     t0 = time.perf_counter()
     for step in range(total):
         idx = idx_gpu[step]
@@ -150,7 +161,7 @@ def train_one(variant, cfg, seed, updates, batch, device, d, codes):
         opt.zero_grad(); loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         frac = step / max(1, total - 1)
-        lr = 1e-4 + (1e-3 - 1e-4) * 0.5 * (1.0 + math.cos(math.pi * frac))
+        lr = lr_lo + (lr_hi - lr_lo) * 0.5 * (1.0 + math.cos(math.pi * frac))
         for pg in opt.param_groups:
             pg["lr"] = lr
         opt.step()
@@ -170,8 +181,8 @@ def train_one(variant, cfg, seed, updates, batch, device, d, codes):
         "updates": total, "epoch_windows": total * batch,
         "full_epoch": bool(total * batch == len(ytr)),
         "context": CTX, "horizon": HORIZON_PACKED if cfg["kind"] == "packed" else SEQ_TOTAL,
-        "out_bits": OUT_BITS, "sigma2": SIGMA2, "lr_hi": 1e-3, "lr_lo": 1e-4,
-        "params": params, "mac_per_prediction": mac,
+        "out_bits": OUT_BITS, "sigma2": SIGMA2, "lr_hi": lr_hi, "lr_lo": lr_lo,
+        "init": init, "params": params, "mac_per_prediction": mac,
         "val_ce": va_ce, "val_bpc": va_bpc, "val_token_acc": va_tok,
         "test_ce": te_ce, "test_bpc": te_bpc, "test_token_acc": te_tok,
         "wall_seconds": wall, "device": str(device),
@@ -191,6 +202,9 @@ def main():
     ap.add_argument("--updates", type=int, default=0, help="0=full epoch 6144")
     ap.add_argument("--batch", type=int, default=4096)
     ap.add_argument("--variants", default="all")
+    ap.add_argument("--lr-hi", type=float, default=1e-3)
+    ap.add_argument("--lr-lo", type=float, default=1e-4)
+    ap.add_argument("--init", choices=["normal", "orth"], default="normal")
     ap.add_argument("--tag", default="main")
     args = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -202,7 +216,8 @@ def main():
     rows = []
     for name in names:
         for seed in seeds:
-            row = train_one(name, C[name], seed, args.updates, args.batch, device, d, codes)
+            row = train_one(name, C[name], seed, args.updates, args.batch, device, d, codes,
+                            lr_hi=args.lr_hi, lr_lo=args.lr_lo, init=args.init)
             rows.append(row)
             print(f"{name} s{seed}: val {row['val_token_acc']:.4f}/{row['val_bpc']:.4f} "
                   f"test {row['test_token_acc']:.4f}/{row['test_bpc']:.4f} "
@@ -227,6 +242,7 @@ def main():
         }
     out = {"study": "sc_seq_next128_v1", "tag": args.tag, "seeds": seeds,
            "updates_requested": args.updates, "batch": args.batch,
+           "lr_hi": args.lr_hi, "lr_lo": args.lr_lo, "init": args.init,
            "summary": summary}
     (HERE / f"seq_ts_next128_{args.tag}_summary.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
