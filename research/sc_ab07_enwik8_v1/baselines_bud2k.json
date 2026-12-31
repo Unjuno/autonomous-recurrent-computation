@@ -1,0 +1,32 @@
+{
+  "data_path": "C:\\Users\\junny\\ARC\\research\\arc_lm\\data\\enwik8_20m.txt",
+  "data_bytes": 20000000,
+  "split": {
+    "train": 18000000,
+    "val": 1000000,
+    "test": 1000000,
+    "n_val": 1000000,
+    "n_test": 1000000
+  },
+  "n_eval": 8192,
+  "vocab": 256,
+  "context": 8,
+  "unigram": {
+    "mode_token": 32,
+    "val_token_acc": 0.1336669921875,
+    "val_bits_per_byte_smoothed": 5.0756427304219605,
+    "test_token_acc": 0.1373291015625,
+    "test_bits_per_byte_smoothed": 5.134319016331355
+  },
+  "context8_majority_matched_64k_seed1": {
+    "train_windows_sampled": 64000,
+    "val": {
+      "token_acc": 0.2147216796875,
+      "n_contexts_seen": 55000
+    },
+    "test": {
+      "token_acc": 0.2452392578125,
+      "n_contexts_seen": 55000
+    }
+  }
+}

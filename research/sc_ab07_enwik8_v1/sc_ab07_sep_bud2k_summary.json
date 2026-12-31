@@ -1,0 +1,72 @@
+{
+  "study": "sc_ab07_enwik8_sep_v1",
+  "tag": "bud2k",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "updates": 2000,
+  "batch": 64,
+  "summary": {
+    "seq_sep_w128": {
+      "n": 5,
+      "params": 32768,
+      "mac_per_prediction": 270336,
+      "val_bits_per_byte_mean": 4.963772027418878,
+      "val_bits_per_byte_std": 0.038579255714657645,
+      "test_bits_per_byte_mean": 4.935307557236406,
+      "test_bits_per_byte_std": 0.039699638702764654,
+      "test_nats_per_token_mean": 3.420894518494606,
+      "test_token_acc_mean": 0.18486328125,
+      "test_token_acc_std": 0.018761853603789375,
+      "test_bit_mse_mean": 0.6052971690893173,
+      "test_bit_sign_acc_mean": 0.769183349609375,
+      "wall_seconds_mean": 23.77045884000254,
+      "paired_bpb_wins_vs_packed": 5,
+      "paired_bpb_wins_vs_seq_single": 5,
+      "paired_token_wins_vs_packed": 3,
+      "paired_token_wins_vs_seq_single": 3
+    },
+    "seq_sep_w90": {
+      "n": 5,
+      "params": 16200,
+      "mac_per_prediction": 135360,
+      "val_bits_per_byte_mean": 4.956158720928315,
+      "val_bits_per_byte_std": 0.02617621106217201,
+      "test_bits_per_byte_mean": 4.94237224766985,
+      "test_bits_per_byte_std": 0.020813892591287825,
+      "test_nats_per_token_mean": 3.4257913887500764,
+      "test_token_acc_mean": 0.1899658203125,
+      "test_token_acc_std": 0.010877074493207824,
+      "test_bit_mse_mean": 0.604283507168293,
+      "test_bit_sign_acc_mean": 0.769720458984375,
+      "wall_seconds_mean": 23.87842829999863,
+      "paired_bpb_wins_vs_packed": 5,
+      "paired_bpb_wins_vs_seq_single": 5,
+      "paired_token_wins_vs_packed": 5,
+      "paired_token_wins_vs_seq_single": 5
+    },
+    "seq_periodic2_w128": {
+      "n": 5,
+      "params": 32768,
+      "mac_per_prediction": 270336,
+      "val_bits_per_byte_mean": 5.059765734837475,
+      "val_bits_per_byte_std": 0.01171773886590523,
+      "test_bits_per_byte_mean": 5.032002648601319,
+      "test_bits_per_byte_std": 0.017313371577642636,
+      "test_nats_per_token_mean": 3.4879184484481813,
+      "test_token_acc_mean": 0.1729736328125,
+      "test_token_acc_std": 0.003686442595347046,
+      "test_bit_mse_mean": 0.619247666746378,
+      "test_bit_sign_acc_mean": 0.7639404296875,
+      "wall_seconds_mean": 23.86377972000046,
+      "paired_bpb_wins_vs_packed": 5,
+      "paired_bpb_wins_vs_seq_single": 5,
+      "paired_token_wins_vs_packed": 4,
+      "paired_token_wins_vs_seq_single": 4
+    }
+  }
+}

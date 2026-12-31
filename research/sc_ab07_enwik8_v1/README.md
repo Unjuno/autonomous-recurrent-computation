@@ -71,8 +71,33 @@ and periodic2 W. `verify_sc_ab07_sep.py` 6/6 PASS.
   token accuracy **5/5 seeds** and beats sequential single-W **5/5 on both**
   (test BPB5.1647 vs5.3449/5.3288; token0.1520 vs0.1342/0.1180). Width128
   separate-W also beats packed BPB5/5/token4/5 at 2x params.
-- Still **not solved**: w90 test BPB5.1647 remains +0.0304 worse than unigram
-  smoothed BPB5.1343 (though token0.1520 exceeds unigram0.1373), and
-  context8-majority token0.2452 is far above. This is a small-budget derived
-  byte-language pilot (coordinate-gated W roles), not Original ARC; larger
-  budget/frontier comparison remains future work.
+- At 1000 updates w90 test BPB5.1647 remained +0.0304 worse than unigram
+  smoothed BPB5.1343 (though token0.1520 exceeded unigram0.1373), and
+  context8-majority token0.2452 was far above. Follow-up budget test below.
+
+## SC-AB07 2000-update (2k) budget comparison (`verify_sc_ab07_bud2k.py` 6/6 PASS)
+
+Same enwik8_20m split/eval/protocol, 5 paired seeds, batch64 ×2000 updates.
+`sc_ab07_bud2k_*` and `sc_ab07_sep_bud2k_*` receipts.
+
+| variant | params | MAC/pred | val BPB | test BPB | test nats/token | test token acc | wins vs packed BPB/tok | wins vs seq-single BPB/tok |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| packed | 16,384 | 262,144 | 5.158282±.040403 | 5.118328±.042738 | 3.547755 | 0.169238±.004712 | — | — |
+| seq single | 16,384 | 270,336 | 5.125823±.026643 | 5.109743±.021541 | 3.541804 | 0.169019±.011399 | BPB? split/close | — |
+| **seq_sep_w90** | **16,200** | **135,360** | **4.956159±.026176** | **4.942372±.020814** | **3.425791** | **0.189966±.010877** | **5/5,5/5** | **5/5,5/5** |
+| seq_sep_w128 | 32,768 | 270,336 | 4.963772±.038579 | 4.935308±.039700 | 3.420895 | 0.184863±.018762 | 5/5,3/5 | 5/5,3/5 |
+| seq_periodic2_w128 | 32,768 | 270,336 | 5.059766±.011718 | 5.032003±.017313 | 3.487918 | 0.172974±.003686 | 5/5,4/5 | 5/5,4/5 |
+
+- **Budget scaling works for separate-W**: w90 improves from1k test BPB
+  5.164737/token0.152002 to2k **4.942372/0.189966** (-0.2224 BPB, +3.80pt).
+  It now **beats unigram smoothed BPB5.134319 and unigram token0.137329**, while
+  still far below context8-majority token0.245239. It beats packed and
+  seq-single on both metrics 5/5 seeds with params16,200<16,384 and MAC135,360
+  =0.516x packed (135,360 vs262,144).
+- w128 separate-W has slightly lower mean BPB4.935308 but lower token0.184863
+  and2x params; periodic2 is weaker. Single-W sequential is essentially tied
+  with packed (mean BPB slightly lower5.1097 vs5.1183, token0.1690 vs0.1692)
+  without matched-pair dominance; separate-W is the clear gain.
+- Still a derived small-byte-language pilot (64k→128k training windows, width
+  <=128, no frontier/matched step-LM reference beyond baselines), not Original
+  ARC and not solved.

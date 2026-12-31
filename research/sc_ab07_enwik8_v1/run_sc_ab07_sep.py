@@ -139,7 +139,10 @@ def main():
     with (HERE / f"sc_ab07_sep_{args.tag}_runs.csv").open("w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         wr.writeheader(); wr.writerows(rows)
-    ref = list(csv.DictReader((HERE / "sc_ab07_main_runs.csv").open(encoding="utf-8")))
+    ref_path = HERE / f"sc_ab07_{args.tag}_runs.csv"
+    if not ref_path.exists():
+        ref_path = HERE / "sc_ab07_main_runs.csv"
+    ref = list(csv.DictReader(ref_path.open(encoding="utf-8")))
     ref_by = {}
     for v in ("packed", "seq"):
         ref_by[v] = {int(r["seed"]): r for r in ref if r["variant"] == v}
