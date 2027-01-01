@@ -14,6 +14,8 @@ Cross width, input dimension, and horizon on the same analytic families. Include
 
 ## R2 — Reward provision
 
+[Mixed-depth PS-ARC at width 387](../research/depth_learning/README.md) measures repair and damage separately on a 16-class Tiny Shakespeare task. Late supervision improved accuracy, loss and linear decodability at the three trained depths in all six seeds. Median retention was 85.29%. An external running mean cleared the joint criterion on two evaluation sections. Training against that mean and removing it at inference cleared only 2/6 seeds. Keep the short baseline and test whether a fixed readout can stay aligned beyond trained depths.
+
 Retain fixed known times and inexpensive reassignment as baselines. Compare terminal rewards, ordered contiguous outputs, backward curriculum, target-conditioned reconstruction where appropriate, and whole-sequence value rewards. No hidden-state prescription. Distinguish information given at training and inference. Track attempted updates, probe and selection cost, and evaluation on new data. Expensive candidate selection must justify its cost against simpler alternatives. Earlier reverse curricula, expensive optimizers, and sensitivity corrections have not established a universal advantage.
 
 ## R3 — Functional composition and reuse
