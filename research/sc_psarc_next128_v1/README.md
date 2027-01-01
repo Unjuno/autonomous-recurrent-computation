@@ -187,6 +187,41 @@ matched TF).
 - Derived PS-ARC, not Original ARC; 2 seeds on fresh20MiB slice, no frontier LM
   comparison and no speed win yet (analytic MAC0.204x but wall1.054x matched TF).
 
+## Full-epoch 4-seed replication: K6 w387 beta7 EMA
+(`verify_psarc_next128_full_k6w387_b7_ema_s23.py`)
+
+Seeds2,3 were run with the identical full-epoch protocol and `.99/.995/.999`
+EMA evaluation. Validation selection on their mean again chose `.995`
+(val BPC `1.244054` vs `.99` `1.244974` and `.999` `1.251867`); all tau=1.0
+with no calibration BPC change.
+
+| seed | raw test token/BPC | EMA .99 test token/BPC | EMA .995 val token/BPC | EMA .995 test token/BPC | wall s |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0.715210 / 1.235276 | 0.715942 / 1.223972 | 0.706543 / 1.238866 | 0.716675 / 1.223326 | 392.8 |
+| 1 | 0.716431 / 1.235162 | 0.719238 / 1.225085 | 0.705566 / 1.240127 | 0.719238 / 1.224002 | 380.5 |
+| 2 | 0.711792 / 1.247349 | 0.715698 / 1.233524 | 0.706787 / 1.245900 | 0.716187 / 1.232599 | 373.2 |
+| 3 | 0.715820 / 1.226254 | 0.715942 / 1.220027 | 0.707031 / 1.242208 | 0.717285 / 1.220020 | 377.2 |
+
+Seeds0/1 wall mean 386.7s; seeds2/3 mean 375.2s. Combined 4-seed EMA .995
+mean (n=4): **test token
+`0.717346 ± 0.001339`, test BPC `1.224987 ± 0.005365`**, val token/BPC
+`0.706482 / 1.241775`, wall mean `380.9s`.
+
+- The 4-seed mean beats matched TF1024 (`0.716370 ± 0.000432`,
+  `1.226177 ± 0.000333`) on both test metrics, at matched params
+  (1,048,383 vs1,048,112) and 0.204x MAC, but the paired evidence is mixed:
+  test BPC wins 3/4 seeds (seed2 loses by +0.00642), token wins 2/4, ties
+  seed0's matched TF seed0 exactly, and loses seed2 by -0.00018. Seeds0/1
+  matched TF are same-seed comparisons; matched TF has only 2 seeds, so seeds
+  2/3 are compared against the two-seed TF mean, not a same-seed baseline.
+- Validation mean `0.706482 / 1.241775` remains ahead of matched TF
+  validation `0.702271 / 1.249248` on both metrics.
+- EMA .995 still beats `.99` and `.999` on combined validation and test mean
+  BPC/token; `.999` remains mixed/worse. Context8-majority test token
+  `0.725830` remains above the 4-seed PS-ARC mean, wall time is still 1.039x
+  matched TF despite 0.204x analytic MAC, and only the fresh20MiB slice was
+  used. This is a derived variant, not Original ARC; no frontier LM claim.
+
 ## Full-epoch result: K=3 w512 (`verify_psarc_next128_full_k3w512.py`)
 
 Full epoch seeds0,1 with validation-selected orth+lr1e-3->1e-4 (`full_k3w512`):

@@ -112,6 +112,15 @@ seeds/fresh20MiB slice; no frontier claim.
     both seeds, but wall remains1.054x matched TF and context8-majority token
     `0.725830` remains above. EMA .99 gives test `0.717590/1.224528`, .999 is
     mixed/worse `0.715698/1.232781`; decay must be validation-selected.
+  - **PS-ARC 4-seed replication (2027-01-01)**: adding seeds2,3 with the
+    identical full-epoch protocol, validation again selects `.995`. Combined
+    n=4 EMA.995 test **`0.717346±0.001339` token / `1.224987±0.005365` BPC**,
+    val `0.706482/1.241775`, wall `380.9s` (`verify_psarc_..._ema_s23.py`5/5).
+    Mean beats matched TF1024 both test means and validation both metrics, but
+    paired evidence is mixed: BPC wins3/4 seeds (seed2 loses), token wins2/4 plus
+    seed0 exact tie and seed2 loss; matched TF has only2 seeds, so seeds2/3 use
+    its 2-seed mean. Context8-majority0.725830 still above; wall1.039x matched
+    TF despite0.204x MAC; derived, fresh20MiB only, no frontier claim.
 
 ## 3. Proposed architecture tracks
 
@@ -144,8 +153,9 @@ Immediate requirements before claiming a win:
 2. full-epoch paired-seed comparison at matched params/MAC vs packed ARC and
    matched/strong GPT — PS-ARC K6+EMA.995 now passes vs packed ARC/strong TF
    and beats matched TF on both test means (token tie+win, BPC both win) at
-   matched params/0.204x MAC; need multi-seed confirmation (>2), error analysis,
-   and context-majority gap closure;
+   matched params/0.204x MAC; 4-seed replication done (mean still beats matched
+   TF both metrics but per-seed mixed, BPC3/4, token2/4+1 tie); need more seeds
+   / same-seed TF replication, error analysis, and context-majority gap closure;
 3. wall-time/latency benchmark: K6 w387+EMA wall386.7s vs matched TF367s
    despite 0.204x MAC; Python sequential loop/launch overhead still erodes speed;
 4. fix long-context collapse (state drift/phase schedule) before memory claims;
