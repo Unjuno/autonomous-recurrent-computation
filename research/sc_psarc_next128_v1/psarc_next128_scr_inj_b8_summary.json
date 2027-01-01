@@ -1,0 +1,32 @@
+{
+  "study": "sc_psarc_next128_v1",
+  "tag": "scr_inj_b8",
+  "seeds": [
+    0
+  ],
+  "updates_requested": 400,
+  "batch": 4096,
+  "lr_hi": 0.001,
+  "lr_lo": 0.0001,
+  "init": "orth",
+  "inject_scale": 8.0,
+  "summary": {
+    "psarc_k3_w512": {
+      "n": 1,
+      "width": 512,
+      "cycle": 3,
+      "params": 1048576,
+      "mac_per_prediction": 7094272,
+      "val_token_acc_mean": 0.652099609375,
+      "val_bpc_mean": 1.538212313369008,
+      "test_token_acc_mean": 0.662841796875,
+      "test_token_acc_std": 0.0,
+      "test_bpc_mean": 1.5073923344037892,
+      "test_bpc_std": 0.0,
+      "val_bpc_cal_mean": 1.538212313369008,
+      "test_bpc_cal_mean": 1.5073923344037892,
+      "tau_val_mean": 1.0,
+      "wall_seconds_mean": 34.50510920002125
+    }
+  }
+}

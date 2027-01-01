@@ -1,0 +1,27 @@
+{
+  "study": "sc_seq_next128_v1",
+  "tag": "sw1024_n_lr3",
+  "seeds": [
+    0
+  ],
+  "updates_requested": 400,
+  "batch": 4096,
+  "lr_hi": 0.0003,
+  "lr_lo": 3e-05,
+  "init": "normal",
+  "summary": {
+    "seq_sep_w1024": {
+      "n": 1,
+      "width": 1024,
+      "params": 2097152,
+      "mac_per_prediction": 28344320,
+      "val_token_acc_mean": 0.6260986328125,
+      "val_bpc_mean": 1.7087170420705426,
+      "test_token_acc_mean": 0.636474609375,
+      "test_token_acc_std": 0.0,
+      "test_bpc_mean": 1.669158807346551,
+      "test_bpc_std": 0.0,
+      "wall_seconds_mean": 79.53111799998442
+    }
+  }
+}

@@ -9,12 +9,17 @@ explicitly derived variants unless marked Original ARC.
 Current Original ARC reaches token accuracy near matched GPT on fresh
 TinyStories slices but loses BPC, long-context robustness, and GPU speed; no
 frontier-scale baseline comparison is available locally. The strongest positive
-derived signal found so far is **role/phase-separated dense transitions**
-(input-ingestion `W_in` vs autonomous-compute `W_auto`, with a fixed pre-state
-input map `B`), not gates, symmetric W, pruning, low-rank W, or readout/bias
-changes. Its small/mid-width gains are real but **do not survive naive scaling
-to width724/1024 at fixed lr1e-3**, so the next engineering gate is
-width-dependent optimization/stability before any architecture claim.
+derived signal found so far is **PS-ARC: role/phase-separated dense transitions**
+(input-ingestion `W_in`; K cycled autonomous-compute matrices `W_auto[k]`; fixed
+pre-state input map `B` with fixed validated injection scale beta; orthogonal
+init), not gates, symmetric W, pruning, low-rank W, or readout/bias changes.
+Validation-only search found K=6, width387, beta7. Full-epoch seeds0/1 at
+matched effective params (1,048,383) reaches test `0.715820±0.000863 /
+1.235219±0.000080` at **0.204x packed MAC** and wall406s vs724s, beating
+packed ARC1024 both metrics both seeds and strong TF both metrics both seeds;
+vs matched TF it loses token mean by0.00055 (1/2 seed split) and test BPC by
++0.00904 both seeds, while beating matched TF on VALIDATION both metrics. The
+remaining gap is small but real; no frontier claim.
 
 ## 2. Evidence summary
 
@@ -67,7 +72,34 @@ width-dependent optimization/stability before any architecture claim.
     token edges matched TF mean (`0.716370`) and beats strong TF (`0.711060`)
     on both seeds; BPC still loses matched TF `1.226177` (+0.0322) and narrowly
     strong TF `1.255792` (+0.0026) on both seeds; context8-majority `0.725830`
-    remains above. w1024 orth stable/full test still pending.
+    remains above.
+  - **w1024 orth + width-lr sweep completes scaling check (new)**: validation
+    selected orth+lr6e-4 (`val0.6399/1.6195` vs normal lr6 `0.5850/1.9158`).
+    Full-epoch seeds0/1: **test token `0.716064±0.000173`, BPC
+    `1.235338±0.002774`** (seed0 `0.715942/1.233376`, seed1
+    `0.716187/1.237299`), params2,097,152 (2x packed), MAC28,344,320 (1.423x),
+    wall1019s. Fixes prior normal w1024 collapse (`0.3248/3.1473`). Beats packed
+    ARC1024 EMA.995 and strong TF on both metrics both seeds; vs matched TF
+    loses token mean narrowly (`0.716064` vs `0.716370`, 1/2 seed split) and BPC
+    both seeds (+0.00916), below context8-majority `0.725830`, wall2.78x TF.
+    Width scaling shrinks BPC gap (+0.0322 at w724 -> +0.0092 at w1024) but does
+    not close it; matched-param efficiency still has larger BPC gap and speed
+    remains far behind GPT.
+  - **PS-ARC periodic K + injection scale (new main result, 2027-01-01)**:
+    validation-only screens on fresh next128 20MiB (400 updates, seed0) selected
+    K=6/w387/beta7/orth/lr1e-3 (7 dense matrices total, fixed pre-state injection
+    scaled beta7, same fixed phi/B/readout). Full epoch seeds0/1:
+    **test token `0.715820±0.000863`, BPC `1.235219±0.000080`, val
+    `0.705017/1.248870`, params1,048,383, MAC4,056,147=0.204x packed,
+    wall406.4s**. Per-seed `0.715210/1.235276` and `0.716431/1.235162`.
+    Beats packed ARC1024 EMA.995 both metrics both seeds and strong TF both
+    metrics both seeds; vs matched TF token mean -0.00055 (1/2 seed split), test
+    BPC +0.00904 both seeds, but validation beats TF both metrics. Context8
+    majority token0.725830 still above; wall1.108x matched TF despite5x lower
+    MAC. Screens also showed orthogonal init fixes collapse, larger beta lowers
+    val BPC to a nonmonotonic optimum (K3 beta8, K6 beta7), and temperature
+    calibration tau=1.0 never helps. These are derived PS-ARC, not Original ARC,
+    and only2 seeds/fresh20MiB slice.
 
 ## 3. Proposed architecture tracks
 
@@ -76,28 +108,35 @@ Do not modify `arc/core.py`; continue scale/data/EMA/lr baseline accounting.
 Use as the honesty anchor and negative-result reference.
 
 ### Track B — PS-ARC (Phase-Separated ARC, primary derived candidate)
-Fixed phi, fixed pre-state input map `B` (identity/normalized initially), fixed
-readout codebook initially; dense role-separated weights:
+Fixed phi, fixed pre-state input map `B` scaled by validated beta, fixed readout
+codebook; dense role-separated weights:
 ```
-ingestion:   h_t = phi((h_{t-1} + B x_t) W_in^T)
-autonomous:  h_t = phi(h_{t-1} W_comp^T)
+ingestion:   h_t = phi((h_{t-1} + beta B x_t) W_in^T)
+autonomous:  h_t = phi(h_{t-1} W_auto[t % K]^T)
 ```
-Later: periodic K=2/3 compute matrices, optional small learned B only if budget
-matched. Keep full BPTT, pre-state injection, intermediate readout times, EMA.
-No explicit gates/attention in the first milestone.
+Validated config: K=6, width387 (matched effective params vs ARC1024), beta7
+(validation-selected), orthogonal init, lr1e-3 cosine, full BPTT, pre-state
+injection, intermediate readout times. No explicit gates/attention. K=2/3/6
+screens improved matched-param validation BPC over K1; beta sweep nonmonotonic
+with optimum beta8 for K3 and beta7 for K6.
 
 Immediate requirements before claiming a win:
 1. width-dependent lr/warmup/stability sweep at w724/w1024 (normal vs orthogonal
    init; lower lr than1e-3), validation-only selection — **w724 done (orth+lr1e-3
    selected, full seeds0/1 beats packed ARC both metrics both seeds, MAC0.712x,
    wall0.882x, still BPC loss vs matched TF and below context-majority)**;
-   w1024 orth full epoch remains;
+   w1024 done (orth+lr6e-4 full seeds0/1 near matched TF BPC at 2x params,
+   still BPC loss +0.0092 and wall2.78x); PS-ARC K6 w387 beta7 done (matched
+   params, 0.204x MAC, beats packed ARC/strong TF both metrics both seeds,
+   test BPC loss vs matched TF +0.00904, val beats matched TF both metrics);
 2. full-epoch paired-seed comparison at matched params/MAC vs packed ARC and
-   matched/strong GPT; require both token and BPC improvement without seed collapse
-   — w724 passes vs packed ARC, still BPC loss vs matched/strong GPT;
-3. wall-time/latency benchmark; sequential Python loop currently erodes analytic
-   MAC savings.
-4. fix long-context collapse (state drift/phase schedule) before memory claims.
+   matched/strong GPT — PS-ARC K6 passes vs packed ARC/strong TF, still
+   narrowly loses test matched TF on BPC/token but beats it on val; need
+   multi-seed confirmation and error analysis of val/test gap;
+3. wall-time/latency benchmark: K6 w387 wall406s vs matched TF367s despite
+   0.204x MAC; Python sequential loop/launch overhead still erodes speed;
+4. fix long-context collapse (state drift/phase schedule) before memory claims;
+   test larger-data/slice scaling and K8/K10 or hybrid interface after K6.
 
 ### Track C — frontier-chasing derived hybrid (clearly not Original ARC)
 If fixed-code I/O remains the ceiling, add learned embedding/small output head

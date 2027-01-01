@@ -1,0 +1,32 @@
+{
+  "study": "sc_psarc_next128_v1",
+  "tag": "full_k3w512",
+  "seeds": [
+    0,
+    1
+  ],
+  "updates_requested": 0,
+  "batch": 4096,
+  "lr_hi": 0.001,
+  "lr_lo": 0.0001,
+  "init": "orth",
+  "summary": {
+    "psarc_k3_w512": {
+      "n": 2,
+      "width": 512,
+      "cycle": 3,
+      "params": 1048576,
+      "mac_per_prediction": 7094272,
+      "val_token_acc_mean": 0.70281982421875,
+      "val_bpc_mean": 1.2662116900444005,
+      "test_token_acc_mean": 0.71429443359375,
+      "test_token_acc_std": 0.0006042172202521768,
+      "test_bpc_mean": 1.2451435573397303,
+      "test_bpc_std": 0.0015811745029272644,
+      "val_bpc_cal_mean": 1.2662116900444005,
+      "test_bpc_cal_mean": 1.2451435573397303,
+      "tau_val_mean": 1.0,
+      "wall_seconds_mean": 411.0955143000174
+    }
+  }
+}

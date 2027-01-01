@@ -1,0 +1,2 @@
+variant,seed,width,cycle,batch,updates,epoch_windows,full_epoch,context,horizon,out_bits,sigma2,lr_hi,lr_lo,init,inject_scale,params,mac_per_prediction,val_ce,val_bpc,val_token_acc,test_ce,test_bpc,test_token_acc,tau_val,val_bpc_cal,test_bpc_cal,wall_seconds,device
+psarc_k6_w387,0,387,6,4096,400,1638400,False,8,27,15,0.9375,0.001,0.0001,orth,10.0,1048383,4056147,1.0731852054595947,1.5482789738719607,0.6484375,1.0589085817337036,1.5276821596219798,0.6536865234375,1.0,1.5482789738719607,1.5276821596219798,30.997179199999664,cuda

@@ -1,0 +1,66 @@
+{
+  "study": "sc_psarc_next128_v1",
+  "tag": "scr_k468_b40_lr10",
+  "seeds": [
+    0
+  ],
+  "updates_requested": 400,
+  "batch": 4096,
+  "lr_hi": 0.001,
+  "lr_lo": 0.0001,
+  "init": "orth",
+  "inject_scale": 4.0,
+  "summary": {
+    "psarc_k4_w458": {
+      "n": 1,
+      "width": 458,
+      "cycle": 4,
+      "params": 1048820,
+      "mac_per_prediction": 5678284,
+      "val_token_acc_mean": 0.6484375,
+      "val_bpc_mean": 1.5446840205209753,
+      "test_token_acc_mean": 0.6610107421875,
+      "test_token_acc_std": 0.0,
+      "test_bpc_mean": 1.5141043013190119,
+      "test_bpc_std": 0.0,
+      "val_bpc_cal_mean": 1.5446840205209753,
+      "test_bpc_cal_mean": 1.5141043013190119,
+      "tau_val_mean": 1.0,
+      "wall_seconds_mean": 33.32636300002923
+    },
+    "psarc_k6_w387": {
+      "n": 1,
+      "width": 387,
+      "cycle": 6,
+      "params": 1048383,
+      "mac_per_prediction": 4056147,
+      "val_token_acc_mean": 0.652587890625,
+      "val_bpc_mean": 1.540354357285504,
+      "test_token_acc_mean": 0.6641845703125,
+      "test_token_acc_std": 0.0,
+      "test_bpc_mean": 1.5108505615473384,
+      "test_bpc_std": 0.0,
+      "val_bpc_cal_mean": 1.540354357285504,
+      "test_bpc_cal_mean": 1.5108505615473384,
+      "tau_val_mean": 1.0,
+      "wall_seconds_mean": 32.79149360000156
+    },
+    "psarc_k8_w341": {
+      "n": 1,
+      "width": 341,
+      "cycle": 8,
+      "params": 1046529,
+      "mac_per_prediction": 3150499,
+      "val_token_acc_mean": 0.6466064453125,
+      "val_bpc_mean": 1.5539592168646574,
+      "test_token_acc_mean": 0.6622314453125,
+      "test_token_acc_std": 0.0,
+      "test_bpc_mean": 1.5216352496176435,
+      "test_bpc_std": 0.0,
+      "val_bpc_cal_mean": 1.5539592168646574,
+      "test_bpc_cal_mean": 1.5216352496176435,
+      "tau_val_mean": 1.0,
+      "wall_seconds_mean": 33.504480100004
+    }
+  }
+}

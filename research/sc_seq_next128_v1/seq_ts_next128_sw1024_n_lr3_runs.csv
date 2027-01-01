@@ -1,0 +1,2 @@
+variant,seed,width,separate,batch,updates,epoch_windows,full_epoch,context,horizon,out_bits,sigma2,lr_hi,lr_lo,init,params,mac_per_prediction,val_ce,val_bpc,val_token_acc,test_ce,test_bpc,test_token_acc,wall_seconds,device
+seq_sep_w1024,0,1024,True,4096,400,1638400,False,8,27,15,0.9375,0.0003,3e-05,normal,2097152,28344320,1.184392400085926,1.7087170420705426,0.6260986328125,1.1569727212190628,1.669158807346551,0.636474609375,79.53111799998442,cuda

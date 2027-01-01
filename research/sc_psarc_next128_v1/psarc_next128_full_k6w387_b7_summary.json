@@ -1,0 +1,33 @@
+{
+  "study": "sc_psarc_next128_v1",
+  "tag": "full_k6w387_b7",
+  "seeds": [
+    0,
+    1
+  ],
+  "updates_requested": 0,
+  "batch": 4096,
+  "lr_hi": 0.001,
+  "lr_lo": 0.0001,
+  "init": "orth",
+  "inject_scale": 7.0,
+  "summary": {
+    "psarc_k6_w387": {
+      "n": 2,
+      "width": 387,
+      "cycle": 6,
+      "params": 1048383,
+      "mac_per_prediction": 4056147,
+      "val_token_acc_mean": 0.70501708984375,
+      "val_bpc_mean": 1.2488700774186254,
+      "test_token_acc_mean": 0.7158203125,
+      "test_token_acc_std": 0.0008631674575031098,
+      "test_bpc_mean": 1.2352190834933783,
+      "test_bpc_std": 8.044508027123824e-05,
+      "val_bpc_cal_mean": 1.2488700774186254,
+      "test_bpc_cal_mean": 1.2352190834933783,
+      "tau_val_mean": 1.0,
+      "wall_seconds_mean": 406.4199091999908
+    }
+  }
+}
