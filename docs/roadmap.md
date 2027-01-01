@@ -33,3 +33,13 @@ First establish fit on small language tasks and generalization to held-out compo
 Before each confirmation, fix the target functions, seed/data split protocol, quality threshold, primary metric, compute budget and stop rule. Use exploratory seeds only for design selection; confirm on independent seeds and data. Report failed/unfinished jobs, range and uncertainty, and distinguish exact arithmetic proofs from finite precision and empirical convergence. Record whether the reported number counts independent jobs, extensions, or checkpoints. No claim of universal scaling or superiority is made until controlled evidence supports it.
 
 Current evidence and limitations: [research index](../research/README.md), [analytic difficulty](../research/analytic_difficulty/README.md), [width learning](../research/width_learning/README.md), [scaling theory](../theory/scaling.md).
+
+## PS-ARC intervention study (2027-01-01)
+
+[Same-coordinate probes and compute budgets](../research/loop_roles/README.md)
+showed increasing relative separation of task-relevant changes on controlled
+grammars. Role reversals also occurred at initialization. Do not reward switch
+counts. In small English next-symbol models, training directly with fewer
+preparation steps outperformed the longer schedule, but changing the inference
+length of a frozen model hurt. Compare mixed training horizons under matched
+compute before deploying variable-depth inference.
