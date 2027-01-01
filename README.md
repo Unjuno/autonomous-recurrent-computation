@@ -10,6 +10,8 @@
 
 > Research snapshot: 2026-12-15. The architecture is fixed as a research baseline. The reward optimizer and empirical scaling laws are not yet established.
 
+[Return times and memory in 14 states (2027-01-01)](research/return_observability/README.md) · [Recovery proof](research/return_observability/THEORY.md) · [Paired training runs](research/return_observability/results.csv)
+
 [Shared I/O folding and output-based training (2026-12-22)](research/shared_io_folding/README.md) · [Proofs](research/shared_io_folding/THEORY.md) · [Paired results](research/shared_io_folding/summary_paired.csv)
 
 [Research purpose and design principles (Japanese)](docs/research-purpose-ja.md) — why ARC seeks autonomous parallel, shared, independent and recurrent computation.

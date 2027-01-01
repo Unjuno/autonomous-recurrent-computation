@@ -138,6 +138,27 @@ Immediate requirements before claiming a win:
 4. fix long-context collapse (state drift/phase schedule) before memory claims;
    test larger-data/slice scaling and K8/K10 or hybrid interface after K6.
 
+### Cross-track diagnostic — when can a stored difference return?
+
+[Return-time study](../return_observability/README.md) (2027-01-01 addendum).
+A [14-state construction](../return_observability/THEORY.md) inside Track A
+can hide a distinction for six outputs and expose it on the seventh. Strong
+feedback into the state that determines the next return can erase that
+distinction. In paired synthetic runs, placing all short rollouts last improved
+the first seven outputs but hurt extrapolation to steps 29–56. Include a
+short/long alternating schedule as a control. These results do not establish
+language-model gains or identify the circuit learned by dense training.
+
+For Track B, pair histories differing in one early symbol. Use matching
+distractors at lengths 5, 11, 33 and 64 and an identical final query. Compare
+immediate vs delayed fixed readouts from **copies** of the ingestion state.
+Measure early false differences where targets agree, separation at the query,
+and future error after a controlled state swap. Compare to the same compute
+spent repeating a single horizon. Log raw state norms alongside aligned
+similarities. No autonomous branch is committed to the input stream. Keep the
+width-stability milestone and require matched total training MAC, latency and
+held-out BPC before changing the default.
+
 ### Track C — frontier-chasing derived hybrid (clearly not Original ARC)
 If fixed-code I/O remains the ceiling, add learned embedding/small output head
 and/or thin causal attention on top of PS-ARC recurrence for exact local
