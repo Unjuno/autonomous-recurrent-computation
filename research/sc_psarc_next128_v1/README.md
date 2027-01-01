@@ -159,6 +159,34 @@ Tau remained 1.0; temperature calibration changed no test BPC.
   slice; no frontier LM comparison. Larger data/multi-seed and speed
   implementation remain.
 
+## Full-epoch EMA result: K6 w387 beta7 (`verify_psarc_next128_full_k6w387_b7_ema.py`)
+
+Same full-epoch seeds0,1 and protocol (`full_k6w387_b7_ema`), adding weight
+EMA evaluated at `.99/.995/.999`; raw weights remained bitwise identical to the
+prior run. Validation-only selection chose `.995` (lowest validation BPC).
+
+| weights | val token/BPC | test token ± sd | test BPC ± sd |
+|---|---:|---:|---:|
+| raw | 0.705017 / 1.248870 | 0.715820 ± 0.000863 | 1.235219 ± 0.000080 |
+| EMA .99 | 0.706726 / 1.240232 | 0.717590 ± 0.002331 | 1.224528 ± 0.000787 |
+| **EMA .995 (selected)** | **0.706055 / 1.239497** | **0.717957 ± 0.001813** | **1.223664 ± 0.000478** |
+| EMA .999 | 0.705017 / 1.248296 | 0.715698 / 1.232781 | (mixed/negative decay) |
+
+Per-seed EMA .995: seed0 `0.716675/1.223326`, seed1 `0.719238/1.224002`.
+All tau=1.0; temperature calibration changed no BPC. Wall 386.7s (1.054x
+matched TF).
+
+- **EMA .995 now beats matched TF1024 on both reported test metrics in mean**:
+  token `0.717957` vs `0.716370` (+0.001586; seed0 exact tie `0.716675`, seed1
+  win `0.719238` vs `0.716064`), test BPC `1.223664` vs `1.226177` (-0.002513;
+  wins both seeds vs `1.225941/1.226412`). Matched TF params1,048,112 / MAC
+  19,965,504; PS-ARC params1,048,383 / MAC4,056,147=0.204x / wall1.054x.
+- Still beats packed ARC1024 EMA.995 and strong TF1024 on both metrics both
+  seeds. Context8-majority token `0.725830` remains above; EMA .999 is worse
+  than .995 (mixed negative), so decay choice matters and is validation-selected.
+- Derived PS-ARC, not Original ARC; 2 seeds on fresh20MiB slice, no frontier LM
+  comparison and no speed win yet (analytic MAC0.204x but wall1.054x matched TF).
+
 ## Full-epoch result: K=3 w512 (`verify_psarc_next128_full_k3w512.py`)
 
 Full epoch seeds0,1 with validation-selected orth+lr1e-3->1e-4 (`full_k3w512`):

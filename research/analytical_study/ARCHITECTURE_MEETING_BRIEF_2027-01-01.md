@@ -14,12 +14,15 @@ derived signal found so far is **PS-ARC: role/phase-separated dense transitions*
 pre-state input map `B` with fixed validated injection scale beta; orthogonal
 init), not gates, symmetric W, pruning, low-rank W, or readout/bias changes.
 Validation-only search found K=6, width387, beta7. Full-epoch seeds0/1 at
-matched effective params (1,048,383) reaches test `0.715820±0.000863 /
-1.235219±0.000080` at **0.204x packed MAC** and wall406s vs724s, beating
-packed ARC1024 both metrics both seeds and strong TF both metrics both seeds;
-vs matched TF it loses token mean by0.00055 (1/2 seed split) and test BPC by
-+0.00904 both seeds, while beating matched TF on VALIDATION both metrics. The
-remaining gap is small but real; no frontier claim.
+matched effective params (1,048,383) reaches raw test `0.715820±0.000863 /
+1.235219±0.000080` at **0.204x packed MAC** and wall406s vs724s. Validation-
+selected EMA .995 improves this to **0.717957±0.001813 / 1.223664±0.000478**
+(per-seed `0.716675/1.223326`, `0.719238/1.224002`): this beats matched TF1024
+(`0.716370±0.000432 / 1.226177±0.000333`) on both test means (token seed0 tie,
+seed1 win; BPC both seeds win), beats packed ARC1024 and strong TF on both
+metrics both seeds, and uses 0.204x analytic MAC; wall386.7s vs matched TF367s
+(1.054x). Context8-majority token0.725830 remains above. Derived PS-ARC, 2
+seeds/fresh20MiB slice; no frontier claim.
 
 ## 2. Evidence summary
 
@@ -100,6 +103,15 @@ remaining gap is small but real; no frontier claim.
     val BPC to a nonmonotonic optimum (K3 beta8, K6 beta7), and temperature
     calibration tau=1.0 never helps. These are derived PS-ARC, not Original ARC,
     and only2 seeds/fresh20MiB slice.
+  - **PS-ARC EMA update (2027-01-01)**: adding EMA on the same raw training run
+    (raw bitwise identical), validation selects .995 over .99/.999:
+    **test token `0.717957±0.001813`, BPC `1.223664±0.000478`, val
+    `0.706055/1.239497`, wall386.7s**. This now beats matched TF1024 on both
+    test means (token +0.001586: seed0 tie, seed1 win; BPC -0.002513: both seeds
+    win) at matched params/0.204x MAC, beats packed ARC/strong TF both metrics
+    both seeds, but wall remains1.054x matched TF and context8-majority token
+    `0.725830` remains above. EMA .99 gives test `0.717590/1.224528`, .999 is
+    mixed/worse `0.715698/1.232781`; decay must be validation-selected.
 
 ## 3. Proposed architecture tracks
 
@@ -130,11 +142,12 @@ Immediate requirements before claiming a win:
    params, 0.204x MAC, beats packed ARC/strong TF both metrics both seeds,
    test BPC loss vs matched TF +0.00904, val beats matched TF both metrics);
 2. full-epoch paired-seed comparison at matched params/MAC vs packed ARC and
-   matched/strong GPT — PS-ARC K6 passes vs packed ARC/strong TF, still
-   narrowly loses test matched TF on BPC/token but beats it on val; need
-   multi-seed confirmation and error analysis of val/test gap;
-3. wall-time/latency benchmark: K6 w387 wall406s vs matched TF367s despite
-   0.204x MAC; Python sequential loop/launch overhead still erodes speed;
+   matched/strong GPT — PS-ARC K6+EMA.995 now passes vs packed ARC/strong TF
+   and beats matched TF on both test means (token tie+win, BPC both win) at
+   matched params/0.204x MAC; need multi-seed confirmation (>2), error analysis,
+   and context-majority gap closure;
+3. wall-time/latency benchmark: K6 w387+EMA wall386.7s vs matched TF367s
+   despite 0.204x MAC; Python sequential loop/launch overhead still erodes speed;
 4. fix long-context collapse (state drift/phase schedule) before memory claims;
    test larger-data/slice scaling and K8/K10 or hybrid interface after K6.
 

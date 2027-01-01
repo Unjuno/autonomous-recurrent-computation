@@ -139,7 +139,8 @@ def calibration_eval(model, x_np, y_np, codes, device):
 
 
 def train_one(variant, cfg, seed, updates, batch, device, d, codes,
-              lr_hi=1e-3, lr_lo=1e-4, init="orth", inject_scale=1.0):
+              lr_hi=1e-3, lr_lo=1e-4, init="orth", inject_scale=1.0,
+              ema_decays=()):
     ytr = torch.from_numpy(d["train"]["y_ids"].astype(np.int64)).to(device)
     xtr = torch.from_numpy(d["train"]["x_ids"].astype(np.int8)).to(device)
     batches, total = full_epoch_batches(seed, batch, updates if updates > 0 else None)
@@ -147,6 +148,8 @@ def train_one(variant, cfg, seed, updates, batch, device, d, codes,
     model = PSARC(cfg["width"], cfg["cycle"], 9000 + seed, device, init=init,
                   inject_scale=inject_scale)
     opt = torch.optim.AdamW(model.parameters(), lr=lr_hi, weight_decay=0.01)
+    plist = list(model.parameters())
+    emas = {dcy: [p.detach().clone() for p in plist] for dcy in ema_decays}
     t0 = time.perf_counter()
     for step in range(total):
         idx = idx_gpu[step]
@@ -162,6 +165,11 @@ def train_one(variant, cfg, seed, updates, batch, device, d, codes,
         for pg in opt.param_groups:
             pg["lr"] = lr
         opt.step()
+        if emas:
+            with torch.no_grad():
+                for dcy in ema_decays:
+                    for s, p in zip(emas[dcy], plist):
+                        s.mul_(dcy).add_(p.detach(), alpha=1.0 - dcy)
         if (step + 1) % max(1, total // 5) == 0 or step == 0:
             print(f"{variant} s{seed} step {step+1}/{total} loss {float(loss):.4f}", flush=True)
     wall = time.perf_counter() - t0
@@ -173,19 +181,43 @@ def train_one(variant, cfg, seed, updates, batch, device, d, codes,
     params = int(sum(p.numel() for p in model.parameters()))
     n = cfg["width"]
     mac = (CTX + PREP + OUT_BITS) * n * n + CTX * n * 4
-    return {
+    row = {
         "variant": variant, "seed": seed, "width": n, "cycle": cfg["cycle"],
         "batch": batch, "updates": total, "epoch_windows": total * batch,
         "full_epoch": bool(total * batch == len(ytr)),
         "context": CTX, "horizon": SEQ_TOTAL, "out_bits": OUT_BITS,
         "sigma2": SIGMA2, "lr_hi": lr_hi, "lr_lo": lr_lo, "init": init,
         "inject_scale": inject_scale,
+        "ema_decays": ";".join(str(x) for x in ema_decays),
         "params": params, "mac_per_prediction": mac,
         "val_ce": va_ce, "val_bpc": va_bpc, "val_token_acc": va_tok,
         "test_ce": te_ce, "test_bpc": te_bpc, "test_token_acc": te_tok,
         "tau_val": tau_val, "val_bpc_cal": va_bpc_cal, "test_bpc_cal": te_bpc_cal,
         "wall_seconds": wall, "device": str(device),
     }
+    if emas:
+        raw = [p.detach().clone() for p in plist]
+        for dcy in ema_decays:
+            pre = "ema" + str(dcy).replace(".", "")
+            with torch.no_grad():
+                for p, s in zip(plist, emas[dcy]):
+                    p.copy_(s)
+            va_ce, va_bpc, va_tok, _, _ = evaluate(model, d["val_eval"]["x_ids"], d["val_eval"]["y_ids"], codes, device)
+            te_ce, te_bpc, te_tok, te_out, te_y = evaluate(model, d["test_eval"]["x_ids"], d["test_eval"]["y_ids"], codes, device)
+            tau_val, va_bpc_cal, _ = calibration_eval(model, d["val_eval"]["x_ids"], d["val_eval"]["y_ids"], codes, device)
+            te_ce_cal, _ = _ce_at(te_out, te_y, codes, tau_val)
+            row[f"{pre}_val_token_acc"] = va_tok
+            row[f"{pre}_val_bpc"] = va_bpc
+            row[f"{pre}_test_token_acc"] = te_tok
+            row[f"{pre}_test_bpc"] = te_bpc
+            row[f"{pre}_tau_val"] = tau_val
+            row[f"{pre}_val_bpc_cal"] = va_bpc_cal
+            row[f"{pre}_test_bpc_cal"] = te_ce_cal / math.log(2.0)
+        with torch.no_grad():
+            for p, r in zip(plist, raw):
+                p.copy_(r)
+        del raw
+    return row
 
 
 def configs():
@@ -212,8 +244,10 @@ def main():
     ap.add_argument("--lr-lo", type=float, default=1e-4)
     ap.add_argument("--init", choices=["normal", "orth"], default="orth")
     ap.add_argument("--inject-scale", type=float, default=1.0)
+    ap.add_argument("--ema-decays", default="")
     ap.add_argument("--tag", default="main")
     args = ap.parse_args()
+    ema_decays = tuple(float(x) for x in args.ema_decays.split(",") if x.strip())
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     d = get_data()
     codes = torch.tensor(codebook("simplex15"), dtype=torch.float32, device=device)
@@ -225,7 +259,7 @@ def main():
         for seed in seeds:
             row = train_one(name, C[name], seed, args.updates, args.batch, device, d, codes,
                             lr_hi=args.lr_hi, lr_lo=args.lr_lo, init=args.init,
-                            inject_scale=args.inject_scale)
+                            inject_scale=args.inject_scale, ema_decays=ema_decays)
             rows.append(row)
             print(f"{name} s{seed}: val {row['val_token_acc']:.4f}/{row['val_bpc']:.4f} "
                   f"test {row['test_token_acc']:.4f}/{row['test_bpc']:.4f} "
@@ -252,10 +286,22 @@ def main():
             "tau_val_mean": float(np.mean([r["tau_val"] for r in rs])),
             "wall_seconds_mean": float(np.mean([r["wall_seconds"] for r in rs])),
         }
+        ema_keys = [k for k in rs[0] if k.startswith("ema") and k.endswith(
+            ("_val_token_acc", "_val_bpc", "_test_token_acc", "_test_bpc",
+             "_val_bpc_cal", "_test_bpc_cal"))]
+        if ema_keys:
+            summary[name]["ema"] = {}
+            for k in ema_keys:
+                vals = [float(r[k]) for r in rs]
+                summary[name]["ema"][k] = {
+                    "mean": float(np.mean(vals)),
+                    "std": float(np.std(vals, ddof=1)) if len(rs) > 1 else 0.0,
+                }
     out = {"study": "sc_psarc_next128_v1", "tag": args.tag, "seeds": seeds,
            "updates_requested": args.updates, "batch": args.batch,
            "lr_hi": args.lr_hi, "lr_lo": args.lr_lo, "init": args.init,
-           "inject_scale": args.inject_scale, "summary": summary}
+           "inject_scale": args.inject_scale,
+           "ema_decays": list(ema_decays), "summary": summary}
     (HERE / f"psarc_next128_{args.tag}_summary.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
 
