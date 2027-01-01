@@ -32,6 +32,7 @@ The indexed scalar readout is the experimental baseline (zero-based coordinates;
 |---|---|
 | Exact arithmetic, recurrence, and temporal multiplexing with sparse shared weights | Constructive existence proofs |
 | Multiple different outputs from one initial state | Demonstrated on restricted arithmetic and ordered synthetic tasks |
+| [Weight homogeneity and permutation invariance](research/weight_abstraction/README.md) | Equalizing magnitudes increased errors on synthetic variance prediction. Input-only centering beat centering every recurrent step. |
 | Automatic selection of teachers and reward times | Implemented in exploratory experiments |
 | Robust acquisition of all functions as the number of parameters and teachers increases | Not established |
 | Causal functional circuit reuse in learned dense models | Not established |
