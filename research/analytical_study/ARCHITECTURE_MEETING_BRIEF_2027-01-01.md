@@ -150,6 +150,31 @@ seeds/fresh20MiB slice; no frontier claim.
     comparison hybrid plain vs packed ARC graph 0.85x/0.94x (B1/B512), but
     still8.3x/3.3x slower than matched TF graph (launch-bound). Absolute latency
     drifts across sessions; only same-process ratios used.
+    **1000-update K/prep screens** (`scr6_1000`, `verify_psarc_hybrid_scr6.py`
+    5/5): K5 lowest val BPC1.370029 vs K6 val token0.683105/val BPC1.372798
+    (K6 best test0.691284/1.356022) -> K5/K6 split, K6 retained; prep16 best val
+    token/BPC, p17 slightly best test BPC1.353875, p18-20 worse -> prep16
+    retained. **Explicit context8 memory decoder** (derived, NOT Original ARC;
+    `verify_psarc_hybrid_memory.py`7/7): exact train count table next128
+    990,672 contexts/15.85M int32 counts/71.3MB (~41s build; outside dense
+    params/MAC, ~17x FP32 dense weights), support-blended with hybrid and
+    validation-only 343-point grid selects alpha.9/k4/m.25 all3. Test
+    **`0.735596/1.125343`** (s0 raw), **`0.736084/1.123234`** (s2 EMA.995),
+    **`0.735596/1.124314`** (s3 EMA.995); mean `0.735758/1.124297` vs raw mean
+    `0.717774/1.230463`; empirical-only `0.7265625/1.207885`; closes
+    context8-majority `0.725830`. Cross-slice nextnext128 with frozen hybrid and
+    nextnext train counts (1,066,942 contexts/76.8MB/~50.6s, selects
+    alpha.9/k2/m.25): raw test mean `0.703369/1.242990` (mixed vs nextnext
+    ARC/TF), memory-adapted test **`0.729858/1.123651`, `0.728638/1.120465`,
+    `0.727783/1.122996`** (mean `0.728760/1.122371`), far above nextnext
+    context-majority `0.720337`. **Storage-budget sweep**
+    (`verify_psarc_hybrid_memory_budget.py`5/5): next128 selected test BPC is
+    monotone in retained top-support contexts: 1k 1.225805, 4k 1.220369, 16k
+    1.203848, 65k/4.5MiB 1.170743, 262k 1.137814, 524k 1.125871, full/68MiB
+    1.124297; nextnext128 mean1.240266->1.122371 monotone. Even 4.5MiB memory
+    helps >0.05 BPC vs raw, but full gains need tens of MiB. This is a
+    nonparametric memory-augmented variant with large storage/lookup cost, not
+    a dense matched-budget win or Original ARC.
 
 ## 3. Proposed architecture tracks
 

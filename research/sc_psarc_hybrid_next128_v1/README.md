@@ -170,6 +170,34 @@ Comparisons, combined n=4:
 - Context8-majority test token `0.725830` remains above hybrid mean by
   +0.007263.
 
+## 1000-update K/prep screens (`scr6_1000`)
+
+Single-seed 1000-update validation screens (`verify_psarc_hybrid_scr6.py`
+5/5; lr1.5e-3->1.5e-4, beta7, orth, batch4096, no EMA) tested wider K and
+higher prep around the full-epoch-selected interface. All tau=1.0 with no
+calibration BPC change.
+
+| variant | K | width | prep | params | MAC | val token/BPC | test token/BPC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| k5_w417_p16 | 5 | 417 | 16 | 1,050,022 | 4,180,008 | 0.681885 / 1.370029 | 0.690674 / 1.357609 |
+| k6_w387_p16 | 6 | 387 | 16 | 1,054,591 | 3,600,648 | 0.683105 / 1.372798 | 0.691284 / 1.356022 |
+| k7_w361_p16 | 7 | 361 | 16 | 1,048,360 | 3,133,480 | 0.680542 / 1.376757 | 0.689941 / 1.368058 |
+| k10_w308_p16 | 10 | 308 | 16 | 1,048,448 | 2,281,664 | 0.674316 / 1.402575 | 0.688232 / 1.381447 |
+| k6_w387_p17 | 6 | 387 | 17 | 1,054,591 | 3,750,417 | 0.677856 / 1.384217 | 0.688721 / 1.353875 |
+| k6_w387_p18 | 6 | 387 | 18 | 1,054,591 | 3,900,186 | 0.676758 / 1.388487 | 0.686523 / 1.367245 |
+| k6_w387_p19 | 6 | 387 | 19 | 1,054,591 | 4,049,955 | 0.678589 / 1.389045 | 0.690796 / 1.369552 |
+| k6_w387_p20 | 6 | 387 | 20 | 1,054,591 | 4,199,724 | 0.676758 / 1.388967 | 0.687500 / 1.367993 |
+
+- K sweep: K5 has the lowest validation BPC (1.370029), while K6 has higher
+  validation token (0.683105) and better test token/BPC; K7 and K10 are worse
+  on validation BPC. K5/K6 are a validation split, so no clear K win; K6 is
+  retained from the full-epoch selection.
+- Prep sweep 16-20: prep16 has the best validation token and BPC; prep17 has a
+  slightly better test BPC (1.353875 vs 1.356022) but lower validation token
+  and worse validation BPC; prep18-20 are worse. Prep16 is retained; no
+  evidence to raise prep.
+- These are short single-seed screens, not full-epoch confirmations.
+
 ## Error diagnosis on EMA.995 checkpoints (seeds2,3)
 
 `research/sc_psarc_next128_v1/diagnose_psarc_next128.py` evaluated saved EMA
@@ -188,6 +216,93 @@ The dominant gap is failure to match frequent-context majority memorization
 while already exploiting unseen contexts. This points to an explicit memory/
 retrieval interface (Track C attention/memory) or stronger context-memorization
 capacity as the next hypothesis, not more of the same scalar recurrence alone.
+
+## Derived explicit context8 memory decoder (NOT Original ARC)
+
+`eval_context_memory_decoder.py` tests the explicit-memory hypothesis directly.
+It builds an exact empirical context8 target histogram from the train split
+(`990,672` unique contexts, `15,850,752` int32 counts, 71,328,384 bytes
+estimated keys+counts) and blends its smoothed predictive distribution with a
+saved hybrid checkpoint:
+```
+p_emp = (count[c] + m * p_unigram) / (support[c] + m)
+w     = alpha * support[c] / (support[c] + k)
+p     = (1 - w) * p_model + w * p_emp
+```
+This is a **derived memory-augmented decoder**, not Original ARC and not a
+dense-parameter-matched model: the nonparametric memory table is ~71.3MB
+(~17x the 4.2MB FP32 dense weights of the 1,054,591-parameter hybrid; its
+15.85M int32 count entries are outside dense params/MAC), built once in ~41s
+with no gradients, and queried by sorted-key binary search. Hyperparameters
+over a 343-point grid (`alpha`, `k`, `m`) are selected on validation BPC only;
+test is reported once for the selected setting. Small fixes to the grid script
+(finer `m`, added fixed-prior transfer row, nextnext dataset option) were made
+before these final receipts; the receipt verifier checks grid/selection logic
+and exact saved values.
+
+Results on next128 (3 saved checkpoints; validation selects
+`alpha=0.9, k=4, m=0.25` for all three):
+
+| checkpoint | raw test token/BPC | selected test token/BPC | selected val token/BPC |
+|---|---:|---:|---:|
+| s0 raw | 0.716431 / 1.238394 | **0.735596 / 1.125343** | 0.727051 / 1.132159 |
+| s2 EMA.995 | 0.718384 / 1.225064 | **0.736084 / 1.123234** | 0.727539 / 1.129172 |
+| s3 EMA.995 | 0.718506 / 1.227932 | **0.735596 / 1.124314** | 0.728271 / 1.130554 |
+
+Mean selected test token/BPC `0.735758/1.124297` (raw model mean
+`0.717774/1.230463`), validation mean `0.727620/1.130628`. The fixed prior
+transfer setting `(0.9,4,1)` gives very similar test means
+`0.735189/1.130507`, so the gain is not dependent on fine validation tuning.
+The empirical-only smoothed count model (`m=1`) already reaches test token
+`0.7265625`/BPC `1.207885`, slightly above the context8-majority token
+`0.725830`, while the model+memory blend far exceeds both. This directly closes
+the memorization gap diagnosed above; the blend's support weight naturally
+falls back to the neural model for unseen/low-support contexts.
+
+Cross-slice check on nextnext128 (hybrid still frozen from next128, memory
+counts adapted from the nextnext train split: `1,066,942` contexts,
+`17,071,072` counts, 76,819,824 bytes, ~50.6s build; validation selects
+`alpha=0.9,k=2,m=0.25` for all three):
+
+- Raw hybrid transfer: test `0.701782/1.251476` (s0 raw),
+  `0.703857/1.237156` (s2), `0.704468/1.240338` (s3), mean
+  `0.703369/1.242990`. Against nextnext-trained baselines this is mixed: token
+  wins 2/3 vs matched TF1024 mean `0.702393` (BPC loses all 3 vs `1.229439`);
+  BPC beats nextnext ARC1024 EMA.995 `1.262543` all 3 while token loses all 3;
+  vs strong TF `0.702759/1.248057` splits (s2/s3 both better, s0 both worse).
+- With slice-adapted memory: selected test `0.729858/1.123651` (s0),
+  `0.728638/1.120465` (s2), `0.727783/1.122996` (s3), mean
+  `0.728760/1.122371`, val token/BPC mean `0.7330/1.1325`; all well above the
+  nextnext context8-majority token `0.720337`. This confirms the memory gain
+  is not an artifact of one slice or of test leakage; memory counts come only
+  from each slice's train split.
+
+### Memory storage budget sweep
+
+`memory_budget_sweep.py` caps the retained train contexts to the top-M by
+support (same 343-point validation-only grid per budget; test reported once).
+On next128 (3 checkpoints; selected test mean token/BPC, test hit fraction):
+
+| retained contexts | storage MiB | test hit frac | test token | test BPC |
+|---:|---:|---:|---:|---:|
+| 1,024 | 0.07 | 0.2195 | 0.717529 | 1.225805 |
+| 4,096 | 0.28 | 0.3805 | 0.716838 | 1.220369 |
+| 16,384 | 1.12 | 0.5790 | 0.717896 | 1.203848 |
+| 65,536 | 4.50 | 0.7828 | 0.724365 | 1.170743 |
+| 262,144 | 18.00 | 0.9178 | 0.732463 | 1.137814 |
+| 524,288 | 36.00 | 0.9600 | 0.735311 | 1.125871 |
+| 990,672 (full) | 68.02 | 0.9781 | 0.735758 | 1.124297 |
+
+The curve is monotone in storage and BPC. At 65,536 contexts (4.5MiB,
+comparable to the 4.2MiB dense FP32 model weights) test BPC already improves
+by >0.05 over the raw model, while two-thirds of the discounting/hit coverage
+comes from the top 262k-524k contexts. The remaining rare contexts contribute
+only ~0.0016 BPC on average (max ~0.0020 across seeds). Nextnext128 shows the
+same monotone curve (test BPC mean `1.240266 -> 1.233082 -> 1.213098 ->
+1.174814 -> 1.133727 -> 1.125906 -> 1.122371`), so the storage-performance
+tradeoff is stable across slices. Even 1MiB/modest tables improve over the raw
+hybrid, but full gains require tens of MiB of nonparametric storage outside
+dense params/MAC.
 
 ## Inference speed and backend overhead
 
@@ -246,6 +361,16 @@ combined n=4 means/selection, TF and PS-ARC comparisons, saved diagnosis
 reports matching CSV metrics and decomposition sums.
 `verify_psarc_hybrid_speed.py` (4/4) checks the plain-phi bitwise-equivalence
 and same-process speedup receipts and the same-session graph comparison ratios.
+`verify_psarc_hybrid_scr6.py` (5/5) verifies the 1000-update K/prep screens
+(protocol/accounting, exact means, K5/K6 validation split, prep16 retention).
+`verify_psarc_hybrid_memory.py` (7/7) verifies all 6 memory-decoder receipts:
+complete 343-point grid, validation-only selection exact, raw model matching
+next128 CSV, memory table accounting, exact next128 selected/fixed metrics, and
+nextnext cross-slice raw/selected/fixed metrics.
+`verify_psarc_hybrid_memory_budget.py` (5/5) verifies both budget-sweep JSONs:
+7 caps x 3 checkpoints, 72B/context storage accounting, monotonic hit rates,
+validation-BPC selection never worse than fixed prior, full-budget rows exactly
+reproducing the standalone receipts, and exact 3-checkpoint mean curves.
 
 ## Limits
 

@@ -1,0 +1,1083 @@
+{
+  "study": "sc_psarc_hybrid_memory_budget_sweep_v1",
+  "dataset": "next128",
+  "architecture": "derived hybrid + nonparametric context8 memory (NOT Original ARC)",
+  "budgets_requested": [
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    524288,
+    null
+  ],
+  "memory": {
+    "unique_contexts_train": 990672,
+    "storage_bytes_full_estimate": 71328384,
+    "build_wall_seconds": 40.58538130001398,
+    "train_windows": 20971520
+  },
+  "selection_rule": "validation BPC minimum over 343-point grid per budget; test reported only",
+  "results": {
+    "hyb_next128_psarc_head_k6_w387_p16_s0.pt": {
+      "variant": "psarc_head_k6_w387_p16",
+      "seed": 0,
+      "weights": "raw",
+      "raw_model": {
+        "val": {
+          "token_acc": 0.7071533203125,
+          "bpc": 1.2488049658419482
+        },
+        "test": {
+          "token_acc": 0.7164306640625,
+          "bpc": 1.2383941985120095
+        }
+      },
+      "budgets": [
+        {
+          "cap": 1024,
+          "storage_bytes_estimate": 73728,
+          "hit_fraction_val": 0.20947265625,
+          "hit_fraction_test": 0.219482421875,
+          "support_mean_val_hit": 7967.6707459207455,
+          "support_mean_test_hit": 8057.3893214682985,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.708251953125,
+              "bpc": 1.2444399363583982
+            },
+            "test": {
+              "token_acc": 0.71630859375,
+              "bpc": 1.2327118888459687
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 1.0,
+            "k": 0.5,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7080078125,
+              "bpc": 1.2442896161927322
+            },
+            "test": {
+              "token_acc": 0.7164306640625,
+              "bpc": 1.2324270908242398
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.5,
+            "k": 16.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.70849609375,
+              "bpc": 1.2456971241906551
+            },
+            "test": {
+              "token_acc": 0.7164306640625,
+              "bpc": 1.2344932197307572
+            }
+          },
+          "requested_cap": 1024
+        },
+        {
+          "cap": 4096,
+          "storage_bytes_estimate": 294912,
+          "hit_fraction_val": 0.368408203125,
+          "hit_fraction_test": 0.3804931640625,
+          "support_mean_val_hit": 5028.760106030484,
+          "support_mean_test_hit": 5136.815848572345,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.707275390625,
+              "bpc": 1.2388842713456545
+            },
+            "test": {
+              "token_acc": 0.715576171875,
+              "bpc": 1.2279964816071471
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.95,
+            "k": 64.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7071533203125,
+              "bpc": 1.2388346206069185
+            },
+            "test": {
+              "token_acc": 0.7156982421875,
+              "bpc": 1.2278373300172754
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.5,
+            "k": 64.0,
+            "m": 100.0,
+            "val": {
+              "token_acc": 0.707763671875,
+              "bpc": 1.2481312901989523
+            },
+            "test": {
+              "token_acc": 0.716796875,
+              "bpc": 1.2381205251452139
+            }
+          },
+          "requested_cap": 4096
+        },
+        {
+          "cap": 16384,
+          "storage_bytes_estimate": 1179648,
+          "hit_fraction_val": 0.566162109375,
+          "hit_fraction_test": 0.5789794921875,
+          "support_mean_val_hit": 3408.995903406641,
+          "support_mean_test_hit": 3508.7259118701245,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7091064453125,
+              "bpc": 1.2218712834081216
+            },
+            "test": {
+              "token_acc": 0.7171630859375,
+              "bpc": 1.210110244312215
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 0.5,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7091064453125,
+              "bpc": 1.2215726099564348
+            },
+            "test": {
+              "token_acc": 0.717041015625,
+              "bpc": 1.2097171147861596
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.8,
+            "k": 0.5,
+            "m": 100.0,
+            "val": {
+              "token_acc": 0.7098388671875,
+              "bpc": 1.2706173640070175
+            },
+            "test": {
+              "token_acc": 0.7178955078125,
+              "bpc": 1.2595359368172176
+            }
+          },
+          "requested_cap": 16384
+        },
+        {
+          "cap": 65536,
+          "storage_bytes_estimate": 4718592,
+          "hit_fraction_val": 0.76953125,
+          "hit_fraction_test": 0.7828369140625,
+          "support_mean_val_hit": 2535.074714467005,
+          "support_mean_test_hit": 2622.3062529237486,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7137451171875,
+              "bpc": 1.1918314488298405
+            },
+            "test": {
+              "token_acc": 0.7237548828125,
+              "bpc": 1.1760452588227717
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.95,
+            "k": 16.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7132568359375,
+              "bpc": 1.1906975966583047
+            },
+            "test": {
+              "token_acc": 0.7235107421875,
+              "bpc": 1.175200258110399
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.8,
+            "k": 8.0,
+            "m": 0.5,
+            "val": {
+              "token_acc": 0.7147216796875,
+              "bpc": 1.1926510712576277
+            },
+            "test": {
+              "token_acc": 0.722900390625,
+              "bpc": 1.177651603267381
+            }
+          },
+          "requested_cap": 65536
+        },
+        {
+          "cap": 262144,
+          "storage_bytes_estimate": 18874368,
+          "hit_fraction_val": 0.9200439453125,
+          "hit_fraction_test": 0.9178466796875,
+          "support_mean_val_hit": 2123.869974791031,
+          "support_mean_test_hit": 2239.8023673360817,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7252197265625,
+              "bpc": 1.15021680588895
+            },
+            "test": {
+              "token_acc": 0.7322998046875,
+              "bpc": 1.1431730581830495
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.72509765625,
+              "bpc": 1.146090158873966
+            },
+            "test": {
+              "token_acc": 0.7318115234375,
+              "bpc": 1.140036762721648
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.8,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7259521484375,
+              "bpc": 1.152165003874146
+            },
+            "test": {
+              "token_acc": 0.73193359375,
+              "bpc": 1.1451027446462723
+            }
+          },
+          "requested_cap": 262144
+        },
+        {
+          "cap": 524288,
+          "storage_bytes_estimate": 37748736,
+          "hit_fraction_val": 0.959228515625,
+          "hit_fraction_test": 0.9599609375,
+          "support_mean_val_hit": 2037.27182489183,
+          "support_mean_test_hit": 2141.7221515768056,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7271728515625,
+              "bpc": 1.1423825239686196
+            },
+            "test": {
+              "token_acc": 0.73486328125,
+              "bpc": 1.1324077158866965
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.72705078125,
+              "bpc": 1.1366676283017434
+            },
+            "test": {
+              "token_acc": 0.735107421875,
+              "bpc": 1.1269158136385116
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.7,
+            "k": 0.5,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7281494140625,
+              "bpc": 1.1407791510480985
+            },
+            "test": {
+              "token_acc": 0.737060546875,
+              "bpc": 1.1301617673764843
+            }
+          },
+          "requested_cap": 524288
+        },
+        {
+          "cap": 990672,
+          "storage_bytes_estimate": 71328384,
+          "hit_fraction_val": 0.9781494140625,
+          "hit_fraction_test": 0.9781494140625,
+          "support_mean_val_hit": 1997.8888056907526,
+          "support_mean_test_hit": 2101.923000124797,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.72705078125,
+              "bpc": 1.139459508670081
+            },
+            "test": {
+              "token_acc": 0.735107421875,
+              "bpc": 1.13158237217824
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.72705078125,
+              "bpc": 1.1321585855920144
+            },
+            "test": {
+              "token_acc": 0.735595703125,
+              "bpc": 1.1253428341885776
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.7,
+            "k": 0.5,
+            "m": 0.5,
+            "val": {
+              "token_acc": 0.728515625,
+              "bpc": 1.1389900531487251
+            },
+            "test": {
+              "token_acc": 0.73681640625,
+              "bpc": 1.132383043716854
+            }
+          },
+          "requested_cap": null
+        }
+      ]
+    },
+    "hyb_next128_psarc_head_k6_w387_p16_s2_ema0995.pt": {
+      "variant": "psarc_head_k6_w387_p16",
+      "seed": 2,
+      "weights": "ema0995",
+      "raw_model": {
+        "val": {
+          "token_acc": 0.7078857421875,
+          "bpc": 1.2331416981547476
+        },
+        "test": {
+          "token_acc": 0.7183837890625,
+          "bpc": 1.2250635461849093
+        }
+      },
+      "budgets": [
+        {
+          "cap": 1024,
+          "storage_bytes_estimate": 73728,
+          "hit_fraction_val": 0.20947265625,
+          "hit_fraction_test": 0.219482421875,
+          "support_mean_val_hit": 7967.6707459207455,
+          "support_mean_test_hit": 8057.3893214682985,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.70751953125,
+              "bpc": 1.2295708529944538
+            },
+            "test": {
+              "token_acc": 0.7176513671875,
+              "bpc": 1.2207925906000376
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 1.0,
+            "k": 0.5,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7076416015625,
+              "bpc": 1.2293203233804209
+            },
+            "test": {
+              "token_acc": 0.7177734375,
+              "bpc": 1.2205916995084807
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.7,
+            "k": 0.5,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7081298828125,
+              "bpc": 1.2300837791722068
+            },
+            "test": {
+              "token_acc": 0.7174072265625,
+              "bpc": 1.2213364273376743
+            }
+          },
+          "requested_cap": 1024
+        },
+        {
+          "cap": 4096,
+          "storage_bytes_estimate": 294912,
+          "hit_fraction_val": 0.368408203125,
+          "hit_fraction_test": 0.3804931640625,
+          "support_mean_val_hit": 5028.760106030484,
+          "support_mean_test_hit": 5136.815848572345,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7071533203125,
+              "bpc": 1.224694826932532
+            },
+            "test": {
+              "token_acc": 0.7171630859375,
+              "bpc": 1.2145872850544805
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 1.0,
+            "k": 64.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.70751953125,
+              "bpc": 1.2245339439185128
+            },
+            "test": {
+              "token_acc": 0.7169189453125,
+              "bpc": 1.2142185889016843
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.7,
+            "k": 16.0,
+            "m": 100.0,
+            "val": {
+              "token_acc": 0.7083740234375,
+              "bpc": 1.2361913414904926
+            },
+            "test": {
+              "token_acc": 0.7176513671875,
+              "bpc": 1.2265797503382154
+            }
+          },
+          "requested_cap": 4096
+        },
+        {
+          "cap": 16384,
+          "storage_bytes_estimate": 1179648,
+          "hit_fraction_val": 0.566162109375,
+          "hit_fraction_test": 0.5789794921875,
+          "support_mean_val_hit": 3408.995903406641,
+          "support_mean_test_hit": 3508.7259118701245,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7100830078125,
+              "bpc": 1.2111931017855833
+            },
+            "test": {
+              "token_acc": 0.7183837890625,
+              "bpc": 1.1988432492927208
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.95,
+            "k": 16.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7103271484375,
+              "bpc": 1.2107815856799782
+            },
+            "test": {
+              "token_acc": 0.7181396484375,
+              "bpc": 1.198320476203158
+            }
+          },
+          "selected_val_token": {
+            "alpha": 1.0,
+            "k": 8.0,
+            "m": 20.0,
+            "val": {
+              "token_acc": 0.71142578125,
+              "bpc": 1.2226664054581704
+            },
+            "test": {
+              "token_acc": 0.718505859375,
+              "bpc": 1.2094516980041976
+            }
+          },
+          "requested_cap": 16384
+        },
+        {
+          "cap": 65536,
+          "storage_bytes_estimate": 4718592,
+          "hit_fraction_val": 0.76953125,
+          "hit_fraction_test": 0.7828369140625,
+          "support_mean_val_hit": 2535.074714467005,
+          "support_mean_test_hit": 2622.3062529237486,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7138671875,
+              "bpc": 1.1856437794787116
+            },
+            "test": {
+              "token_acc": 0.7249755859375,
+              "bpc": 1.168192240740813
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.95,
+            "k": 16.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7137451171875,
+              "bpc": 1.1843503069690517
+            },
+            "test": {
+              "token_acc": 0.724609375,
+              "bpc": 1.167183265614539
+            }
+          },
+          "selected_val_token": {
+            "alpha": 1.0,
+            "k": 64.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.715087890625,
+              "bpc": 1.1872032855995582
+            },
+            "test": {
+              "token_acc": 0.723876953125,
+              "bpc": 1.171365270433959
+            }
+          },
+          "requested_cap": 65536
+        },
+        {
+          "cap": 262144,
+          "storage_bytes_estimate": 18874368,
+          "hit_fraction_val": 0.9200439453125,
+          "hit_fraction_test": 0.9178466796875,
+          "support_mean_val_hit": 2123.869974791031,
+          "support_mean_test_hit": 2239.8023673360817,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7242431640625,
+              "bpc": 1.1473589306790442
+            },
+            "test": {
+              "token_acc": 0.732666015625,
+              "bpc": 1.1382232729827326
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7242431640625,
+              "bpc": 1.1429964564578747
+            },
+            "test": {
+              "token_acc": 0.7330322265625,
+              "bpc": 1.1351588849038965
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.8,
+            "k": 1.0,
+            "m": 5.0,
+            "val": {
+              "token_acc": 0.7252197265625,
+              "bpc": 1.1747314318774524
+            },
+            "test": {
+              "token_acc": 0.7322998046875,
+              "bpc": 1.161657370009292
+            }
+          },
+          "requested_cap": 262144
+        },
+        {
+          "cap": 524288,
+          "storage_bytes_estimate": 37748736,
+          "hit_fraction_val": 0.959228515625,
+          "hit_fraction_test": 0.9599609375,
+          "support_mean_val_hit": 2037.27182489183,
+          "support_mean_test_hit": 2141.7221515768056,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7264404296875,
+              "bpc": 1.1384453508920824
+            },
+            "test": {
+              "token_acc": 0.7347412109375,
+              "bpc": 1.1298190370603902
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7265625,
+              "bpc": 1.13242541524418
+            },
+            "test": {
+              "token_acc": 0.7357177734375,
+              "bpc": 1.1243614975490588
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.8,
+            "k": 1.0,
+            "m": 5.0,
+            "val": {
+              "token_acc": 0.727783203125,
+              "bpc": 1.1757308101598698
+            },
+            "test": {
+              "token_acc": 0.7347412109375,
+              "bpc": 1.1649732854545722
+            }
+          },
+          "requested_cap": 524288
+        },
+        {
+          "cap": 990672,
+          "storage_bytes_estimate": 71328384,
+          "hit_fraction_val": 0.9781494140625,
+          "hit_fraction_test": 0.9781494140625,
+          "support_mean_val_hit": 1997.8888056907526,
+          "support_mean_test_hit": 2101.923000124797,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7265625,
+              "bpc": 1.1366701948693492
+            },
+            "test": {
+              "token_acc": 0.7349853515625,
+              "bpc": 1.1294215409217823
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7275390625,
+              "bpc": 1.1291717873926392
+            },
+            "test": {
+              "token_acc": 0.736083984375,
+              "bpc": 1.1232344405925256
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.8,
+            "k": 0.5,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7288818359375,
+              "bpc": 1.140414006996587
+            },
+            "test": {
+              "token_acc": 0.7364501953125,
+              "bpc": 1.134690430185894
+            }
+          },
+          "requested_cap": null
+        }
+      ]
+    },
+    "hyb_next128_psarc_head_k6_w387_p16_s3_ema0995.pt": {
+      "variant": "psarc_head_k6_w387_p16",
+      "seed": 3,
+      "weights": "ema0995",
+      "raw_model": {
+        "val": {
+          "token_acc": 0.7078857421875,
+          "bpc": 1.2389780421028616
+        },
+        "test": {
+          "token_acc": 0.718505859375,
+          "bpc": 1.2279320975241013
+        }
+      },
+      "budgets": [
+        {
+          "cap": 1024,
+          "storage_bytes_estimate": 73728,
+          "hit_fraction_val": 0.20947265625,
+          "hit_fraction_test": 0.219482421875,
+          "support_mean_val_hit": 7967.6707459207455,
+          "support_mean_test_hit": 8057.3893214682985,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7080078125,
+              "bpc": 1.2359584260757472
+            },
+            "test": {
+              "token_acc": 0.718017578125,
+              "bpc": 1.2245488378030127
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 1.0,
+            "k": 0.5,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.707763671875,
+              "bpc": 1.2357862074797161
+            },
+            "test": {
+              "token_acc": 0.7183837890625,
+              "bpc": 1.2243961000188048
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.9,
+            "k": 0.5,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7080078125,
+              "bpc": 1.2359314297240014
+            },
+            "test": {
+              "token_acc": 0.718017578125,
+              "bpc": 1.224537020940458
+            }
+          },
+          "requested_cap": 1024
+        },
+        {
+          "cap": 4096,
+          "storage_bytes_estimate": 294912,
+          "hit_fraction_val": 0.368408203125,
+          "hit_fraction_test": 0.3804931640625,
+          "support_mean_val_hit": 5028.760106030484,
+          "support_mean_test_hit": 5136.815848572345,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7076416015625,
+              "bpc": 1.2309051810183145
+            },
+            "test": {
+              "token_acc": 0.717529296875,
+              "bpc": 1.2192650095676834
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.95,
+            "k": 16.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.707275390625,
+              "bpc": 1.2308029261663138
+            },
+            "test": {
+              "token_acc": 0.7178955078125,
+              "bpc": 1.2190503177037009
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.7,
+            "k": 64.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7078857421875,
+              "bpc": 1.2316757257009234
+            },
+            "test": {
+              "token_acc": 0.718505859375,
+              "bpc": 1.2202364935800123
+            }
+          },
+          "requested_cap": 4096
+        },
+        {
+          "cap": 16384,
+          "storage_bytes_estimate": 1179648,
+          "hit_fraction_val": 0.566162109375,
+          "hit_fraction_test": 0.5789794921875,
+          "support_mean_val_hit": 3408.995903406641,
+          "support_mean_test_hit": 3508.7259118701245,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.709228515625,
+              "bpc": 1.2158000890618212
+            },
+            "test": {
+              "token_acc": 0.718017578125,
+              "bpc": 1.2038674563036875
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.95,
+            "k": 16.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7088623046875,
+              "bpc": 1.215423505152415
+            },
+            "test": {
+              "token_acc": 0.718505859375,
+              "bpc": 1.2035058537959227
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.9,
+            "k": 8.0,
+            "m": 0.5,
+            "val": {
+              "token_acc": 0.7093505859375,
+              "bpc": 1.2155951328988237
+            },
+            "test": {
+              "token_acc": 0.71826171875,
+              "bpc": 1.2037225952385429
+            }
+          },
+          "requested_cap": 16384
+        },
+        {
+          "cap": 65536,
+          "storage_bytes_estimate": 4718592,
+          "hit_fraction_val": 0.76953125,
+          "hit_fraction_test": 0.7828369140625,
+          "support_mean_val_hit": 2535.074714467005,
+          "support_mean_test_hit": 2622.3062529237486,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7132568359375,
+              "bpc": 1.1879385614057385
+            },
+            "test": {
+              "token_acc": 0.7244873046875,
+              "bpc": 1.1706290993452524
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.95,
+            "k": 16.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7130126953125,
+              "bpc": 1.186537580826502
+            },
+            "test": {
+              "token_acc": 0.7249755859375,
+              "bpc": 1.169844683023717
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.9,
+            "k": 8.0,
+            "m": 0.5,
+            "val": {
+              "token_acc": 0.7135009765625,
+              "bpc": 1.18702376585488
+            },
+            "test": {
+              "token_acc": 0.7247314453125,
+              "bpc": 1.1701355841743553
+            }
+          },
+          "requested_cap": 65536
+        },
+        {
+          "cap": 262144,
+          "storage_bytes_estimate": 18874368,
+          "hit_fraction_val": 0.9200439453125,
+          "hit_fraction_test": 0.9178466796875,
+          "support_mean_val_hit": 2123.869974791031,
+          "support_mean_test_hit": 2239.8023673360817,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7242431640625,
+              "bpc": 1.149616514750898
+            },
+            "test": {
+              "token_acc": 0.7327880859375,
+              "bpc": 1.141221515536246
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7242431640625,
+              "bpc": 1.1451621095606621
+            },
+            "test": {
+              "token_acc": 0.7325439453125,
+              "bpc": 1.138246716270403
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.8,
+            "k": 2.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.724609375,
+              "bpc": 1.1506051227069134
+            },
+            "test": {
+              "token_acc": 0.733154296875,
+              "bpc": 1.1425906875760314
+            }
+          },
+          "requested_cap": 262144
+        },
+        {
+          "cap": 524288,
+          "storage_bytes_estimate": 37748736,
+          "hit_fraction_val": 0.959228515625,
+          "hit_fraction_test": 0.9599609375,
+          "support_mean_val_hit": 2037.27182489183,
+          "support_mean_test_hit": 2141.7221515768056,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7264404296875,
+              "bpc": 1.1400725727286938
+            },
+            "test": {
+              "token_acc": 0.735107421875,
+              "bpc": 1.13178667053215
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.7266845703125,
+              "bpc": 1.1340594138108118
+            },
+            "test": {
+              "token_acc": 0.735107421875,
+              "bpc": 1.1263354126225702
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.8,
+            "k": 0.5,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.727294921875,
+              "bpc": 1.1358684215457768
+            },
+            "test": {
+              "token_acc": 0.73583984375,
+              "bpc": 1.1282238718188138
+            }
+          },
+          "requested_cap": 524288
+        },
+        {
+          "cap": 990672,
+          "storage_bytes_estimate": 71328384,
+          "hit_fraction_val": 0.9781494140625,
+          "hit_fraction_test": 0.9781494140625,
+          "support_mean_val_hit": 1997.8888056907526,
+          "support_mean_test_hit": 2101.923000124797,
+          "fixed_prior": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.7274169921875,
+              "bpc": 1.1380182799663836
+            },
+            "test": {
+              "token_acc": 0.7354736328125,
+              "bpc": 1.1305172523683809
+            }
+          },
+          "selected_val_bpc": {
+            "alpha": 0.9,
+            "k": 4.0,
+            "m": 0.25,
+            "val": {
+              "token_acc": 0.728271484375,
+              "bpc": 1.1305540767574391
+            },
+            "test": {
+              "token_acc": 0.735595703125,
+              "bpc": 1.124313528566101
+            }
+          },
+          "selected_val_token": {
+            "alpha": 0.8,
+            "k": 1.0,
+            "m": 1.0,
+            "val": {
+              "token_acc": 0.72900390625,
+              "bpc": 1.1395609896647145
+            },
+            "test": {
+              "token_acc": 0.7354736328125,
+              "bpc": 1.1333442882543516
+            }
+          },
+          "requested_cap": null
+        }
+      ]
+    }
+  },
+  "total_wall_seconds": 93.75032189994818
+}
