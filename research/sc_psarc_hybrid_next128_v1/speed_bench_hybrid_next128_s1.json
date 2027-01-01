@@ -1,0 +1,41 @@
+{
+  "study": "sc_psarc_hybrid_next128_speed_v1",
+  "protocol": "CUDA RTX3080 Laptop GPU FP32, same protocol as arc_tinystories_next128_v1/speed_bench_next128.py; deterministic test windows; median 50 synchronized reps after 5 warmups; e2e encode+forward+decode; batch1 and batch512.",
+  "checkpoint": "hyb_next128_psarc_head_k6_w387_p16_s1.pt",
+  "raw_weights": true,
+  "rows": [
+    {
+      "model": "psarc_head_k6_w387_p16",
+      "seed": 1,
+      "batch": 1,
+      "width": 387,
+      "cycle": 6,
+      "prep": 16,
+      "learn_embed": false,
+      "learn_head": true,
+      "tied": false,
+      "e2e_ms_median": 34.77320002275519,
+      "e2e_ms_min": 26.540999999269843,
+      "e2e_ms_max": 58.617500006221235,
+      "e2e_ms_per_window_median": 34.77320002275519,
+      "decode_checksum": 2
+    },
+    {
+      "model": "psarc_head_k6_w387_p16",
+      "seed": 1,
+      "batch": 512,
+      "width": 387,
+      "cycle": 6,
+      "prep": 16,
+      "learn_embed": false,
+      "learn_head": true,
+      "tied": false,
+      "e2e_ms_median": 39.450749987736344,
+      "e2e_ms_min": 31.597299966961145,
+      "e2e_ms_max": 57.569900003727525,
+      "e2e_ms_per_window_median": 0.07705224606979755,
+      "decode_checksum": 14
+    }
+  ],
+  "limits": "Raw (non-EMA) saved weights; single seed/GPU; GPU latency includes Python/launch overhead; compare to existing TF JSON on same reported GPU model."
+}

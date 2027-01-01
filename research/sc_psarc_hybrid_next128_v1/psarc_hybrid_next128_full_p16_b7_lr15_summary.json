@@ -1,0 +1,117 @@
+{
+  "study": "sc_psarc_hybrid_next128_v1",
+  "dataset": "next128",
+  "tag": "full_p16_b7_lr15",
+  "seeds": [
+    0,
+    1
+  ],
+  "updates_requested": 0,
+  "batch": 4096,
+  "lr_hi": 0.0015,
+  "lr_lo": 0.00015,
+  "init": "orth",
+  "inject_scale": 7.0,
+  "ema_decays": [
+    0.99,
+    0.995,
+    0.999
+  ],
+  "summary": {
+    "psarc_head_k6_w387_p16": {
+      "n": 2,
+      "width": 387,
+      "cycle": 6,
+      "prep": 16,
+      "learn_embed": false,
+      "learn_head": true,
+      "tied": false,
+      "params": 1054591,
+      "mac_per_prediction": 3600648,
+      "val_token_acc_mean": 0.70635986328125,
+      "val_bpc_mean": 1.2488521912229358,
+      "test_token_acc_mean": 0.71612548828125,
+      "test_token_acc_std": 0.0004315837287515549,
+      "test_bpc_mean": 1.2375299283816963,
+      "test_bpc_std": 0.0012223639067969105,
+      "val_bpc_cal_mean": 1.2488521912229358,
+      "test_bpc_cal_mean": 1.2375299283816963,
+      "tau_val_mean": 1.0,
+      "wall_seconds_mean": 343.37339709998923,
+      "ema": {
+        "ema099_val_token_acc": {
+          "mean": 0.707763671875,
+          "std": 0.0
+        },
+        "ema099_val_bpc": {
+          "mean": 1.239714580999944,
+          "std": 0.0009107380289511268
+        },
+        "ema099_test_token_acc": {
+          "mean": 0.71875,
+          "std": 0.0022442353895080853
+        },
+        "ema099_test_bpc": {
+          "mean": 1.2268141623587248,
+          "std": 0.0015696215435533581
+        },
+        "ema099_val_bpc_cal": {
+          "mean": 1.239714580999944,
+          "std": 0.0009107380289511268
+        },
+        "ema099_test_bpc_cal": {
+          "mean": 1.2268141623587248,
+          "std": 0.0015696215435533581
+        },
+        "ema0995_val_token_acc": {
+          "mean": 0.70758056640625,
+          "std": 0.0004315837287515549
+        },
+        "ema0995_val_bpc": {
+          "mean": 1.2395987076889252,
+          "std": 0.0006202723082741662
+        },
+        "ema0995_test_token_acc": {
+          "mean": 0.71868896484375,
+          "std": 0.0004315837287515549
+        },
+        "ema0995_test_bpc": {
+          "mean": 1.2263278814134102,
+          "std": 0.0014235678150488912
+        },
+        "ema0995_val_bpc_cal": {
+          "mean": 1.2395987076889252,
+          "std": 0.0006202723082741662
+        },
+        "ema0995_test_bpc_cal": {
+          "mean": 1.2263278814134102,
+          "std": 0.0014235678150488912
+        },
+        "ema0999_val_token_acc": {
+          "mean": 0.70574951171875,
+          "std": 0.0011221176947540427
+        },
+        "ema0999_val_bpc": {
+          "mean": 1.2512216821951982,
+          "std": 0.0013883008864342386
+        },
+        "ema0999_test_token_acc": {
+          "mean": 0.715087890625,
+          "std": 0.0024168688810087074
+        },
+        "ema0999_test_bpc": {
+          "mean": 1.2379461263967844,
+          "std": 0.0005752765717658218
+        },
+        "ema0999_val_bpc_cal": {
+          "mean": 1.2512216821951982,
+          "std": 0.0013883008864342386
+        },
+        "ema0999_test_bpc_cal": {
+          "mean": 1.2379461263967844,
+          "std": 0.0005752765717658218
+        }
+      }
+    }
+  }
+}

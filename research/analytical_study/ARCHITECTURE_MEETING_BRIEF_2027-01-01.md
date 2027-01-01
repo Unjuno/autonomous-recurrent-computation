@@ -121,6 +121,35 @@ seeds/fresh20MiB slice; no frontier claim.
     seed0 exact tie and seed2 loss; matched TF has only2 seeds, so seeds2/3 use
     its 2-seed mean. Context8-majority0.725830 still above; wall1.039x matched
     TF despite0.204x MAC; derived, fresh20MiB only, no frontier claim.
+  - **Track C derived hybrid full-epoch (seeds0,1)**: fixed 4-bit injection,
+    learned 16-way untied head, prep16 (16 autonomous steps instead of19),
+    K6 w387 beta7 orth lr1.5e-3->1.5e-4, EMA `.99/.995/.999`. Validation
+    selects `.995` (val BPC1.239599 < .99 1.239715); test
+    **`0.718689±0.000432` token / `1.226328±0.001424` BPC**,
+    val`0.707581/1.239599`, wall343.4s, params1,054,591,
+    MAC3,600,648=0.181x packed (`verify_psarc_hybrid_full.py`7/7).
+    vs matched TF1024 seeds0,1: wins token both seeds (mean+0.00232) and
+    validation both metrics, but loses test BPC mean by+0.000151
+    (seed0 loses, seed1 wins)  Emixed. vs fixed-decoder PS-ARC EMA.995 seeds0,1:
+    trades test/val token gains for worse test/val BPC, lower MAC, faster wall.
+    Context8-majority0.725830 still above. **Seeds2,3 + combined n=4**
+    (`verify_psarc_hybrid_full_s23.py`8/8): validation again selects `.995`;
+    combined EMA.995 test **`0.718567±0.000291` token /
+    `1.226413±0.001434` BPC**, val `0.707733/1.237829`, wall344.7s. vs matched
+    TF1024 (2 seeds): token wins4/4 vs mean (+0.002197) and validation both
+    metrics4/4; test BPC loses mean narrowly +0.000236 (seed split2/4 vs mean).
+    vs PS-ARC 4-seed EMA.995: wins token test/val and val BPC, loses test BPC
+    +0.001426; lower MAC/faster wall. Diagnosis seeds2,3: seen-context token
+    `0.7217` vs majority`0.7385` with370/373 majority-right-wrong vs235/238
+    model-right-wrong; unseen contexts model `0.570/0.575` vs majority`0.156`.
+    Gap is frequent-context memorization; explicit memory/retrieval next.
+    Screens (`verify_psarc_hybrid_screens.py`9/9, 17 tags/36 runs) showed fixed
+    decoder better at prep4, more prep helps learned head, learned embedding and
+    tied heads rejected on validation. Inference backend: exact plain-phi eval
+    is ~1.3-1.8x faster same-process than custom `_PhiFn`; same-session graph
+    comparison hybrid plain vs packed ARC graph 0.85x/0.94x (B1/B512), but
+    still8.3x/3.3x slower than matched TF graph (launch-bound). Absolute latency
+    drifts across sessions; only same-process ratios used.
 
 ## 3. Proposed architecture tracks
 
@@ -162,11 +191,18 @@ Immediate requirements before claiming a win:
    test larger-data/slice scaling and K8/K10 or hybrid interface after K6.
 
 ### Track C — frontier-chasing derived hybrid (clearly not Original ARC)
-If fixed-code I/O remains the ceiling, add learned embedding/small output head
-and/or thin causal attention on top of PS-ARC recurrence for exact local
-retrieval, with matched-parameter/MAC GPT baselines. Existing repository derived
-step-LM and hybrid-attention evidence motivates this, but it is a separate
-architecture family and must never be reported as Original ARC.
+Add learned embedding/small output head and/or thin causal attention/memory on
+top of PS-ARC recurrence for exact local retrieval, with matched-parameter/MAC
+GPT baselines. Learned-head fixed-input hybrid is full-epoch confirmed seeds0-3
+(see above); learned embedding/tied variants rejected in validation screens.
+It wins token and validation BPC vs fixed-decoder PS-ARC at lower MAC and faster
+recorded wall, loses test BPC; vs matched TF1024 wins token4/4 and validation
+both metrics but test BPC mean still narrowly loses +0.000236 (split2/4).
+Diagnosis shows the remaining gap to context8-majority is frequent-context
+memorization (unseen contexts already far above majority), so next hypothesis
+is an explicit memory/retrieval or attention interface, plus prep/K/lr screens
+at the full-epoch-selected interface. This remains a derived architecture
+family and must never be reported as Original ARC.
 
 ## 4. Kill list / deprioritize
 Symmetric W, explicit gates, unstructured pruning, low-rank forcing, bias/readout

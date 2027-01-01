@@ -1,0 +1,81 @@
+{
+  "study": "sc_psarc_hybrid_next128_speed_same_session_v1",
+  "protocol": "CUDA RTX3080 Laptop GPU FP32, one process back-to-back; median 50 synchronized reps after 5 warmups; e2e encode+forward+decode; batch1 and512.",
+  "hybrid_checkpoint": "weights/hyb_next128_psarc_head_k6_w387_p16_s0.pt raw trained weights",
+  "baseline_weights": "exact baseline model graphs with deterministic random weights (saved next128 baseline checkpoints unavailable locally); latency depends on shapes/ops not weight values",
+  "rows": [
+    {
+      "hybrid_as_implemented_custom_phi": {
+        "median_ms": 50.92934999265708,
+        "min_ms": 43.76510001020506,
+        "max_ms": 58.86889999965206,
+        "ms_per_window": 50.92934999265708
+      },
+      "hybrid_plain_phi_eval": {
+        "median_ms": 35.37124997819774,
+        "min_ms": 25.968500005546957,
+        "max_ms": 40.28959997231141,
+        "ms_per_window": 35.37124997819774
+      },
+      "packed_arc1024_h19_graph": {
+        "median_ms": 41.6001999983564,
+        "min_ms": 30.173299950547516,
+        "max_ms": 48.01179998321459,
+        "ms_per_window": 41.6001999983564
+      },
+      "tf_match1024_h19_graph": {
+        "median_ms": 4.2457499948795885,
+        "min_ms": 3.1837999704293907,
+        "max_ms": 5.495099991094321,
+        "ms_per_window": 4.2457499948795885
+      },
+      "tf_strong1024_h19_graph": {
+        "median_ms": 4.081849998328835,
+        "min_ms": 2.9006999684497714,
+        "max_ms": 6.618799990974367,
+        "ms_per_window": 4.081849998328835
+      },
+      "batch": 1,
+      "latency_ratio_hybrid_plain_vs_packed_arc": 0.8502663443828451,
+      "latency_ratio_hybrid_plain_vs_tf_match": 8.330978041772543,
+      "latency_ratio_tf_match_vs_packed_arc": 0.10206080728091056
+    },
+    {
+      "hybrid_as_implemented_custom_phi": {
+        "median_ms": 50.6815999688115,
+        "min_ms": 40.37509998306632,
+        "max_ms": 59.047100017778575,
+        "ms_per_window": 0.09898749993908496
+      },
+      "hybrid_plain_phi_eval": {
+        "median_ms": 37.58259999449365,
+        "min_ms": 32.34610002255067,
+        "max_ms": 41.69629997340962,
+        "ms_per_window": 0.07340351561424541
+      },
+      "packed_arc1024_h19_graph": {
+        "median_ms": 40.18504999112338,
+        "min_ms": 31.582799972966313,
+        "max_ms": 48.29780000727624,
+        "ms_per_window": 0.07848642576391285
+      },
+      "tf_match1024_h19_graph": {
+        "median_ms": 11.361349985236302,
+        "min_ms": 11.026500025764108,
+        "max_ms": 13.348499953281134,
+        "ms_per_window": 0.022190136689914652
+      },
+      "tf_strong1024_h19_graph": {
+        "median_ms": 10.67134999902919,
+        "min_ms": 10.414400021545589,
+        "max_ms": 10.93729998683557,
+        "ms_per_window": 0.020842480466853885
+      },
+      "batch": 512,
+      "latency_ratio_hybrid_plain_vs_packed_arc": 0.9352383536363749,
+      "latency_ratio_hybrid_plain_vs_tf_match": 3.3079343602064006,
+      "latency_ratio_tf_match_vs_packed_arc": 0.2827257895099285
+    }
+  ],
+  "limits": "Same-session relative latency only; absolute values drift across sessions; no quality claim from synthetic baselines."
+}

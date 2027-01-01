@@ -1,0 +1,59 @@
+{
+  "study": "sc_psarc_hybrid_next128_v1",
+  "dataset": "next128",
+  "tag": "scr_lr_lr6",
+  "seeds": [
+    0
+  ],
+  "updates_requested": 400,
+  "batch": 4096,
+  "lr_hi": 0.0006,
+  "lr_lo": 6e-05,
+  "init": "orth",
+  "inject_scale": 7.0,
+  "ema_decays": [],
+  "summary": {
+    "psarc_head_k6_w387_p16": {
+      "n": 1,
+      "width": 387,
+      "cycle": 6,
+      "prep": 16,
+      "learn_embed": false,
+      "learn_head": true,
+      "tied": false,
+      "params": 1054591,
+      "mac_per_prediction": 3600648,
+      "val_token_acc_mean": 0.6470947265625,
+      "val_bpc_mean": 1.551735997136954,
+      "test_token_acc_mean": 0.6585693359375,
+      "test_token_acc_std": 0.0,
+      "test_bpc_mean": 1.5148661844623341,
+      "test_bpc_std": 0.0,
+      "val_bpc_cal_mean": 1.551735997136954,
+      "test_bpc_cal_mean": 1.5148661844623341,
+      "tau_val_mean": 1.0,
+      "wall_seconds_mean": 24.011728600016795
+    },
+    "psarc_head_k6_w387_p19": {
+      "n": 1,
+      "width": 387,
+      "cycle": 6,
+      "prep": 19,
+      "learn_embed": false,
+      "learn_head": true,
+      "tied": false,
+      "params": 1054591,
+      "mac_per_prediction": 4049955,
+      "val_token_acc_mean": 0.646484375,
+      "val_bpc_mean": 1.5354896560231988,
+      "test_token_acc_mean": 0.6556396484375,
+      "test_token_acc_std": 0.0,
+      "test_bpc_mean": 1.5141725784314044,
+      "test_bpc_std": 0.0,
+      "val_bpc_cal_mean": 1.5354896560231988,
+      "test_bpc_cal_mean": 1.5141725784314044,
+      "tau_val_mean": 1.0,
+      "wall_seconds_mean": 27.682000499975402
+    }
+  }
+}

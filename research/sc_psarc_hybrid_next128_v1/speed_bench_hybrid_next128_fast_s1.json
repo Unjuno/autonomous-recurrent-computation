@@ -1,0 +1,43 @@
+{
+  "study": "sc_psarc_hybrid_next128_speed_v1",
+  "protocol": "CUDA RTX3080 Laptop GPU FP32, same protocol as arc_tinystories_next128_v1/speed_bench_next128.py; deterministic test windows; median 50 synchronized reps after 5 warmups; e2e encode+forward+decode; batch1 and batch512.",
+  "checkpoint": "hyb_next128_psarc_head_k6_w387_p16_s1.pt",
+  "raw_weights": true,
+  "rows": [
+    {
+      "model": "psarc_head_k6_w387_p16",
+      "seed": 1,
+      "batch": 1,
+      "width": 387,
+      "cycle": 6,
+      "prep": 16,
+      "as_implemented_ms_median": 27.01754998997785,
+      "plain_phi_eval_ms_median": 20.829550019698218,
+      "plain_phi_eval_ms_min": 18.46669998485595,
+      "plain_phi_eval_ms_max": 38.77930005546659,
+      "plain_phi_eval_ms_per_window": 20.829550019698218,
+      "speedup_plain_vs_impl": 1.2970779476478238,
+      "max_abs_out_diff": 0.0,
+      "decode_checksum": 2,
+      "decode_identical": true
+    },
+    {
+      "model": "psarc_head_k6_w387_p16",
+      "seed": 1,
+      "batch": 512,
+      "width": 387,
+      "cycle": 6,
+      "prep": 16,
+      "as_implemented_ms_median": 46.05964999063872,
+      "plain_phi_eval_ms_median": 25.078399979975075,
+      "plain_phi_eval_ms_min": 19.416800001636147,
+      "plain_phi_eval_ms_max": 43.56690001441166,
+      "plain_phi_eval_ms_per_window": 0.04898124996088882,
+      "speedup_plain_vs_impl": 1.8366263408916448,
+      "max_abs_out_diff": 0.0,
+      "decode_checksum": 14,
+      "decode_identical": true
+    }
+  ],
+  "limits": "Raw (non-EMA) saved weights; single seed/GPU; GPU latency includes Python/launch overhead; comparison to TF JSON uses same reported GPU model. Plain-phi path is exact inference-only re-expression, not a different architecture."
+}

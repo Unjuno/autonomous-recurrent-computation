@@ -6,3 +6,4 @@ __pycache__/
 *.npz
 *.zip
 runs/
+research/sc_psarc_hybrid_next128_v1/weights/
